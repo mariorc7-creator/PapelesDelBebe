@@ -102,3 +102,17 @@ html:has(head link[rel="canonical"][href*="/quienes-somos/"]) body>main:not([cla
 html:has(head link[rel="canonical"][href*="/metodologia/"]) body>main:not([class])::before{
   content:none;display:none;
 }
+
+/* V5.7: tablas territoriales legibles en móvil; escritorio intacto. */
+@media (max-width: 700px) {
+  table.pb-mobile-table { display:block!important; width:100%!important; min-width:0!important; max-width:100%!important; table-layout:auto!important; text-align:left!important; overflow-wrap:break-word!important; word-break:normal!important; }
+  .pb-mobile-table caption { display:block; width:100%; box-sizing:border-box; padding:0 0 12px; text-align:left; }
+  .pb-mobile-table thead { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; overflow:hidden!important; clip-path:inset(50%); white-space:nowrap; }
+  .pb-mobile-table tbody { display:block!important; width:100%!important; }
+  .pb-mobile-table tbody tr { display:block!important; box-sizing:border-box; width:100%!important; margin:0 0 12px; padding:10px 12px; border:1px solid #dfe4ee; border-radius:12px; background:#fff!important; }
+  .pb-mobile-table tbody th, .pb-mobile-table tbody td { display:block!important; width:auto!important; min-width:0!important; max-width:100%!important; box-sizing:border-box; padding:7px 0!important; border:0!important; text-align:left!important; white-space:normal!important; word-break:normal!important; overflow-wrap:break-word!important; background:transparent!important; }
+  .pb-mobile-table tbody td::before, .pb-mobile-table tbody th:not(:first-child)::before { content:attr(data-pb-label); display:block; font-size:.8rem; font-weight:700; color:#596479; margin-bottom:2px; }
+  .pb-mobile-table tbody tr > :first-child { font-weight:750; font-size:1.04rem; color:#24345b; }
+  .pb-mobile-table tbody tr > td:first-child::before { content:attr(data-pb-label); }
+  .pb-mobile-table a { word-break:normal!important; overflow-wrap:break-word!important; }
+}
