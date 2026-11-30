@@ -1,0 +1,35 @@
+name: SuperAgente - API oficiales (piloto privado)
+on:
+  pull_request:
+    paths:
+      - 'scripts/superagente_api_*.py'
+      - 'scripts/superagente_official_api.py'
+      - 'scripts/test_superagente_official_api.py'
+      - '.github/workflows/superagente-official-api.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  official-api-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pruebas unitarias
+        run: python -m unittest discover -s scripts -p 'test_superagente_official_api.py' -v
+      - name: Prueba real de fuentes oficiales
+        run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json
+      - name: Verificar ausencia de modificaciones
+        if: always()
+        run: git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-api-private-review
+          path: /tmp/official-api-candidates.json
+          retention-days: 14
