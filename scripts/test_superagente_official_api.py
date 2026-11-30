@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 import superagente_api_bdns as bdns
 import superagente_api_boe as boe
-from superagente_official_api import normalize
+from superagente_official_api import normalize, update_history
 
 class ApiTest(unittest.TestCase):
     def test_bdns(self):
@@ -20,6 +20,24 @@ class ApiTest(unittest.TestCase):
             bdns.collect(lambda url: {},date(2026,11,27),date(2026,11,27))
     def test_truncation(self):
         rows,complete=bdns.collect(lambda url: {"content":[{"numeroConvocatoria":str(i),"descripcion":"Natalidad"} for i in range(50)]},date(2026,11,27),date(2026,11,27),max_pages=1)
+        self.assertFalse(complete)
+        self.assertEqual(len(rows),50)
+
+    def test_history(self):
+        rows,_=bdns.collect(lambda url: {"content":[{"numeroConvocatoria":"123","descripcion":"Ayuda por nacimiento"}]},date(2026,11,27),date(2026,11,27))
+        candidates=normalize(rows)
+        history,changes=update_history({"schema_version":1,"records":{}},candidates,"2026-11-27")
+        self.assertEqual(changes[0]["event"],"new")
+        history,changes=update_history(history,candidates,"2026-11-28")
+        self.assertEqual(changes,[])
+        self.assertEqual(history["records"]["BDNS:123"]["first_seen"],"2026-11-27")
+        self.assertEqual(history["records"]["BDNS:123"]["last_seen"],"2026-11-28")
+        rows[0]["title"]="Ayuda por nacimiento modificada"
+        history,changes=update_history(history,normalize(rows),"2026-11-29")
+        self.assertEqual(changes[0]["event"],"changed")
+    def test_repeated_page(self):
+        data={"content":[{"numeroConvocatoria":str(i),"descripcion":"Natalidad"} for i in range(50)]}
+        rows,complete=bdns.collect(lambda url:data,date(2026,11,27),date(2026,11,27))
         self.assertFalse(complete)
         self.assertEqual(len(rows),50)
 
