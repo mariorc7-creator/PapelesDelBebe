@@ -22,8 +22,19 @@ jobs:
           python-version: '3.12'
       - name: Pruebas unitarias
         run: python -m unittest discover -s scripts -p 'test_superagente_official_api.py' -v
+      - uses: actions/cache/restore@v4
+        with:
+          path: /tmp/pb-api-history.json
+          key: pb-api-history-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            pb-api-history-${{ github.ref_name }}-
       - name: Prueba real de fuentes oficiales
-        run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json
+        run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json
+      - uses: actions/cache/save@v4
+        if: success()
+        with:
+          path: /tmp/pb-api-history.json
+          key: pb-api-history-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verificar ausencia de modificaciones
         if: always()
         run: git diff --exit-code
