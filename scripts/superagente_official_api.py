@@ -1,0 +1,77 @@
+"""Private review queue. Never publish or infer eligibility."""
+import argparse
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+import unicodedata
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+import superagente_api_bdns as bdns
+import superagente_api_boe as boe
+
+def get_json(url):
+    for attempt in range(2):
+        try:
+            with urlopen(Request(url, headers={"Accept":"application/json",
+                    "User-Agent":"PapelesDelBebe/6.0 (official data review)"}), timeout=12) as res:
+                raw=res.read(8_000_001)
+                if len(raw)>8_000_000:
+                    raise ValueError("Response too large")
+                return json.loads(raw)
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if attempt or (isinstance(exc,HTTPError) and exc.code not in (429,500,502,503,504)):
+                raise
+            time.sleep(2)
+    raise RuntimeError("Request failed")
+
+def normalize_text(value):
+    return "".join(c for c in unicodedata.normalize("NFKD",value.casefold())
+                   if not unicodedata.combining(c))
+
+PATTERN = re.compile(r"natalidad|nacimiento|adopcion|maternidad|paternidad|guarderia|escuela infantil|familia numerosa|monoparental|conciliacion familiar|primera infancia|naixement|naixement|jaiotza|nacemento")
+
+def normalize(rows):
+    by_id = {}
+    for row in rows:
+        title = row["title"].strip()
+        if not PATTERN.search(normalize_text(title)):
+            continue
+        key = row["source"] + ":" + row["official_id"]
+        clean = {**row, "title":title, "id":key, "status":"pending_review",
+                 "verified":False,"publication_allowed":False,"amount":None,
+                 "deadline":None,"eligibility":None}
+        if key in by_id and by_id[key]["title"] != title:
+            clean["conflicting_title"] = True
+        clean["fingerprint"] = hashlib.sha256(json.dumps(row,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+        by_id[key] = clean
+    return sorted(by_id.values(),key=lambda x:x["id"])
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--days",type=int,default=3,choices=range(1,8))
+    a=p.parse_args()
+    end=datetime.now(ZoneInfo("Europe/Madrid")).date()-timedelta(days=1)
+    start=end-timedelta(days=a.days-1)
+    rows=[]; sources={}
+    for name,connector in (("BDNS",bdns),("BOE",boe)):
+        try:
+            items,complete=connector.collect(get_json,start,end)
+            rows.extend(items)
+            sources[name]={"status":"ok" if complete else "truncated","records":len(items)}
+        except Exception as exc:
+            sources[name]={"status":"error","error":type(exc).__name__}
+    report={"schema_version":1,"publication_allowed":False,"start":start.isoformat(),
+            "end":end.isoformat(),"sources":sources,"candidates":normalize(rows)}
+    a.output.parent.mkdir(parents=True,exist_ok=True)
+    a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"sources":sources,"candidates":len(report["candidates"])}))
+    if any(v["status"]!="ok" for v in sources.values()):
+        raise SystemExit(1)
+
+if __name__=="__main__":
+    main()
