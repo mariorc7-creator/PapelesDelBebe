@@ -50,9 +50,24 @@ def normalize(rows):
         by_id[key] = clean
     return sorted(by_id.values(),key=lambda x:x["id"])
 
+def update_history(previous, candidates, observed):
+    if previous.get("schema_version") != 1:
+        raise ValueError("Invalid history schema")
+    records = dict(previous.get("records", {}))
+    changes = []
+    for row in candidates:
+        key = row["id"]
+        old = records.get(key)
+        if not old or old["fingerprint"] != row["fingerprint"]:
+            changes.append(dict(id=key, event="changed" if old else "new"))
+        records[key] = {**row, "first_seen":old["first_seen"] if old else observed,
+                        "last_seen":observed}
+    return {"schema_version":1,"publication_allowed":False,"records":records}, changes
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--history",type=Path)
     p.add_argument("--days",type=int,default=3,choices=range(1,8))
     a=p.parse_args()
     end=datetime.now(ZoneInfo("Europe/Madrid")).date()-timedelta(days=1)
@@ -67,9 +82,20 @@ def main():
             sources[name]={"status":"error","error":type(exc).__name__}
     report={"schema_version":1,"publication_allowed":False,"start":start.isoformat(),
             "end":end.isoformat(),"sources":sources,"candidates":normalize(rows)}
+    if a.history:
+        previous=json.loads(a.history.read_text(encoding="utf-8")) if a.history.exists() else {"schema_version":1,"records":{}}
+        history, changes=update_history(previous,report["candidates"],end.isoformat())
+        report["changes"]=changes
+        if all(v["status"]=="ok" for v in sources.values()):
+            a.history.parent.mkdir(parents=True,exist_ok=True)
+            tmp=a.history.with_suffix(".tmp")
+            tmp.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+            tmp.replace(a.history)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"sources":sources,"candidates":len(report["candidates"])}))
+    for candidate in report["candidates"]:
+        print(json.dumps({k:candidate[k] for k in ("id","title","source_url")},ensure_ascii=False))
     if any(v["status"]!="ok" for v in sources.values()):
         raise SystemExit(1)
 
