@@ -183,6 +183,7 @@ function shouldSkip(rel) {
   if (rel === 'ayuda-nacimiento-cataluna-2026/index.html') return true;
   // Legacy sitemaps must never be published; only the generated sitemap.xml is authoritative.
   if (/^sitemap[^.]*\.xml$/i.test(rel)) return true;
+  if (/^(?:superagente|scripts|docs|\.github)\//.test(rel) || /\.md$/i.test(rel)) return true;
   return rel.startsWith('.git/') || rel.startsWith('node_modules/') || rel.startsWith('dist/') || rel.startsWith('.vercel/');
 }
 function copyAll() {
