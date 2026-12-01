@@ -18,3 +18,6 @@ Corte: 2026-12-01. No es un informe de métricas.
 | P2 | Mejoras editoriales restantes | Solo cuando exista evidencia y aprobación; mantener estabilidad |
 ## Reanudación
 Leer PR #92, comprobar que el HEAD no ha cambiado, no reimplementar conectores existentes. La publicación y frecuencia diaria de APIs siguen pendientes de autorización/activación y validación. Los objetivos empresariales y métricas privadas no se registran aquí.
+
+## Actualización 2026-12-01 — V6.1–V6.5
+PR #92 fusionada con autorización, main fb6e97a7bf1b8ca84dc960ca795d829a62be681d; Vercel dpl_CWW3KLEPoSi6tGyhSvQxmNawoz5L READY, alias www.papelesdelbebe.es confirmado. CI final 46612370064, 46612370080, 46612370171 success. Playwright local 390/1280 px superado con y sin fallo de índice. Cron API diario 05:37 UTC; escritura histórica solo en schedule main a rama batch/official-api-history, primer ciclo pendiente. Catálogo aprobado vacío, sin nuevas ayudas publicadas. Documentación técnica detallada en docs/INTEGRACION-API-OFICIALES-V60.md de main. Esta actualización sustituye referencias anteriores al piloto no fusionado.
