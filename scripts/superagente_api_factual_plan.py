@@ -4,7 +4,8 @@ import html
 import json
 import re
 from pathlib import Path
-from superagente_api_catalog import REGION_HUBS, official_url
+from superagente_api_catalog import REGION_HUBS, official_url, validate_evidence
+from datetime import date, timedelta
 
 def public_pages(root):
     pages={}
@@ -70,7 +71,16 @@ def plan(review,root,history=None,report=None):
         status="needs_editorial_review"
         if editorial.get("status")=="approved":
             status="reviewed_known_record"
-            if observation and editorial.get("reviewed_fingerprint")!=observation.get("fingerprint"):
+            try:
+                validate_evidence(editorial)
+                reviewed=date.fromisoformat(editorial["reviewed_on"])
+                if not date.today()-timedelta(days=30)<=reviewed<=date.today():
+                    raise ValueError("Expired review")
+            except (ValueError, KeyError, TypeError, AttributeError):
+                status="requires_revalidation"
+            if observation and (observation.get("conflicting_title") or
+                    not editorial.get("reviewed_fingerprint") or
+                    editorial.get("reviewed_fingerprint")!=observation.get("fingerprint")):
                 status="requires_revalidation"
         output.append({"id":key,"status":status,"territory_hints":sorted(regions),
                        "possible_pages":sorted(direct|(hubs&pages.keys())),
