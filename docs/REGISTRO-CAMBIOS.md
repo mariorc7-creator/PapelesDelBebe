@@ -11,8 +11,8 @@ Registro incremental, técnico y publicable. No guardar datos privados.
 | 2026-12-01 | Vigilancia web quincenal, días 1 y 16 | a5697d5 | Configuración main; no cambio de contenido |
 | 2026-12-01 | Centralización documental y protocolo de continuidad | rama batch/project-memory-20261201 | Solo documentación; conservar histórico y no publicar información privada |
 | 2026-12-01 | Sincronización de estado y pruebas API | CI 46601927416; Vercel dpl_6HHRDexaPoNVRmDLPYFGJzWxiXDE | 7 tests, 860 registros, 0 candidatos, caché restaurada; PROD READY para a5697d5; HTTP público pendiente |
+| 2026-12-01 | V6.1–V6.5 integración y activación diaria | PR #92, fb6e97a; CI 46612370064/46612370080/46612370171 | PROD READY, HTTP 200, Playwright local 390/1280; histórico programado pendiente; sin nuevas ayudas aprobadas |
+| 2026-12-01 | Consolidar memoria y cola técnica | PR #93 | Priorizar primer ciclo, cobertura, validación legal y primera alta real |
 ## Plantilla para nuevas entradas
 Fecha, cambio, motivo, evidencia (PR/SHA/ejecución), estado real, pruebas, limitaciones y próximo paso. Enlazar documento específico en vez de copiarlo.
 
-## Actualización 2026-12-01 — V6.1–V6.5
-PR #92 fusionada con autorización, main fb6e97a7bf1b8ca84dc960ca795d829a62be681d; Vercel dpl_CWW3KLEPoSi6tGyhSvQxmNawoz5L READY, alias www.papelesdelbebe.es confirmado. CI final 46612370064, 46612370080, 46612370171 success. Playwright local 390/1280 px superado con y sin fallo de índice. Cron API diario 05:37 UTC; escritura histórica solo en schedule main a rama batch/official-api-history, primer ciclo pendiente. Catálogo aprobado vacío, sin nuevas ayudas publicadas. Documentación técnica detallada en docs/INTEGRACION-API-OFICIALES-V60.md de main. Esta actualización sustituye referencias anteriores al piloto no fusionado.
