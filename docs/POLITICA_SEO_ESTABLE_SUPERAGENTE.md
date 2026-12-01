@@ -14,9 +14,11 @@
 
 ## Ejecución
 
-La vigilancia se programa **de lunes a viernes, 06:17 UTC** desde el workflow de la rama principal, con cuatro solicitudes oficiales concurrentes como máximo. Compara las fuentes permitidas, solo analiza semánticamente las modificadas y guarda informes durante catorce días en GitHub Actions. Si la fuente no responde, conserva el error sin darla por revisada.
+La vigilancia se programa **los días 1 y 16 de cada mes, 06:17 UTC** desde el workflow de la rama principal, con cuatro solicitudes oficiales concurrentes como máximo. Compara las fuentes permitidas, solo analiza semánticamente las modificadas y guarda informes durante catorce días en GitHub Actions. Si la fuente no responde, conserva el error sin darla por revisada.
 
 El workflow no toca HTML, CSS, URLs, SEO, sitemap, robots ni metadatos; no valida automáticamente la interpretación legal, ni cambia fechas de revisión ni publica nada.
+
+La revisión quincenal aproximada sustituye la frecuencia anterior. Véase [estado del SuperAgente](SUPERAGENTE.md) para el piloto de APIs y sus límites.
 
 ## Lo que queda pendiente de autonomía
 
