@@ -109,3 +109,40 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(run(unavailable)["status"],"requires_review")
         del row["evidence"]["documents"][0]["capture_format"]
         self.assertEqual(run(lambda url:text)["status"],"requires_review")
+
+    def test_national_publisher(self):
+        from superagente_api_publish import select,encode,decode,verify_committed,canonical_digest
+        from superagente_api_legal_audit import audit
+        row=dict(self.row,evidence=self.evidence(self.row),catalog_publish_allowed=True,
+                 curated_overlap_reviewed=True,reviewed_fingerprint="a"*64)
+        for doc in row["evidence"]["documents"]: doc["capture_format"]="full_html_text_v1"
+        text=row["evidence"]["documents"][0]["text"]
+        review=dict(schema_version=1,publication_allowed=False,records=[row])
+        history=dict(schema_version=1,publication_allowed=False,records={row["id"]:dict(id=row["id"],fingerprint="a"*64)})
+        report=dict(publication_allowed=False,sources={"BDNS":{"status":"ok"},"BOE":{"status":"ok"}})
+        def run(review=review,history=history,fetch=lambda url:text):
+            result=audit(review,fetch=fetch,today=self.today)
+            return select(review,result,history,report,self.root,self.today)
+        rows,blocked=run()
+        self.assertEqual(len(rows),1)
+        self.assertEqual(blocked,[])
+        self.assertEqual(decode(encode(rows)),rows)
+        verify_committed(review,self.root,encode(rows))
+        for changes in (dict(catalog_publish_allowed=False),dict(curated_overlap_reviewed=False),dict(status="pending_review")):
+            modified=dict(review,records=[dict(row,**changes)])
+            rows,blocked=run(review=modified)
+            self.assertEqual(rows,[])
+            self.assertEqual(len(blocked),1)
+        rows,blocked=run(fetch=lambda url:text+" changed")
+        self.assertEqual(rows,[])
+        self.assertEqual(len(blocked),1)
+        rows,blocked=run(history=dict(history,records={}))
+        self.assertEqual(rows,[])
+        self.assertEqual(len(blocked),1)
+        result=audit(review,fetch=lambda url:text,today=self.today)
+        with self.assertRaises(ValueError):
+            select(review,dict(result,review_sha256="bad"),history,report,self.root,self.today)
+        with self.assertRaises(ValueError):
+            select(review,result,history,dict(report,sources={}),self.root,self.today)
+        with self.assertRaises(ValueError):
+            verify_committed(review,self.root,encode([dict(decode(encode(run()[0]))[0],importe="9999 euros")]))
