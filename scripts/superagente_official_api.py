@@ -71,6 +71,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--history",type=Path)
+    p.add_argument("--seed-history",type=Path)
     p.add_argument("--days",type=int,default=3,choices=range(1,8))
     a=p.parse_args()
     end=datetime.now(ZoneInfo("Europe/Madrid")).date()-timedelta(days=1)
@@ -86,7 +87,14 @@ def main():
     report={"schema_version":1,"publication_allowed":False,"start":start.isoformat(),
             "end":end.isoformat(),"sources":sources,"candidates":normalize(rows)}
     if a.history:
-        previous=json.loads(a.history.read_text(encoding="utf-8")) if a.history.exists() else {"schema_version":1,"records":{}}
+        previous={"schema_version":1,"records":{}}
+        if a.seed_history and a.seed_history.exists():
+            previous=json.loads(a.seed_history.read_text(encoding="utf-8"))
+        if a.history.exists():
+            cached=json.loads(a.history.read_text(encoding="utf-8"))
+            if cached.get("schema_version")!=1 or previous.get("schema_version")!=1:
+                raise ValueError("Invalid history schema")
+            previous["records"].update(cached["records"])
         history, changes=update_history(previous,report["candidates"],end.isoformat())
         report["changes"]=changes
         if all(v["status"]=="ok" for v in sources.values()):
