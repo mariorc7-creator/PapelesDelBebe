@@ -1,0 +1,14 @@
+# Registro de cambios y decisiones
+Registro incremental, técnico y publicable. No guardar datos privados.
+| Fecha | Cambio | Evidencia | Estado / límites |
+| --- | --- | --- | --- |
+| 2026-11-25 | V4.6–V4.8: refuerzo HUB territoriales | 337b1f2 | Integrado en main |
+| 2026-11-25 | V4.9: Cantabria y Castilla y León | 0007e34 | Integrado en main |
+| 2026-11-25 | V5.0–V5.6: estándar editorial, cuatro HUB, 13 guías y auditoría territorial | PR #91, 8fc4952; QA 45613987049 | Integrado; QA correcto; no prueba de impacto SEO |
+| 2026-11-30 | Responsive de tablas territoriales | 111163c | Integrado en main; verificar visualmente |
+| 2026-11-30 | Piloto BDNS/BOE y corrección paginación | PR #92; CI 46515181301 | En rama, seis tests y consultas correctas; sin publicación |
+| 2026-12-01 | Filtro de contratación y revisión de candidatos | PR #92, 922aa44 | En rama; comprobar CI final y bases |
+| 2026-12-01 | Vigilancia web quincenal, días 1 y 16 | a5697d5 | Configuración main; no cambio de contenido |
+| 2026-12-01 | Centralización documental y protocolo de continuidad | rama batch/project-memory-20261201 | Solo documentación; conservar histórico y no publicar información privada |
+## Plantilla para nuevas entradas
+Fecha, cambio, motivo, evidencia (PR/SHA/ejecución), estado real, pruebas, limitaciones y próximo paso. Enlazar documento específico en vez de copiarlo.
