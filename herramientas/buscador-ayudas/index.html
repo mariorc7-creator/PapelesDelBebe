@@ -257,7 +257,8 @@ body.pb-aid-results-view #resultados{margin-top:26px}
     .then(data=>{if(!Array.isArray(data))throw new Error('Índice inválido');paginasPublicadas=data;indiceEstado="ready";return data;})
     .catch(()=>{indiceEstado="error";return [];});
   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
-  const official=(window.PB_OFFICIAL_REVIEWED||[]).filter(o=>o.estado==='abierta'&&o.fechaInicio<=today&&o.fechaFin>=today);
+  const reviewCutoff=new Date(Date.parse(today+'T00:00:00Z')-30*86400000).toISOString().slice(0,10);
+  const official=(window.PB_OFFICIAL_REVIEWED||[]).filter(o=>o.estado==='abierta'&&o.fechaInicio<=today&&o.fechaFin>=today&&o.revisada&&o.revisada>=reviewCutoff&&o.revisada<=today);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const buscarInput=document.getElementById('pbSiteSearchInput');
   const buscarResultados=document.getElementById('pbSiteSearchResults');
