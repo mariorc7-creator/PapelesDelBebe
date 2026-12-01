@@ -1,14 +1,17 @@
 # Papeles del Bebé — Coordinación común de agentes
 
-Última actualización: 20/10/2026
+Última actualización del protocolo de continuidad: 01/12/2026 (el resto conserva su contexto histórico).
 
 Este documento es de aplicación para todos los agentes que trabajen sobre Papeles del Bebé: SEO, GEO, Contenido, Mantenimiento, Competencia y cualquier agente auxiliar.
+
+## Memoria permanente obligatoria
+Leer [docs/README.md](docs/README.md) y [estado actual](docs/ESTADO-ACTUAL.md) antes de actuar. Registrar cambios, pruebas, decisiones y pendientes en los documentos responsables y en [registro de cambios](docs/REGISTRO-CAMBIOS.md). No publicar información confidencial: este repositorio es público. Las políticas vigentes de estabilidad SEO y autorización de despliegue prevalecen sobre instrucciones históricas.
 
 ## Contexto estructural obligatorio
 Antes de preguntar al usuario por información técnica o estructural, revisar primero este documento y el repositorio.
 
 Datos base del proyecto:
-- Repositorio GitHub: `mariorc7-creator/utiles-online`.
+- Repositorio GitHub: `mariorc7-creator/PapelesDelBebe`.
 - Rama principal: `main`.
 - Dominio de producción: `https://www.papelesdelbebe.es`.
 - Vercel está conectado a ese repositorio.
