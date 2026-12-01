@@ -47,8 +47,8 @@ jobs:
             --changed-file comunidades/extremadura/index.html \
             --output /tmp/current-site-impact.json
   publish-verified-status:
-    # SEO stabilization freeze: explicit manual action only; watcher remains read-only.
-    if: github.event_name == 'workflow_dispatch'
+    # Scheduled trusted main watcher only; changes remain in a review PR.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
@@ -154,7 +154,7 @@ jobs:
               raise SystemExit("Blocked: partial or inconsistent legal update")
           print("Every known legal status reference updated; SEO remains unchanged")
           PY
-      - name: Crear PR acotado y activar fusion automatica con las comprobaciones
+      - name: Crear PR acotado para revisión y QA
         if: steps.update.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -169,4 +169,4 @@ jobs:
           gh pr create --base main --head "$branch" \
             --title "SuperAgente: actualizar estado oficial contrastado de ayuda" \
             --body "Cambio de contenido delimitado, contrastado con la fuente oficial y la fecha. No cambia metadatos SEO, URLs, canonicals, diseño ni reglas jurídicas. Los casos ambiguos se bloquean."
-          gh pr merge "$branch" --squash --auto --delete-branch
+          echo "PR creado; no se ha publicado en producción." >> "$GITHUB_STEP_SUMMARY"
