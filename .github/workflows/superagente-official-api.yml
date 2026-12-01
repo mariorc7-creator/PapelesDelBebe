@@ -41,8 +41,7 @@ jobs:
       - name: Compilar web y verificar catálogo aprobado
         run: |
           node scripts/build-static.cjs
-          python scripts/superagente_api_catalog.py --review superagente/official-api-review.json --root dist --output /tmp/approved-aids.js
-          cmp /tmp/approved-aids.js datos/ayudas-oficiales-verificadas.js
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --check-current
           test ! -d dist/superagente
           test ! -d dist/docs
           node --check observatorio/observatorio.js
@@ -84,6 +83,10 @@ jobs:
                   f.write(f"- {r['id']}: {r['status']}; {len(r['possible_pages'])} posibles páginas\n")
               f.write("No se han publicado datos nuevos.\n")
           PY
+      - name: Generar catálogo nacional autorizado sin tocar producción
+        run: |
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --audit /tmp/legal-audit.json --history /tmp/pb-api-history.json --report /tmp/official-api-candidates.json --output /tmp/national-catalogue.js --decision /tmp/national-publish-decision.json
+          node --check /tmp/national-catalogue.js
       - uses: actions/cache/save@v4
         if: success()
         with:
@@ -100,6 +103,8 @@ jobs:
             /tmp/official-api-candidates.json
             /tmp/factual-proposals.json
             /tmp/legal-audit.json
+            /tmp/national-catalogue.js
+            /tmp/national-publish-decision.json
             /tmp/pb-api-history.json
           retention-days: 14
   persist-public-history:
@@ -152,3 +157,62 @@ jobs:
           test "$(git diff --cached --name-only)" = superagente/official-api-history.json
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Actualizar histórico público de convocatorias"
           git push origin "HEAD:refs/heads/$branch"
+
+  prepare-national-catalogue-pr:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    needs: official-api-pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: official-api-review
+          path: /tmp/national-input
+      - name: Verificar evidencia y preparar solo catálogo
+        id: prepare
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/build-static.cjs
+          python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --audit /tmp/national-input/legal-audit.json --history /tmp/national-input/pb-api-history.json --report /tmp/national-input/official-api-candidates.json --output /tmp/recomputed-catalogue.js --decision /tmp/recomputed-decision.json
+          cmp /tmp/recomputed-catalogue.js /tmp/national-input/national-catalogue.js
+          cmp /tmp/recomputed-decision.json /tmp/national-input/national-publish-decision.json
+          if cmp -s /tmp/recomputed-catalogue.js datos/ayudas-oficiales-verificadas.js; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cp /tmp/recomputed-catalogue.js datos/ayudas-oficiales-verificadas.js
+          node --check datos/ayudas-oficiales-verificadas.js
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --check-current
+          node scripts/build-static.cjs
+          git diff --check
+          test "$(git diff --name-only)" = datos/ayudas-oficiales-verificadas.js
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Abrir PR nacional solo si cambia el catálogo
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="batch/superagente-catalogo-$GITHUB_RUN_ID"
+          git checkout -b "$branch"
+          git add -- datos/ayudas-oficiales-verificadas.js
+          git commit -m "content: sincronizar catálogo nacional de ayudas verificadas"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "SuperAgente: catálogo nacional verificado" --body "Catálogo reproducido desde auditoría documental y APIs completas. Solo fichero de datos. Requiere revisión y autorización de despliegue."
