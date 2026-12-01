@@ -32,13 +32,16 @@ def normalize_text(value):
     return "".join(c for c in unicodedata.normalize("NFKD",value.casefold())
                    if not unicodedata.combining(c))
 
-PATTERN = re.compile(r"natalidad|nacimiento|adopcion|maternidad|paternidad|guarderia|escuela infantil|familia numerosa|monoparental|conciliacion familiar|primera infancia|naixement|naixement|jaiotza|nacemento")
+PATTERN = re.compile(r"natalidad|nacimiento|adopcion|maternidad|paternidad|guarderia|escuela infantil|familia numerosa|monoparental|conciliacion familiar|primera infancia|naixement|naiximent|jaiotza|nacemento")
 
 def normalize(rows):
     by_id = {}
     for row in rows:
         title = row["title"].strip()
-        if not PATTERN.search(normalize_text(title)):
+        normalized = normalize_text(title)
+        if row["source"] == "BOE" and re.search(r"formalizacion de contratos|licitacion|adjudicacion de contratos|anuncio de contratacion", normalized):
+            continue
+        if not PATTERN.search(normalized):
             continue
         key = row["source"] + ":" + row["official_id"]
         clean = {**row, "title":title, "id":key, "status":"pending_review",
