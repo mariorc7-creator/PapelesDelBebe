@@ -14,3 +14,8 @@ Actualizado: 2026-12-01. PR #92, no fusionada. El repositorio es público: no gu
 Fuentes: https://www.infosubvenciones.es/bdnstrans/doc/swagger y https://www.boe.es/datosabiertos/api/api.php. Respetar reutilización y límites.
 ## Pendientes
 Validar CI del HEAD final, pruebas de navegador y primer ciclo real de escritura del histórico. Confirmar cobertura de fechas y recuperación tras interrupciones de más de tres días. Las API no garantizan exhaustividad. No afirmar autonomía editorial ni publicación de ayudas nuevas hasta completar validación.
+
+## QA final de integración — 2026-12-01
+HEAD de código abe599cc821a4c9ac5ceda5326b87a5e9731ac31: QA lote 46611663835, API 46611663677, SEO/UX 46611663912, todos success.
+Playwright/Chromium sobre dist compilado localmente, 390 y 1280 px: Observatorio y buscador, búsqueda, filtro territorial, simulación, conservación de catálogo existente y exclusión de registros ficticios pendientes/futuros/caducados. Sin desbordamiento horizontal ni excepciones JS observadas. Se corrigió bloqueo de búsqueda ante fallo de site-search-index.json y se repitieron pruebas con y sin fallo. Datos ficticios interceptados en navegador, nunca publicados. Preview anterior READY y HTTP 200; no confundir QA local con visual directo de Preview.
+Pendiente: primer ciclo programado con escritura del histórico en rama aislada, revisión documental y cobertura temporal. Sin fusión ni publicación autónoma.
