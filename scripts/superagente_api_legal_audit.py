@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 from superagente_api_catalog import official_url, validate_evidence
+from superagente_api_publish import canonical_digest
 
 class Text(HTMLParser):
     def __init__(self):
@@ -74,7 +75,7 @@ def audit(review,fetch=capture,today=None):
             entry["reason"]="Full reviewed texts match; no new legal approval"
         except Exception as exc:
             entry["reason"]=str(exc)[:160] if isinstance(exc,ValueError) else type(exc).__name__
-    return {"schema_version":1,"checked_on":today.isoformat(),"publication_allowed":False,"results":results}
+    return {"schema_version":1,"checked_on":today.isoformat(),"review_sha256":canonical_digest(review),"publication_allowed":False,"results":results}
 
 def main():
     p=argparse.ArgumentParser()
