@@ -45,7 +45,13 @@ jobs:
           set -euo pipefail
           changed="$(git diff --name-only "$BASE_SHA" HEAD --)"
           if printf '%s\n' "$changed" | grep -Eq '(^|/)index\.html$'; then
-            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json
+            if printf '%s\n' "$changed" | grep -Fxq 'datos/ayudas-oficiales-verificadas.js' && printf '%s\n' "$changed" | grep -Fxq 'observatorio/observatorio.js'; then
+              python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-api
+              python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+              node --check observatorio/observatorio.js
+            else
+              python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json
+            fi
           else
             echo 'Sin HTML editado: se comprueba el proceso pero no se simula un lote vacío.'
           fi
