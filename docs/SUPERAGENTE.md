@@ -8,8 +8,8 @@ Corte: 2026-12-01.
 - Política SEO: no cambiar estructura, títulos, URLs, fechas ni diseño por calendario.
 ## Piloto API (PR #92, no fusionada)
 BDNS convocatorias públicas y BOE sumario diario. Tres días completos por consulta, máximo 30 páginas BDNS de 50; detección de repetición y truncado. ID fuente+identificador, huella SHA256, filtro de títulos, histórico de candidatos por caché. Los datos no prueban vigencia ni elegibilidad.
-Ejecución 46515181301: 260 BDNS, 555 BOE, tres candidatos, seis pruebas correctas y caché guardada. Después se añadió filtro de contratación y registro de revisión; verificar CI del HEAD actual. La recuperación de caché no quedó acreditada. Caché no es almacenamiento durable.
-Pendiente: comprobar fechas y cobertura, recuperar histórico, validar fuentes completas, mapear candidatos aprobados al catálogo existente y definir publicación controlada. Sin cron diario activo para APIs en main. No sustituir catálogo por resultados incompletos.
+Ejecución 46515181301: 260 BDNS, 555 BOE, tres candidatos, seis pruebas correctas y caché guardada. Después se añadió filtro de contratación y registro de revisión; CI 46601927416 del HEAD 922aa44: siete tests correctos, 266 BDNS y 594 BOE, cero candidatos, caché restaurada y guardada. No implica ausencia de todas las ayudas: filtro y cobertura requieren revisión. Caché no es almacenamiento durable.
+Pendiente: comprobar fechas y cobertura, establecer persistencia durable, validar fuentes completas, mapear candidatos aprobados al catálogo existente y definir publicación controlada. Sin cron diario activo para APIs en main. No sustituir catálogo por resultados incompletos.
 Documentación de implementación: docs/INTEGRACION-API-OFICIALES-V60.md en rama batch/official-api-v60 (puede contener detalles iniciales superados; preferir código).
 ## Responsabilidad
 Las API detectan novedades, las fuentes oficiales completas determinan condiciones. La revisión de webs complementa trámites y cambios no cubiertos por API. Nunca confundir candidato con ayuda abierta.
