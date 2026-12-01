@@ -41,5 +41,11 @@ class ApiTest(unittest.TestCase):
         self.assertFalse(complete)
         self.assertEqual(len(rows),50)
 
+    def test_procurement_exclusion(self):
+        rows=[dict(source="BOE",official_id="BOE-B-2026-39098",title="Anuncio de formalización de contratos de actividades infantiles para conciliación familiar")]
+        self.assertEqual(normalize(rows),[])
+        rows=[dict(source="BOE",official_id="BOE-B-2026-123",title="Extracto de convocatoria de ayudas por nacimiento")]
+        self.assertEqual(len(normalize(rows)),1)
+
 if __name__=="__main__":
     unittest.main()
