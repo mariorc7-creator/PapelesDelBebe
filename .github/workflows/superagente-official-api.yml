@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/superagente_api_*.py'
+      - 'scripts/superagente_auto_merge.sh'
+      - 'scripts/test_superagente_auto_merge.py'
       - 'scripts/superagente_official_api.py'
       - 'scripts/test_superagente_official_api.py'
       - 'scripts/test_superagente_api_catalog.py'
@@ -33,6 +35,8 @@ jobs:
           python-version: '3.12'
       - name: Pruebas unitarias
         run: |
+          bash -n scripts/superagente_auto_merge.sh
+          python -m unittest discover -s scripts -p 'test_superagente_auto_merge.py' -v
           python -m unittest discover -s scripts -p 'test_superagente_official_api.py' -v
           python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
       - uses: actions/setup-node@v4
