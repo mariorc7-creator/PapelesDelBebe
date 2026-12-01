@@ -8,14 +8,19 @@
       "status": "pending_review",
       "territory": "Comunidad de Madrid",
       "source_url": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/945387",
-      "reason": "Registro localizado; falta confirmar extracto oficial y condiciones aplicables en 2027."
+      "reason": "Comunicado oficial de 25/11/2026 confirma 1.800 euros por hijo en 2027. No acreditado un plazo fijo actualmente abierto; requiere revisión de normas y orden de crédito.",
+      "region": "Comunidad de Madrid",
+      "title": "Ayudas económicas de pago único por nacimiento o adopción múltiple (2027)",
+      "legal_url": "https://www.comunidad.madrid/noticias/2026/11/25/comunidad-madrid-aprueba-ayudas-1800-euros-hijo-nacimientos-adopciones-multiples-2027"
     },
     {
       "id": "BDNS:945404",
       "status": "pending_review",
       "territory": "Moros, Zaragoza",
       "source_url": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/945404",
-      "reason": "Registro municipal localizado; bases completas no verificadas."
+      "reason": "BDNS indica inicio tras publicación del extracto en BOPZ y fin 31/12/2026; tabla de extractos sin datos en consulta 01/12/2026. No acreditada apertura ni importe individual.",
+      "region": "Aragón",
+      "title": "Ayuda a la maternidad 2026 en Moros"
     },
     {
       "id": "BOE:BOE-B-2026-39098",
