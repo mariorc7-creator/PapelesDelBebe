@@ -1,7 +1,7 @@
 import unittest,tempfile
 from pathlib import Path
 from datetime import date
-from superagente_api_catalog import compile_catalog
+from superagente_api_catalog import compile_catalog, REGION_HUBS, official_url
 from superagente_api_factual_plan import plan
 class CatalogTest(unittest.TestCase):
     def setUp(self):
@@ -31,3 +31,39 @@ class CatalogTest(unittest.TestCase):
         self.assertFalse(result["publication_allowed"])
         self.assertEqual(result["proposals"][0]["possible_pages"],["guide/index.html"])
         self.assertEqual((self.root/"guide/index.html").read_text(),"guide")
+
+    def test_all_territories(self):
+        self.assertEqual(len(REGION_HUBS),19)
+        for i,(region,slug) in enumerate(REGION_HUBS.items(),1):
+            with self.subTest(region=region):
+                hub=self.root/"comunidades"/slug
+                hub.mkdir(parents=True)
+                url=f"https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/{i}"
+                (hub/"index.html").write_text(f'<a href="{url}">Fuente</a>')
+                row=dict(self.row,id=f"BDNS:{i}",region=region,territory=region,source_url=url)
+                self.assertEqual(self.compile(row)[0]["comunidad"],region)
+                result=plan({"records":[dict(row,status="pending_review")]},self.root)
+                p=result["proposals"][0]
+                self.assertIn(f"comunidades/{slug}/index.html",p["possible_pages"])
+                self.assertEqual(p["territory_hints"],[region])
+                self.assertFalse(p["publication_allowed"])
+    def test_history_new_and_changed(self):
+        row=dict(self.row,reviewed_fingerprint="old")
+        history=dict(schema_version=1,publication_allowed=False,records={
+            row["id"]:dict(id=row["id"],fingerprint="new",source_url=row["source_url"]),
+            "BDNS:456":dict(id="BDNS:456",fingerprint="new",source_url="https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/456")})
+        result=plan({"records":[row]},self.root,history)
+        self.assertEqual([x["status"] for x in result["proposals"]],["requires_revalidation","needs_editorial_review"])
+        self.assertEqual(result["proposals"][1]["territory_hints"],[])
+        self.assertTrue(all(not x["publication_allowed"] for x in result["proposals"]))
+    def test_partial_report_ignored(self):
+        report=dict(publication_allowed=False,sources={"BDNS":{"status":"ok"},"BOE":{"status":"error"}},candidates=[self.row])
+        self.assertEqual(plan({"records":[]},self.root,report=report)["proposals"],[])
+    def test_official_host_restrictions(self):
+        for url in ("https://tramits.gencat.cat/test","https://sede.xunta.gal/test","https://sede.melilla.es/test"):
+            self.assertTrue(official_url(url))
+        for url in ("http://sede.xunta.gal/test","https://sede.xunta.gal.example.com/test","https://sede.xunta.gal:444/test","https://user@sede.xunta.gal/test"):
+            self.assertFalse(official_url(url))
+    def test_excluded_stays_excluded(self):
+        history=dict(schema_version=1,publication_allowed=False,records={self.row["id"]:self.row})
+        self.assertEqual(plan({"records":[dict(self.row,status="excluded")]},self.root,history)["proposals"],[])
