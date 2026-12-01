@@ -1,5 +1,7 @@
 # Papeles del Bebé — versión España
 
+**Documentación vigente y continuidad:** [memoria permanente del proyecto](docs/README.md) · [estado actual](docs/ESTADO-ACTUAL.md). Las versiones que siguen son un registro histórico, no instrucciones vigentes de despliegue o activación.
+
 Paquete preparado el 08/10/2026.
 
 ## Incluye
