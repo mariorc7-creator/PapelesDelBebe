@@ -46,7 +46,6 @@ jobs:
           test ! -d dist/superagente
           test ! -d dist/docs
           node --check observatorio/observatorio.js
-          python scripts/superagente_api_factual_plan.py --review superagente/official-api-review.json --output /tmp/factual-proposals.json
       - uses: actions/cache/restore@v4
         with:
           path: /tmp/pb-api-history.json
@@ -66,6 +65,22 @@ jobs:
           fi
       - name: Prueba real de fuentes oficiales
         run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json --seed-history /tmp/official-history-seed.json
+      - name: Preparar cola nacional desde las observaciones completas
+        if: success()
+        run: |
+          python scripts/superagente_api_factual_plan.py --review superagente/official-api-review.json --root dist --history /tmp/pb-api-history.json --candidates /tmp/official-api-candidates.json --output /tmp/factual-proposals.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads(Path('/tmp/factual-proposals.json').read_text())
+          assert len(d['supported_territories'])==19 and d['publication_allowed'] is False
+          pending=[r for r in d['proposals'] if r['status'] in ('needs_editorial_review','requires_revalidation')]
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(f"\n### Cola nacional de ayudas\n- Territorios admitidos: 19\n- Pendientes de revisión: {len(pending)}\n")
+              for r in pending[:20]:
+                  f.write(f"- {r['id']}: {r['status']}; {len(r['possible_pages'])} posibles páginas\n")
+              f.write("No se han publicado datos nuevos.\n")
+          PY
       - uses: actions/cache/save@v4
         if: success()
         with:
