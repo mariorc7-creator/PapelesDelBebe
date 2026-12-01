@@ -4,7 +4,7 @@ Punto de entrada obligatorio para cualquier sesión o agente. Actualizado: 2026-
 - [Estado actual y pendientes](ESTADO-ACTUAL.md): punto de reanudación, versiones, tareas y evidencias.
 - [Arquitectura técnica](ARQUITECTURA-TECNICA.md): rutas, compilación y fuentes de verdad.
 - [SuperAgente](SUPERAGENTE.md): capacidades reales, planificación y límites.
-- [Integración API V6.0–V6.5](INTEGRACION-API-OFICIALES-V60.md): contrato técnico en main; disponible al fusionar esta memoria.
+- [Integración API V6.0–V7.0](INTEGRACION-API-OFICIALES-V60.md): contrato técnico en main, incluida autonomía factual y límites.
 - [Registro de decisiones y cambios](REGISTRO-CAMBIOS.md): cronología verificable.
 - [Arquitectura editorial V4](ARQUITECTURA-EDITORIAL-V4.md) y [estándar territorial V5](ESTANDAR-HUB-TERRITORIAL-V5.md).
 - [Política SEO estable](POLITICA_SEO_ESTABLE_SUPERAGENTE.md) y [publicación por lotes](PUBLICACION_POR_LOTES.md).
