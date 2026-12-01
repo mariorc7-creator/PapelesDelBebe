@@ -6,6 +6,8 @@ on:
       - '**/index.html'
       - 'index.html'
       - 'vercel.json'
+      - 'datos/ayudas-oficiales-verificadas.js'
+      - 'observatorio/observatorio.js'
       - 'scripts/build-static.cjs'
       - 'scripts/batch_release_check.py'
       - 'scripts/test_batch_release_check.py'
@@ -44,16 +46,15 @@ jobs:
         run: |
           set -euo pipefail
           changed="$(git diff --name-only "$BASE_SHA" HEAD --)"
-          if printf '%s\n' "$changed" | grep -Eq '(^|/)index\.html$'; then
-            if printf '%s\n' "$changed" | grep -Fxq 'datos/ayudas-oficiales-verificadas.js' && printf '%s\n' "$changed" | grep -Fxq 'observatorio/observatorio.js'; then
-              python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-api
-              python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
-              node --check observatorio/observatorio.js
-            else
-              python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json
-            fi
+          if printf '%s\n' "$changed" | grep -Exq 'datos/ayudas-oficiales-verificadas\.js|observatorio/observatorio\.js|observatorio/index\.html|herramientas/buscador-ayudas/index\.html'; then
+            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-api
+            python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+            node --check observatorio/observatorio.js
+            node --check datos/ayudas-oficiales-verificadas.js
+          elif printf '%s\n' "$changed" | grep -Eq '(^|/)index\.html$'; then
+            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json
           else
-            echo 'Sin HTML editado: se comprueba el proceso pero no se simula un lote vacío.'
+            echo 'Sin HTML ni activos API editados: se comprueba el proceso pero no se simula un lote vacío.'
           fi
       - name: Validar contrato editorial territorial
         run: |
