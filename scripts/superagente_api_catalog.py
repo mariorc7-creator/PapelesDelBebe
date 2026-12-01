@@ -6,10 +6,43 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-REGIONS = {"Andalucía","Aragón","Asturias","Islas Baleares","Canarias","Cantabria","Castilla-La Mancha","Castilla y León","Cataluña","Comunidad Valenciana","Extremadura","Galicia","Comunidad de Madrid","Región de Murcia","Navarra","País Vasco","La Rioja","Ceuta","Melilla"}
+REGION_HUBS = {
+    "Andalucía":"andalucia","Aragón":"aragon","Asturias":"asturias",
+    "Islas Baleares":"islas-baleares","Canarias":"canarias","Cantabria":"cantabria",
+    "Castilla-La Mancha":"castilla-la-mancha","Castilla y León":"castilla-y-leon",
+    "Cataluña":"cataluna","Comunidad Valenciana":"comunidad-valenciana",
+    "Extremadura":"extremadura","Galicia":"galicia","Comunidad de Madrid":"comunidad-de-madrid",
+    "Región de Murcia":"region-de-murcia","Navarra":"navarra","País Vasco":"pais-vasco",
+    "La Rioja":"la-rioja","Ceuta":"ceuta","Melilla":"melilla",
+}
+REGIONS = set(REGION_HUBS)
+# Exact administrative hosts already referenced by territorial guides.
+# A host match is an origin check, NOT evidence of a legal fact.
+OFFICIAL_HOSTS = {
+    "boe.es","www.infosubvenciones.es","sede.comunidad.madrid","www.comunidad.madrid",
+    "www.bocm.es","w3.bocm.es","www.madrid.es",
+    "www.juntadeandalucia.es","www.aragon.es","miprincipado.asturias.es","www.asturias.es",
+    "socialasturias.asturias.es","juventud.asturias.es","www.atib.es","www.caib.es",
+    "www.gobiernodecanarias.org","www3.gobiernodecanarias.org","sede.cantabria.es",
+    "www.natalidad.cantabria.es","www.castillalamancha.es","bocyl.jcyl.es",
+    "www.tramitacastillayleon.jcyl.es","familia.jcyl.es","tramits.gencat.cat",
+    "atc.gencat.cat","educacio.gencat.cat","web.gencat.cat","seuelectronica.ajuntament.barcelona.cat",
+    "sede.gva.es","serviciossociales.gva.es","sede.valencia.es",
+    "www.juntaex.es","portaltributario.juntaex.es","sede.xunta.gal","www.carm.es",
+    "www.navarra.es","gobiernoabierto.navarra.es","www.euskadi.eus","www.larioja.org",
+    "www.ceuta.es","sede.melilla.es",
+}
 def official_url(value):
-    p=urlsplit(value)
-    return p.scheme=="https" and not p.username and not p.password and bool(p.hostname) and (p.hostname.endswith(".gob.es") or p.hostname.endswith(".boe.es") or p.hostname in {"boe.es","www.infosubvenciones.es","sede.comunidad.madrid","www.comunidad.madrid","www.bocm.es","w3.bocm.es"})
+    if not isinstance(value,str):
+        return False
+    try:
+        p=urlsplit(value)
+        return (p.scheme=="https" and not p.username and not p.password
+                and p.port in (None,443) and bool(p.hostname)
+                and (p.hostname.endswith(".gob.es") or p.hostname.endswith(".boe.es")
+                     or p.hostname in OFFICIAL_HOSTS))
+    except ValueError:
+        return False
 def validate(record, root, today):
     if record.get("status")!="approved" or record.get("verified") is not True:
         raise ValueError("Not approved")
