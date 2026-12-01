@@ -65,6 +65,9 @@ jobs:
           fi
       - name: Prueba real de fuentes oficiales
         run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json --seed-history /tmp/official-history-seed.json
+      - name: Revalidar expedientes jurídicos aprobados
+        if: success()
+        run: python scripts/superagente_api_legal_audit.py --review superagente/official-api-review.json --output /tmp/legal-audit.json
       - name: Preparar cola nacional desde las observaciones completas
         if: success()
         run: |
@@ -96,6 +99,7 @@ jobs:
           path: |
             /tmp/official-api-candidates.json
             /tmp/factual-proposals.json
+            /tmp/legal-audit.json
             /tmp/pb-api-history.json
           retention-days: 14
   persist-public-history:
