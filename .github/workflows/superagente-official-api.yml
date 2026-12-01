@@ -1,18 +1,29 @@
-name: SuperAgente - API oficiales (piloto privado)
+name: SuperAgente - API oficiales (solo lectura)
 on:
   pull_request:
     paths:
       - 'scripts/superagente_api_*.py'
       - 'scripts/superagente_official_api.py'
       - 'scripts/test_superagente_official_api.py'
+      - 'scripts/test_superagente_api_catalog.py'
+      - 'superagente/official-api-review.json'
+      - 'datos/ayudas-oficiales-verificadas.js'
+      - 'observatorio/**'
+      - 'herramientas/buscador-ayudas/**'
+      - 'scripts/build-static.cjs'
       - '.github/workflows/superagente-official-api.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * *'
 permissions:
   contents: read
+concurrency:
+  group: official-api-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   official-api-pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,7 +32,21 @@ jobs:
         with:
           python-version: '3.12'
       - name: Pruebas unitarias
-        run: python -m unittest discover -s scripts -p 'test_superagente_official_api.py' -v
+        run: |
+          python -m unittest discover -s scripts -p 'test_superagente_official_api.py' -v
+          python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compilar web y verificar catálogo aprobado
+        run: |
+          node scripts/build-static.cjs
+          python scripts/superagente_api_catalog.py --review superagente/official-api-review.json --root dist --output /tmp/approved-aids.js
+          cmp /tmp/approved-aids.js datos/ayudas-oficiales-verificadas.js
+          test ! -d dist/superagente
+          test ! -d dist/docs
+          node --check observatorio/observatorio.js
+          python scripts/superagente_api_factual_plan.py --review superagente/official-api-review.json --output /tmp/factual-proposals.json
       - uses: actions/cache/restore@v4
         with:
           path: /tmp/pb-api-history.json
@@ -41,6 +66,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: official-api-private-review
-          path: /tmp/official-api-candidates.json
+          name: official-api-review
+          path: |
+            /tmp/official-api-candidates.json
+            /tmp/factual-proposals.json
+            /tmp/pb-api-history.json
           retention-days: 14
