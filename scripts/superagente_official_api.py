@@ -61,6 +61,8 @@ def update_history(previous, candidates, observed):
     for row in candidates:
         key = row["id"]
         old = records.get(key)
+        if old and old["last_seen"] > observed:
+            continue
         if not old or old["fingerprint"] != row["fingerprint"]:
             changes.append(dict(id=key, event="changed" if old else "new"))
         records[key] = {**row, "first_seen":old["first_seen"] if old else observed,
@@ -107,6 +109,8 @@ def main():
         previous=json.loads(a.seed_history.read_text(encoding="utf-8"))
     if a.history and a.history.exists():
         previous=merge_history(previous,json.loads(a.history.read_text(encoding="utf-8")))
+    else:
+        previous=merge_history(previous,{"schema_version":1,"records":{}})
     start,end=window(end,a.days,previous)
     rows=[]; sources={}
     for name,connector in (("BDNS",bdns),("BOE",boe)):
@@ -133,6 +137,7 @@ def main():
     for candidate in report["candidates"]:
         print(json.dumps({k:candidate[k] for k in ("id","title","source_url")},ensure_ascii=False))
     if any(v["status"]!="ok" for v in sources.values()):
+        print("::error::Official API coverage incomplete; previous history preserved")
         raise SystemExit(1)
 
 if __name__=="__main__":
