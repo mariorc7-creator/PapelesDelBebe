@@ -91,3 +91,21 @@ class CatalogTest(unittest.TestCase):
     def test_excluded_stays_excluded(self):
         history=dict(schema_version=1,publication_allowed=False,records={self.row["id"]:self.row})
         self.assertEqual(plan({"records":[dict(self.row,status="excluded")]},self.root,history)["proposals"],[])
+
+    def test_live_document_audit(self):
+        from superagente_api_legal_audit import audit
+        row=dict(self.row,evidence=self.evidence(self.row))
+        for doc in row["evidence"]["documents"]:
+            doc["capture_format"]="full_html_text_v1"
+        text=row["evidence"]["documents"][0]["text"]
+        def run(fetch,record=row,today=self.today):
+            return audit({"schema_version":1,"records":[record]},fetch=fetch,today=today)["results"][0]
+        self.assertEqual(run(lambda url:text)["status"],"reviewed_documents_unchanged")
+        self.assertFalse(run(lambda url:text)["publication_allowed"])
+        self.assertEqual(run(lambda url:text+" corrección")["status"],"requires_review")
+        self.assertEqual(run(lambda url:text,today=date(2027,1,1))["status"],"requires_review")
+        self.assertEqual(run(lambda url:text,dict(row,status="pending_review"))["status"],"requires_review")
+        def unavailable(url): raise OSError("network")
+        self.assertEqual(run(unavailable)["status"],"requires_review")
+        del row["evidence"]["documents"][0]["capture_format"]
+        self.assertEqual(run(lambda url:text)["status"],"requires_review")
