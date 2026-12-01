@@ -1,6 +1,7 @@
 import unittest,tempfile
 from pathlib import Path
 from datetime import date
+from hashlib import sha256
 from superagente_api_catalog import compile_catalog, REGION_HUBS, official_url
 from superagente_api_factual_plan import plan
 class CatalogTest(unittest.TestCase):
@@ -16,7 +17,30 @@ class CatalogTest(unittest.TestCase):
             eligibility="Fixture only",source_url="https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/123",
             legal_url="https://www.boe.es/test",reviewed_on="2026-12-01",valid_from="2026-11-30",
             valid_until="2026-12-10",guide="/guide/",deadline_type="fixed")
-    def compile(self,*rows): return compile_catalog(dict(schema_version=1,records=rows),self.root,self.today)
+    def evidence(self,row):
+        # Synthetic evidence only; never used in the public catalogue.
+        fields=("title","territory","region","scope","amount","eligibility","valid_from","valid_until")
+        claims={k:{"role":"convocatoria","value":row[k],"quote":f"Fixture legal {k}: {row[k]}."} for k in fields}
+        text=" ".join(c["quote"] for c in claims.values())
+        docs=[{"role":role,"url":row["legal_url"],"text":text,"captured_on":row["reviewed_on"],
+               "sha256":sha256(text.encode()).hexdigest()} for role in ("bases","convocatoria","extracto")]
+        return dict(reviewed_on=row["reviewed_on"],documents=docs,extract_required=True,claims=claims)
+    def compile(self,*rows):
+        return compile_catalog(dict(schema_version=1,records=[dict(r,evidence=self.evidence(r)) for r in rows]),self.root,self.today)
+    def test_documentary_gate(self):
+        def check(row):
+            return compile_catalog(dict(schema_version=1,records=[row]),self.root,self.today)
+        with self.assertRaises(ValueError): check(self.row)
+        row=dict(self.row,evidence=self.evidence(self.row))
+        self.assertEqual(len(check(row)),1)
+        for modification in ("missing_extract","modified_text","wrong_amount","missing_claim"):
+            with self.subTest(modification=modification):
+                evidence=self.evidence(self.row)
+                if modification=="missing_extract": evidence["documents"].pop()
+                if modification=="modified_text": evidence["documents"][1]["text"]+="changed"
+                if modification=="wrong_amount": evidence["claims"]["amount"]["value"]="9999 euros"
+                if modification=="missing_claim": del evidence["claims"]["eligibility"]
+                with self.assertRaises(ValueError): check(dict(self.row,evidence=evidence))
     def test_approved(self):
         self.assertEqual(self.compile(self.row)[0]["id"],"BDNS:123")
     def test_pending(self):
