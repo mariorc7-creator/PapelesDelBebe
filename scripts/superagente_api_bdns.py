@@ -25,7 +25,7 @@ def collect(get_json, start, end, max_pages=30):
             if not ident.isdigit() or not isinstance(title, str) or not title.strip():
                 raise ValueError("Unknown BDNS record schema")
             rows.append(dict(source="BDNS", official_id=ident, title=title,
-                source_url="https://www.infosubvenciones.es/bdnstrans/GE/es/convocatorias/"+ident,
+                source_url="https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/"+ident,
                 publication_date=item.get("fechaRecepcion") or item.get("fechaRegistro"),
                 issuer=item.get("organo") if isinstance(item.get("organo"), str) else None))
         if not content or data.get("last") is True or (isinstance(data.get("totalPages"), int) and page+1 >= data["totalPages"]) or len(content)<50:
