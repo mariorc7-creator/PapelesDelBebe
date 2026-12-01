@@ -37,8 +37,8 @@ jobs:
           python -m unittest discover -s scripts -p 'test_superagente_gencat_live_site.py' -v
 
   sync-factual-amounts:
-    # Scheduled trusted main watcher only; changes remain in a review PR.
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    # Trusted main watcher only; merge exact tested changes without bypass.
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
@@ -57,6 +57,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Guardar base exacta del lote
+        run: git rev-parse HEAD > "$RUNNER_TEMP/autofact-base"
       - name: Obtener solo capturas oficiales del watcher confiable
         if: github.event_name == 'workflow_run'
         env:
@@ -123,7 +125,7 @@ jobs:
           node scripts/build-static.cjs
           test -f dist/ayuda-nacimiento-cataluna/index.html
           test -f dist/comunidades/cataluna/index.html
-      - name: Preparar PR factual único para revisión
+      - name: Preparar PR factual y fusionar tras QA
         if: steps.sync.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -137,10 +139,11 @@ jobs:
           branch="batch/superagente-gencat-$GITHUB_RUN_ID"
           git checkout -b "$branch"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" \
+          pr_url=$(gh pr create --base main --head "$branch" \
             --title "SuperAgente: sincronizar cuantías oficiales de Cataluña" \
-            --body "Cambio factual acotado y contrastado con fuente oficial. Revisar QA y cobertura antes de publicar."
-          echo "PR creado; no se ha publicado en producción." >> "$GITHUB_STEP_SUMMARY"
+            --body "Cambio factual acotado y contrastado con fuente oficial. QA y cobertura verificados antes de fusionar.")
+          pr_number="${pr_url##*/}"
+          bash scripts/superagente_auto_merge.sh "$(cat "$RUNNER_TEMP/autofact-base")" "$pr_number" "$(git rev-parse HEAD)" ayuda-nacimiento-cataluna/index.html ca/ajut-naixement-catalunya-2026/index.html comunidades/cataluna/index.html superagente/gencat-amount-policy.json
       - name: Resumen incluso si no hay novedades
         if: always()
         run: |
