@@ -202,7 +202,7 @@ jobs:
           git diff --check
           test "$(git diff --name-only)" = datos/ayudas-oficiales-verificadas.js
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Abrir PR nacional solo si cambia el catálogo
+      - name: Abrir y fusionar PR nacional solo si cambia el catálogo
         if: steps.prepare.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -215,4 +215,6 @@ jobs:
           git add -- datos/ayudas-oficiales-verificadas.js
           git commit -m "content: sincronizar catálogo nacional de ayudas verificadas"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "SuperAgente: catálogo nacional verificado" --body "Catálogo reproducido desde auditoría documental y APIs completas. Solo fichero de datos. Requiere revisión y autorización de despliegue."
+          pr_url=$(gh pr create --base main --head "$branch" --title "SuperAgente: catálogo nacional verificado" --body "Catálogo reproducido desde auditoría documental y APIs completas. Solo fichero de datos. Fusión automática si se cumplen los controles del repositorio.")
+          pr_number="${pr_url##*/}"
+          bash scripts/superagente_auto_merge.sh "$GITHUB_SHA" "$pr_number" "$(git rev-parse HEAD)" datos/ayudas-oficiales-verificadas.js
