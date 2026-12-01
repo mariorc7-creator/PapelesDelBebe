@@ -41,12 +41,10 @@ jobs:
       - name: Compilar web y verificar catálogo aprobado
         run: |
           node scripts/build-static.cjs
-          python scripts/superagente_api_catalog.py --review superagente/official-api-review.json --root dist --output /tmp/approved-aids.js
-          cmp /tmp/approved-aids.js datos/ayudas-oficiales-verificadas.js
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --check-current
           test ! -d dist/superagente
           test ! -d dist/docs
           node --check observatorio/observatorio.js
-          python scripts/superagente_api_factual_plan.py --review superagente/official-api-review.json --output /tmp/factual-proposals.json
       - uses: actions/cache/restore@v4
         with:
           path: /tmp/pb-api-history.json
@@ -66,6 +64,29 @@ jobs:
           fi
       - name: Prueba real de fuentes oficiales
         run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json --seed-history /tmp/official-history-seed.json
+      - name: Revalidar expedientes jurídicos aprobados
+        if: success()
+        run: python scripts/superagente_api_legal_audit.py --review superagente/official-api-review.json --output /tmp/legal-audit.json
+      - name: Preparar cola nacional desde las observaciones completas
+        if: success()
+        run: |
+          python scripts/superagente_api_factual_plan.py --review superagente/official-api-review.json --root dist --history /tmp/pb-api-history.json --candidates /tmp/official-api-candidates.json --output /tmp/factual-proposals.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          d=json.loads(Path('/tmp/factual-proposals.json').read_text())
+          assert len(d['supported_territories'])==19 and d['publication_allowed'] is False
+          pending=[r for r in d['proposals'] if r['status'] in ('needs_editorial_review','requires_revalidation')]
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              f.write(f"\n### Cola nacional de ayudas\n- Territorios admitidos: 19\n- Pendientes de revisión: {len(pending)}\n")
+              for r in pending[:20]:
+                  f.write(f"- {r['id']}: {r['status']}; {len(r['possible_pages'])} posibles páginas\n")
+              f.write("No se han publicado datos nuevos.\n")
+          PY
+      - name: Generar catálogo nacional autorizado sin tocar producción
+        run: |
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --audit /tmp/legal-audit.json --history /tmp/pb-api-history.json --report /tmp/official-api-candidates.json --output /tmp/national-catalogue.js --decision /tmp/national-publish-decision.json
+          node --check /tmp/national-catalogue.js
       - uses: actions/cache/save@v4
         if: success()
         with:
@@ -81,6 +102,9 @@ jobs:
           path: |
             /tmp/official-api-candidates.json
             /tmp/factual-proposals.json
+            /tmp/legal-audit.json
+            /tmp/national-catalogue.js
+            /tmp/national-publish-decision.json
             /tmp/pb-api-history.json
           retention-days: 14
   persist-public-history:
@@ -117,6 +141,8 @@ jobs:
           src=pathlib.Path('/tmp/official-history-artifact/pb-api-history.json')
           d=json.loads(src.read_text())
           assert d['schema_version']==1 and d['publication_allowed'] is False
+          from datetime import date
+          assert date.fromisoformat(d['covered_through']) <= date.today()
           allowed={'source','official_id','title','source_url','publication_date','issuer','id','status','verified','publication_allowed','amount','deadline','eligibility','fingerprint','conflicting_title','first_seen','last_seen'}
           for k,r in d['records'].items():
               assert re.fullmatch(r'(?:BDNS:[0-9]+|BOE:BOE-[A-Z]-[0-9]+-[0-9]+)',k)
@@ -131,3 +157,62 @@ jobs:
           test "$(git diff --cached --name-only)" = superagente/official-api-history.json
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Actualizar histórico público de convocatorias"
           git push origin "HEAD:refs/heads/$branch"
+
+  prepare-national-catalogue-pr:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    needs: official-api-pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: official-api-review
+          path: /tmp/national-input
+      - name: Verificar evidencia y preparar solo catálogo
+        id: prepare
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node scripts/build-static.cjs
+          python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --audit /tmp/national-input/legal-audit.json --history /tmp/national-input/pb-api-history.json --report /tmp/national-input/official-api-candidates.json --output /tmp/recomputed-catalogue.js --decision /tmp/recomputed-decision.json
+          cmp /tmp/recomputed-catalogue.js /tmp/national-input/national-catalogue.js
+          cmp /tmp/recomputed-decision.json /tmp/national-input/national-publish-decision.json
+          if cmp -s /tmp/recomputed-catalogue.js datos/ayudas-oficiales-verificadas.js; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          cp /tmp/recomputed-catalogue.js datos/ayudas-oficiales-verificadas.js
+          node --check datos/ayudas-oficiales-verificadas.js
+          python scripts/superagente_api_publish.py --review superagente/official-api-review.json --root dist --current datos/ayudas-oficiales-verificadas.js --check-current
+          node scripts/build-static.cjs
+          git diff --check
+          test "$(git diff --name-only)" = datos/ayudas-oficiales-verificadas.js
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Abrir PR nacional solo si cambia el catálogo
+        if: steps.prepare.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          branch="batch/superagente-catalogo-$GITHUB_RUN_ID"
+          git checkout -b "$branch"
+          git add -- datos/ayudas-oficiales-verificadas.js
+          git commit -m "content: sincronizar catálogo nacional de ayudas verificadas"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "SuperAgente: catálogo nacional verificado" --body "Catálogo reproducido desde auditoría documental y APIs completas. Solo fichero de datos. Requiere revisión y autorización de despliegue."

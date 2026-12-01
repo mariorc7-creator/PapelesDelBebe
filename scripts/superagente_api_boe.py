@@ -1,5 +1,6 @@
 """Read the official BOE daily summary, not inferred legal changes."""
 from datetime import timedelta
+from urllib.error import HTTPError
 
 BASE = "https://www.boe.es/datosabiertos/api/boe/sumario/"
 
@@ -17,8 +18,15 @@ def collect(get_json, start, end):
     rows = []
     day = start
     while day <= end:
-        if day.weekday() != 6:
+        try:
             data = get_json(BASE + day.strftime("%Y%m%d"))
+        except HTTPError as exc:
+            # Official API documents 404 as no information for the date.
+            if exc.code != 404:
+                raise
+            day += timedelta(days=1)
+            continue
+        else:
             summary = data["data"]["sumario"]
             if not isinstance(summary, dict) or "diario" not in summary:
                 raise ValueError("Unexpected BOE summary")

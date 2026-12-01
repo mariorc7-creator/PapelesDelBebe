@@ -1,6 +1,6 @@
 """Private review queue. Never publish or infer eligibility."""
 import argparse
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 import hashlib
 import json
@@ -61,11 +61,40 @@ def update_history(previous, candidates, observed):
     for row in candidates:
         key = row["id"]
         old = records.get(key)
+        if old and old["last_seen"] > observed:
+            continue
         if not old or old["fingerprint"] != row["fingerprint"]:
             changes.append(dict(id=key, event="changed" if old else "new"))
         records[key] = {**row, "first_seen":old["first_seen"] if old else observed,
                         "last_seen":observed}
     return {"schema_version":1,"publication_allowed":False,"records":records}, changes
+
+def merge_history(seed, cached):
+    for h in (seed, cached):
+        if h.get("schema_version") != 1 or not isinstance(h.get("records"), dict):
+            raise ValueError("Invalid history schema")
+    records = dict(seed["records"])
+    for key, row in cached["records"].items():
+        old = records.get(key)
+        if old is None:
+            records[key] = row
+        else:
+            latest = row if row["last_seen"] > old["last_seen"] else old
+            records[key] = {**latest, "first_seen": min(old["first_seen"], row["first_seen"])}
+    covered = max(seed.get("covered_through") or "", cached.get("covered_through") or "")
+    return {"schema_version":1,"publication_allowed":False,"records":records,
+            **({"covered_through":covered} if covered else {})}
+
+def window(end, days, previous):
+    start = end - timedelta(days=days-1)
+    covered = previous.get("covered_through")
+    if covered:
+        last = date.fromisoformat(covered)
+        if last > end:
+            raise ValueError("History coverage is in the future")
+        start = min(start, last + timedelta(days=1))
+    # Bound a run; never skip the remainder of an outage.
+    return start, min(end, start + timedelta(days=6))
 
 def main():
     p=argparse.ArgumentParser()
@@ -75,7 +104,14 @@ def main():
     p.add_argument("--days",type=int,default=3,choices=range(1,8))
     a=p.parse_args()
     end=datetime.now(ZoneInfo("Europe/Madrid")).date()-timedelta(days=1)
-    start=end-timedelta(days=a.days-1)
+    previous={"schema_version":1,"records":{}}
+    if a.seed_history and a.seed_history.exists():
+        previous=json.loads(a.seed_history.read_text(encoding="utf-8"))
+    if a.history and a.history.exists():
+        previous=merge_history(previous,json.loads(a.history.read_text(encoding="utf-8")))
+    else:
+        previous=merge_history(previous,{"schema_version":1,"records":{}})
+    start,end=window(end,a.days,previous)
     rows=[]; sources={}
     for name,connector in (("BDNS",bdns),("BOE",boe)):
         try:
@@ -87,17 +123,10 @@ def main():
     report={"schema_version":1,"publication_allowed":False,"start":start.isoformat(),
             "end":end.isoformat(),"sources":sources,"candidates":normalize(rows)}
     if a.history:
-        previous={"schema_version":1,"records":{}}
-        if a.seed_history and a.seed_history.exists():
-            previous=json.loads(a.seed_history.read_text(encoding="utf-8"))
-        if a.history.exists():
-            cached=json.loads(a.history.read_text(encoding="utf-8"))
-            if cached.get("schema_version")!=1 or previous.get("schema_version")!=1:
-                raise ValueError("Invalid history schema")
-            previous["records"].update(cached["records"])
         history, changes=update_history(previous,report["candidates"],end.isoformat())
         report["changes"]=changes
         if all(v["status"]=="ok" for v in sources.values()):
+            history["covered_through"]=max(previous.get("covered_through") or "",end.isoformat())
             a.history.parent.mkdir(parents=True,exist_ok=True)
             tmp=a.history.with_suffix(".tmp")
             tmp.write_text(json.dumps(history,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -108,6 +137,7 @@ def main():
     for candidate in report["candidates"]:
         print(json.dumps({k:candidate[k] for k in ("id","title","source_url")},ensure_ascii=False))
     if any(v["status"]!="ok" for v in sources.values()):
+        print("::error::Official API coverage incomplete; previous history preserved")
         raise SystemExit(1)
 
 if __name__=="__main__":
