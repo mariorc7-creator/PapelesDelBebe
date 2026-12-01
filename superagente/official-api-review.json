@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "publication_allowed": false,
+  "reviewed_on": "2026-12-01",
+  "records": [
+    {
+      "id": "BDNS:945387",
+      "status": "pending_review",
+      "territory": "Comunidad de Madrid",
+      "source_url": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/945387",
+      "reason": "Registro localizado; falta confirmar extracto oficial y condiciones aplicables en 2027."
+    },
+    {
+      "id": "BDNS:945404",
+      "status": "pending_review",
+      "territory": "Moros, Zaragoza",
+      "source_url": "https://www.infosubvenciones.es/bdnstrans/GE/es/convocatoria/945404",
+      "reason": "Registro municipal localizado; bases completas no verificadas."
+    },
+    {
+      "id": "BOE:BOE-B-2026-39098",
+      "status": "excluded",
+      "reason": "Contrato público, no ayuda directa a familias."
+    }
+  ]
+}

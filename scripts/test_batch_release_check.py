@@ -15,7 +15,7 @@ PAGE='''<!doctype html><html><head><title>Andalucía</title>
 <link rel="canonical" href="https://www.papelesdelbebe.es/comunidades/andalucia/">
 </head><body><header></header><main><h1>Andalucía</h1><section id="ayudas"><a href="/ayudas/">Ayudas</a></section></main><footer></footer></body></html>'''
 PATH="comunidades/andalucia/index.html"
-def inspect(html=PAGE, previous=PAGE, files=None):
+def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False):
     with TemporaryDirectory() as temp:
         root=Path(temp)
         file=root / PATH
@@ -28,7 +28,7 @@ def inspect(html=PAGE, previous=PAGE, files=None):
                 return previous
             raise AssertionError(args)
         with patch.object(batch,"git",fake_git):
-            return batch.inspect_batch(BASE,root)
+            return batch.inspect_batch(BASE,root,technical_api)
 class BatchCheckTests(unittest.TestCase):
     def test_valid_batch_still_does_not_authorize_publication(self):
         r=inspect(PAGE.replace("Andalucía</h1>","Ayudas Andalucía</h1>"))
@@ -72,5 +72,19 @@ class BatchCheckTests(unittest.TestCase):
     def test_structural_change_blocks(self):
         r=inspect(PAGE.replace("<main>","<div>"))
         self.assertFalse(r["technical_checks_passed"])
+    def test_api_assets_still_block_editorial_release(self):
+        r=inspect(files=[PATH,"datos/ayudas-oficiales-verificadas.js"])
+        self.assertFalse(r["technical_checks_passed"])
+    def test_api_scope_blocks_editorial_pages(self):
+        r=inspect(files=[PATH,"datos/ayudas-oficiales-verificadas.js"],technical_api=True)
+        self.assertFalse(r["technical_checks_passed"])
+    def test_api_assets_allowed_only_in_technical_scope(self):
+        r=inspect(files=["datos/ayudas-oficiales-verificadas.js","observatorio/observatorio.js"],technical_api=True)
+        self.assertTrue(r["technical_checks_passed"])
+        self.assertFalse(r["production_deploy_authorized"])
+    def test_api_scope_still_blocks_other_assets(self):
+        for path in ("vercel.json","robots.txt","sitemap.xml","global-ui.js","style.css"):
+            with self.subTest(path=path):
+                self.assertFalse(inspect(files=[path],technical_api=True)["technical_checks_passed"])
 if __name__=="__main__":
     unittest.main()
