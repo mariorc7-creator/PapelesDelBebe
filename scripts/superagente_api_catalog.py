@@ -102,7 +102,7 @@ def validate(record, root, today):
         raise ValueError("Invalid territory")
     if not all(official_url(record[k]) for k in ("source_url","legal_url")):
         raise ValueError("Invalid source")
-    if not re.fullmatch(r"https://www\\.infosubvenciones\\.es/bdnstrans/GE/es/convocatorias?/"+record["id"].split(":")[1]+r"/?",record["source_url"]):
+    if not re.fullmatch(r"https://www\.infosubvenciones\.es/bdnstrans/GE/es/convocatorias?/"+record["id"].split(":")[1]+r"/?",record["source_url"]):
         raise ValueError("Mismatched ID")
     reviewed,start,end=map(date.fromisoformat,(record["reviewed_on"],record["valid_from"],record["valid_until"]))
     if reviewed>today or start>end or (today-reviewed).days>30:
