@@ -38,7 +38,10 @@ def git(*args, root=ROOT):
     result = subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, text=True)
     return result.stdout
 
-def inspect_batch(base, root=ROOT):
+API_INTEGRATION_ASSETS = frozenset({'datos/ayudas-oficiales-verificadas.js', 'observatorio/observatorio.js'})
+API_INTEGRATION_PAGES = frozenset({'observatorio/index.html', 'herramientas/buscador-ayudas/index.html'})
+
+def inspect_batch(base, root=ROOT, technical_api=False):
     if not re.fullmatch("[0-9a-f]{40}", base):
         raise ValueError("Use an immutable 40-character SHA for release baseline")
     changed = [line for line in git("diff", "--name-only", base, "HEAD", "--",root=root).splitlines() if line]
@@ -46,13 +49,17 @@ def inspect_batch(base, root=ROOT):
     pages = []
     if not changed:
         problems.append("Empty release: no changed files")
+    if technical_api:
+        unexpected = [p for p in changed if (p.endswith('/index.html') or p == 'index.html') and p not in API_INTEGRATION_PAGES]
+        problems.extend(f'API integration cannot modify editorial page {p}' for p in unexpected)
     for path in changed:
         if path.startswith("../") or path.startswith("/"):
             problems.append(f"Unsafe file path {path}")
             continue
         if not path.endswith("/index.html") and path != "index.html":
             if path in ("vercel.json", "sitemap.xml", "robots.txt") or path.endswith(".css") or path.endswith(".js"):
-                problems.append(f"Non-content change {path} requires separate technical release")
+                if not (technical_api and path in API_INTEGRATION_ASSETS):
+                    problems.append(f"Non-content change {path} requires separate technical release")
             continue
         current_path = root / path
         if not current_path.is_file():
@@ -102,6 +109,7 @@ def inspect_batch(base, root=ROOT):
     return {
         "schema_version": 1,
         "mode": "read_only",
+        "release_type": "api_integration" if technical_api else "editorial",
         "base_sha": base,
         "changed_files": changed,
         "changed_pages": pages,
@@ -119,8 +127,9 @@ def main():
     p.add_argument("--base",required=True)
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--technical-api", action="store_true", help="Narrow API integration scope; requires dedicated integration QA")
     a=p.parse_args()
-    report=inspect_batch(a.base,a.root)
+    report=inspect_batch(a.base,a.root,a.technical_api)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Batch checked: {len(report['changed_pages'])} pages; {len(report['problems'])} problems. No deployment.")
