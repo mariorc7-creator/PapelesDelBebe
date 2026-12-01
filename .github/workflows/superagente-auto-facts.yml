@@ -47,8 +47,8 @@ jobs:
             --changed-file comunidades/extremadura/index.html \
             --output /tmp/current-site-impact.json
   publish-verified-status:
-    # Scheduled trusted main watcher only; changes remain in a review PR.
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    # Trusted main watcher only; merge exact tested changes without bypass.
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
@@ -60,6 +60,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Guardar base exacta del lote
+        run: git rev-parse HEAD > "$RUNNER_TEMP/autofact-base"
       - name: Obtener evidencia de la vigilancia anterior
         if: github.event_name == 'workflow_run'
         env:
@@ -90,7 +92,9 @@ jobs:
           echo "report=$REPORT" >> "$GITHUB_OUTPUT"
           echo "snapshots=$SNAP" >> "$GITHUB_OUTPUT"
       - name: Probar actualizador acotado y proteccion de SEO
-        run: python -m unittest discover -s scripts -p 'test_superagente_status_autopublisher.py' -v
+        run: |
+          python -m unittest discover -s scripts -p 'test_superagente_status_autopublisher.py' -v
+          python -m unittest discover -s scripts -p 'test_superagente_cross_page_impact.py' -v
       - name: Intentar solo correccion factual inequívoca
         id: update
         run: |
@@ -154,7 +158,10 @@ jobs:
               raise SystemExit("Blocked: partial or inconsistent legal update")
           print("Every known legal status reference updated; SEO remains unchanged")
           PY
-      - name: Crear PR acotado para revisión y QA
+      - name: Compilar web antes de publicación
+        if: steps.update.outputs.changed == 'true'
+        run: node scripts/build-static.cjs
+      - name: Crear PR acotado y fusionar tras QA
         if: steps.update.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -166,7 +173,8 @@ jobs:
           git add comunidades/extremadura/index.html
           git commit -m "content: actualizar estado oficial de natalidad en Extremadura"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" \
+          pr_url=$(gh pr create --base main --head "$branch" \
             --title "SuperAgente: actualizar estado oficial contrastado de ayuda" \
-            --body "Cambio de contenido delimitado, contrastado con la fuente oficial y la fecha. No cambia metadatos SEO, URLs, canonicals, diseño ni reglas jurídicas. Los casos ambiguos se bloquean."
-          echo "PR creado; no se ha publicado en producción." >> "$GITHUB_STEP_SUMMARY"
+            --body "Cambio de contenido delimitado, contrastado con la fuente oficial y la fecha. No cambia metadatos SEO, URLs, canonicals, diseño ni reglas jurídicas. Los casos ambiguos se bloquean.")
+          pr_number="${pr_url##*/}"
+          bash scripts/superagente_auto_merge.sh "$(cat "$RUNNER_TEMP/autofact-base")" "$pr_number" "$(git rev-parse HEAD)" comunidades/extremadura/index.html
