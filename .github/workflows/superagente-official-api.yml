@@ -54,7 +54,7 @@ jobs:
           restore-keys: |
             pb-api-history-${{ github.ref_name }}-
       - name: Prueba real de fuentes oficiales
-        run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json
+        run: python scripts/superagente_official_api.py --output /tmp/official-api-candidates.json --history /tmp/pb-api-history.json --seed-history superagente/official-api-history.json
       - uses: actions/cache/save@v4
         if: success()
         with:
