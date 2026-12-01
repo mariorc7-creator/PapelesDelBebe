@@ -117,6 +117,8 @@ jobs:
           src=pathlib.Path('/tmp/official-history-artifact/pb-api-history.json')
           d=json.loads(src.read_text())
           assert d['schema_version']==1 and d['publication_allowed'] is False
+          from datetime import date
+          assert date.fromisoformat(d['covered_through']) <= date.today()
           allowed={'source','official_id','title','source_url','publication_date','issuer','id','status','verified','publication_allowed','amount','deadline','eligibility','fingerprint','conflicting_title','first_seen','last_seen'}
           for k,r in d['records'].items():
               assert re.fullmatch(r'(?:BDNS:[0-9]+|BOE:BOE-[A-Z]-[0-9]+-[0-9]+)',k)
