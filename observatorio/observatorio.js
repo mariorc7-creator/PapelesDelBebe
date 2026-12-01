@@ -1,5 +1,8 @@
 (function(){
   var data=Array.isArray(window.PAPELES_BEBE_OPORTUNIDADES)?window.PAPELES_BEBE_OPORTUNIDADES:[];
+  var today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+  var ids=new Set(data.map(function(o){return o.id;}));
+  data=data.concat((window.PB_OFFICIAL_REVIEWED||[]).filter(function(o){if(ids.has(o.id)||o.estado!=='abierta'||o.fechaInicio>today||o.fechaFin<today)return false;ids.add(o.id);return true;}));
   var comunidades=['Andalucía','Aragón','Asturias','Islas Baleares','Canarias','Cantabria','Castilla-La Mancha','Castilla y León','Cataluña','Comunidad Valenciana','Extremadura','Galicia','Comunidad de Madrid','Región de Murcia','Navarra','País Vasco','La Rioja','Ceuta','Melilla'];
   var comunidadUrl={
     'Andalucía':'/comunidades/andalucia/','Aragón':'/comunidades/aragon/','Asturias':'/comunidades/asturias/','Islas Baleares':'/comunidades/islas-baleares/','Canarias':'/comunidades/canarias/','Cantabria':'/comunidades/cantabria/','Castilla-La Mancha':'/comunidades/castilla-la-mancha/','Castilla y León':'/comunidades/castilla-y-leon/','Cataluña':'/comunidades/cataluna/','Comunidad Valenciana':'/comunidades/comunidad-valenciana/','Extremadura':'/comunidades/extremadura/','Galicia':'/comunidades/galicia/','Comunidad de Madrid':'/comunidades/comunidad-de-madrid/','Región de Murcia':'/comunidades/region-de-murcia/','Navarra':'/comunidades/navarra/','País Vasco':'/comunidades/pais-vasco/','La Rioja':'/comunidades/la-rioja/','Ceuta':'/comunidades/ceuta/','Melilla':'/comunidades/melilla/'
