@@ -13,3 +13,7 @@ Base 7c152d1ab634ad8db98707d78bab8d13959f7f72. Diez candidatas rastreadas sin in
 - titulo-familia-numerosa-asturias: 136 palabras aproximadas de nuevo bloque
 
 Fuentes consultadas: Ministerio de Justicia certificado nacimiento; Gobierno Vasco ficha ayudas mensuales 2026; Seguridad Social prestación CUME, requisitos y duración; Sacyl primera expedición; Astursalud obtención TSI; Servicio Canario miSCS; MurciaSalud TSI; GVA 377 (extractos indexados, acceso directo bloqueado); Principado CERT0009T01 (extracto). Aragón ficha directa inaccesible: solo orientación práctica basada en contenido existente, sin añadir nuevos requisitos o plazos. Pendiente contraste humano integral de normas, revisión de consistencia territorial, QA, preview móvil y autorización de producción. No actualizar fechas editoriales hasta revisión real. No se ha modificado main.
+
+## Revisión de enlazado interno
+Se añaden 8 enlaces contextuales salientes en 6 guías; se normalizan 2 referencias fuente a familias-numerosas-ayudas (el build ya las reescribía). Los 10 destinos P1 tienen al menos un enlace entrante desde los hubs revisados. No se modifica la arquitectura ni el contenido jurídico. QA anterior del SHA 05315c1: 46904368765 y 46904368824 success; nuevo QA pendiente.
+Alcance: revisión HTML fuente de las 20 candidatas y 17 hubs/directorios; no rastreo exhaustivo de dist ni comprobación de indexación actual. Sin cambios en producción.
