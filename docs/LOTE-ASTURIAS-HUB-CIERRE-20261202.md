@@ -1,0 +1,2 @@
+# Actualización hub Asturias — 2 diciembre 2026
+Base ad1c2bdb719245a1fadf2f01e10d3c634cb621c1. Cierre 30/11/2026 coherente con guía específica ya publicada en PR108. Actualización factual de hero, metadatos, tabla, FAQ, textos de calculadora histórica, enlaces y revisión. Se conservan título, H1, canonical, plantilla y datos de concejos. La arquitectura generada mantiene un enlace con importes 2026, contextualizado por aviso de cierre; no se cambia código global en este lote. Pendiente QA y autorización explícita de publicación.
