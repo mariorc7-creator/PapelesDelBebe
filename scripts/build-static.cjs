@@ -76,7 +76,7 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<\/head>/i, '<meta property="og:site_name" content="Papeles del Bebé">\n</head>');
   }
   html = html.replace(/<link\s+rel=["']icon["'][^>]*>/gi, '');
-  html = html.replace(/<\/head>/i, '<link rel="icon" type="image/svg+xml" sizes="any" href="/logo-papeles-bebe.svg">\n</head>');
+  html = html.replace(/<\/head>/i, '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=20261202">\n</head>');
   if (rel === 'index.html' && !html.includes('"@type":"WebSite"')) {
     html = html.replace(/<\/head>/i, '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Papeles del Bebé","alternateName":"Papeles del Bebe","url":"https://www.papelesdelbebe.es/"}</script>\n</head>');
   }
