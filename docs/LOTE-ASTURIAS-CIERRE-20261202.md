@@ -1,0 +1,3 @@
+# Asturias: cierre convocatoria 2026 — 2 diciembre 2026
+Base 45647848a11c7a21b54295bac1a046de1030ec46.
+Actualización factual por cierre 30/11/2026; no rediseño ni cambio de URL, canonical, title o H1. Cuantías y plazos históricos explícitos, estado de expediente, nueva convocatoria no localizada, propuesta presupuestaria 2027 distinguida de convocatoria. FAQ JSON-LD actualizado junto al texto. Fuentes: ficha AYUD0408T01 y proyecto presupuestario 2027, enlaces en página. Pendiente QA, revisión fuentes y autorización de despliegue. No se añaden importes futuros ni selector de concejos. Consultas GSC históricas aportadas por usuario: preservar nacimiento Asturias 2026, cheque bebé y AYUD0408T01.
