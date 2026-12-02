@@ -1,0 +1,4 @@
+# Candidato conjunto P1/P2
+Base 7c152d1ab634ad8db98707d78bab8d13959f7f72. Integra ambos PR sin solapamiento. QA de ramas individuales correcto. Revisión oficial 2 diciembre: Gobierno Vasco ficha ayudas 2026 (tramos, certificado monoparental y transición 0-3), Seguridad Social permiso 19/32 semanas y periodos adicionales, AEAT maternidad 30 días y modelo 140, CUME requisitos. Se corrigen menciones residuales del tramo 4-7 en la guía vasca y enlace CUME. No se afirma revisión jurídica exhaustiva de todas las páginas; fuentes territoriales de acceso limitado mantienen orientación prudente. QA conjunto y comprobación HTTP pendientes; no se ha realizado prueba visual móvil. No publicar si falla control.
+
+Control adicional BOE: RD 1148/2011 art. 7 modificado por RD 677/2023 (1/2/4 meses); RD 957/2026 entrada en vigor 5 enero 2027 (4/6/8 meses), revisar transición por expediente. Corregida guía CUME; repetir QA del candidato.
