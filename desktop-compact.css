@@ -1,0 +1,37 @@
+/* Desktop compact V1. Only desktop; no global scaling or mobile overrides. */
+@media (min-width:1024px){
+  :root{--pb-desktop-content:1160px;--pb-desktop-gap:24px;--pb-desktop-card:20px;--pb-desktop-h1:clamp(2rem,3vw,2.625rem)}
+  html body header.pb-global-header .header-contenido{min-height:68px!important;padding:7px 24px!important;gap:20px!important}
+  html body header.pb-global-header .logo-enlace{height:46px!important;width:196px!important;flex-basis:196px!important}
+  html body header.pb-global-header .nav-principal a{min-height:42px!important;padding:7px 10px!important;font-size:.92rem!important}
+  html body>main:not([class]):not(:has(#portada)){box-sizing:border-box;width:min(calc(100% - 48px),var(--pb-desktop-content))!important;max-width:var(--pb-desktop-content)!important;margin:18px auto 44px!important;padding:24px clamp(24px,3vw,36px) 40px!important;border-radius:22px!important}
+  html body>main:not([class]):not(:has(#portada))::before{margin:0 0 12px!important;font-size:.72rem!important;padding:5px 9px!important;line-height:1.4!important}
+  html body main>nav.pb-breadcrumb-standard{margin:0 0 12px!important;padding:6px 10px!important;font-size:.82rem!important;line-height:1.5!important}
+  html body main>nav.pb-lang{margin:0 0 8px!important;gap:6px!important}
+  html body main>nav.pb-lang a{min-height:40px!important;min-width:40px!important;padding:7px 10px!important;font-size:.85rem!important;line-height:1.4!important;box-sizing:border-box}
+  html body main>.nav-comunidad-rapida{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 14px!important;padding:9px 12px!important;border-radius:12px!important}
+  html body main>.nav-comunidad-rapida strong{font-size:.94rem!important}
+  html body main>.nav-comunidad-rapida a{display:inline-flex!important;align-items:center!important;min-height:36px!important;box-sizing:border-box;padding:6px 10px!important;font-size:.82rem!important;line-height:1.35!important}
+  html body main>.hero:not(#portada),html body main>.hero-guide,html body main>.tools-hero,html body main>.intro,html body main>.gift-hero{padding-top:12px!important;padding-bottom:16px!important;margin-top:0!important;margin-bottom:20px!important}
+  html body main>.hero:not(#portada)>h1,html body main>.hero-guide>h1,html body main>.tools-hero>h1,html body main>.intro>h1,html body main>.gift-hero>h1,html body main>h1{font-size:var(--pb-desktop-h1)!important;line-height:1.14!important;letter-spacing:-.025em!important;margin-top:10px!important;margin-bottom:12px!important;max-width:980px!important;text-wrap:balance}
+  html body main>.hero:not(#portada)>.badge,html body main>.hero-guide>.eyebrow,html body main>.tools-hero>.tool-kicker{font-size:.75rem!important;padding:5px 10px!important;margin-bottom:6px!important}
+  html body main>.hero:not(#portada)>.subtitle,html body main>.hero-guide>.lead,html body main>.tools-hero>p,html body main>.intro>p,html body main>.gift-hero>p{font-size:1.05rem!important;line-height:1.55!important;margin-top:0!important;margin-bottom:14px!important;max-width:850px!important}
+  html body main>.hero:not(#portada)>.cta-enlace{min-height:44px!important;padding:10px 16px!important;font-size:.95rem!important}
+  html body main .contenido-informativo{margin-top:24px!important;padding:20px clamp(18px,2.5vw,28px)!important}
+  html body main .contenido-informativo h2,html body main .faq>h2{font-size:clamp(1.5rem,2vw,1.75rem)!important;line-height:1.25!important;margin-top:16px!important;margin-bottom:10px!important}
+  html body main.tools-main{padding-top:20px!important;padding-bottom:44px!important}
+  html body main>.tool-breadcrumb{margin-bottom:12px!important}
+  html body main .tools-featured{margin:20px 0 24px!important;padding:20px!important}
+  html body main .tools-category{margin:24px 0!important}
+  html body main .tools-grid{gap:14px!important}
+  html body main .tool-card,html body main .tool-panel{padding:20px!important;border-radius:18px!important}
+  html body #portada.home-dashboard{padding-top:24px!important}
+  html body #portada .home-hero-principal{margin-bottom:18px!important}
+  html body #portada .home-hero-principal h1{font-size:clamp(2.5rem,3.4vw,3rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;margin:10px auto 12px!important}
+  html body #portada .home-hero-principal>.subtitle{font-size:1.05rem!important;line-height:1.55!important;margin-bottom:18px!important}
+  html body #portada .pb-home-region{padding:20px!important;margin:16px auto 20px!important}
+  html body #portada .pb-start-choice{margin-top:16px!important}
+  html body #portada .pb-start-option{padding:16px!important}
+  html.pb-journey body main>.hero,html.pb-journey body main>.hero-guide,html.pb-journey body main>.tools-hero{padding:20px 26px!important;margin-bottom:18px!important}
+  html.pb-journey body #pb-journey-chrome{margin-bottom:12px!important}
+}
