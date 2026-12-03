@@ -472,7 +472,8 @@
     document.head.appendChild(style);
   }
 
-  const isCatalanHub = () => location.pathname.replace(/\/$/, '') === '/ca/comunitats/catalunya';
+  const CATALAN_REGIONAL_ROUTES = new Set(["/ca/comunitats/catalunya","/ca/ajut-naixement-catalunya","/ca/ajuts-naixement-catalunya","/ca/targeta-sanitaria-nado-catalunya","/ca/titol-familia-nombrosa-catalunya","/ca/titol-familia-monoparental-catalunya"]);
+  const isCatalanHub = () => CATALAN_REGIONAL_ROUTES.has(location.pathname.replace(/\/$/, ''));
   const caLabels = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius','🧸 Preparativos':'🧸 Preparatius','Mis trámites':'Els meus tràmits','📊 Observatorio de ayudas':'📊 Observatori d’ajuts','Cómo revisamos':'Com revisem','Quiénes somos':'Qui som','Aviso legal':'Avís legal','Contacto':'Contacte','Privacidad':'Privacitat'};
   function localizeCatalanHub() {
     if (!isCatalanHub()) return;
