@@ -429,6 +429,19 @@ function validateCatalanHub() {
   if (JSON.stringify(amounts[0]) !== JSON.stringify(amounts[1])) {
     throw new Error('Hub bilingüe Cataluña: divergencia de importes ES/CA: ' + JSON.stringify(amounts));
   }
+  // Compare the explicit deadline and resolution statements, not unrelated dates.
+  const deadlinePatterns = [
+    /14 de julio de (\d{4})[\s\S]{0,100}?(tres|\d+) meses/i,
+    /14 de juliol de (\d{4})[\s\S]{0,100}?(tres|\d+) mesos/i
+  ];
+  const deadlines = paths.map((slug, i) => {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const visible = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const match = visible.match(deadlinePatterns[i]);
+    if (!match) throw new Error(slug + ': revisar plazo bilingüe explícito');
+    return [match[1], match[2].toLowerCase() === 'tres' ? 3 : Number(match[2])];
+  });
+  if (JSON.stringify(deadlines[0]) !== JSON.stringify(deadlines[1])) throw new Error('Hub bilingüe Cataluña: divergencia de plazo ES/CA');
   console.log('Hub bilingüe Cataluña: controles SEO OK');
 }
 
