@@ -7,7 +7,7 @@ permissions:
 jobs:
   browser:
     if: github.event.pull_request.number == 112
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,8 @@ jobs:
       - name: Test all bilingual routes and unaffected Spanish control
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/qa-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
           node scripts/qa-catalonia-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
