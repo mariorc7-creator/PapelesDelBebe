@@ -404,6 +404,24 @@ function validatePrioritySeo() {
 }
 
 
+function validateCatalanHub() {
+  const paths = ['comunidades/cataluna/', 'ca/comunitats/catalunya/'];
+  const host = 'https://www.papelesdelbebe.es/';
+  const xml = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
+  for (const [i, slug] of paths.entries()) {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const lang = i === 0 ? 'es' : 'ca';
+    if (!html.includes('<html lang="' + lang + '">')) throw new Error(slug + ': idioma incorrecto');
+    if (!html.includes('rel="canonical" href="' + host + slug + '"')) throw new Error(slug + ': canonical incorrecta');
+    for (const [j, alternate] of paths.entries()) {
+      if (!html.includes('rel="alternate" hreflang="' + (j === 0 ? 'es' : 'ca') + '" href="' + host + alternate + '"')) throw new Error(slug + ': hreflang incorrecto');
+      if (!html.includes('href="/' + alternate + '"')) throw new Error(slug + ': falta enlace de idioma');
+    }
+    if (!xml.includes('<loc>' + host + slug + '</loc>')) throw new Error(slug + ': falta en sitemap');
+  }
+  console.log('Hub bilingüe Cataluña: controles SEO OK');
+}
+
 function validatePublishedSitemap() {
   const xml = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const robots = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8');
@@ -594,5 +612,6 @@ generateSiteSearchIndex();
 audit(OUT);
 validatePrioritySeo();
 validatePublishedSitemap();
+validateCatalanHub();
 validateSiteArchitecture();
 validateTerritorialArchitecture(OUT);
