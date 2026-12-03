@@ -51,3 +51,6 @@ Se añade una segunda comprobación Chromium que habilita únicamente recursos d
 
 ## Integración tras restauración del diseño original
 Se integra main 38548af8 sin cambios en desktop-compact.css ni en la escala 85%. Comparación de cambios desde base ba778455: ningún archivo compartido entre ambos lotes. Se conservan las diez rutas del PR y se repite QA en la versión combinada. La disponibilidad de imágenes pasó en el QA anterior; derechos comerciales y correspondencia visual no acreditados. No publicar fotos nuevas sin resolver ese control.
+
+## QA de escala combinada
+Las seis comparativas pasan geometría de tarjetas pero el control de altura de CTA de 44px físicos falla en desktop al aplicar zoom 0.85. Se conserva mínimo de 44px de diseño antes del zoom, 44px efectivos en móvil y mínimo absoluto de 24x24px; no se cambia CSS ni se agrandan botones. Pendiente ejecución. Los derechos y correspondencia de imágenes siguen sin acreditarse.
