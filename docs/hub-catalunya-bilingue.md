@@ -1,0 +1,13 @@
+# Hub bilingüe de Cataluña
+
+## Arquitectura
+- ES: `/comunidades/cataluna/`.
+- CA: `/ca/comunitats/catalunya/`.
+- Canonical propia, hreflang recíproco y selector HTML. Sitemap generado por build.
+- Guía específica CA: `/ca/ajut-naixement-catalunya/` (generada desde la URL histórica).
+
+## Mantenimiento editorial y SuperAgente
+Toda modificación de cuantías, requisitos, plazos, compatibilidades o fuentes en cualquiera de los dos hubs debe revisar su equivalente en el otro idioma y la guía específica. Mantener la redacción e intención de búsqueda propias de cada idioma. No actualizar fechas de revisión jurídica sin contraste oficial. Este protocolo es documental: no implica que el agente ya lo ejecute automáticamente.
+
+## QA y publicación
+PR #112. El commit 13469ce8498a7385b2073f4e2b6008cc93e580d9 superó los tres workflows; build con 180 URLs, 16 pruebas unitarias y cero problemas bloqueantes del lote. El commit 2d94200081b3c3cc40dc6d7b09de0c09b80004c3 incorpora ajustes de accesibilidad y redacción y requiere nuevo QA. Pendientes: contraste jurídico con fuentes oficiales, QA visual, interfaz global localizada en paquete técnico independiente, automatización de sincronización, investigación cuantitativa de consultas CA. No fusionar sin autorización de publicación.
