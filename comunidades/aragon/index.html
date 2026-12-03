@@ -39,6 +39,8 @@ main .pb-aragon-nav.nav-comunidad-rapida>a:hover{background:#eae7f6;color:#393d9
  main .pb-aragon-nav.nav-comunidad-rapida>a{min-height:44px;padding:6px 10px}
  main .pb-aragon-hero.hero>.cta-enlace{width:100%;max-width:360px;padding:13px 15px}
 }
+/* Eliminar únicamente la etiqueta decorativa generada por la plantilla en Aragón. */
+html:has(head link[rel="canonical"][href="https://www.papelesdelbebe.es/comunidades/aragon/"]) body>main:not([class])::before{content:none;display:none}
 </style>
 </head>
 <body>
