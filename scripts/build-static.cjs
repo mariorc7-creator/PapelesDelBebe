@@ -419,6 +419,16 @@ function validateCatalanHub() {
     }
     if (!xml.includes('<loc>' + host + slug + '</loc>')) throw new Error(slug + ': falta en sitemap');
   }
+  // Detectar divergencias en importes visibles entre las dos versiones.
+  const amounts = paths.map(slug => {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [,''])[1];
+    const visible = main.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ');
+    return [...new Set([...visible.matchAll(/\b(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+)\s*€/g)].map(m => m[1]))].sort();
+  });
+  if (JSON.stringify(amounts[0]) !== JSON.stringify(amounts[1])) {
+    throw new Error('Hub bilingüe Cataluña: divergencia de importes ES/CA: ' + JSON.stringify(amounts));
+  }
   console.log('Hub bilingüe Cataluña: controles SEO OK');
 }
 
