@@ -1,0 +1,38 @@
+name: Catalonia bilingual browser QA
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.number == 112
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Overlay exact technical PR revision for isolated QA
+        run: |
+          git fetch origin 285705b3595d810da6d30eaef597b9c749cfe638
+          git show 285705b3595d810da6d30eaef597b9c749cfe638:global-ui.js > global-ui.js
+          git show 285705b3595d810da6d30eaef597b9c749cfe638:analytics.js > analytics.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.cjs
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - name: Test all bilingual routes and unaffected Spanish control
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory dist > /tmp/qa-http.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/ >/dev/null
+          node scripts/qa-catalonia-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalonia-browser-evidence
+          path: qa-catalonia-browser/
+          if-no-files-found: warn

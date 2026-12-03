@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 import re
 from superagente_cross_page_impact import textual,seo_claims
+from superagente_gencat_amount_sync import choose_source, money_from_official
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE="https://tramits.gencat.cat/es/tramits/tramits-temes/Prestacio-per-a-families-amb-infants?moda=1"
@@ -27,7 +28,9 @@ PAGES=("comunidades/cataluna/index.html","ayuda-nacimiento-cataluna/index.html",
        "ayuda-nacimiento-cataluna-2026/index.html",
        "ayudas-nacimiento-cataluna-2026/index.html",
        "compatibilidad-ayudas-nacimiento/index.html",
-       "observatorio/index.html")
+       "observatorio/index.html",
+       "ca/comunitats/catalunya/index.html",
+       "ca/ajuts-naixement-catalunya/index.html")
 AMOUNT_GENERAL=re.compile(r"El importe de la prestaci[oó]n es de ([0-9][0-9.]*) euros por ni[nñ]o",re.I)
 AMOUNT_SPECIAL=re.compile(r"familias que tienen reconocido el t[ií]tulo de familia numerosa o monoparental.{0,250}?el importe es de ([0-9][0-9.]*) euros",re.I|re.S)
 HEX=re.compile(r"^[0-9a-f]{64}$")
@@ -111,9 +114,10 @@ def build(policy,watch_report,snapshots,root,as_of=None):
         not isinstance(digest,str) or not HEX.fullmatch(digest) or
         item.get("sha256")!=digest or hash_text(item.get("text",""))!=digest):
         raise ValueError("Official snapshot not valid")
-    new=extract(item["text"])
-    if new==old:
-        return {"changed":False,"changes":[],"old":old,"new":new,"source_sha256":digest,"seo_optimizations":False}
+    official, verified_digest = choose_source(watch_report, snapshots, as_of)
+    new=money_from_official(official)
+    if verified_digest != digest or new != extract(official):
+        raise ValueError("Official legal scope or amount extraction mismatch")
     if amounts_on_related_pages(root,old):
         raise ValueError("Unregistered pages still contain scheme amounts: "+
                          ",".join(amounts_on_related_pages(root,old)))
@@ -128,26 +132,29 @@ def build(policy,watch_report,snapshots,root,as_of=None):
         for val in old:
             if not re.search(rf"(?<!\d){val}(?!\d)",original):
                 raise ValueError("Page already diverges from approved baseline: "+rel)
+        if new == old:
+            continue
         # Use literal numbers only. May affect text, meta descriptions, factual
         # title and structured FAQ; this is factual consistency, not SEO tuning.
         modified=original
-        for index,prev in enumerate(old):
-            modified=re.sub(rf"(?<!\d){prev}(?!\d)",str(new[index]),modified)
+        pattern = re.compile(r"(?<!\d)(?:" + "|".join(map(str, old)) + r")(?!\d)")
+        modified = pattern.sub(lambda m: str(new[old.index(int(m.group()))]), modified)
         modified=re.sub(r'("dateModified"\s*:\s*")[0-9]{4}-[0-9]{2}-[0-9]{2}(")',
                         lambda match:match.group(1)+as_of.isoformat()+match.group(2),modified)
         if protected(original)!=protected(modified):
             raise ValueError("Navigation, canonical or mobile layout changed")
         # No hidden structural changes: every difference is a registered amount.
         replay=original
-        for index,prev in enumerate(old):
-            replay=re.sub(rf"(?<!\d){prev}(?!\d)",str(new[index]),replay)
+        replay = pattern.sub(lambda m: str(new[old.index(int(m.group()))]), replay)
         replay=re.sub(r'("dateModified"\s*:\s*")[0-9]{4}-[0-9]{2}-[0-9]{2}(")',
                       lambda match:match.group(1)+as_of.isoformat()+match.group(2),replay)
         if replay!=modified or modified==original:
             raise ValueError("Unsupported page transformation")
-        if any(re.search(rf"(?<!\d){prev}(?!\d)",textual(modified)+" "+seo_claims(modified)) for prev in old):
+        if any(re.search(rf"(?<!\d){prev}(?!\d)",textual(modified)+" "+seo_claims(modified)) for prev in set(old)-set(new)):
             raise ValueError("Old facts remain in rendered text or schema")
         changes.append({"path":rel,"before_sha256":hash_text(original),"after":modified})
+    if new == old:
+        return {"changed":False,"changes":[],"old":old,"new":new,"source_sha256":digest,"seo_optimizations":False}
     updated=dict(policy)
     updated["last_published_amounts"]=new
     updated["last_source_sha256"]=digest

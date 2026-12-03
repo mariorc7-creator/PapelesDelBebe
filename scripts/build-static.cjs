@@ -8,18 +8,21 @@ const OUT = path.join(ROOT, 'dist');
 const GLOBAL_UI = '<script src="/global-ui.js?v=20261020-13" defer></script>';
 const FOOTER = `<footer class="pb-global-footer" data-pb-global-footer="1"><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="metodologia-footer"><a href="/metodologia/">Metodología</a> · <a href="/privacidad/">Privacidad</a></p><p class="footer-copy">© 2026 Papeles del Bebé</p></div></footer>`;
 
+const CA_REGIONAL_PAGES = new Set(["ca/comunitats/catalunya/index.html","ca/ajut-naixement-catalunya/index.html","ca/ajuts-naixement-catalunya/index.html","ca/targeta-sanitaria-nado-catalunya/index.html","ca/titol-familia-nombrosa-catalunya/index.html","ca/titol-familia-monoparental-catalunya/index.html"]);
+const CA_HUB_NAV = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius'};
 function navMarkup(rel) {
+  const ca = CA_REGIONAL_PAGES.has(rel);
   const slug = rel === 'index.html' ? '/' : '/' + rel.replace(/index\.html$/, '');
   return NAV_ITEMS.map(([href, label]) => {
     const isActive = href !== '/' && (slug === href || (
       href === '/guias-familias/' && /^\/(?:guias-|tarjeta-sanitaria-bebe-|titulo-familia-)/.test(slug)
     ));
-    return '<a href="' + href + '"' + (href === '/mi-panel/' ? ' data-pb-nav="panel"' : '') + (isActive ? ' aria-current="page"' : '') + '>' + label + '</a>';
+    return '<a href="' + href + '"' + (href === '/mi-panel/' ? ' data-pb-nav="panel"' : '') + (isActive ? ' aria-current="page"' : '') + (ca ? ' hreflang="es"' : '') + '>' + (ca ? (CA_HUB_NAV[label] || label) : label) + '</a>';
   }).join('');
 }
 function standardizeNavigation(html, rel) {
   // Server-side HTML: crawlers and users without JS receive the same global menu.
-  const normalized = '<nav class="nav-principal" aria-label="Navegación principal">' + navMarkup(rel) + '</nav>';
+  const normalized = '<nav class="nav-principal" aria-label="' + (CA_REGIONAL_PAGES.has(rel) ? 'Navegació principal' : 'Navegación principal') + '">' + navMarkup(rel) + '</nav>';
   if (/<nav\b[^>]*class=["'][^"']*\bnav-principal\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i.test(html)) {
     return html.replace(/<nav\b[^>]*class=["'][^"']*\bnav-principal\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, normalized);
   }
@@ -404,6 +407,76 @@ function validatePrioritySeo() {
 }
 
 
+function finalizeCatalanSelectors() {
+  const pairs = [["comunidades/cataluna","ca/comunitats/catalunya"],["ayuda-nacimiento-cataluna","ca/ajut-naixement-catalunya"],["ayudas-nacimiento-cataluna","ca/ajuts-naixement-catalunya"],["tarjeta-sanitaria-bebe-cataluna","ca/targeta-sanitaria-nado-catalunya"],["titulo-familia-numerosa-cataluna","ca/titol-familia-nombrosa-catalunya"],["titulo-familia-monoparental-cataluna","ca/titol-familia-monoparental-catalunya"]];
+  for (const pair of pairs) for (const [i, slug] of pair.entries()) {
+    const file = path.join(OUT, slug, 'index.html');
+    let html = fs.readFileSync(file, 'utf8');
+    html = html.replace(/<nav\b[^>]*class="pb-lang"[^>]*>[\s\S]*?<\/nav>/gi, '');
+    html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'](?:es|ca|x-default)["'])[^>]*>/gi, '');
+    const alternates = pair.map((target,j) => '<link rel="alternate" hreflang="' + (j?'ca':'es') + '" href="https://www.papelesdelbebe.es/' + target + '/">').join('\n');
+    const languageStyle = '<style id="pb-lang-style">.pb-lang{display:flex;justify-content:flex-end;gap:6px;margin:8px 0 12px}.pb-lang a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #d5d9ea;border-radius:8px;text-decoration:none;color:#3730a3;background:#fff}.pb-lang a[aria-current]{background:#eef0ff;font-weight:700;border-color:#818cf8}.pb-lang a:focus-visible{outline:2px solid #4338ca;outline-offset:2px}</style>';
+    html = html.replace(/<\/head>/i, alternates + '\n' + languageStyle + '\n</head>');
+    const nav = '<nav class="pb-lang" aria-label="Idioma">' + pair.map((target,j) => '<a href="/' + target + '/" lang="' + (j ? 'ca' : 'es') + '" hreflang="' + (j ? 'ca' : 'es') + '"' + (i===j?' aria-current="page"':'') + '>' + (j?'CA':'ES') + '</a>').join('') + '</nav>';
+    html = html.replace(/<main\b[^>]*>/i, m => m + nav);
+    fs.writeFileSync(file, html);
+  }
+}
+
+function validateCatalanHub() {
+  const paths = ['comunidades/cataluna/', 'ca/comunitats/catalunya/'];
+  const host = 'https://www.papelesdelbebe.es/';
+  const xml = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
+  for (const [i, slug] of paths.entries()) {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const lang = i === 0 ? 'es' : 'ca';
+    if (!html.includes('<html lang="' + lang + '">')) throw new Error(slug + ': idioma incorrecto');
+    if (!html.includes('rel="canonical" href="' + host + slug + '"')) throw new Error(slug + ': canonical incorrecta');
+    for (const [j, alternate] of paths.entries()) {
+      if (!html.includes('rel="alternate" hreflang="' + (j === 0 ? 'es' : 'ca') + '" href="' + host + alternate + '"')) throw new Error(slug + ': hreflang incorrecto');
+      if (!html.includes('href="/' + alternate + '"')) throw new Error(slug + ': falta enlace de idioma');
+    }
+    if (!xml.includes('<loc>' + host + slug + '</loc>')) throw new Error(slug + ': falta en sitemap');
+  }
+  // Detectar divergencias en importes visibles entre las dos versiones.
+  const amounts = paths.map(slug => {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) || [,''])[1];
+    const visible = main.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|\u00a0/g, ' ');
+    return [...new Set([...visible.matchAll(/\b(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+)\s*€/g)].map(m => m[1]))].sort();
+  });
+  if (JSON.stringify(amounts[0]) !== JSON.stringify(amounts[1])) {
+    throw new Error('Hub bilingüe Cataluña: divergencia de importes ES/CA: ' + JSON.stringify(amounts));
+  }
+  // Compare the explicit deadline and resolution statements, not unrelated dates.
+  const deadlinePatterns = [
+    /14 de julio de (\d{4})[\s\S]{0,100}?(tres|\d+) meses/i,
+    /14 de juliol de (\d{4})[\s\S]{0,100}?(tres|\d+) mesos/i
+  ];
+  const deadlines = paths.map((slug, i) => {
+    const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+    const visible = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const match = visible.match(deadlinePatterns[i]);
+    if (!match) throw new Error(slug + ': revisar plazo bilingüe explícito');
+    return [match[1], match[2].toLowerCase() === 'tres' ? 3 : Number(match[2])];
+  });
+  if (JSON.stringify(deadlines[0]) !== JSON.stringify(deadlines[1])) throw new Error('Hub bilingüe Cataluña: divergencia de plazo ES/CA');
+  const guidePairs = [["ayuda-nacimiento-cataluna/","ca/ajut-naixement-catalunya/"],["ayudas-nacimiento-cataluna/","ca/ajuts-naixement-catalunya/"],["tarjeta-sanitaria-bebe-cataluna/","ca/targeta-sanitaria-nado-catalunya/"],["titulo-familia-numerosa-cataluna/","ca/titol-familia-nombrosa-catalunya/"],["titulo-familia-monoparental-cataluna/","ca/titol-familia-monoparental-catalunya/"]];
+  for (const pair of guidePairs) {
+    for (const [i, slug] of pair.entries()) {
+      const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+      if (!html.includes('<html lang="' + (i ? 'ca' : 'es') + '">')) throw new Error(slug + ': idioma incorrecto');
+      if (!html.includes('rel="canonical" href="' + host + slug + '"')) throw new Error(slug + ': canonical incorrecta');
+      for (const [j, alternate] of pair.entries()) {
+        if (!html.includes('rel="alternate" hreflang="' + (j ? 'ca' : 'es') + '" href="' + host + alternate + '"')) throw new Error(slug + ': hreflang incorrecto');
+        if (!html.includes('href="/' + alternate + '"')) throw new Error(slug + ': selector incompleto');
+      }
+      if (!xml.includes('<loc>' + host + slug + '</loc>')) throw new Error(slug + ': falta en sitemap');
+    }
+  }
+  console.log('Hub bilingüe Cataluña: controles SEO OK');
+}
+
 function validatePublishedSitemap() {
   const xml = fs.readFileSync(path.join(OUT, 'sitemap.xml'), 'utf8');
   const robots = fs.readFileSync(path.join(OUT, 'robots.txt'), 'utf8');
@@ -536,10 +609,11 @@ function normalizeBuiltBreadcrumbs() {
     }
     const ownRegion=slug.startsWith('comunidades/')&&TERRITORY_BY_SLUG[slug.slice(12)];
     if(ownRegion) items=[{name:'Inicio',url:base+'/'},{name:'Comunidades',url:base+'/comunidades/'},{name:ownRegion.name,url:canonical}];
+    if (CA_REGIONAL_PAGES.has(rel)) items = slug === 'ca/comunitats/catalunya' ? [{name:'Inici',url:base+'/'},{name:'Comunitats',url:base+'/comunidades/'},{name:'Catalunya',url:canonical}] : [{name:'Inici',url:base+'/'},{name:'Catalunya',url:base+'/ca/comunitats/catalunya/'},{name:h1,url:canonical}];
     for(const m of old) {html=html.replace(m[0],'');counters.removed++;}
     if(slug==='ayudas-nacimiento') items=[{name:'Inicio',url:base+'/'},{name:'Ayudas',url:canonical}];
     const parts=items.map((x,i)=>i===items.length-1?'<span aria-current="page">'+escapeHtml(x.name)+'</span>':'<a href="'+escapeHtml(x.url.startsWith(base+'/')?x.url.slice(base.length):x.url)+'">'+escapeHtml(x.name)+'</a>');
-    const nav='<nav class="pb-guide-crumb pb-breadcrumb-standard" aria-label="Ruta de navegación">'+parts.join(' <span class="pb-breadcrumb-sep" aria-hidden="true">›</span> ')+'</nav>';
+    const nav='<nav class="pb-guide-crumb pb-breadcrumb-standard" aria-label="'+(CA_REGIONAL_PAGES.has(rel)?'Ruta de navegació':'Ruta de navegación')+'">'+parts.join(' <span class="pb-breadcrumb-sep" aria-hidden="true">›</span> ')+'</nav>';
     html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+nav);
     if(!html.includes('href="/breadcrumbs.css"')) html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="/breadcrumbs.css">\n</head>');
     const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:x.url}))};
@@ -589,10 +663,12 @@ function validateSiteArchitecture() {
 copyAll();
 generateEvergreenRegionalPages();
 normalizeBuiltBreadcrumbs();
+finalizeCatalanSelectors();
 generateSitemap();
 generateSiteSearchIndex();
 audit(OUT);
 validatePrioritySeo();
 validatePublishedSitemap();
+validateCatalanHub();
 validateSiteArchitecture();
 validateTerritorialArchitecture(OUT);
