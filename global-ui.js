@@ -477,12 +477,16 @@
   const caLabels = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius','🧸 Preparativos':'🧸 Preparatius','Mis trámites':'Els meus tràmits','📊 Observatorio de ayudas':'📊 Observatori d’ajuts','Cómo revisamos':'Com revisem','Quiénes somos':'Qui som','Aviso legal':'Avís legal','Contacto':'Contacte','Privacidad':'Privacitat'};
   function localizeCatalanHub() {
     if (!isCatalanHub()) return;
-    document.querySelectorAll('header .nav-principal a, #pb-mobile-nav a, footer nav a').forEach(a => {
+    // Shared site navigation always stays in Spanish; regional content retains Catalan.
+    document.querySelectorAll('header.pb-global-header, #pb-mobile-nav').forEach(el => { el.lang = 'es'; });
+    document.querySelectorAll('header .nav-principal a, #pb-mobile-nav a').forEach(a => a.setAttribute('hreflang','es'));
+    document.querySelectorAll('footer nav a').forEach(a => {
       a.childNodes.forEach(n => { if (n.nodeType === 3 && caLabels[n.textContent.trim()]) n.textContent = caLabels[n.textContent.trim()]; });
       a.setAttribute('hreflang','es');
     });
     const labels = {'Navegación principal':'Navegació principal','Navegación móvil':'Navegació mòbil','Navegación del pie':'Navegació del peu','Ir al inicio':'Ves a l’inici','Compartir esta página':'Comparteix aquesta pàgina'};
     document.querySelectorAll('[aria-label]').forEach(e => {
+      if (e.closest('header.pb-global-header, #pb-mobile-nav')) return;
       const t = e.getAttribute('aria-label');
       if (labels[t]) e.setAttribute('aria-label', labels[t]);
       else if (t.startsWith('Compartir esta página')) e.setAttribute('aria-label', t.replace('Compartir esta página','Comparteix aquesta pàgina'));
