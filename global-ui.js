@@ -472,6 +472,24 @@
     document.head.appendChild(style);
   }
 
+  const isCatalanHub = () => location.pathname.replace(/\/$/, '') === '/ca/comunitats/catalunya';
+  const caLabels = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius','🧸 Preparativos':'🧸 Preparatius','Mis trámites':'Els meus tràmits','📊 Observatorio de ayudas':'📊 Observatori d’ajuts','Cómo revisamos':'Com revisem','Quiénes somos':'Qui som','Aviso legal':'Avís legal','Contacto':'Contacte','Privacidad':'Privacitat'};
+  function localizeCatalanHub() {
+    if (!isCatalanHub()) return;
+    document.querySelectorAll('header .nav-principal a, #pb-mobile-nav a, footer nav a').forEach(a => {
+      a.childNodes.forEach(n => { if (n.nodeType === 3 && caLabels[n.textContent.trim()]) n.textContent = caLabels[n.textContent.trim()]; });
+      a.setAttribute('hreflang','es');
+    });
+    const labels = {'Navegación principal':'Navegació principal','Navegación móvil':'Navegació mòbil','Navegación del pie':'Navegació del peu','Ir al inicio':'Ves a l’inici','Compartir esta página':'Comparteix aquesta pàgina'};
+    document.querySelectorAll('[aria-label]').forEach(e => {
+      const t = e.getAttribute('aria-label');
+      if (labels[t]) e.setAttribute('aria-label', labels[t]);
+      else if (t.startsWith('Compartir esta página')) e.setAttribute('aria-label', t.replace('Compartir esta página','Comparteix aquesta pàgina'));
+      else if (t.endsWith('bloques completados')) e.setAttribute('aria-label', t.replace('bloques completados','blocs completats'));
+    });
+    const p = document.querySelector('.pb-footer-inner p'); if (p) p.textContent = 'Menys paperassa. Més temps per al teu nadó.';
+    const share = document.querySelector('.pb-share-label'); if (share) share.textContent = 'T’ha estat útil? Comparteix-la';
+  }
   function navHtml() {
     return NAV_ITEMS.map(([href,text]) => {
       const current = activeSection(href) ? ' aria-current="page"' : '';
@@ -768,6 +786,7 @@
     if(new URLSearchParams(location.search).has('ruta')){renderArticleProgress();ensureJourneyShell();}
     showGuideEntry();
     actualizarBadgePanel();
+    localizeCatalanHub();
   }
 
   // Plantilla visual única para el recorrido principal, independiente del tipo de página.
