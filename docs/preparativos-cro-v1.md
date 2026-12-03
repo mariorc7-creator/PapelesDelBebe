@@ -1,0 +1,15 @@
+# Preparativos CRO v1
+
+Fecha: 2026-12-03. PR #116, rama batch/preparativos-cro-v1. No desplegar sin autorización.
+
+## Objetivo
+Aumentar navegación comercial y clics de afiliación desde el contenido de embarazo sin deteriorar SEO, confianza ni seguridad infantil.
+
+## Cambios
+- Hub Preparativos: hero, comparativas por encima del contenido informativo, CTA por etapa y acceso por presupuesto a guías existentes.
+- Seis guías comerciales: acceso directo a modelos y CTA Amazon con mayor contraste. Se conservan destinos, identificadores y avisos publicitarios; no se añaden precios ni rankings.
+- Captación contextual desde Antes del parto y Lista de nacimiento; lista mínima enlaza las comparativas y distingue cinco categorías analíticas de afiliación.
+- Evento preparativos_cta_click del hub únicamente con consentimiento GA4. Eventos affiliate_click de enlaces existentes; compras reales se miden en Amazon Afiliados, no en GA4.
+
+## QA y medición
+CI editorial y SEO en verde para 71f42f7. Cambios posteriores pendientes de CI y navegador. Medir sesiones, CTR interno, clics afiliados por categoría, pedidos y comisiones reales. Sin previsiones como hechos. No se han añadido imágenes: validar derechos y recursos antes de hacerlo. Pendiente QA de móvil/tablet/escritorio y revisión del funnel. Mantener separación entre contenido informativo y comercial.
