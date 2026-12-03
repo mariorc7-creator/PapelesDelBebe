@@ -612,7 +612,7 @@ function normalizeBuiltBreadcrumbs() {
     for(const m of old) {html=html.replace(m[0],'');counters.removed++;}
     if(slug==='ayudas-nacimiento') items=[{name:'Inicio',url:base+'/'},{name:'Ayudas',url:canonical}];
     const parts=items.map((x,i)=>i===items.length-1?'<span aria-current="page">'+escapeHtml(x.name)+'</span>':'<a href="'+escapeHtml(x.url.startsWith(base+'/')?x.url.slice(base.length):x.url)+'">'+escapeHtml(x.name)+'</a>');
-    const nav='<nav class="pb-guide-crumb pb-breadcrumb-standard" aria-label="Ruta de navegación">'+parts.join(' <span class="pb-breadcrumb-sep" aria-hidden="true">›</span> ')+'</nav>';
+    const nav='<nav class="pb-guide-crumb pb-breadcrumb-standard" aria-label="'+(CA_REGIONAL_PAGES.has(rel)?'Ruta de navegació':'Ruta de navegación')+'">'+parts.join(' <span class="pb-breadcrumb-sep" aria-hidden="true">›</span> ')+'</nav>';
     html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+nav);
     if(!html.includes('href="/breadcrumbs.css"')) html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="/breadcrumbs.css">\n</head>');
     const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:x.url}))};
