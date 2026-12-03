@@ -1,0 +1,9 @@
+/* Original visual design, desktop proportional reduction only.
+   User-approved equivalent to a browser zoom-out of 15%.
+   CSS zoom participates in layout; no transform, no colour or component overrides.
+   Browser zoom and accessibility controls remain available. */
+@media (min-width:1024px) {
+  @supports (zoom: 0.85) {
+    html { zoom: 0.85; }
+  }
+}

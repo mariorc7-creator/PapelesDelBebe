@@ -48,3 +48,6 @@ Se integran en PR borrador referencias exactas obtenidas de fichas de fabricante
 
 ## QA remoto de fotografías
 Se añade una segunda comprobación Chromium que habilita únicamente recursos de imagen de los servidores de las referencias y valida decode/naturalWidth/naturalHeight de las 24 fotos, con capturas de las tarjetas. No equivale a comprobar derechos de uso comercial, que siguen pendientes. No se debilita el QA estructural.
+
+## Integración tras restauración del diseño original
+Se integra main 38548af8 sin cambios en desktop-compact.css ni en la escala 85%. Comparación de cambios desde base ba778455: ningún archivo compartido entre ambos lotes. Se conservan las diez rutas del PR y se repite QA en la versión combinada. La disponibilidad de imágenes pasó en el QA anterior; derechos comerciales y correspondencia visual no acreditados. No publicar fotos nuevas sin resolver ese control.
