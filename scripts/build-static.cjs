@@ -8,9 +8,10 @@ const OUT = path.join(ROOT, 'dist');
 const GLOBAL_UI = '<script src="/global-ui.js?v=20261020-13" defer></script>';
 const FOOTER = `<footer class="pb-global-footer" data-pb-global-footer="1"><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="metodologia-footer"><a href="/metodologia/">Metodología</a> · <a href="/privacidad/">Privacidad</a></p><p class="footer-copy">© 2026 Papeles del Bebé</p></div></footer>`;
 
+const CA_REGIONAL_PAGES = new Set(["ca/comunitats/catalunya/index.html","ca/ajut-naixement-catalunya/index.html","ca/ajuts-naixement-catalunya/index.html","ca/targeta-sanitaria-nado-catalunya/index.html","ca/titol-familia-nombrosa-catalunya/index.html","ca/titol-familia-monoparental-catalunya/index.html"]);
 const CA_HUB_NAV = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius'};
 function navMarkup(rel) {
-  const ca = rel === 'ca/comunitats/catalunya/index.html';
+  const ca = CA_REGIONAL_PAGES.has(rel);
   const slug = rel === 'index.html' ? '/' : '/' + rel.replace(/index\.html$/, '');
   return NAV_ITEMS.map(([href, label]) => {
     const isActive = href !== '/' && (slug === href || (
@@ -21,7 +22,7 @@ function navMarkup(rel) {
 }
 function standardizeNavigation(html, rel) {
   // Server-side HTML: crawlers and users without JS receive the same global menu.
-  const normalized = '<nav class="nav-principal" aria-label="' + (rel === 'ca/comunitats/catalunya/index.html' ? 'Navegació principal' : 'Navegación principal') + '">' + navMarkup(rel) + '</nav>';
+  const normalized = '<nav class="nav-principal" aria-label="' + (CA_REGIONAL_PAGES.has(rel) ? 'Navegació principal' : 'Navegación principal') + '">' + navMarkup(rel) + '</nav>';
   if (/<nav\b[^>]*class=["'][^"']*\bnav-principal\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i.test(html)) {
     return html.replace(/<nav\b[^>]*class=["'][^"']*\bnav-principal\b[^"']*["'][^>]*>[\s\S]*?<\/nav>/i, normalized);
   }
