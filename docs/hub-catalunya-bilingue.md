@@ -17,3 +17,6 @@ Exclusivamente el hub de Cataluña y sus guías autonómicas específicas. Mante
 
 ## Lote de guías
 Nuevas parejas ES/CA: ayudas-nacimiento-cataluna/ ↔ ca/ajuts-naixement-catalunya/; tarjeta-sanitaria-bebe-cataluna/ ↔ ca/targeta-sanitaria-nado-catalunya/; titulo-familia-numerosa-cataluna/ ↔ ca/titol-familia-nombrosa-catalunya/; titulo-familia-monoparental-cataluna/ ↔ ca/titol-familia-monoparental-catalunya/. PR #113 contiene la interfaz dinámica limitada a seis rutas. QA editorial y SEO del commit 7fbc889 superados; auditoría técnica de da15f7b superada. Se añade validación de las cuatro parejas nuevas en dist y retorno de la guía histórica al hub CA. Pendiente QA de estos cambios, contraste oficial, QA visual integrado y automatización del agente. No desplegado.
+
+## Incidencia QA
+El build del commit 1126284 falló en el selector de la prestación histórica: los enlaces conservaban el año. Se corrigen ambos selectores hacia las URLs evergreen publicadas. Pendiente comprobar nuevo CI. El lote anterior a este cambio superó 16 tests, 11 páginas y sitemap de 184 URLs.
