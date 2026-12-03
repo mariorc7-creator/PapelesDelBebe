@@ -28,3 +28,20 @@ Hub basado en tools-main, tools-hero, tool-panel, tools-grid y tool-card de Herr
 
 ## Comparativas horizontales
 Cuatro tarjetas por fila en escritorio (más de 900 px), dos en tablet, una en móvil estrecho. Fotografías contenidas en 165–175 px, sin recortes; misma estructura para 24 referencias. Se conservan fotografías existentes; los 14 modelos sin foto muestran indicación explícita de imagen pendiente de autorización y enlace al fabricante. No se inventan fotos ni derechos de uso. QA incluye comprobación de fila y alturas en escritorio. Pendiente completar imágenes autorizadas y revisar visualmente. Sin publicación automática.
+
+## Imágenes candidatas de los 14 modelos
+Se integran en PR borrador referencias exactas obtenidas de fichas de fabricante y distribuidores públicos, con atribución y sin descargar/republicar archivos localmente. La disponibilidad pública no acredita licencia comercial: autorización y comprobación de carga de todos los CDN siguen pendientes. Algunas URL de Chicco y Hauck se obtuvieron de enlaces de sus fichas pero el navegador de investigación no pudo recuperar sus bytes. El QA local aísla tráfico externo y solo verifica estructura; no demuestra carga remota. No publicar sin resolver estas comprobaciones.
+- CYBEX Sirona Gi i-Size: CYBEX — https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dw796882ba/images/products/10104677/cyb_24_eu_y045_sironagi_mgbl_1921ee2aa7d1de70.jpeg?q=85&sh=815&sm=fit&strip=false&sw=815
+- Maxi-Cosi Mica 360 Pro: El Corte Inglés — https://dam.elcorteingles.es/producto/www-001005322466854-12.jpg
+- Joie Signature finiti: Pikolin — https://cdn.myshopamine.com/images/1123/iimg/original/image_36776.jpg?fors3=yes
+- Joie versatrax: Safe 'n Sound — https://www.safensound.com.my/cdn/shop/files/S1803EAPEB000_Versatrax_Pebble_RtAng_Cs_cc_HR.jpg?v=1772417681&width=1024
+- Medela Harmony: Medicaleshop — https://cdn.medicaleshop.com/3b5e944b-eb4b-4694-9e79-473b3b6d6c92_2d38bb14-95e9-4e3b-a191-10a7f2c33db5_image-3.jpg
+- Philips Avent SCF395/01: Philips — https://images.philips.com/is/image/philipsconsumer/50539a422e8b4c3baf25aee1015c0ccf?$png$=&fit=constrain&hei=410&wid=410
+- Chicco Crescendo Up: Chicco — https://cdn.artsana.com/assets/chicco/images/00087046100000_000_01_08704610026052000_1280x1280.jpg?ts=1789132220197
+- Chicco Meraviglia: Chicco — https://cdn.artsana.com/assets/chicco/images/00087149320000_000_01_08714903225062300_1280x1280.jpg?ts=1756802410484
+- Chicco Next2Me Essential: Chicco — https://cdn.artsana.com/assets/chicco/images/08087042670000_000_01_08704286722061300_1280x1280.jpg?ts=1677082511605
+- Chicco Next2Me Magic Evo: Chicco — https://cdn.artsana.com/assets/chicco/images/05087041400000_000_01_08704154022112803_1280x1280.jpg?ts=1674555312314
+- Chicco Next2Me Forever: Chicco — https://cdn.artsana.com/assets/chicco/images/08079650610000_000_01_07965086122060807_1280x1280.jpg?ts=1666772160556
+- Chicco Next2Me Armonia: Chicco — https://cdn.artsana.com/assets/chicco/powerimages/07087142610000_000_07087142610000_000_01_087140761240822_0_1280x1280.jpg?ts=1732790416927
+- Hauck Dream N Play Plus: Hauck — https://www.hauck.de/cdn/shop/files/0ea6655f6e92d9834_f6b4ec6a-a96e-4830-90d0-4a9b826bf4e7.jpg?v=1793027579&width=416
+- Hauck Sleep N Play Go Plus: Hauck — https://www.hauck.de/cdn/shop/files/fa926595317a6b6da.jpg?v=1793026144&width=416
