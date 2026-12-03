@@ -445,7 +445,7 @@ function validateCatalanHub() {
     return [match[1], match[2].toLowerCase() === 'tres' ? 3 : Number(match[2])];
   });
   if (JSON.stringify(deadlines[0]) !== JSON.stringify(deadlines[1])) throw new Error('Hub bilingüe Cataluña: divergencia de plazo ES/CA');
-  const guidePairs = [["ayudas-nacimiento-cataluna/","ca/ajuts-naixement-catalunya/"],["tarjeta-sanitaria-bebe-cataluna/","ca/targeta-sanitaria-nado-catalunya/"],["titulo-familia-numerosa-cataluna/","ca/titol-familia-nombrosa-catalunya/"],["titulo-familia-monoparental-cataluna/","ca/titol-familia-monoparental-catalunya/"]];
+  const guidePairs = [["ayuda-nacimiento-cataluna/","ca/ajut-naixement-catalunya/"],["ayudas-nacimiento-cataluna/","ca/ajuts-naixement-catalunya/"],["tarjeta-sanitaria-bebe-cataluna/","ca/targeta-sanitaria-nado-catalunya/"],["titulo-familia-numerosa-cataluna/","ca/titol-familia-nombrosa-catalunya/"],["titulo-familia-monoparental-cataluna/","ca/titol-familia-monoparental-catalunya/"]];
   for (const pair of guidePairs) {
     for (const [i, slug] of pair.entries()) {
       const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
