@@ -472,6 +472,19 @@
     document.head.appendChild(style);
   }
 
+  const isCatalanHub = () => location.pathname.replace(/\/$/, '') === '/ca/comunitats/catalunya';
+  const caLabels = {'Mi panel':'El meu tauler','Trámites':'Tràmits','Guías':'Guies','Ayudas':'Ajuts','Herramientas':'Eines','Preparativos':'Preparatius','Mis trámites':'Els meus tràmits','Observatorio de ayudas':'Observatori d’ajuts','Cómo revisamos':'Com revisem','Quiénes somos':'Qui som','Aviso legal':'Avís legal','Contacto':'Contacte','Privacidad':'Privacitat'};
+  function localizeCatalanHub() {
+    if (!isCatalanHub()) return;
+    document.querySelectorAll('header .nav-principal a, #pb-mobile-nav a, footer nav a').forEach(a => {
+      a.childNodes.forEach(n => { if(n.nodeType === 3) { const t=n.textContent.trim(); if(caLabels[t]) n.textContent=caLabels[t]; } });
+      a.setAttribute('hreflang','es');
+    });
+    const labels = {'Navegación principal':'Navegació principal','Navegación móvil':'Navegació mòbil','Navegación del pie':'Navegació del peu','Ruta de navegación':'Ruta de navegació','Ir al inicio':'Ves a l’inici','Compartir esta página':'Comparteix aquesta pàgina'};
+    document.querySelectorAll('[aria-label]').forEach(e=>{const t=e.getAttribute('aria-label');if(labels[t])e.setAttribute('aria-label',labels[t]);});
+    const p=document.querySelector('.pb-footer-inner p');if(p)p.textContent='Menys paperassa. Més temps per al teu nadó.';
+    const share=document.querySelector('.pb-share-label');if(share)share.textContent='T’ha estat útil? Comparteix-la';
+  }
   function navHtml() {
     return NAV_ITEMS.map(([href,text]) => {
       const current = activeSection(href) ? ' aria-current="page"' : '';
@@ -913,6 +926,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar, { once:true }); else aplicar();
   window.addEventListener('storage', aplicar);
   window.addEventListener('papelesbebe:progress', aplicar);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', localizeCatalanHub, {once:true}); else localizeCatalanHub();
+  window.addEventListener('papelesbebe:progress', localizeCatalanHub);
+  window.addEventListener('storage', localizeCatalanHub);
 
   document.addEventListener('click', (event) => {
     const panelLink = event.target.closest('a[data-pb-open-panel]');
