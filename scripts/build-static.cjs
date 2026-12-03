@@ -445,6 +445,19 @@ function validateCatalanHub() {
     return [match[1], match[2].toLowerCase() === 'tres' ? 3 : Number(match[2])];
   });
   if (JSON.stringify(deadlines[0]) !== JSON.stringify(deadlines[1])) throw new Error('Hub bilingüe Cataluña: divergencia de plazo ES/CA');
+  const guidePairs = [["ayudas-nacimiento-cataluna/","ca/ajuts-naixement-catalunya/"],["tarjeta-sanitaria-bebe-cataluna/","ca/targeta-sanitaria-nado-catalunya/"],["titulo-familia-numerosa-cataluna/","ca/titol-familia-nombrosa-catalunya/"],["titulo-familia-monoparental-cataluna/","ca/titol-familia-monoparental-catalunya/"]];
+  for (const pair of guidePairs) {
+    for (const [i, slug] of pair.entries()) {
+      const html = fs.readFileSync(path.join(OUT, slug, 'index.html'), 'utf8');
+      if (!html.includes('<html lang="' + (i ? 'ca' : 'es') + '">')) throw new Error(slug + ': idioma incorrecto');
+      if (!html.includes('rel="canonical" href="' + host + slug + '"')) throw new Error(slug + ': canonical incorrecta');
+      for (const [j, alternate] of pair.entries()) {
+        if (!html.includes('rel="alternate" hreflang="' + (j ? 'ca' : 'es') + '" href="' + host + alternate + '"')) throw new Error(slug + ': hreflang incorrecto');
+        if (!html.includes('href="/' + alternate + '"')) throw new Error(slug + ': selector incompleto');
+      }
+      if (!xml.includes('<loc>' + host + slug + '</loc>')) throw new Error(slug + ': falta en sitemap');
+    }
+  }
   console.log('Hub bilingüe Cataluña: controles SEO OK');
 }
 
