@@ -25,3 +25,6 @@ Calculadora con importes introducidos por el usuario, saldo y exceso; sin precio
 
 ## Plantilla común
 Hub basado en tools-main, tools-hero, tool-panel, tools-grid y tool-card de Herramientas, navegación común; se eliminan reglas y scripts antiguos del asistente inexistente. CSS local reducido de 33090 a 3615 caracteres. QA anterior: SEO/editorial correcto; navegador falló al restablecer calculadora en tres resoluciones. Se corrige temporización de reset y se comprueba estado resultante. Autorización explícita de publicación del usuario, condicionada a QA.
+
+## Comparativas horizontales
+Cuatro tarjetas por fila en escritorio (más de 900 px), dos en tablet, una en móvil estrecho. Fotografías contenidas en 165–175 px, sin recortes; misma estructura para 24 referencias. Se conservan fotografías existentes; los 14 modelos sin foto muestran indicación explícita de imagen pendiente de autorización y enlace al fabricante. No se inventan fotos ni derechos de uso. QA incluye comprobación de fila y alturas en escritorio. Pendiente completar imágenes autorizadas y revisar visualmente. Sin publicación automática.
