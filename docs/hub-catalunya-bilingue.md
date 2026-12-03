@@ -14,3 +14,6 @@ PR #112. El commit 13469ce8498a7385b2073f4e2b6008cc93e580d9 superó los tres wor
 
 ## Alcance autorizado del catalán
 Exclusivamente el hub de Cataluña y sus guías autonómicas específicas. Mantener las versiones ES existentes y añadir CA como URL independiente con selector solo cuando exista una pareja real. Inicio, otros hubs, guías nacionales, herramientas, panel, checklist y demás páginas permanecen en castellano. Sin redirección automática por idioma. La interfaz localizada se limita a las páginas CA autorizadas; sus enlaces a secciones generales conservan los destinos ES. Las futuras traducciones de guías requieren implementación y QA específicos.
+
+## Lote de guías
+Nuevas parejas ES/CA: ayudas-nacimiento-cataluna/ ↔ ca/ajuts-naixement-catalunya/; tarjeta-sanitaria-bebe-cataluna/ ↔ ca/targeta-sanitaria-nado-catalunya/; titulo-familia-numerosa-cataluna/ ↔ ca/titol-familia-nombrosa-catalunya/; titulo-familia-monoparental-cataluna/ ↔ ca/titol-familia-monoparental-catalunya/. PR #113 contiene la interfaz dinámica limitada a seis rutas. QA editorial y SEO del commit 7fbc889 superados; auditoría técnica de da15f7b superada. Se añade validación de las cuatro parejas nuevas en dist y retorno de la guía histórica al hub CA. Pendiente QA de estos cambios, contraste oficial, QA visual integrado y automatización del agente. No desplegado.
