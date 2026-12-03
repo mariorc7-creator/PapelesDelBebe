@@ -35,3 +35,11 @@
   html.pb-journey body main>.hero,html.pb-journey body main>.hero-guide,html.pb-journey body main>.tools-hero{padding:20px 26px!important;margin-bottom:18px!important}
   html.pb-journey body #pb-journey-chrome{margin-bottom:12px!important}
 }
+
+/* Home: keep decorative blobs inside the viewport at laptop widths. */
+@media(min-width:1024px){
+html body #portada.home-dashboard{width:calc(100% - 48px)!important;max-width:1160px!important;box-sizing:border-box!important;margin-inline:auto!important}
+html body #portada.home-dashboard::before,html body #portada.home-dashboard::after{display:none!important}
+html body #portada .home-hero-principal{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+html body #portada .pb-home-region,html body #portada .pb-start-choice{max-width:100%!important;box-sizing:border-box!important}
+}
