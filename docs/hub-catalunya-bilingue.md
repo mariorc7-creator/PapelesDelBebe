@@ -11,3 +11,6 @@ Toda modificación de cuantías, requisitos, plazos, compatibilidades o fuentes 
 
 ## QA y publicación
 PR #112. El commit 13469ce8498a7385b2073f4e2b6008cc93e580d9 superó los tres workflows; build con 180 URLs, 16 pruebas unitarias y cero problemas bloqueantes del lote. El commit 2d94200081b3c3cc40dc6d7b09de0c09b80004c3 incorpora ajustes de accesibilidad y redacción y requiere nuevo QA. Pendientes: contraste jurídico con fuentes oficiales, QA visual, interfaz global localizada en paquete técnico independiente, automatización de sincronización, investigación cuantitativa de consultas CA. No fusionar sin autorización de publicación.
+
+## Alcance autorizado del catalán
+Exclusivamente el hub de Cataluña y sus guías autonómicas específicas. Mantener las versiones ES existentes y añadir CA como URL independiente con selector solo cuando exista una pareja real. Inicio, otros hubs, guías nacionales, herramientas, panel, checklist y demás páginas permanecen en castellano. Sin redirección automática por idioma. La interfaz localizada se limita a las páginas CA autorizadas; sus enlaces a secciones generales conservan los destinos ES. Las futuras traducciones de guías requieren implementación y QA específicos.
