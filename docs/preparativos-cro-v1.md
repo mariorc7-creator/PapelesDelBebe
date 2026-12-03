@@ -16,3 +16,6 @@ CI editorial y SEO en verde para 71f42f7. Cambios posteriores pendientes de CI y
 
 ## Sprint 4
 CI editorial y SEO superado en 491042c. Se añaden seis ilustraciones SVG originales, decorativas y sin dependencia de imágenes externas en el hub. QA Chromium: diez rutas en tres resoluciones, controles de desbordamiento, enlaces de afiliación, CTA y navegación; captura de evidencia. Pendiente resultado e inspección visual. Sin despliegue.
+
+## V2 comercial (PR #117, sin despliegue)
+Seis comparativas de cuatro modelos (24), tablas de decisión y enlaces por producto. Nuevos modelos con ficha de fabricante; no fotos nuevas ni precios verificados. El hub sigue el estilo Trámites/Herramientas. Segmentación por perfil, regalos con tres rangos orientativos, CTA viral para invitados de lista de nacimiento y medición de compartición con consentimiento. Pendientes: QA, verificación visual, cálculo interactivo de presupuesto, validación de demanda, canales externos (Pinterest), acuerdos con tiendas y afiliación adicional. No se publica sin autorización.
