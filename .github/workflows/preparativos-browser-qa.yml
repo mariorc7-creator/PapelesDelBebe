@@ -8,6 +8,7 @@ on:
       - 'lista-nacimiento/index.html'
       - '.github/workflows/preparativos-browser-qa.yml'
       - 'scripts/qa-preparativos-browser.cjs'
+      - 'scripts/qa-preparativos-photos.cjs'
 permissions:
   contents: read
 jobs:
@@ -30,6 +31,7 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           curl -fsS http://127.0.0.1:8765/ >/dev/null
           node scripts/qa-preparativos-browser.cjs
+          node scripts/qa-preparativos-photos.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
