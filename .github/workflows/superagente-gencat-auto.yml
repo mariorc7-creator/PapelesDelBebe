@@ -38,7 +38,8 @@ jobs:
 
   sync-factual-amounts:
     # Trusted main watcher only; merge exact tested changes without bypass.
-    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    # Bilingual migration: no partial publication until both contracts are consolidated.
+    if: false
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     permissions:
