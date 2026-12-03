@@ -45,3 +45,6 @@ Se integran en PR borrador referencias exactas obtenidas de fichas de fabricante
 - Chicco Next2Me Armonia: Chicco — https://cdn.artsana.com/assets/chicco/powerimages/07087142610000_000_07087142610000_000_01_087140761240822_0_1280x1280.jpg?ts=1732790416927
 - Hauck Dream N Play Plus: Hauck — https://www.hauck.de/cdn/shop/files/0ea6655f6e92d9834_f6b4ec6a-a96e-4830-90d0-4a9b826bf4e7.jpg?v=1793027579&width=416
 - Hauck Sleep N Play Go Plus: Hauck — https://www.hauck.de/cdn/shop/files/fa926595317a6b6da.jpg?v=1793026144&width=416
+
+## QA remoto de fotografías
+Se añade una segunda comprobación Chromium que habilita únicamente recursos de imagen de los servidores de las referencias y valida decode/naturalWidth/naturalHeight de las 24 fotos, con capturas de las tarjetas. No equivale a comprobar derechos de uso comercial, que siguen pendientes. No se debilita el QA estructural.
