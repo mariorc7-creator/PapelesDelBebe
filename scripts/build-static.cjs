@@ -407,6 +407,18 @@ function validatePrioritySeo() {
 }
 
 
+function finalizeCatalanSelectors() {
+  const pairs = [["comunidades/cataluna","ca/comunitats/catalunya"],["ayuda-nacimiento-cataluna","ca/ajut-naixement-catalunya"],["ayudas-nacimiento-cataluna","ca/ajuts-naixement-catalunya"],["tarjeta-sanitaria-bebe-cataluna","ca/targeta-sanitaria-nado-catalunya"],["titulo-familia-numerosa-cataluna","ca/titol-familia-nombrosa-catalunya"],["titulo-familia-monoparental-cataluna","ca/titol-familia-monoparental-catalunya"]];
+  for (const pair of pairs) for (const [i, slug] of pair.entries()) {
+    const file = path.join(OUT, slug, 'index.html');
+    let html = fs.readFileSync(file, 'utf8');
+    html = html.replace(/<nav\b[^>]*class="pb-lang"[^>]*>[\s\S]*?<\/nav>/gi, '');
+    const nav = '<nav class="pb-lang" aria-label="Idioma">' + pair.map((target,j) => '<a href="/' + target + '/" lang="' + (j ? 'ca' : 'es') + '" hreflang="' + (j ? 'ca' : 'es') + '"' + (i===j?' aria-current="page"':'') + '>' + (j?'CA':'ES') + '</a>').join('') + '</nav>';
+    html = html.replace(/<main\b[^>]*>/i, m => m + nav);
+    fs.writeFileSync(file, html);
+  }
+}
+
 function validateCatalanHub() {
   const paths = ['comunidades/cataluna/', 'ca/comunitats/catalunya/'];
   const host = 'https://www.papelesdelbebe.es/';
@@ -593,6 +605,7 @@ function normalizeBuiltBreadcrumbs() {
     }
     const ownRegion=slug.startsWith('comunidades/')&&TERRITORY_BY_SLUG[slug.slice(12)];
     if(ownRegion) items=[{name:'Inicio',url:base+'/'},{name:'Comunidades',url:base+'/comunidades/'},{name:ownRegion.name,url:canonical}];
+    if (CA_REGIONAL_PAGES.has(rel)) items = slug === 'ca/comunitats/catalunya' ? [{name:'Inici',url:base+'/'},{name:'Comunitats',url:base+'/comunidades/'},{name:'Catalunya',url:canonical}] : [{name:'Inici',url:base+'/'},{name:'Catalunya',url:base+'/ca/comunitats/catalunya/'},{name:h1,url:canonical}];
     for(const m of old) {html=html.replace(m[0],'');counters.removed++;}
     if(slug==='ayudas-nacimiento') items=[{name:'Inicio',url:base+'/'},{name:'Ayudas',url:canonical}];
     const parts=items.map((x,i)=>i===items.length-1?'<span aria-current="page">'+escapeHtml(x.name)+'</span>':'<a href="'+escapeHtml(x.url.startsWith(base+'/')?x.url.slice(base.length):x.url)+'">'+escapeHtml(x.name)+'</a>');
@@ -646,6 +659,7 @@ function validateSiteArchitecture() {
 copyAll();
 generateEvergreenRegionalPages();
 normalizeBuiltBreadcrumbs();
+finalizeCatalanSelectors();
 generateSitemap();
 generateSiteSearchIndex();
 audit(OUT);
