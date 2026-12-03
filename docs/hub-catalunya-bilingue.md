@@ -27,3 +27,7 @@ El build del commit 1126284 falló en el selector de la prestación histórica: 
 - Ambos publicadores de cuantías permanecen desactivados en la rama de desarrollo. No fusionar hasta autorización y decisión explícita de reactivación segura.
 - Correcciones de residencia, plazo transitorio y deducción de maternidad incorporadas en ES/CA. Fuentes: ficha oficial Gencat, CatSalut, AEAT y títulos familiares Gencat. La revisión jurídica completa de cada detalle sigue pendiente.
 - QA Chromium: 12 rutas en tres resoluciones más portada de control, capturas y resultados JSON; pendiente ejecución e inspección visual real. No equivale a aprobación de producción.
+
+## QA final y correcciones estéticas
+- CI 6/6 verde en adea6e6; Chromium 39/39 (run 47066012243), 36 capturas. Revisión móvil detectó selector sin estilo y consentimiento ES en CA; se corrigen de forma acotada. Nuevo QA obligatorio.
+- Publicación autorizada por el propietario el 03/12/2026. Los dos publicadores de cuantías se mantienen desactivados hasta validar un único motor de escritura; la vigilancia sigue separada. No declarar reactivación ni cobertura jurídica integral.

@@ -415,7 +415,8 @@ function finalizeCatalanSelectors() {
     html = html.replace(/<nav\b[^>]*class="pb-lang"[^>]*>[\s\S]*?<\/nav>/gi, '');
     html = html.replace(/<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=["'](?:es|ca|x-default)["'])[^>]*>/gi, '');
     const alternates = pair.map((target,j) => '<link rel="alternate" hreflang="' + (j?'ca':'es') + '" href="https://www.papelesdelbebe.es/' + target + '/">').join('\n');
-    html = html.replace(/<\/head>/i, alternates + '\n</head>');
+    const languageStyle = '<style id="pb-lang-style">.pb-lang{display:flex;justify-content:flex-end;gap:6px;margin:8px 0 12px}.pb-lang a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border:1px solid #d5d9ea;border-radius:8px;text-decoration:none;color:#3730a3;background:#fff}.pb-lang a[aria-current]{background:#eef0ff;font-weight:700;border-color:#818cf8}.pb-lang a:focus-visible{outline:2px solid #4338ca;outline-offset:2px}</style>';
+    html = html.replace(/<\/head>/i, alternates + '\n' + languageStyle + '\n</head>');
     const nav = '<nav class="pb-lang" aria-label="Idioma">' + pair.map((target,j) => '<a href="/' + target + '/" lang="' + (j ? 'ca' : 'es') + '" hreflang="' + (j ? 'ca' : 'es') + '"' + (i===j?' aria-current="page"':'') + '>' + (j?'CA':'ES') + '</a>').join('') + '</nav>';
     html = html.replace(/<main\b[^>]*>/i, m => m + nav);
     fs.writeFileSync(file, html);

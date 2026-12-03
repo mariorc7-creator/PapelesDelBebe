@@ -15,8 +15,9 @@ jobs:
           persist-credentials: false
       - name: Overlay exact technical PR revision for isolated QA
         run: |
-          git fetch origin da15f7bd8d30ba03631f505125c35b569686dfc6
-          git show da15f7bd8d30ba03631f505125c35b569686dfc6:global-ui.js > global-ui.js
+          git fetch origin 285705b3595d810da6d30eaef597b9c749cfe638
+          git show 285705b3595d810da6d30eaef597b9c749cfe638:global-ui.js > global-ui.js
+          git show 285705b3595d810da6d30eaef597b9c749cfe638:analytics.js > analytics.js
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

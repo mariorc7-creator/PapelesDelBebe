@@ -36,6 +36,8 @@ assert.equal(await page.locator('link[hreflang="'+(lang==='ca'?'es':'ca')+'"]').
 const selector=page.locator('.pb-lang a[href="'+target+'"]');
 assert.equal(await selector.count(),1);
 assert(await selector.isVisible(),'language selector hidden');
+const rect=await selector.boundingBox(); assert(rect.height>=44 && rect.width>=44,'undersized language selector');
+const banner=page.locator('#pb-consent-banner'); if(await banner.count()){assert.equal(await banner.getAttribute('aria-label'),lang==='ca'?'Preferències d’analítica':'Preferencias de analítica');}
 const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
 assert(sizes.scroll<=sizes.client+2,'horizontal overflow '+JSON.stringify(sizes));
 await selector.click();
