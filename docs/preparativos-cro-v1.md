@@ -19,3 +19,6 @@ CI editorial y SEO superado en 491042c. Se añaden seis ilustraciones SVG origin
 
 ## V2 comercial (PR #117, sin despliegue)
 Seis comparativas de cuatro modelos (24), tablas de decisión y enlaces por producto. Nuevos modelos con ficha de fabricante; no fotos nuevas ni precios verificados. El hub sigue el estilo Trámites/Herramientas. Segmentación por perfil, regalos con tres rangos orientativos, CTA viral para invitados de lista de nacimiento y medición de compartición con consentimiento. Pendientes: QA, verificación visual, cálculo interactivo de presupuesto, validación de demanda, canales externos (Pinterest), acuerdos con tiendas y afiliación adicional. No se publica sin autorización.
+
+## Presupuesto y control de publicación
+Calculadora con importes introducidos por el usuario, saldo y exceso; sin precios inventados ni almacenamiento. El QA editorial bloqueó lista-nacimiento/app.js por alcance técnico. Se restaura ese archivo de main y se trasladan las mejoras de interfaz y medición a la página HTML; los eventos share_*_intent miden intención, no compartición completada. No se altera ni se debilita el validador. Pendiente nueva ejecución y contraste de fichas de modelos nuevos antes de publicar.
