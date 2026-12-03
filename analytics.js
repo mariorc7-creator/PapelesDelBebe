@@ -137,9 +137,16 @@
     const banner = document.createElement('div');
     banner.id = 'pb-consent-banner';
     banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-label', 'Preferencias de analítica');
+    const ca = new Set(['/ca/comunitats/catalunya','/ca/ajut-naixement-catalunya','/ca/ajuts-naixement-catalunya','/ca/targeta-sanitaria-nado-catalunya','/ca/titol-familia-nombrosa-catalunya','/ca/titol-familia-monoparental-catalunya']).has(location.pathname.replace(/\/$/, ''));
+    banner.setAttribute('aria-label', ca ? 'Preferències d’analítica' : 'Preferencias de analítica');
     banner.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:720px;margin:auto;background:#fff;border:1px solid #ddd;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:18px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f2937';
     banner.innerHTML = `<div style="font-weight:700;font-size:16px;margin-bottom:6px">¿Nos permites medir visitas?</div><div style="font-size:14px;line-height:1.5;margin-bottom:14px">Usamos Google Analytics 4 solo para saber cuántas personas visitan Papeles del Bebé y qué páginas resultan útiles. No cargamos Analytics hasta que aceptes. <a href="/cookies/" style="color:#4f46e5">Información sobre cookies</a>.</div><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><button id="pb-reject-analytics" type="button" style="border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:600">Rechazar</button><button id="pb-accept-analytics" type="button" style="border:0;background:#4f46e5;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700">Aceptar analítica</button></div>`;
+    if (ca) {
+      banner.children[0].textContent = 'Ens permets mesurar les visites?';
+      banner.children[1].innerHTML = 'Fem servir Google Analytics 4 només per saber quantes persones visiten Papeles del Bebé i quines pàgines són útils. No carreguem Analytics fins que ho acceptis. <a href="/cookies/" hreflang="es" style="color:#4f46e5">Informació sobre galetes</a>.';
+      banner.querySelector('#pb-reject-analytics').textContent = 'Rebutja';
+      banner.querySelector('#pb-accept-analytics').textContent = 'Accepta l’analítica';
+    }
     document.body.appendChild(banner);
     document.getElementById('pb-accept-analytics').addEventListener('click', () => { saveChoice('accepted'); removeBanner(); loadGa4(); });
     document.getElementById('pb-reject-analytics').addEventListener('click', () => { saveChoice('rejected'); removeBanner(); });
