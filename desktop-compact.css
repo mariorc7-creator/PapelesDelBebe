@@ -1,9 +1,9 @@
 /* Desktop compact V1. Only desktop; no global scaling or mobile overrides. */
 @media (min-width:1024px){
-  :root{--pb-desktop-content:1160px;--pb-desktop-gap:24px;--pb-desktop-card:20px;--pb-desktop-h1:clamp(2rem,3vw,2.625rem)}
-  html body header.pb-global-header .header-contenido{min-height:68px!important;padding:7px 24px!important;gap:20px!important}
-  html body header.pb-global-header .logo-enlace{height:46px!important;width:196px!important;flex-basis:196px!important}
-  html body header.pb-global-header .nav-principal a{min-height:42px!important;padding:7px 10px!important;font-size:.92rem!important}
+  :root{--pb-desktop-content:1080px;--pb-desktop-gap:20px;--pb-desktop-card:16px;--pb-desktop-h1:clamp(2rem,2.65vw,2.25rem);--pb-desktop-h2:24px;--pb-desktop-h3:18px;--pb-ux-ink:#253453;--pb-ux-muted:#536179;--pb-ux-line:#e1e5ed;--pb-ux-link:#414da9}
+  html body header.pb-global-header .header-contenido{min-height:64px!important;padding:6px 24px!important;gap:16px!important}
+  html body header.pb-global-header .logo-enlace{height:42px!important;width:180px!important;flex-basis:180px!important}
+  html body header.pb-global-header .nav-principal a{min-height:42px!important;padding:7px 10px!important;font-size:14px!important}
   html body>main:not([class]):not(:has(#portada)){box-sizing:border-box;width:min(calc(100% - 48px),var(--pb-desktop-content))!important;max-width:var(--pb-desktop-content)!important;margin:18px auto 44px!important;padding:24px clamp(24px,3vw,36px) 40px!important;border-radius:22px!important}
   html body>main:not([class]):not(:has(#portada))::before{margin:0 0 12px!important;font-size:.72rem!important;padding:5px 9px!important;line-height:1.4!important}
   html body main>nav.pb-breadcrumb-standard{margin:0 0 12px!important;padding:6px 10px!important;font-size:.82rem!important;line-height:1.5!important}
@@ -18,7 +18,7 @@
   html body main>.hero:not(#portada)>.subtitle,html body main>.hero-guide>.lead,html body main>.tools-hero>p,html body main>.intro>p,html body main>.gift-hero>p{font-size:1.05rem!important;line-height:1.55!important;margin-top:0!important;margin-bottom:14px!important;max-width:850px!important}
   html body main>.hero:not(#portada)>.cta-enlace{min-height:44px!important;padding:10px 16px!important;font-size:.95rem!important}
   html body main .contenido-informativo{margin-top:24px!important;padding:20px clamp(18px,2.5vw,28px)!important}
-  html body main .contenido-informativo h2,html body main .faq>h2{font-size:clamp(1.5rem,2vw,1.75rem)!important;line-height:1.25!important;margin-top:16px!important;margin-bottom:10px!important}
+  html body main .contenido-informativo h2,html body main .faq>h2{font-size:var(--pb-desktop-h2)!important;line-height:1.25!important;margin-top:16px!important;margin-bottom:10px!important}
   html body main.tools-main{padding-top:20px!important;padding-bottom:44px!important}
   html body main>.tool-breadcrumb{margin-bottom:12px!important}
   html body main .tools-featured{margin:20px 0 24px!important;padding:20px!important}
@@ -27,7 +27,7 @@
   html body main .tool-card,html body main .tool-panel{padding:20px!important;border-radius:18px!important}
   html body #portada.home-dashboard{padding-top:24px!important}
   html body #portada .home-hero-principal{margin-bottom:18px!important}
-  html body #portada .home-hero-principal h1{font-size:clamp(2.5rem,3.4vw,3rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;margin:10px auto 12px!important}
+  html body #portada .home-hero-principal h1{font-size:var(--pb-desktop-h1)!important;line-height:1.12!important;letter-spacing:-.035em!important;margin:10px auto 12px!important}
   html body #portada .home-hero-principal>.subtitle{font-size:1.05rem!important;line-height:1.55!important;margin-bottom:18px!important}
   html body #portada .pb-home-region{padding:20px!important;margin:16px auto 20px!important}
   html body #portada .pb-start-choice{margin-top:16px!important}
@@ -42,4 +42,65 @@ html body #portada.home-dashboard{width:calc(100% - 48px)!important;max-width:11
 html body #portada.home-dashboard::before,html body #portada.home-dashboard::after{display:none!important}
 html body #portada .home-hero-principal{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 html body #portada .pb-home-region,html body #portada .pb-start-choice{max-width:100%!important;box-sizing:border-box!important}
+}
+
+/* UX V2: quiet editorial hierarchy; preserve existing interaction states and mobile. */
+@media(min-width:1024px){
+  html body{background:#f8f9fb!important;color:var(--pb-ux-ink)}
+  html body header.pb-global-header .nav-principal a{font-weight:650!important;border-radius:7px!important}
+  html body header.pb-global-header .nav-principal a.pb-nav-shop:not([aria-current="page"]){background:transparent!important;border-color:transparent!important;color:#825022!important;padding:7px 10px!important;font-weight:650!important}
+  html body header.pb-global-header .nav-principal a.pb-nav-shop:not([aria-current="page"]):hover{background:#fff4e7!important}
+  html body>main:not([class]):not(:has(#portada)){background:#fff!important;box-shadow:none!important;border-color:var(--pb-ux-line)!important;border-radius:12px!important;margin:14px auto 36px!important;padding:20px 30px 32px!important}
+  html body>main:not([class]):not(:has(#portada))::before{background:transparent!important;border:0!important;padding:0!important;color:var(--pb-ux-muted)!important;font-size:11px!important;letter-spacing:.045em!important}
+  html body main>nav.pb-breadcrumb-standard{background:transparent!important;border:0!important;padding:0!important;margin:0 0 12px!important;font-size:13px!important}
+  html body main>.nav-comunidad-rapida{background:transparent!important;border:0!important;border-bottom:1px solid var(--pb-ux-line)!important;padding:4px 0 10px!important;border-radius:0!important;gap:6px 12px!important;max-width:none!important}
+  html body main>.nav-comunidad-rapida a{background:transparent!important;border:0!important;border-radius:4px!important;box-shadow:none!important;padding:5px 3px!important;font-size:13px!important;color:var(--pb-ux-link)!important;min-height:32px!important}
+  html body main>.nav-comunidad-rapida a:hover{text-decoration:underline!important}
+  html body main>.hero::before,html body main>.hero::after{display:none!important}
+  html body main>.hero:not(#portada)>.badge{background:transparent!important;border:0!important;color:var(--pb-ux-muted)!important;padding:0!important;font-size:12px!important}
+  html body main>.hero:not(#portada)>h1,html body main>.hero-guide>h1,html body main>.tools-hero>h1,html body main>.intro>h1,html body main>.gift-hero>h1,html body main>h1,html body #portada .home-hero-principal h1{color:var(--pb-ux-ink)!important;font-weight:780!important;line-height:1.2!important}
+  html body main>.hero:not(#portada)>.subtitle,html body main>.hero-guide>.lead,html body main>.tools-hero>p,html body main>.intro>p,html body main>.gift-hero>p,html body #portada .home-hero-principal>.subtitle{font-size:16px!important;line-height:1.55!important;color:var(--pb-ux-muted)!important}
+  html body main h2,html body main .pb-regional-guide>h2,html body main .contenido-informativo h2,html body main .faq>h2{font-size:24px!important;line-height:1.3!important;font-weight:650!important;letter-spacing:-.012em!important}
+  html body main h3,html body main .pb-regional-guide .pb-regional-cards h3{font-size:18px!important;line-height:1.35!important;font-weight:650!important}
+  html body main .tool-card h2,html body main .tool-card h3,html body main .model h3{font-size:18px!important}
+  html body main .contenido-informativo,html body main .pb-regional-guide{background:#fff!important;box-shadow:none!important;border-radius:10px!important;padding:18px 20px!important;margin-top:20px!important}
+  html body main .pb-regional-guide .pb-regional-cards>div{padding:16px 0!important}
+  html body main .pb-regional-guide .pb-regional-cards li a{background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid var(--pb-ux-line)!important;border-radius:0!important;min-height:44px!important;padding:9px 28px 9px 0!important;color:var(--pb-ux-link)!important;font-size:14px!important;font-weight:650!important}
+  html body main .pb-regional-guide .pb-regional-cards li a::after{background:transparent!important;color:var(--pb-ux-link)!important;box-shadow:none!important;right:2px!important}
+  html body main .pb-regional-guide .pb-regional-cards li a:hover{background:#f5f7fb!important;transform:none!important;text-decoration:underline!important}
+  html body main .tools-featured{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
+  html body main .tool-card,html body main .tool-panel{border-color:var(--pb-ux-line)!important;box-shadow:none!important;border-radius:10px!important;padding:16px!important}
+  html body main .tool-icon{font-size:22px!important}
+  html body main .tool-card:hover{transform:none!important;border-color:#aab3dc!important}
+  html body main .tool-form button,html body main .tool-cta,html body main>.hero>.cta-enlace{font-size:14px!important;font-weight:650!important;border-radius:8px!important;min-height:44px!important;padding:9px 14px!important;box-shadow:none!important}
+  html body #portada.home-dashboard{max-width:1080px!important;padding-top:20px!important}
+  html body #portada .home-hero-principal>.badge{background:transparent!important;border:0!important;color:var(--pb-ux-muted)!important;font-size:12px!important;box-shadow:none!important;margin:0 auto 6px!important;padding:0!important}
+  html body #portada .home-hero-principal h1{max-width:880px!important;margin:8px auto 10px!important}
+  html body #portada .home-hero-principal>.subtitle{margin:0 auto 18px!important}
+  html body #portada .pb-home-region{max-width:880px!important;background:#fff!important;border:1px solid var(--pb-ux-line)!important;border-radius:10px!important;padding:16px 20px!important;margin:0 auto 20px!important;box-shadow:none!important}
+  html body #portada .pb-home-region h2{margin:0 0 6px!important}
+  html body #portada .pb-home-region p{font-size:14px!important;line-height:1.5!important;margin:6px 0!important}
+  html body #portada .pb-home-region-controls{margin-top:10px!important;gap:6px 10px!important}
+  html body #portada .pb-home-region-controls label{font-size:13px!important;font-weight:650!important}
+  html body #portada .pb-home-region-controls select,html body #portada .pb-home-region-controls a{font-size:14px!important;min-height:44px!important;height:auto!important;padding:8px 12px!important;border-radius:7px!important;box-shadow:none!important;margin:0!important}
+  html body #portada .pb-home-region-controls a{font-weight:650!important}
+  html body #portada .pb-home-region-directory{margin-top:8px!important;font-size:13px!important}
+  html body #portada .pb-start-choice,html body #portada .pb-tools-home,html body #portada .pb-main-sections,html body #portada .pb-recu-home,html body #portada .pb-home-shopping,html body #portada .pb-home-context{max-width:880px!important;box-sizing:border-box!important;margin:20px auto!important;text-align:left!important}
+  html body #portada .pb-start-choice,html body #portada .pb-main-sections,html body #portada .pb-recu-home{background:transparent!important;border:0!important;border-radius:0!important;padding:12px 0 0!important;box-shadow:none!important;border-top:1px solid var(--pb-ux-line)!important}
+  html body #portada .pb-start-option,html body #portada .pb-main-sections-grid a,html body #portada .pb-tools-home-grid a{padding:12px!important;gap:6px!important;background:#fff!important;border:1px solid var(--pb-ux-line)!important;border-radius:8px!important;box-shadow:none!important;min-height:0!important}
+  html body #portada .pb-start-option .pb-start-label{font-size:16px!important;font-weight:650!important}
+  html body #portada .pb-start-option>span:nth-child(2){font-size:14px!important}
+  html body #portada .pb-start-note,html body #portada .pb-start-trust{font-size:12px!important;line-height:1.5!important;margin:8px 0 0!important}
+  html body #portada .pb-home-shopping{padding:12px 16px!important;background:#fff!important;box-shadow:none!important;border:1px solid var(--pb-ux-line)!important;border-radius:8px!important}
+  html body #portada .pb-home-shopping h2{font-size:18px!important}
+  html body #portada .pb-recu-card{border-radius:8px!important;box-shadow:none!important}
+  html body #portada .pb-recu-poster{min-height:120px!important;gap:5px!important}
+  html body #portada .pb-recu-info{padding:12px!important}
+}
+/* Put the language switch beside the contextual label, not in a separate empty row. */
+@media(min-width:1024px){
+  html body>main:not([class]):has(>nav.pb-lang){position:relative!important}
+  html body>main:not([class]):has(>nav.pb-lang)::before{max-width:calc(100% - 112px)!important;margin-bottom:16px!important}
+  html body>main:not([class])>nav.pb-lang{position:absolute!important;top:14px!important;right:30px!important;margin:0!important}
+  html body>main:not([class])>nav.pb-lang a{min-width:36px!important;min-height:34px!important;padding:5px 8px!important;font-size:13px!important;border-radius:6px!important}
 }
