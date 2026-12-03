@@ -13,3 +13,6 @@ Aumentar navegación comercial y clics de afiliación desde el contenido de emba
 
 ## QA y medición
 CI editorial y SEO en verde para 71f42f7. Cambios posteriores pendientes de CI y navegador. Medir sesiones, CTR interno, clics afiliados por categoría, pedidos y comisiones reales. Sin previsiones como hechos. No se han añadido imágenes: validar derechos y recursos antes de hacerlo. Pendiente QA de móvil/tablet/escritorio y revisión del funnel. Mantener separación entre contenido informativo y comercial.
+
+## Sprint 4
+CI editorial y SEO superado en 491042c. Se añaden seis ilustraciones SVG originales, decorativas y sin dependencia de imágenes externas en el hub. QA Chromium: diez rutas en tres resoluciones, controles de desbordamiento, enlaces de afiliación, CTA y navegación; captura de evidencia. Pendiente resultado e inspección visual. Sin despliegue.
