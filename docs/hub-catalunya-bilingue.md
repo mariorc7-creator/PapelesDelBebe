@@ -20,3 +20,10 @@ Nuevas parejas ES/CA: ayudas-nacimiento-cataluna/ ↔ ca/ajuts-naixement-catalun
 
 ## Incidencia QA
 El build del commit 1126284 falló en el selector de la prestación histórica: los enlaces conservaban el año. Se corrigen ambos selectores hacia las URLs evergreen publicadas. Pendiente comprobar nuevo CI. El lote anterior a este cambio superó 16 tests, 11 páginas y sitemap de 184 URLs.
+
+## Estado de integración — 2026-12-03
+- PR #112 editorial y #113 interfaz: mantener separación; el CI editorial bloquea global-ui.js. El QA de navegador superpone el SHA técnico da15f7b únicamente en el runner local, sin desplegar.
+- Contrato de cuantías ampliado a nueve páginas, reutilizando validación de captura y ámbito jurídico Gencat. CI confirmado en bd7c797 (run 47065308394). Cambios de requisitos/plazos bloquean y requieren revisión; no se traducen automáticamente.
+- Ambos publicadores de cuantías permanecen desactivados en la rama de desarrollo. No fusionar hasta autorización y decisión explícita de reactivación segura.
+- Correcciones de residencia, plazo transitorio y deducción de maternidad incorporadas en ES/CA. Fuentes: ficha oficial Gencat, CatSalut, AEAT y títulos familiares Gencat. La revisión jurídica completa de cada detalle sigue pendiente.
+- QA Chromium: 12 rutas en tres resoluciones más portada de control, capturas y resultados JSON; pendiente ejecución e inspección visual real. No equivale a aprobación de producción.
