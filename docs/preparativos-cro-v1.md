@@ -22,3 +22,6 @@ Seis comparativas de cuatro modelos (24), tablas de decisión y enlaces por prod
 
 ## Presupuesto y control de publicación
 Calculadora con importes introducidos por el usuario, saldo y exceso; sin precios inventados ni almacenamiento. El QA editorial bloqueó lista-nacimiento/app.js por alcance técnico. Se restaura ese archivo de main y se trasladan las mejoras de interfaz y medición a la página HTML; los eventos share_*_intent miden intención, no compartición completada. No se altera ni se debilita el validador. Pendiente nueva ejecución y contraste de fichas de modelos nuevos antes de publicar.
+
+## Plantilla común
+Hub basado en tools-main, tools-hero, tool-panel, tools-grid y tool-card de Herramientas, navegación común; se eliminan reglas y scripts antiguos del asistente inexistente. CSS local reducido de 33090 a 3615 caracteres. QA anterior: SEO/editorial correcto; navegador falló al restablecer calculadora en tres resoluciones. Se corrige temporización de reset y se comprueba estado resultante. Autorización explícita de publicación del usuario, condicionada a QA.
