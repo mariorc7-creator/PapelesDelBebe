@@ -27,7 +27,9 @@ PAGES=("comunidades/cataluna/index.html","ayuda-nacimiento-cataluna/index.html",
        "ayuda-nacimiento-cataluna-2026/index.html",
        "ayudas-nacimiento-cataluna-2026/index.html",
        "compatibilidad-ayudas-nacimiento/index.html",
-       "observatorio/index.html")
+       "observatorio/index.html",
+       "ca/comunitats/catalunya/index.html",
+       "ca/ajuts-naixement-catalunya/index.html")
 AMOUNT_GENERAL=re.compile(r"El importe de la prestaci[oó]n es de ([0-9][0-9.]*) euros por ni[nñ]o",re.I)
 AMOUNT_SPECIAL=re.compile(r"familias que tienen reconocido el t[ií]tulo de familia numerosa o monoparental.{0,250}?el importe es de ([0-9][0-9.]*) euros",re.I|re.S)
 HEX=re.compile(r"^[0-9a-f]{64}$")
