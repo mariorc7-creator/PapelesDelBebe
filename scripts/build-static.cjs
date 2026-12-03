@@ -669,7 +669,7 @@ walk(OUT, full => {
   if (!full.endsWith('.html')) return;
   const html = fs.readFileSync(full, 'utf8');
   if (!/<main\b/i.test(html) || !/<\/head>/i.test(html)) return;
-  fs.writeFileSync(full, html.replace(/<\/head>/i, '<link rel="stylesheet" href="/desktop-compact.css?v=20261203-1">\n</head>'));
+  fs.writeFileSync(full, html.replace(/<\/head>/i, '<link rel="stylesheet" href="/desktop-compact.css?v=20261203-2">\n</head>'));
 });
 generateSitemap();
 generateSiteSearchIndex();
