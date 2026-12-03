@@ -54,3 +54,6 @@ Se integra main 38548af8 sin cambios en desktop-compact.css ni en la escala 85%.
 
 ## QA de escala combinada
 Las seis comparativas pasan geometría de tarjetas pero el control de altura de CTA de 44px físicos falla en desktop al aplicar zoom 0.85. Se conserva mínimo de 44px de diseño antes del zoom, 44px efectivos en móvil y mínimo absoluto de 24x24px; no se cambia CSS ni se agrandan botones. Pendiente ejecución. Los derechos y correspondencia de imágenes siguen sin acreditarse.
+
+## Sustitución Sleep N Easyfold
+QA 47078208488: estructura aprobada, 23/24 fotos decodificadas; Autour de Bébé devuelve imagen no decodificable. Sustituida por referencia visual de la ficha oficial Hauck (EAN 4007923600924): https://media.hauck.de/alterra-base/mimes/get/c31568f5f2c3240c9?type=webp&width=1946. Imagen oficial localizada visualmente, no implica licencia comercial. Usuario autoriza publicar paquete completo; pendiente nuevo QA y permisos de terceros.
