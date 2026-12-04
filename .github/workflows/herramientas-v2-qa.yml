@@ -1,0 +1,21 @@
+name: Herramientas V2 QA
+on:
+  pull_request:
+    paths:
+      - 'api/calcular-permiso.js'
+      - 'herramientas/**'
+      - 'tests/permiso-v2.test.cjs'
+      - '.github/workflows/herramientas-v2-qa.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/permiso-v2.test.cjs
+      - run: node --check analytics.js && node --check herramientas/calculadora-permiso-nacimiento/planificador-familiar.js
+      - run: node scripts/build-static.cjs
