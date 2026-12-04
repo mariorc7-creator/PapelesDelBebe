@@ -15,7 +15,7 @@ PAGE='''<!doctype html><html><head><title>Andalucía</title>
 <link rel="canonical" href="https://www.papelesdelbebe.es/comunidades/andalucia/">
 </head><body><header></header><main><h1>Andalucía</h1><section id="ayudas"><a href="/ayudas/">Ayudas</a></section></main><footer></footer></body></html>'''
 PATH="comunidades/andalucia/index.html"
-def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False):
+def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False, technical_tools=False):
     with TemporaryDirectory() as temp:
         root=Path(temp)
         file=root / PATH
@@ -28,7 +28,7 @@ def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False):
                 return previous
             raise AssertionError(args)
         with patch.object(batch,"git",fake_git):
-            return batch.inspect_batch(BASE,root,technical_api)
+            return batch.inspect_batch(BASE,root,technical_api,technical_tools)
 class BatchCheckTests(unittest.TestCase):
     def test_valid_batch_still_does_not_authorize_publication(self):
         r=inspect(PAGE.replace("Andalucía</h1>","Ayudas Andalucía</h1>"))
@@ -86,6 +86,14 @@ class BatchCheckTests(unittest.TestCase):
         for path in ("vercel.json","robots.txt","sitemap.xml","global-ui.js","style.css"):
             with self.subTest(path=path):
                 self.assertFalse(inspect(files=[path],technical_api=True)["technical_checks_passed"])
+
+    def test_tools_scope(self):
+        assets = list(batch.TOOLS_ASSETS)
+        self.assertTrue(inspect(files=assets,technical_tools=True)["technical_checks_passed"])
+        self.assertFalse(inspect(files=assets)["technical_checks_passed"])
+        self.assertFalse(inspect(files=assets+[PATH],technical_tools=True)["technical_checks_passed"])
+        self.assertFalse(inspect(files=assets+["vercel.json"],technical_tools=True)["technical_checks_passed"])
+        self.assertFalse(inspect(files=assets,technical_tools=True)["production_deploy_authorized"])
 
     def test_aragon_editorial_order(self):
         html = PAGE.replace("</head>", '<style id="pb-guide-aragon"></style></head>').replace("</main>", '<section class="faq"></section><section class="bloque-confianza"></section><p class="revision revision-sitio"><time datetime="2026-12-04">4 de diciembre de 2026</time></p></main>')
