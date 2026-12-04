@@ -104,6 +104,7 @@ function foldDuplicateRegionalMenus(html, root) {
 }
 function renderTerritoryHub(t, root, extraLinks = []) {
   const aidLabels = {
+    'ayuda-partos-multiples-aragon': 'Ayuda por gemelos y partos múltiples en Aragón',
     'ayuda-nacimiento-cataluna': 'Prestación catalana de 650/750 €: requisitos y solicitud',
     'ayudas-nacimiento-cataluna': 'Guía general de ayudas por nacimiento en Cataluña',
     'ayuda-natalidad-madrid': 'Ayuda autonómica de Madrid: 500 € al mes',
@@ -222,6 +223,7 @@ function validateTerritorialArchitecture(dist) {
     if (!html.includes('href="/regional-hubs.css"')) errors.push('CSS sin cargar: ' + t.slug);
     if (!html.includes('<h3>Trámites comunes a toda España</h3>')) errors.push('Faltan estatales: ' + t.slug);
     if (/GUÍAS DESTACADAS/i.test(html)) errors.push('Menú editorial duplicado en ' + t.slug);
+    if (t.slug === 'aragon' && /href="\/ayuda-partos-multiples-aragon-2026\/?"/.test(html)) errors.push('Aragón: enlace histórico en lugar de URL evergreen');
     const hubPosition = html.indexOf('class="pb-regional-guide"');
     const reviewPosition = html.indexOf('class="revision revision-sitio"');
     if (hubPosition <= html.indexOf('<h1') || (reviewPosition >= 0 && hubPosition >= reviewPosition))
