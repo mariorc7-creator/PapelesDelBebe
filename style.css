@@ -125,7 +125,7 @@ body main .hero a.cta-enlace{
   box-sizing:border-box;padding:8px 18px!important;margin-inline:auto;
   border:0!important;border-radius:26px 30px 28px 25px!important;
   background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2060%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23e5e8fc%22%20d%3D%22M26%207Q48%201%2077%205T129%205T182%206T237%205T294%206Q318%209%20318%2030Q319%2052%20293%2054T238%2055T182%2054T129%2055T76%2054T24%2055Q2%2052%202%2030Q2%2011%2026%207Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;
-  color:#302b78!important;box-shadow:none!important;text-decoration:none!important;
+  color:#171717!important;box-shadow:none!important;text-decoration:none!important;
   font-size:.94rem!important;font-weight:650!important;line-height:1.35!important;
   white-space:normal!important;text-align:center;transition:filter .15s ease;
 }
@@ -138,3 +138,12 @@ body main .hero a.cta-enlace[href="/pack-empadronamiento/"]{--pb-cta-icon:url("d
 body main .hero a.cta-enlace:hover{filter:brightness(.96);transform:none!important}
 body main .hero a.cta-enlace:focus-visible{outline:2px solid #51479c!important;outline-offset:3px}
 @media(max-width:600px){body main .hero a.cta-enlace{min-height:48px;padding:8px 15px!important;font-size:.9rem!important}}
+
+/* CTA G: override inherited legacy white text in every link state. */
+html body main section.hero a.cta-enlace:any-link,
+html body main section.hero a.cta-enlace:hover,
+html body main section.hero a.cta-enlace:focus-visible,
+html body main section.hero a.cta-enlace:active,
+html body main section.hero a.cta-enlace:any-link span{
+ color:#171717!important;-webkit-text-fill-color:#171717!important;text-shadow:none!important;
+}
