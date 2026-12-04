@@ -85,3 +85,16 @@ html body.pb-main-home .pb-start-option .pb-g-action{margin-top:8px;align-self:f
 html body.pb-main-section main .pb-g-action::after{content:none!important}
 @media(max-width:760px){html body.pb-main-home .home-hero-principal > h1{font-size:clamp(2rem,10vw,2.65rem)!important}html body.pb-main-home .home-hero-principal > .subtitle{font-size:1rem!important}}
 }
+
+/* Home: selector territorial secundario, compacto y accesible. */
+@media screen {
+html body.pb-main-home main .pb-home-region{width:100%;max-width:760px!important;margin:16px auto 24px!important;padding:20px 24px!important;background:#f7f8ff!important;border:1px solid #d8def2!important;border-radius:18px!important;box-shadow:none!important}
+html body.pb-main-home main .pb-home-region h2{font-size:clamp(1.2rem,2vw,1.45rem)!important;line-height:1.25!important;margin:0 0 6px!important}
+html body.pb-main-home main .pb-home-region p{font-size:.9rem!important;line-height:1.45!important;margin:6px 0!important}
+html body.pb-main-home main .pb-home-region-controls{margin-top:12px!important;gap:8px 12px!important;align-items:center!important}
+html body.pb-main-home main .pb-home-region-controls label{font-size:.85rem!important;margin:0!important}
+html body.pb-main-home main .pb-home-region-controls select{min-height:44px!important;padding:8px 12px!important;font-size:1rem!important;margin:0!important}
+html body.pb-main-home main .pb-home-region-controls .pb-g-action{min-height:44px!important;padding:6px 12px!important;font-size:.85rem!important;margin:0!important}
+html body.pb-main-home main .pb-home-region-directory{margin-top:8px!important;font-size:.8rem!important}
+@media(max-width:760px){html body.pb-main-home main .pb-home-region{max-width:100%!important;padding:14px 16px!important;margin:12px auto 20px!important}html body.pb-main-home main .pb-home-region-controls{grid-template-columns:1fr!important}html body.pb-main-home main .pb-home-region-controls select{font-size:16px!important}html body.pb-main-home main .pb-home-region-controls .pb-g-action{justify-self:start}}
+}
