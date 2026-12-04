@@ -1,0 +1,1 @@
+(()=>{const date=document.getElementById('fecha');if(!date)return;const max=new Date();max.setFullYear(max.getFullYear()+2);date.max=[max.getFullYear(),String(max.getMonth()+1).padStart(2,'0'),String(max.getDate()).padStart(2,'0')].join('-');if(new URLSearchParams(location.search).get('embed')==='1')document.body.classList.add('pb-embedded');})();
