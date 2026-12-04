@@ -47,3 +47,12 @@ La misma URL de guía puede tener enlaces desde Trámites, Ayudas o Comunidades,
 - Fase B: normalizar plantillas y breadcrumbs mediante catálogo de rutas explícito; evitar inyección automática indiscriminada.
 - Fase C: analizar canibalización con consultas reales y aplicar consolidaciones puntuales respaldadas por datos.
 - Fase D: estudiar una migración de URL únicamente si su beneficio neto supera el riesgo.
+
+
+## Estándar visual y editorial obligatorio — Aragón V2.2 (04/12/2026)
+
+Decisión del propietario: todas las páginas de Papeles del Bebé deben respetar el sistema visual de `comunidades/aragon/index.html`. Aplicar a cada intervención del SuperAgente de Contenido y a cualquier edición manual. No crear variantes estéticas arbitrarias. En guías individuales, eliminar imágenes territoriales y banderas; conservar identidad, tipografía, escala H1, breadcrumb discreto, subtítulo específico, CTA pertinente, índice compacto cuando proceda, bloques editoriales, tablas responsive y FAQ. Las herramientas, portada y páginas funcionales conservan su propósito y componentes específicos, usando la misma identidad visual; no imponer contenido editorial artificial.
+
+Orden obligatorio para artículos y hubs: presentación e índice, respuesta rápida, desarrollo y trámites relacionados, FAQ, **bloque de fuentes oficiales al final del contenido**, autoría y fecha editorial única visible, regreso al índice y footer global. No colocar el bloque de fuentes antes de FAQ ni intercalarlo en el desarrollo. Los enlaces oficiales contextuales necesarios para acreditar una afirmación o realizar un trámite sí pueden permanecer junto a ella; el listado consolidado de fuentes siempre va abajo. No añadir una fecha de revisión ficticia por cambios de diseño: conservar la última fecha editorial real. Sin nuevas URL ni cambios de canonical por estilo.
+
+QA de cada lote: comprobar orden de bloques, una fecha visible con time y dateModified coherente cuando exista, equivalencia de CSS con Aragón, anclas/IDs, enlaces oficiales, ausencia de imágenes territoriales en guías, compilación y prueba visual móvil/escritorio. Si falta evidencia, registrar pendiente; no certificar visualmente ni publicar por esta regla sin autorización aplicable. Corregir progresivamente páginas existentes al intervenir en ellas, sin reescritura masiva automática.

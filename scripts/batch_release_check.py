@@ -41,6 +41,50 @@ def git(*args, root=ROOT):
 API_INTEGRATION_ASSETS = frozenset({'datos/ayudas-oficiales-verificadas.js', 'observatorio/observatorio.js'})
 API_INTEGRATION_PAGES = frozenset({'observatorio/index.html', 'herramientas/buscador-ayudas/index.html'})
 
+
+# Contract for pages migrated to Aragón V2.2. Legacy pages are inventoried
+# separately; do not make unrelated emergency factual updates impossible.
+def editorial_layout_problems(html):
+    class Layout(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.active = False
+            self.events = []
+            self.revision_depth = 0
+            self.revision_times = 0
+        def handle_starttag(self, tag, attrs):
+            attrs = dict(attrs)
+            classes = set(attrs.get("class", "").split())
+            if tag == "main":
+                self.active = True
+            if not self.active:
+                return
+            if tag == "section" and ("faq" in classes):
+                self.events.append("faq")
+            if tag == "section" and ("bloque-confianza" in classes):
+                self.events.append("sources")
+            if tag == "p" and "revision-sitio" in classes:
+                self.events.append("revision")
+                self.revision_depth = 1
+            if tag == "time" and self.revision_depth and re.fullmatch(r"\d{4}-\d{2}-\d{2}", attrs.get("datetime", "")):
+                self.revision_times += 1
+        def handle_endtag(self, tag):
+            if tag == "p":
+                self.revision_depth = 0
+            if tag == "main":
+                self.active = False
+    parser = Layout()
+    parser.feed(html)
+    problems = []
+    if parser.events != ["faq", "sources", "revision"]:
+        problems.append("editorial order must be FAQ, official sources, one final revision")
+    if parser.revision_times != 1:
+        problems.append("editorial revision requires one dated time element")
+    return problems
+
+def uses_aragon_guide(html):
+    return bool(re.search(r'<style\b[^>]*\bid=["\x27]pb-guide-aragon["\x27]', html, re.I))
+
 def inspect_batch(base, root=ROOT, technical_api=False):
     if not re.fullmatch("[0-9a-f]{40}", base):
         raise ValueError("Use an immutable 40-character SHA for release baseline")
@@ -70,6 +114,10 @@ def inspect_batch(base, root=ROOT, technical_api=False):
             before = git("show", f"{base}:{path}",root=root)
         except subprocess.CalledProcessError:
             before = None
+        if uses_aragon_guide(now) or (before is not None and uses_aragon_guide(before)):
+            if not uses_aragon_guide(now):
+                problems.append(f"{path}: removed Aragón guide standard")
+            problems.extend(f"{path}: {p}" for p in editorial_layout_problems(now))
         parsed = Structure()
         parsed.feed(now)
         if parsed.tags.get("h1",0) != 1:

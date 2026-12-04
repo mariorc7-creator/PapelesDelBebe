@@ -86,5 +86,15 @@ class BatchCheckTests(unittest.TestCase):
         for path in ("vercel.json","robots.txt","sitemap.xml","global-ui.js","style.css"):
             with self.subTest(path=path):
                 self.assertFalse(inspect(files=[path],technical_api=True)["technical_checks_passed"])
+
+    def test_aragon_editorial_order(self):
+        html = PAGE.replace("</head>", '<style id="pb-guide-aragon"></style></head>').replace("</main>", '<section class="faq"></section><section class="bloque-confianza"></section><p class="revision revision-sitio"><time datetime="2026-12-04">4 de diciembre de 2026</time></p></main>')
+        self.assertTrue(inspect(html)["technical_checks_passed"])
+        bad = html.replace('<section class="faq"></section><section class="bloque-confianza"></section>', '<section class="bloque-confianza"></section><section class="faq"></section>')
+        self.assertFalse(inspect(bad)["technical_checks_passed"])
+        self.assertFalse(inspect(html.replace('datetime="2026-12-04"', ''))["technical_checks_passed"])
+        self.assertFalse(inspect(html.replace('id="pb-guide-aragon"', ''), previous=html)["technical_checks_passed"])
+        self.assertFalse(inspect(html.replace('</main>', '<p class="revision-sitio">Duplicada</p></main>'))["technical_checks_passed"])
+
 if __name__=="__main__":
     unittest.main()
