@@ -75,3 +75,5 @@ Portada, Mi panel, Trámites, Guías, Ayudas, Herramientas y Preparativos compar
 
 ## Herramientas V2.4 — continuidad visual del catálogo
 Las nueve herramientas principales solicitadas el 04/12/2026 y el resultado HTML de `/api/calcular-permiso` usan `pb-tool-detail pb-main-section pb-tool-standard`, cabecera y pie comunes, `tools-hero`, escala H1 de catálogo y CTA G. Mantener funciones y rutas, resultados personalizados noindex/no-store, y estilos específicos de impresión. El aspecto de formularios, mapas y resultados requiere comprobación en navegador; la inspección estática no certifica el renderizado. No cambiar fechas de revisión factual ni reglas de prestaciones por una intervención visual. Extender este contrato a nuevas herramientas y resultados generados por servidor.
+
+**Corrección V2.4 (04/12/2026):** conservar el fondo global crema con degradados pastel de `legacy-style.css`; nunca forzar blanco en el body de herramientas. Etiquetas de bloques de formulario a 1rem y H2 a 1.45–1.8rem. Verificar contraste visual entre fondo y tarjetas y escala de etiquetas antes de publicar.
