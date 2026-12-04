@@ -120,12 +120,13 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function(){ dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', GA_ID, { send_page_view: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    window.gtag('config', GA_ID, { send_page_view: true, page_location: location.origin + location.pathname, allow_google_signals: false, allow_ad_personalization_signals: false });
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(script);
     const path = window.location.pathname;
+    if(path==='/api/calcular-permiso' && document.querySelector('.perm-hero-result')) window.gtag('event','tool_result',{tool_name:'permiso-nacimiento',page_location:location.origin+path});
     if (path === '/checklist/' || path.startsWith('/checklist/?')) window.gtag('event', 'checklist_start');
     if (path.startsWith('/checklist/completada')) window.gtag('event', 'checklist_completed');
   }
@@ -167,6 +168,22 @@
       affiliate_category: category,
       page_location: window.location.origin + window.location.pathname
     });
+  });
+
+  // V2: eventos de herramientas sin parámetros familiares ni texto de búsqueda.
+  function toolEvent(name, tool) {
+    if (!window.__papelesBebeGaLoaded || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, {tool_name: tool, page_location: location.origin + location.pathname});
+  }
+  document.addEventListener('click', e => {
+    const a=e.target.closest('a[href]');
+    if (!a || location.pathname.replace(/\/$/,'') !== '/herramientas') return;
+    if (!a.closest('.tools-featured,.tools-category,.pb-tool-extras')) return;
+    const path=new URL(a.href,location.origin).pathname;
+    toolEvent('tool_open',path);
+  });
+  document.addEventListener('submit',e=>{
+    if(e.target.id==='pbPermitWizard') toolEvent('tool_submit','permiso-nacimiento');
   });
 
   let consent = null;
