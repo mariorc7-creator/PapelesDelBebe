@@ -79,8 +79,8 @@ body.pb-main-section main.pb-simple.is-finished > .tools-hero{display:block}
 
 @media screen {
 html body.pb-main-home main > .home-dashboard{box-sizing:border-box;width:100%;max-width:100%;padding:0!important;margin:0 auto!important;background:transparent!important;border:0!important;box-shadow:none!important}
-html body.pb-main-home .home-hero-principal > h1{max-width:760px;margin:0 auto 12px!important;font-size:clamp(2rem,4vw,3.25rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:#202d46}
-html body.pb-main-home .home-hero-principal > .subtitle{max-width:720px;margin:0 auto 24px!important;font-size:1.06rem!important;line-height:1.6!important;color:#5f6274}
+html body.pb-main-home .home-hero-principal > h1{width:100%;max-width:880px!important;margin:0 auto 12px!important;font-size:clamp(2rem,4vw,3.25rem)!important;line-height:1.04!important;letter-spacing:-.035em!important;color:#202d46}
+html body.pb-main-home .home-hero-principal > .subtitle{max-width:880px!important;margin:0 auto 24px!important;font-size:1.06rem!important;line-height:1.6!important;color:#5f6274}
 html body.pb-main-home .pb-start-option .pb-g-action{margin-top:8px;align-self:flex-start}
 html body.pb-main-section main .pb-g-action::after{content:none!important}
 @media(max-width:760px){html body.pb-main-home .home-hero-principal > h1{font-size:clamp(2rem,10vw,2.65rem)!important}html body.pb-main-home .home-hero-principal > .subtitle{font-size:1rem!important}}
