@@ -70,3 +70,5 @@ Las trece herramientas del catálogo y su página índice deben cargar `/herrami
 
 ## Secciones principales V2.3 — siete páginas
 Portada, Mi panel, Trámites, Guías, Ayudas, Herramientas y Preparativos comparten `/main-sections-v23.css` y `pb-main-section`. Portada conserva su composición de entrada y selector territorial. Referencia Guías: ancho máximo 1120 px, márgenes y escalas tipográficas comunes, buscadores y tarjetas coherentes, CTA G pastel orgánico con texto negro. Mantener enlaces secundarios, estados de revisión, formularios, selectores y funciones de impresión; no aplicar G a acciones destructivas. El SuperAgente debe conservar el contrato y verificar escritorio/móvil y funciones antes de publicar. No modificar fechas de revisión factual por cambios visuales.
+
+**Escala H1 de secciones principales (04/12/2026):** `clamp(2.4rem,4.6vw,3.8rem)` en escritorio y `clamp(2.1rem,9vw,2.9rem)` hasta 760 px, ancho máximo de título 880 px. Mantener jerarquía respecto de H2 y selector territorial compacto. No extender a guías individuales sin revisión específica.
