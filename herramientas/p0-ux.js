@@ -103,7 +103,9 @@
     if (!form || !date) return;
     const today = new Date();
     const localToday = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
-    date.max = localToday;
+    const future = new Date(today); future.setFullYear(today.getFullYear()+2);
+    const maxDate = [future.getFullYear(),String(future.getMonth()+1).padStart(2,'0'),String(future.getDate()).padStart(2,'0')].join('-');
+    date.max = maxDate; date.min = '2025-07-31';
     const error = document.createElement('p');
     error.className = 'pb-p0-error';
     error.hidden = true;
@@ -111,10 +113,10 @@
     date.insertAdjacentElement('afterend',error);
     date.addEventListener('input', () => {error.hidden=true; date.removeAttribute('aria-invalid');});
     form.addEventListener('submit',e => {
-      if (!date.value || date.value > localToday) {
+      if (!date.value || date.value > maxDate || date.value < date.min) {
         e.preventDefault();
         error.hidden = false;
-        error.textContent = 'Selecciona una fecha de nacimiento válida que no sea futura.';
+        error.textContent = 'Selecciona una fecha válida desde el 31 de julio de 2025 y hasta dos años en el futuro.';
         date.setAttribute('aria-invalid','true');
         date.focus();
       }
