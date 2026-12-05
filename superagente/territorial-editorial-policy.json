@@ -43,6 +43,10 @@
       "deduccion-nacimiento-la-rioja-2026",
       "tarjeta-sanitaria-bebe-la-rioja",
       "titulo-familia-numerosa-la-rioja"
+    ],
+    "aragon": [
+      "tarjeta-sanitaria-bebe-aragon",
+      "titulo-familia-numerosa-aragon"
     ]
   },
   "public_aliases": {
