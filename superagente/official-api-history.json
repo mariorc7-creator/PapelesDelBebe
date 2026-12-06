@@ -1,5 +1,5 @@
 {
-  "covered_through": "2026-12-04",
+  "covered_through": "2026-12-05",
   "publication_allowed": false,
   "records": {
     "BDNS:945909": {
@@ -118,7 +118,7 @@
       "first_seen": "2026-12-03",
       "id": "BDNS:946568",
       "issuer": null,
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-05",
       "official_id": "946568",
       "publication_allowed": false,
       "publication_date": "2026-12-03",
@@ -136,7 +136,7 @@
       "first_seen": "2026-12-03",
       "id": "BDNS:946581",
       "issuer": null,
-      "last_seen": "2026-12-04",
+      "last_seen": "2026-12-05",
       "official_id": "946581",
       "publication_allowed": false,
       "publication_date": "2026-12-03",
