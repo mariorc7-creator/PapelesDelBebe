@@ -102,6 +102,33 @@ function foldDuplicateRegionalMenus(html, root) {
   if (removed > 1) throw Error('Más de un menú destacado previo en una comunidad');
   return {html, extras, removed};
 }
+function renderCatalanTerritoryHub() {
+  const catLinks = [
+    [
+      'Ajuts i deduccions del territori',
+      link('ca/ajut-naixement-catalunya', 'Prestació per a famílies amb infants'),
+      link('ca/ajuts-naixement-catalunya', 'Ajuts per naixement a Catalunya')
+    ],
+    [
+      'Guies de Catalunya',
+      link('ca/targeta-sanitaria-nado-catalunya', 'Targeta sanitària del nadó'),
+      link('ca/titol-familia-nombrosa-catalunya', 'Títol de família nombrosa'),
+      link('ca/titol-familia-monoparental-catalunya', 'Títol de família monoparental')
+    ],
+    [
+      'Tràmits comuns a tot Espanya',
+      link('registro-civil-bebe', 'Registre Civil: inscripció del naixement'),
+      link('alta-bebe-seguridad-social', 'Alta del nadó a la Seguretat Social'),
+      link('permiso-nacimiento-cuidado-menor', 'Permís per naixement i cura del menor')
+    ]
+  ];
+  const cards = catLinks.map(([title, ...links]) =>
+    '<div><h3>' + esc(title) + '</h3><ul>' + links.join('') + '</ul></div>'
+  ).join('');
+  return '<section data-hub-block="cards" class="pb-regional-guide" aria-labelledby="pb-regional-guide-title">' +
+    '<h2 id="pb-regional-guide-title">Ajuts, guies i tràmits del nadó a Catalunya</h2>' +
+    '<div class="pb-regional-cards">' + cards + '</div></section>';
+}
 function renderTerritoryHub(t, root, extraLinks = []) {
   const aidLabels = {
     'ayuda-partos-multiples-aragon': 'Ayuda por gemelos y partos múltiples en Aragón',
@@ -144,30 +171,17 @@ function renderTerritoryHub(t, root, extraLinks = []) {
     link('permiso-nacimiento-cuidado-menor','Permiso por nacimiento y cuidado del menor'),
     '</ul></div>'
   ].join('');
-  return '<section class="pb-regional-guide" aria-labelledby="pb-regional-guide-title"><h2 id="pb-regional-guide-title">Ayudas, guías y trámites del bebé en ' + esc(t.name) + '</h2><p>Accede a los contenidos específicos del territorio y separa los procedimientos autonómicos de los estatales. Comprueba en cada ficha la vigencia, los requisitos y el organismo responsable.</p><div class="pb-regional-cards">' + body + '</div></section>';
+  return '<section data-hub-block="cards" class="pb-regional-guide" aria-labelledby="pb-regional-guide-title"><h2 id="pb-regional-guide-title">Ayudas, guías y trámites del bebé en ' + esc(t.name) + '</h2><p>Accede a los contenidos específicos del territorio y separa los procedimientos autonómicos de los estatales. Comprueba en cada ficha la vigencia, los requisitos y el organismo responsable.</p><div class="pb-regional-cards">' + body + '</div></section>';
 }
 function addStyle(html) {
   return html.includes('href="/regional-hubs.css"') ? html :
     html.replace(/<\/head>/i, '<link rel="stylesheet" href="/regional-hubs.css">\n</head>');
 }
-function injectAfterIntro(html, section, territorial) {
+function injectAfterIntro(html, section) {
   const start = html.indexOf('<main');
-  const welcome = !territorial ? html.indexOf('<section class="pb-aid-welcome"', start) : -1;
+  const welcome = html.indexOf('<section class="pb-aid-welcome"', start);
   const h1 = welcome >= 0 ? html.indexOf('<h2', welcome) : html.indexOf('<h1', start);
   if (start < 0 || h1 < 0) throw Error('HUB sin main/h1');
-  if (territorial) {
-    // El build elimina CTA antiguos del checklist; el subtítulo permanece.
-    // Insertar después del H1 y del subtítulo, antes del resto del artículo.
-    const subtitle = /<p\b[^>]*class="subtitle(?: pb-hub-intro)?"[^>]*>[\s\S]*?<\/p>/gi;
-    subtitle.lastIndex = h1;
-    const match = subtitle.exec(html);
-    if (!match) throw Error('HUB regional sin subtítulo reconocible');
-    const introEnd = match.index + match[0].length;
-    const gallery = /^\s*<div class="pb-territorial-illustrations\b[^"]*">[\s\S]*?<\/div>/i
-      .exec(html.slice(introEnd));
-    const at = introEnd + (gallery ? gallery[0].length : 0);
-    return html.slice(0, at) + '\n' + section + html.slice(at);
-  }
   // En las tres páginas de entrada: colocar después del hero completo,
   // nunca como contenido anidado dentro de su H1 o su hero.
   const tags = /<\/?section\b[^>]*>/gi;
@@ -188,7 +202,10 @@ function applyTerritorialArchitecture(html, rel, root) {
     html = stripOldTerritorialMenus(html, slug);
     html = addStyle(html);
     html = html.replace(/<\/body>/i, '<script src="/regional-selector.js" defer></script></body>');
-    return injectAfterIntro(html, renderCompactTerritorySelector(slug), false);
+    return injectAfterIntro(html, renderCompactTerritorySelector(slug));
+  }
+  if (slug === 'ca/comunitats/catalunya') {
+    return addStyle(html).replace('<!-- pb-territorial-links -->', renderCatalanTerritoryHub());
   }
   if (slug.startsWith('comunidades/')) {
     const territory = TERRITORY_BY_SLUG[slug.slice('comunidades/'.length)];
@@ -197,8 +214,7 @@ function applyTerritorialArchitecture(html, rel, root) {
       html = addStyle(folded.html);
       const directory = renderTerritoryHub(territory, root, folded.extras);
       const placement = '<!-- pb-territorial-links -->';
-      return html.includes(placement) ? html.replace(placement, directory)
-        : injectAfterIntro(html, directory, true);
+      return html.replace(placement, directory);
     }
   }
   const territorySlug = TERRITORY_BY_GUIDE[slug];
@@ -220,21 +236,30 @@ function applyTerritorialArchitecture(html, rel, root) {
 }
 function validateTerritorialArchitecture(dist) {
   const errors = [];
-  for (const t of TERRITORIES) {
-    const file = path.join(dist, 'comunidades', t.slug, 'index.html');
-    if (!fs.existsSync(file)) { errors.push('Falta HUB: ' + t.slug); continue; }
+  const hubPaths = TERRITORIES.map(t => ['comunidades/' + t.slug, t.slug, false]);
+  hubPaths.push(['ca/comunitats/catalunya', 'catalunya', true]);
+  const order = ['header', 'quick', 'cards', 'economy', 'situation', 'detail', 'tools', 'checklist', 'faq', 'sources'];
+  for (const [hubPath, slug, catalan] of hubPaths) {
+    const file = path.join(dist, hubPath, 'index.html');
+    if (!fs.existsSync(file)) { errors.push('Falta HUB: ' + hubPath); continue; }
     const html = fs.readFileSync(file, 'utf8');
+    const actualOrder = [...html.matchAll(/data-hub-block="([^"]+)"/g)].map(match => match[1]);
+    if (actualOrder.join(' ') !== order.join(' '))
+      errors.push(hubPath + ': orden territorial incorrecto (' + actualOrder.join(', ') + ')');
+    const economy = html.match(/data-hub-block="economy"[\s\S]*?<\/section>/)?.[0] || '';
+    if ((economy.match(/<th scope="col">/g) || []).length !== 6)
+      errors.push(hubPath + ': la tabla económica requiere seis columnas');
     if ((html.match(/class="pb-regional-guide"/g) || []).length !== 1)
-      errors.push('HUB no es único: ' + t.slug);
-    if (!html.includes('href="/regional-hubs.css"')) errors.push('CSS sin cargar: ' + t.slug);
-    if (!html.includes('<h3>Trámites comunes a toda España</h3>')) errors.push('Faltan estatales: ' + t.slug);
-    if (/GUÍAS DESTACADAS/i.test(html)) errors.push('Menú editorial duplicado en ' + t.slug);
-    if (t.slug === 'aragon' && /href="\/ayuda-partos-multiples-aragon-2026\/?"/.test(html)) errors.push('Aragón: enlace histórico en lugar de URL evergreen');
+      errors.push('HUB no es único: ' + slug);
+    if (!html.includes('href="/regional-hubs.css"')) errors.push('CSS sin cargar: ' + slug);
+    if (!html.includes(catalan ? '<h3>Tràmits comuns a tot Espanya</h3>' : '<h3>Trámites comunes a toda España</h3>')) errors.push('Faltan estatales: ' + slug);
+    if (/GUÍAS DESTACADAS/i.test(html)) errors.push('Menú editorial duplicado en ' + slug);
+    if (slug === 'aragon' && /href="\/ayuda-partos-multiples-aragon-2026\/?"/.test(html)) errors.push('Aragón: enlace histórico en lugar de URL evergreen');
     const hubPosition = html.indexOf('class="pb-regional-guide"');
     const reviewPosition = html.indexOf('class="revision revision-sitio"');
     if (hubPosition <= html.indexOf('<h1') || (reviewPosition >= 0 && hubPosition >= reviewPosition))
-      errors.push('HUB fuera del artículo o después de la revisión: ' + t.slug);
-    if (!html.includes('rel="canonical"') || !html.includes(regionalUrl(t.slug))) errors.push('Sin canonical: ' + t.slug);
+      errors.push('HUB fuera del artículo o después de la revisión: ' + slug);
+    if (!html.includes('rel="canonical"') || !html.includes('/' + hubPath + '/')) errors.push('Sin canonical: ' + slug);
   }
   for (const slug of ['guias-familias','ayudas-nacimiento','tramites-bebe']) {
     const html = fs.readFileSync(path.join(dist, slug, 'index.html'), 'utf8');
@@ -251,6 +276,6 @@ function validateTerritorialArchitecture(dist) {
       errors.push(slug + ': quedan módulos regionales duplicados');
   }
   if (errors.length) throw Error('Arquitectura territorial inválida:\n' + errors.join('\n'));
-  console.log('Arquitectura territorial OK: 19 HUB y 3 selectores HTML.');
+  console.log('Arquitectura territorial OK: 19 hubs, versión catalana y 3 selectores HTML.');
 }
 module.exports = { applyTerritorialArchitecture, validateTerritorialArchitecture };
