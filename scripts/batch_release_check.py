@@ -12,6 +12,8 @@ import re
 import subprocess
 import sys
 
+from superagente_territorial_images import GALLERIES
+
 ROOT = Path(__file__).resolve().parents[1]
 SEO_PATTERNS = {
     "canonical": re.compile(r'<link\b(?=[^>]*\brel=["\x27]canonical["\x27])[^>]*\bhref=["\x27]([^"\x27]+)', re.I),
@@ -87,7 +89,11 @@ def uses_aragon_guide(html):
 
 TOOLS_ASSETS = frozenset({'analytics.js','api/calcular-permiso.js','herramientas/calculadora-permiso-nacimiento/planificador-familiar.js'})
 TOOLS_PAGES = frozenset({'herramientas/index.html','herramientas/calculadora-permiso-nacimiento/index.html'})
-def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False):
+TERRITORIAL_IMAGE_STYLESHEET = "territorial-illustrations.css"
+TERRITORIAL_IMAGE_PAGES = frozenset(route + "index.html" for route in GALLERIES)
+
+
+def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, territorial_images=False):
     if not re.fullmatch("[0-9a-f]{40}", base):
         raise ValueError("Use an immutable 40-character SHA for release baseline")
     changed = [line for line in git("diff", "--name-only", base, "HEAD", "--",root=root).splitlines() if line]
@@ -106,9 +112,13 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False):
             continue
         if not path.endswith("/index.html") and path != "index.html":
             if path in ("vercel.json", "sitemap.xml", "robots.txt") or path.endswith(".css") or path.endswith(".js"):
-                if not ((technical_api and path in API_INTEGRATION_ASSETS) or (technical_tools and path in TOOLS_ASSETS)):
+                if not ((technical_api and path in API_INTEGRATION_ASSETS)
+                        or (technical_tools and path in TOOLS_ASSETS)
+                        or (territorial_images and path == TERRITORIAL_IMAGE_STYLESHEET)):
                     problems.append(f"Non-content change {path} requires separate technical release")
             continue
+        if territorial_images and path not in TERRITORIAL_IMAGE_PAGES:
+            problems.append(f"{path}: page outside the territorial gallery release")
         current_path = root / path
         if not current_path.is_file():
             problems.append(f"Page missing: {path}")
@@ -161,7 +171,10 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False):
     return {
         "schema_version": 1,
         "mode": "read_only",
-        "release_type": "tools_integration" if technical_tools else "api_integration" if technical_api else "editorial",
+        "release_type": (
+            "territorial_images" if territorial_images else "tools_integration" if technical_tools
+            else "api_integration" if technical_api else "editorial"
+        ),
         "base_sha": base,
         "changed_files": changed,
         "changed_pages": pages,
@@ -181,9 +194,11 @@ def main():
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--technical-api", action="store_true", help="Narrow API integration scope; requires dedicated integration QA")
     p.add_argument("--technical-tools", action="store_true", help="Narrow tools scope; mandatory dedicated regression QA")
+    p.add_argument("--territorial-images", action="store_true", help="Allow the gallery stylesheet and check territorial hub scope")
     a=p.parse_args()
-    if a.technical_api and a.technical_tools: p.error("Choose one technical scope")
-    report=inspect_batch(a.base,a.root,a.technical_api,a.technical_tools)
+    if sum((a.technical_api, a.technical_tools, a.territorial_images)) > 1:
+        p.error("Choose one technical scope")
+    report=inspect_batch(a.base,a.root,a.technical_api,a.technical_tools,a.territorial_images)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Batch checked: {len(report['changed_pages'])} pages; {len(report['problems'])} problems. No deployment.")

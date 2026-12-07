@@ -15,3 +15,25 @@ QA estático: H1 único e idéntico, IDs no duplicados y destinos del índice ex
 
 ## Criterio de representación territorial
 A petición del usuario, representar todas las provincias en comunidades pluriprovinciales, con el mismo peso visual y orden alfabético; en uniprovinciales, tres motivos representativos. Andalucía pasa de tres a ocho SVG originales: conserva las tres ilustraciones existentes y añade cinco. Cuadrícula compacta de cuatro columnas y dos filas, con dos columnas en pantallas muy estrechas. No se toca el contenido a partir del subtítulo ni otras páginas. QA estático superado; pendiente CI y comprobación visual.
+
+## Renovación de las galerías territoriales
+
+La galería común se aplica a diez hubs: Cataluña (ES y CA), Madrid, Comunidad Valenciana, Asturias, Aragón, Andalucía, Cantabria, Castilla y León, Galicia y País Vasco. El inventario de partida contenía 43 motivos distintos y 47 apariciones en 11 páginas. Cataluña comparte cuatro archivos entre sus dos idiomas.
+
+- Referencia gráfica: la Seu Vella de Lleida del material facilitado, con línea violeta, piedra cálida, vegetación y cielo en tonos suaves. Se reutilizan las cuatro ilustraciones de Cataluña, se extraen motivos individuales de las láminas y se completan o redibujan los que faltan o no dan un recorte limpio. La galería gallega incluye el santuario de la Virgen Peregrina de Pontevedra.
+- En regiones pluriprovinciales la leyenda identifica cada capital. Madrid presenta la Puerta de Alcalá, el Palacio Real y el Oso y Madroño. Las galerías uniprovinciales incluyen su capital y pueden incorporar otros motivos de la comunidad.
+- Cada motivo es un WebP transparente de 360 × 220 px en `public/ilustraciones-territoriales/`. El ancho visible máximo es 180 px y se declaran dimensiones para reservar el espacio. Las primeras cuatro imágenes cargan sin diferir, las siguientes usan carga diferida y todas usan decodificación asíncrona.
+- Las leyendas son texto en HTML, dentro de `figure` y `figcaption`. Identifican ciudad y monumento. El ALT añade una descripción visual breve en el idioma de la página. Este marcado vincula cada imagen a su entidad local y hace que el contexto sea legible por buscadores, herramientas de respuesta y lectores de pantalla. Se conservan las URLs, las entidades de datos estructurados y el texto jurídico.
+- SuperAgente audita en modo lectura la cobertura, los ALT, las leyendas, los WebP, las dimensiones y la carga. Los límites son 30 KiB por archivo y 180 KiB por galería. El flujo de lotes pasa el mismo control sobre `dist`.
+
+### Verificación
+
+Desde la raíz del proyecto:
+
+```sh
+node scripts/build-static.cjs
+python3 scripts/superagente_territorial_images.py --root dist --output /tmp/territorial-images-audit.json
+python3 scripts/audit_site.py --root dist --strict --report /tmp/site-audit.json
+```
+
+Para QA visual, servir `dist` y revisar las 11 galerías en móvil, tablet y escritorio. Confirmar que todas las imágenes se decodifican y que los pies son legibles, las proporciones se mantienen y no aparece desplazamiento horizontal. Revisar también el recorte de cada motivo sobre el fondo del hub.
