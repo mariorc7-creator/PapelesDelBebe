@@ -20,3 +20,24 @@ SuperAgente: vigilancia factual y revisión de impacto transversal. No modificar
 En guías con #accesos-guia, usar section.bloque-confianza después de FAQ y antes de revision-sitio. Título H2 discreto, enlaces descriptivos en líneas independientes, texto de revisión breve y fecha real. Sin tarjetas, fondos coloreados, columnas ni botones. CSS común en style.css; no replicar estilos inline. Conservar fuentes y advertencias jurídicas necesarias. Validar en móvil y escritorio; no alterar bloques promocionales de hubs.
 
 Referencia visual obligatoria: /titulo-familia-numerosa-baleares/. Las listas de fuentes deben ser visualmente equivalentes a párrafos de enlaces: sin relleno, bordes, fondos, viñetas ni tarjetas, incluso si la plantilla antigua usa ul/li. Fecha editorial con tipografía y espaciado comunes. No eliminar información jurídica por estética.
+
+## Entradillas y trazabilidad territorial (2026-12-07)
+
+Los 19 hubs y la versión catalana de Cataluña usan una sola entradilla después del H1 y antes de las ilustraciones. Resume una decisión y enlaza la sede o ficha que el hub ya cita. El bloque de respuesta rápida continúa como explicación detallada. En los hubs con la plantilla anterior, los accesos rápidos siguen disponibles tras la presentación y la tipografía móvil deja visible la entradilla. Se completa el Open Graph textual de Canarias, Castilla-La Mancha, Baleares, Navarra y Murcia a partir del título, descripción y canonical existentes. Se conservan las imágenes aprobadas, URLs, fechas editoriales, H1, canonicals, hreflang, FAQ y contenido jurídico de detalle.
+
+El SuperAgente audita la posición, longitud, unicidad, enlaces de las entradillas y sintaxis JSON-LD. El informe enumera las fuentes cerca de las afirmaciones y el control se repite sobre el HTML compilado. El audit de sitio comprueba enlaces y sitemap, el audit territorial conserva los pares hub/guía y el audit de imágenes mantiene sus presupuestos. La auditoría de entradillas trabaja en modo lectura y no certifica vigencia jurídica, disponibilidad externa ni datos de rendimiento.
+
+### Evidencia y pendientes
+
+- Se usaron las referencias oficiales citadas en los hubs. La comprobación HTTP de 22 enlaces de las entradillas recibió un 403 del proxy. Esto deja pendiente su revisión jurídica en las sedes, sin cambiar importes, plazos ni fechas de verificación.
+- Sin acceso a Search Console, el solapamiento se mantiene como hipótesis. Comparar por consulta, página, país y dispositivo los clics, impresiones y cambios de URL de destino antes de ajustar títulos orgánicos o redirecciones.
+
+| Consultas a revisar | Hub y guía |
+| --- | --- |
+| ayudas por nacimiento Galicia, Tarxeta Benvida, requisitos Tarxeta Benvida | /comunidades/galicia/ y /tarxeta-benvida/ |
+| ayudas por nacimiento Castilla y León, Bono Nacimiento, solicitud Bono Nacimiento | /comunidades/castilla-y-leon/ y /bono-nacimiento-castilla-leon/ |
+| ayudas nacimiento Madrid, ayuda autonómica natalidad Madrid, cheque bebé Ayuntamiento | /comunidades/comunidad-de-madrid/, /ayuda-natalidad-madrid/ y /cheque-bebe-madrid/ |
+| ayudas nacimiento Comunidad Valenciana, deducción por nacimiento, cheque bebé València | /comunidades/comunidad-valenciana/, /deduccion-nacimiento-comunitat-valenciana/ y /ayuda-nacimiento-valencia/ |
+| ayudas nacimiento Asturias, convocatoria Principado | /comunidades/asturias/ y /ayuda-nacimiento-asturias/ |
+
+Medir Core Web Vitals de campo cuando haya datos y contrastar LCP, INP y CLS por dispositivo. La revisión de navegador comprueba visibilidad, orden y desbordamiento de la entradilla y no sustituye los datos de campo. Las ilustraciones y su carga permanecen según el estándar visual aprobado. Las tarjetas sociales que carecen de imagen específica pueden abordarse con un recurso editorial común cuando esté disponible.
