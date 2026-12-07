@@ -1,14 +1,31 @@
 # Papeles del Bebé — Coordinación común de agentes
 
-Última actualización: 20/10/2026
+Última actualización: 07/12/2026
 
 Este documento es de aplicación para todos los agentes que trabajen sobre Papeles del Bebé: SEO, GEO, Contenido, Mantenimiento, Competencia y cualquier agente auxiliar.
+
+## Modelo operativo vigente — 07/12/2026
+
+El propietario comunica que DOT ha asumido el control operativo de los dos SuperAgentes. Esta asignación sustituye el reparto histórico de agentes descrito más abajo cuando exista contradicción. La activación efectiva de sus tareas, accesos y desactivación de workflows anteriores queda pendiente de verificación independiente.
+
+- Propietario: objetivos, presupuesto y autorización de producción.
+- Proyecto ChatGPT: estrategia, investigación, análisis, diseño de soluciones y supervisión.
+- DOT: responsable operativo único de seguimiento, SEO/GEO/AEO, contenido jurídico, crecimiento, monetización y coordinación de tareas. Utiliza Codex cuando esté disponible y autorizado.
+- Codex: implementación técnica, ramas, PR, pruebas y documentación; no fusionar ni desplegar sin autorización.
+- SuperAgentes anteriores: conservar scripts, pruebas, políticas y mecanismos de recuperación; evitar duplicar ejecuciones programadas. Mantener CI y controles críticos. No eliminar automatizaciones sin comprobar cobertura sustitutiva.
+- GitHub: fuente de verdad técnica y registro de tareas; Vercel: producción.
+
+Cadencia acordada: diaria para incidencias críticas, producción y tareas pendientes; semanal para crecimiento, monetización y oportunidades comerciales; cada 15 días para auditoría integral SEO/GEO/AEO, contenido y fuentes oficiales. No ejecutar auditorías integrales diarias. Registrar resultados y bloqueos con evidencia. No inventar métricas ni renovar fechas sin revisión real.
+
+Permisos: investigación, análisis, preparación de cambios en ramas, pruebas y documentación no confidencial sin confirmación por paso. Autorización explícita para fusionar/desplegar, gastos, contactos externos, nuevas páginas y cambios de seguridad. Las reglas históricas de publicación automática no constituyen autorización vigente.
+
+Continuidad: PR #157 fusionada, commit f8ac5c16504bc01562d0c16d37255e5ae3e8e91c, Vercel success comprobado. Validar visualmente Aragón y fuentes de Zaragoza/Teruel; adaptar después los otros 18 hubs sin crear URLs. Consultar docs/ESTANDAR-HUB-TERRITORIAL-V5.md. Verificar accesos de DOT a GSC, GA4, GitHub, Vercel y Codex, inventario de tareas activas y cobertura de scripts antiguos. Si hay límites de uso, mantener tareas críticas mediante mecanismos verificados y registrar bloqueo.
 
 ## Contexto estructural obligatorio
 Antes de preguntar al usuario por información técnica o estructural, revisar primero este documento y el repositorio.
 
 Datos base del proyecto:
-- Repositorio GitHub: `mariorc7-creator/utiles-online`.
+- Repositorio GitHub: `mariorc7-creator/PapelesDelBebe`.
 - Rama principal: `main`.
 - Dominio de producción: `https://www.papelesdelbebe.es`.
 - Vercel está conectado a ese repositorio.
