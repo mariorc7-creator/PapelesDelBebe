@@ -10,12 +10,12 @@ Aragón es la referencia visual. Aplicar los bloques en este orden en los 19 hub
 2. Respuesta rápida con la decisión principal, los importes, las condiciones y el estado que puedan documentarse.
 3. Tarjetas de ayudas y deducciones en verde, guías territoriales en violeta y trámites estatales en naranja. Usar el componente estático que inserta el build en `<!-- pb-territorial-links -->`, inmediatamente después de la respuesta rápida.
 4. Resumen económico accesible con seis columnas: medida, importe, organismo, estado y vigencia, fuente oficial y siguiente paso. Usar encabezados de fila y columna y un contenedor desplazable enfocable. Las tablas de detalle pueden conservar sus columnas propias cuando explican un cálculo o plazo concreto.
-5. «Encuentra tu situación», un único índice con anclas internas. Los enlaces a guías y servicios se mantienen en las tarjetas o en el contexto pertinente.
+5. «Encuentra tu situación», un único índice con anclas internas y el componente compartido `pb-hub-situation` de Aragón. Los enlaces a guías y servicios se mantienen en las tarjetas o en el contexto pertinente.
 6. Desarrollo territorial de prestaciones, deducciones, normativa, requisitos y procedimientos. Distinguir ayudas autonómicas, municipales y estatales.
-7. Herramientas, Mi panel y calculadoras relevantes. Mantener el comportamiento de las herramientas al moverlas.
+7. Herramientas y Mi panel. Usar «Herramientas y calculadoras» cuando el bloque incluya una calculadora. Mantener el comportamiento de las herramientas al moverlas.
 8. Checklist en orden práctico, con enlaces a los trámites.
 9. Preguntas frecuentes específicas con respuestas verificables.
-10. Fuentes oficiales en una lista visualmente sencilla y fecha editorial existente. Actualizar la fecha únicamente después de una revisión real.
+10. Fuentes oficiales en una lista visualmente sencilla y una sola fecha editorial visible. Actualizar la fecha únicamente después de una revisión real.
 
 Cada guía territorial enlaza al hub mediante migas de pan o un enlace contextual. Mantener URL, canonical, H1, metadatos y correspondencias ES/CA salvo evidencia que justifique un cambio deliberado.
 

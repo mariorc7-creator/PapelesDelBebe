@@ -134,11 +134,7 @@ function applyPageFixes(html, relPath) {
     'titulo-familia-numerosa-la-rioja/index.html',
     'titulo-familia-monoparental-comunitat-valenciana/index.html',
     'ayuda-partos-multiples-aragon/index.html',
-    'ayuda-partos-multiples-aragon-2026/index.html',
-    'comunidades/andalucia/index.html',
-    'comunidades/navarra/index.html',
-    'comunidades/cataluna/index.html',
-    'comunidades/extremadura/index.html'
+    'ayuda-partos-multiples-aragon-2026/index.html'
   ]);
   if (revisedPages.has(rel)) {
     // Eliminar los bloques de revisión anteriores para evitar dos fechas contradictorias.
