@@ -9,7 +9,12 @@ on:
     paths:
       - '.github/workflows/superagente-safe-watch.yml'
       - 'scripts/superagente_territorial_audit.py'
+      - 'scripts/superagente_territorial_images.py'
       - 'superagente/territorial-editorial-policy.json'
+      - 'public/ilustraciones-territoriales/**'
+      - 'territorial-illustrations.css'
+      - 'comunidades/**/index.html'
+      - 'ca/comunitats/catalunya/index.html'
 
 permissions:
   contents: read
@@ -38,6 +43,8 @@ jobs:
           persist-credentials: false
       - name: Revisar enlaces territoriales sin editar páginas
         run: python territorial-review/scripts/superagente_territorial_audit.py --root territorial-review --output superagente/territorial-audit.json
+      - name: Auditar las ilustraciones territoriales
+        run: python territorial-review/scripts/superagente_territorial_images.py --root territorial-review --output superagente/territorial-images-audit.json
       - name: Vigilar las fuentes oficiales (sin editar la web)
         run: python scripts/superagente_official_watch.py --workers 4
       - name: Clasificar novedades con modo rapido
@@ -105,6 +112,7 @@ jobs:
           if-no-files-found: warn
           path: |
             superagente/territorial-audit.json
+            superagente/territorial-images-audit.json
             superagente/official-watch-report.json
             superagente/official-content-tasks.json
             superagente/official-text-snapshots.json

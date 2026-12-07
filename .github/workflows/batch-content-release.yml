@@ -12,8 +12,11 @@ on:
       - 'scripts/batch_release_check.py'
       - 'scripts/test_batch_release_check.py'
       - 'scripts/superagente_territorial_audit.py'
+      - 'scripts/superagente_territorial_images.py'
       - 'scripts/test_superagente_territorial_audit.py'
       - 'superagente/territorial-editorial-policy.json'
+      - 'territorial-illustrations.css'
+      - 'public/ilustraciones-territoriales/**'
       - 'docs/ESTANDAR-HUB-TERRITORIAL-V5.md'
       - '.github/workflows/batch-content-release.yml'
   workflow_dispatch:
@@ -46,7 +49,9 @@ jobs:
         run: |
           set -euo pipefail
           changed="$(git diff --name-only "$BASE_SHA" HEAD --)"
-          if printf '%s\n' "$changed" | grep -Exq 'datos/ayudas-oficiales-verificadas\.js|observatorio/observatorio\.js|observatorio/index\.html|herramientas/buscador-ayudas/index\.html'; then
+          if printf '%s\n' "$changed" | grep -Fxq 'territorial-illustrations.css'; then
+            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --territorial-images
+          elif printf '%s\n' "$changed" | grep -Exq 'datos/ayudas-oficiales-verificadas\.js|observatorio/observatorio\.js|observatorio/index\.html|herramientas/buscador-ayudas/index\.html'; then
             python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-api
             python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
             node --check observatorio/observatorio.js
@@ -62,6 +67,8 @@ jobs:
           python scripts/superagente_territorial_audit.py --output /tmp/territorial-audit.json --strict
       - name: Compilar una sola vez y auditar sitemap, canonical y redirecciones
         run: node scripts/build-static.cjs
+      - name: Auditar imágenes del sitio compilado
+        run: python scripts/superagente_territorial_images.py --root dist --output /tmp/territorial-images-audit.json
       - name: Confirmar que la compilación no cambia código fuente
         run: |
           git diff --exit-code -- vercel.json scripts/build-static.cjs

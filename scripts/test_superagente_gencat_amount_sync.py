@@ -54,6 +54,16 @@ class GencatSyncTests(unittest.TestCase):
         if reported is None or snapshots is None:
             reported,snapshots=inputs(src or source())
         return sync.propose(self.root,self.p,reported,snapshots,TODAY)
+    def test_official_url_outside_anchor_does_not_authorize_change(self):
+        page = self.root / sync.PAGES[0]
+        content = page.read_text(encoding="utf-8")
+        page.write_text(
+            content.replace(f'href="{URL}"', f'href="/" data-source="{URL}"'),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "Missing Catalonia grant identity and official link"):
+            self.check(source(700, 800))
+
     def test_matching_source_causes_no_seo_edit_or_deploy(self):
         output=self.check()
         self.assertTrue(output["verified_unchanged"])
