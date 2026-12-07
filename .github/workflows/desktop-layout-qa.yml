@@ -4,6 +4,10 @@ on:
     branches: [main]
     paths:
       - 'desktop-compact.css'
+      - 'regional-hubs.css'
+      - 'scripts/territorial-architecture.cjs'
+      - 'comunidades/**/index.html'
+      - 'ca/comunitats/catalunya/index.html'
       - 'scripts/build-static.cjs'
       - 'scripts/qa-desktop-layout.cjs'
       - '.github/workflows/desktop-layout-qa.yml'

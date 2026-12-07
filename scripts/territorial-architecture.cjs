@@ -158,11 +158,14 @@ function injectAfterIntro(html, section, territorial) {
   if (territorial) {
     // El build elimina CTA antiguos del checklist; el subtítulo permanece.
     // Insertar después del H1 y del subtítulo, antes del resto del artículo.
-    const subtitle = /<p\b[^>]*class="subtitle"[^>]*>[\s\S]*?<\/p>/gi;
+    const subtitle = /<p\b[^>]*class="subtitle(?: pb-hub-intro)?"[^>]*>[\s\S]*?<\/p>/gi;
     subtitle.lastIndex = h1;
     const match = subtitle.exec(html);
     if (!match) throw Error('HUB regional sin subtítulo reconocible');
-    const at = match.index + match[0].length;
+    const introEnd = match.index + match[0].length;
+    const gallery = /^\s*<div class="pb-territorial-illustrations\b[^"]*">[\s\S]*?<\/div>/i
+      .exec(html.slice(introEnd));
+    const at = introEnd + (gallery ? gallery[0].length : 0);
     return html.slice(0, at) + '\n' + section + html.slice(at);
   }
   // En las tres páginas de entrada: colocar después del hero completo,

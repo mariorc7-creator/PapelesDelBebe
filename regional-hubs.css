@@ -212,3 +212,27 @@
   .pb-regional-guide .pb-regional-cards li a:hover,
   .pb-regional-guide .pb-regional-cards li a:active{transform:none!important}
 }
+
+/* Territorial introductions keep their source legible at narrow widths. */
+.hero > .pb-hub-intro a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  main .hero:has(> .pb-hub-intro):not(:has(> .pb-territorial-illustrations)) {
+    padding-block: 16px;
+  }
+
+  main .hero:has(> .pb-hub-intro):not(:has(> .pb-territorial-illustrations)) > h1 {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+    line-height: 1.15;
+    margin-block: 8px;
+  }
+
+  main .hero:has(> .pb-hub-intro):not(:has(> .pb-territorial-illustrations)) > .pb-hub-intro {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
