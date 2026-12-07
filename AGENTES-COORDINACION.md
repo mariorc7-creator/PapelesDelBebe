@@ -4,6 +4,10 @@
 
 Este documento es de aplicación para todos los agentes que trabajen sobre Papeles del Bebé: SEO, GEO, Contenido, Mantenimiento, Competencia y cualquier agente auxiliar.
 
+## Plantilla territorial para DOT y Codex
+
+Los 19 hubs y la versión catalana de Cataluña siguen la plantilla definitiva de [Estándar territorial V5](docs/ESTANDAR-HUB-TERRITORIAL-V5.md). DOT mantiene la vigencia, las fuentes y la evidencia editorial. Codex mantiene el componente común, el orden de los diez bloques y su validación en el sitio compilado. Los cambios se revisan en una PR consolidada y la producción requiere autorización del propietario.
+
 ## Contexto estructural obligatorio
 Antes de preguntar al usuario por información técnica o estructural, revisar primero este documento y el repositorio.
 

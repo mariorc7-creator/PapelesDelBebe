@@ -2,14 +2,27 @@
 Complementa ARQUITECTURA-EDITORIAL-V4.md. Fecha: 2026-11-25.
 ## Intenciones
 El HUB /comunidades/{territorio}/ responde a la visión general de ayudas y trámites. La guía específica responde a una única prestación o trámite con requisitos, documentación y pasos. Cataluña mantiene su intención principalmente procedimental; sus guías de ayudas cubren la intención económica. No migrar URLs ni cambiar canonicals por estética.
-## Plantilla flexible
-1. H1 único, entradilla territorial y acceso a Mi panel. Title y descripción adaptados a intención, sin años ni cifras obligatorios.
-2. Respuesta rápida visible: importe, naturaleza, ámbito, condición y ejercicio cuando se conozcan. No confundir deducción, subvención, tarjeta o pago mensual.
-3. Tabla resumen accesible, con fuentes y fechas por medida; columnas medida, tipo, cuantía, condición y plazo. No duplicar tablas existentes ni inventar datos para rellenar huecos.
-4. Desarrollo territorial: ejemplo orientativo, excepciones, compatibilidad únicamente contrastada, ayudas municipales solo verificadas. Enlaces descriptivos a guías existentes.
-5. Ruta práctica breve con servicio de salud territorial y enlaces a trámites estatales. Priorizar vencimientos individuales.
-6. Situaciones familiares y FAQ específicas según necesidad, sin número mínimo. Fuentes primarias directas y una fecha editorial real coherente con dateModified.
-7. Cada guía territorial debe enlazar al HUB mediante breadcrumb o enlace contextual temprano. Mantener la jerarquía de navegación existente y verificar HTML compilado. No crear guías sin intención diferenciada.
+## Plantilla definitiva
+
+Aragón es la referencia visual. Aplicar los bloques en este orden en los 19 hubs y en la versión catalana de Cataluña.
+
+1. Cabecera con migas de pan, bandera, H1, entradilla y galería existente. H1, entradilla y galería son elementos consecutivos. Conservar las ilustraciones aprobadas y sus textos alternativos. En los territorios sin galería aprobada, la cabecera termina en la entradilla.
+2. Respuesta rápida con la decisión principal, los importes, las condiciones y el estado que puedan documentarse.
+3. Tarjetas de ayudas y deducciones en verde, guías territoriales en violeta y trámites estatales en naranja. Usar el componente estático que inserta el build en `<!-- pb-territorial-links -->`, inmediatamente después de la respuesta rápida.
+4. Resumen económico accesible con seis columnas: medida, importe, organismo, estado y vigencia, fuente oficial y siguiente paso. Usar encabezados de fila y columna y un contenedor desplazable enfocable. Las tablas de detalle pueden conservar sus columnas propias cuando explican un cálculo o plazo concreto.
+5. «Encuentra tu situación», un único índice con anclas internas. Los enlaces a guías y servicios se mantienen en las tarjetas o en el contexto pertinente.
+6. Desarrollo territorial de prestaciones, deducciones, normativa, requisitos y procedimientos. Distinguir ayudas autonómicas, municipales y estatales.
+7. Herramientas, Mi panel y calculadoras relevantes. Mantener el comportamiento de las herramientas al moverlas.
+8. Checklist en orden práctico, con enlaces a los trámites.
+9. Preguntas frecuentes específicas con respuestas verificables.
+10. Fuentes oficiales en una lista visualmente sencilla y fecha editorial existente. Actualizar la fecha únicamente después de una revisión real.
+
+Cada guía territorial enlaza al hub mediante migas de pan o un enlace contextual. Mantener URL, canonical, H1, metadatos y correspondencias ES/CA salvo evidencia que justifique un cambio deliberado.
+
+### Mantenimiento por DOT y Codex
+
+DOT mantiene las fuentes, vigencia y revisión de cada ficha con evidencia primaria. Codex mantiene la estructura estática, los componentes de `regional-hubs.css`, el componente de tarjetas de `scripts/territorial-architecture.cjs` y los controles del build. Los atributos `data-hub-block` marcan los diez bloques y el build valida su orden y la tabla en los 20 documentos. Los cambios al contenido jurídico, fechas y estructura se revisan de acuerdo con los permisos vigentes. La revisión de una PR y la autorización de producción son pasos distintos.
+
 ## Especialización
 Cataluña: trámites y CatSalut; Madrid: autonómica vs municipal; Andalucía: múltiples y tercer hijo; Asturias: concejos y plazos; Valencia: fiscalidad y municipio; Cantabria: natalidad y rural; Castilla y León: Bono y tarjeta; La Rioja: fiscalidad y cuidado infantil.
 ## Control y mantenimiento
@@ -23,7 +36,7 @@ Referencia visual obligatoria: /titulo-familia-numerosa-baleares/. Las listas de
 
 ## Entradillas y trazabilidad territorial (2026-12-07)
 
-Los 19 hubs y la versión catalana de Cataluña usan una sola entradilla después del H1 y antes de las ilustraciones. Resume una decisión y enlaza la sede o ficha que el hub ya cita. El bloque de respuesta rápida continúa como explicación detallada. En los hubs con la plantilla anterior, los accesos rápidos siguen disponibles tras la presentación y la tipografía móvil deja visible la entradilla. Se completa el Open Graph textual de Canarias, Castilla-La Mancha, Baleares, Navarra y Murcia a partir del título, descripción y canonical existentes. Se conservan las imágenes aprobadas, URLs, fechas editoriales, H1, canonicals, hreflang, FAQ y contenido jurídico de detalle.
+Los 19 hubs y la versión catalana de Cataluña usan una sola entradilla después del H1 y antes de las ilustraciones. Resume una decisión y enlaza la sede o ficha que el hub ya cita. El bloque de respuesta rápida continúa como explicación detallada. La tipografía móvil deja visible la entradilla. El índice de situación se sitúa después de la tabla económica. Se completa el Open Graph textual de Canarias, Castilla-La Mancha, Baleares, Navarra y Murcia a partir del título, descripción y canonical existentes. Se conservan las imágenes aprobadas, URLs, fechas editoriales, H1, canonicals, hreflang, FAQ y contenido jurídico de detalle.
 
 El SuperAgente audita la posición, longitud, unicidad, enlaces de las entradillas y sintaxis JSON-LD. El informe enumera las fuentes cerca de las afirmaciones y el control se repite sobre el HTML compilado. El audit de sitio comprueba enlaces y sitemap, el audit territorial conserva los pares hub/guía y el audit de imágenes mantiene sus presupuestos. La auditoría de entradillas trabaja en modo lectura y no certifica vigencia jurídica, disponibilidad externa ni datos de rendimiento.
 
@@ -49,3 +62,21 @@ La validación local del lote cubrió 20 páginas con una entradilla válida y 2
 Una vez habilitado el acceso, respondieron 19 de las 22 referencias del lote inicial. Las fichas de Asturias y Aragón confirmaron el cierre de los plazos ordinarios; la Junta de Extremadura marcó su convocatoria fuera de plazo, y Navarra mostró la ayuda monoparental en resolución. En Murcia, la publicación del 30 de septiembre y el plazo de diez días hábiles confirman el cierre del plazo ordinario. Las fichas de Madrid y València distinguen el ámbito municipal del autonómico. El portal cántabro de natalidad devolvió un 403 y la entradilla enlaza ahora el manual de Renta 2025 de la Agencia Tributaria, consultado correctamente. Las dos referencias de Cataluña redirigen a la sede electrónica del nuevo dominio `web.gencat.cat`, pendiente de comprobación en este entorno.
 
 Las entradillas de Cataluña (ES y CA) enlazan al trámite estatal de deducción por maternidad, que la Agencia Tributaria documenta con sus requisitos y la opción de abono anticipado. La referencia de Gencat queda en el apartado previo sobre la prestación catalana. Su destino no se pudo consultar en este entorno.
+
+### Verificación de la referencia de Aragón
+
+La comprobación en producción del hub de Aragón a 390 y 1440 px confirmó el orden de los bloques, siete enlaces oficiales en la tabla y ausencia de desbordamiento horizontal de página. Los dos anuncios municipales de Zaragoza respaldan los importes de 300 y 400 € como medida anunciada. La ficha de Teruel confirma el periodo de nacimientos o adopciones cubierto y el plazo individual ordinario de 30 días. El enlace a la noticia de Teruel devolvió HTTP 403 en este entorno.
+
+### Créditos de las banderas incorporadas
+
+Las banderas se sirven localmente como PNG de 90 × 60 píxeles, rasterizados a partir de los SVG de Wikimedia Commons. Cada ficha identifica los autores y las condiciones de reutilización del archivo original.
+
+- [Canarias — Zirland, atribución indicada en la ficha](https://commons.wikimedia.org/wiki/File:Flag_of_the_Canary_Islands.svg)
+- [Castilla-La Mancha — Xinese-v](https://commons.wikimedia.org/wiki/File:Flag_of_Castile-La_Mancha.svg)
+- [Ceuta — Ulaidh, con trabajo previo de HansenBCN, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Flag_of_Ceuta.svg) · [Licencia](https://creativecommons.org/licenses/by-sa/4.0/)
+- [Extremadura — IgnisFatuus](https://commons.wikimedia.org/wiki/File:Flag_of_Extremadura,_Spain.svg)
+- [Islas Baleares — ficha del archivo original](https://commons.wikimedia.org/wiki/File:Flag_of_the_Balearic_Islands.svg)
+- [La Rioja — jynus, CC BY 2.5](https://commons.wikimedia.org/wiki/File:Flag_of_La_Rioja_(with_coat_of_arms).svg) · [Licencia](https://creativecommons.org/licenses/by/2.5/)
+- [Melilla — ficha y atribuciones del original, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg) · [Licencia](https://creativecommons.org/licenses/by-sa/3.0/)
+- [Navarra — Miguillen](https://commons.wikimedia.org/wiki/File:Bandera_de_Navarra.svg)
+- [Región de Murcia — ficha del archivo original](https://commons.wikimedia.org/wiki/File:Flag_of_the_Region_of_Murcia.svg)
