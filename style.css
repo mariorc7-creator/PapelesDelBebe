@@ -161,3 +161,12 @@ main:has(#accesos-guia) section.bloque-confianza li {display:block!important; ma
 main:has(#accesos-guia) section.bloque-confianza a {display:inline!important; padding:0!important; background:transparent!important; border:0!important; box-shadow:none!important; font-size:inherit!important; white-space:normal!important; overflow-wrap:anywhere;}
 main:has(#accesos-guia) section.bloque-confianza ul {display:block!important; padding:0!important; margin:0!important; list-style:none!important;}
 main:has(#accesos-guia) section.bloque-confianza li::before {content:none!important;}
+
+/* Referencia visual única: fuentes oficiales de Baleares. Neutralizar tarjetas de listas heredadas. */
+main:has(#accesos-guia) section.bloque-confianza ul,
+main:has(#accesos-guia) section.bloque-confianza ol {display:block!important; padding:0!important; margin:0!important; list-style:none!important; background:none!important; border:0!important;}
+main:has(#accesos-guia) section.bloque-confianza li {display:block!important; padding:0!important; margin:5px 0!important; background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important; list-style:none!important;}
+main:has(#accesos-guia) section.bloque-confianza li::before,
+main:has(#accesos-guia) section.bloque-confianza li::after {content:none!important; display:none!important;}
+main:has(#accesos-guia) section.bloque-confianza h2 {letter-spacing:normal!important;}
+main:has(#accesos-guia) .revision-sitio {font-size:1rem!important; line-height:1.55!important; margin:20px 0 8px!important; padding:0!important; border:0!important; color:#657184!important;}

@@ -18,3 +18,5 @@ SuperAgente: vigilancia factual y revisión de impacto transversal. No modificar
 
 ## Fuentes oficiales — estándar minimalista de guías (2026-12-07)
 En guías con #accesos-guia, usar section.bloque-confianza después de FAQ y antes de revision-sitio. Título H2 discreto, enlaces descriptivos en líneas independientes, texto de revisión breve y fecha real. Sin tarjetas, fondos coloreados, columnas ni botones. CSS común en style.css; no replicar estilos inline. Conservar fuentes y advertencias jurídicas necesarias. Validar en móvil y escritorio; no alterar bloques promocionales de hubs.
+
+Referencia visual obligatoria: /titulo-familia-numerosa-baleares/. Las listas de fuentes deben ser visualmente equivalentes a párrafos de enlaces: sin relleno, bordes, fondos, viñetas ni tarjetas, incluso si la plantilla antigua usa ul/li. Fecha editorial con tipografía y espaciado comunes. No eliminar información jurídica por estética.
