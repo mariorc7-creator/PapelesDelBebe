@@ -15,3 +15,6 @@ Cataluña: trámites y CatSalut; Madrid: autonómica vs municipal; Andalucía: m
 ## Control y mantenimiento
 Verificar cifras, vigencia, ámbito, fuentes y compatibilidades; distinguir ejercicio fiscal 2025 de 2026/2027. No afirmar convocatorias futuras. Fecha de revisión no equivale a vigencia. Validar accesibilidad móvil, enlaces, canonical, sitemap y redirecciones en dist. Contrastar canibalización con Search Console por consulta/página antes de consolidar. No prometer posiciones ni citas IA.
 SuperAgente: vigilancia factual y revisión de impacto transversal. No modificar estructura SEO, títulos, enlaces, fechas o plantilla por calendario. Mantener política de estabilidad y controles de publicación existentes. Cambios legales únicamente por evidencia y reglas de aprobación vigentes.
+
+## Fuentes oficiales — estándar minimalista de guías (2026-12-07)
+En guías con #accesos-guia, usar section.bloque-confianza después de FAQ y antes de revision-sitio. Título H2 discreto, enlaces descriptivos en líneas independientes, texto de revisión breve y fecha real. Sin tarjetas, fondos coloreados, columnas ni botones. CSS común en style.css; no replicar estilos inline. Conservar fuentes y advertencias jurídicas necesarias. Validar en móvil y escritorio; no alterar bloques promocionales de hubs.
