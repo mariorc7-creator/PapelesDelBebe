@@ -259,12 +259,78 @@ main .hero[data-hub-block="header"] > .pb-hub-intro {
   line-height: 1.55;
 }
 
-[data-hub-block="situation"] {
-  margin-block: 1.25rem;
+main .pb-hub-situation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 8px;
+  max-width: 100%;
+  margin: 22px auto 18px;
+  padding: 14px 0 16px;
+  border-block: 1px solid #eeedf3;
 }
 
-[data-hub-block="situation"] > h2 {
+main .pb-hub-situation > h2 {
+  display: flex;
   flex: 0 0 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0 0 5px;
+  padding: 0;
+  color: #47546d;
+  font-size: .95rem;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+.pb-hub-situation > h2 svg {
+  color: #6469c5;
+  flex: none;
+}
+
+main .pb-hub-situation > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 6px 11px;
+  box-sizing: border-box;
+  line-height: 1.35;
+  font-size: .81rem;
+  font-weight: 700;
+  color: #4d55bd;
+  background: #f5f4f8;
+  border-radius: 999px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+main .pb-hub-situation > a:hover {
+  background: #eae7f6;
+  color: #393d9a;
+}
+
+.pb-hub-situation > a:focus-visible {
+  outline: 2px solid #51479c;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  main .pb-hub-situation {
+    gap: 6px;
+    margin: 16px auto 14px;
+    padding: 12px 0;
+  }
+
+  main .pb-hub-situation > a {
+    min-height: 44px;
+    padding-inline: 10px;
+  }
 }
 
 .pb-hub-tool-links {
@@ -288,6 +354,11 @@ main .hero[data-hub-block="header"] > .pb-hub-intro {
   min-width: 36rem;
   border-collapse: collapse;
   text-align: left;
+}
+
+.pb-hub-table--detail {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .pb-hub-table caption {
@@ -347,4 +418,20 @@ main .hero[data-hub-block="header"] > .pb-hub-intro {
 
 .pb-hub-table-hint {
   font-size: .875rem;
+}
+
+.pb-territorial-illustrations--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 13rem;
+}
+
+.pb-territorial-illustrations--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 26rem;
+}
+
+@media (max-width: 480px) {
+  .pb-territorial-illustrations--pair {
+    max-width: 22rem;
+  }
 }

@@ -20,6 +20,15 @@ GALLERIES = {
     "comunidades/castilla-y-leon/": "avila burgos leon palencia salamanca segovia soria valladolid zamora",
     "comunidades/galicia/": "a-coruna lugo ourense pontevedra",
     "comunidades/pais-vasco/": "vitoria-gasteiz bilbao donostia-san-sebastian",
+    "comunidades/navarra/": "pamplona-ciudadela",
+    "comunidades/la-rioja/": "logrono-concatedral-redonda",
+    "comunidades/castilla-la-mancha/": "albacete-pasaje-lodares ciudad-real-puerta-toledo cuenca-casas-colgadas guadalajara-palacio-infantado toledo-alcazar",
+    "comunidades/extremadura/": "caceres-torre-bujaco badajoz-puerta-palmas",
+    "comunidades/region-de-murcia/": "murcia-catedral",
+    "comunidades/islas-baleares/": "palma-catedral-mallorca",
+    "comunidades/canarias/": "las-palmas-catedral-santa-ana santa-cruz-auditorio-tenerife",
+    "comunidades/ceuta/": "ceuta-murallas-reales",
+    "comunidades/melilla/": "melilla-la-vieja",
 }
 ASSET_DIR = "public/ilustraciones-territoriales"
 MAX_IMAGE_BYTES = 30 * 1024

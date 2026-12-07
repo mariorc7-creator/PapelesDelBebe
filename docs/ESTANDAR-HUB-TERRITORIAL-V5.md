@@ -10,12 +10,12 @@ Aragón es la referencia visual. Aplicar los bloques en este orden en los 19 hub
 2. Respuesta rápida con la decisión principal, los importes, las condiciones y el estado que puedan documentarse.
 3. Tarjetas de ayudas y deducciones en verde, guías territoriales en violeta y trámites estatales en naranja. Usar el componente estático que inserta el build en `<!-- pb-territorial-links -->`, inmediatamente después de la respuesta rápida.
 4. Resumen económico accesible con seis columnas: medida, importe, organismo, estado y vigencia, fuente oficial y siguiente paso. Usar encabezados de fila y columna y un contenedor desplazable enfocable. Las tablas de detalle pueden conservar sus columnas propias cuando explican un cálculo o plazo concreto.
-5. «Encuentra tu situación», un único índice con anclas internas. Los enlaces a guías y servicios se mantienen en las tarjetas o en el contexto pertinente.
+5. «Encuentra tu situación», un único índice con anclas internas y el componente compartido `pb-hub-situation` de Aragón. Los enlaces a guías y servicios se mantienen en las tarjetas o en el contexto pertinente.
 6. Desarrollo territorial de prestaciones, deducciones, normativa, requisitos y procedimientos. Distinguir ayudas autonómicas, municipales y estatales.
-7. Herramientas, Mi panel y calculadoras relevantes. Mantener el comportamiento de las herramientas al moverlas.
+7. Herramientas y Mi panel. Usar «Herramientas y calculadoras» cuando el bloque incluya una calculadora. Mantener el comportamiento de las herramientas al moverlas.
 8. Checklist en orden práctico, con enlaces a los trámites.
 9. Preguntas frecuentes específicas con respuestas verificables.
-10. Fuentes oficiales en una lista visualmente sencilla y fecha editorial existente. Actualizar la fecha únicamente después de una revisión real.
+10. Fuentes oficiales en una lista visualmente sencilla y una sola fecha editorial visible. Actualizar la fecha únicamente después de una revisión real.
 
 Cada guía territorial enlaza al hub mediante migas de pan o un enlace contextual. Mantener URL, canonical, H1, metadatos y correspondencias ES/CA salvo evidencia que justifique un cambio deliberado.
 
@@ -80,3 +80,31 @@ Las banderas se sirven localmente como PNG de 90 × 60 píxeles, rasterizados a 
 - [Melilla — ficha y atribuciones del original, CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:Flag_of_Melilla.svg) · [Licencia](https://creativecommons.org/licenses/by-sa/3.0/)
 - [Navarra — Miguillen](https://commons.wikimedia.org/wiki/File:Bandera_de_Navarra.svg)
 - [Región de Murcia — ficha del archivo original](https://commons.wikimedia.org/wiki/File:Flag_of_the_Region_of_Murcia.svg)
+
+## Ilustraciones de los nueve hubs restantes
+
+La galería se inserta en la cabecera inmediatamente después de la entradilla. La referencia de escala, contorno y gama de color es Aragón. Las galerías de una o dos ilustraciones se centran con variantes de la cuadrícula compartida. Todas las figuras tienen un pie con ciudad y monumento, texto alternativo descriptivo e imagen WebP de 360 × 220 px. La quinta figura y las siguientes se cargan de forma diferida. El control de imágenes comprueba hasta 30 KiB por archivo y 180 KiB por galería.
+
+| Hub | Cobertura |
+| --- | --- |
+| Navarra | Ciudadela de Pamplona |
+| La Rioja | Concatedral de la Redonda, Logroño |
+| Castilla-La Mancha | Pasaje de Lodares, Albacete · Puerta de Toledo, Ciudad Real · Casas Colgadas, Cuenca · Palacio del Infantado, Guadalajara · Alcázar de Toledo |
+| Extremadura | Torre de Bujaco, Cáceres · Puerta de Palmas, Badajoz |
+| Región de Murcia | Catedral de Murcia |
+| Islas Baleares | Catedral de Mallorca, Palma |
+| Canarias | Catedral de Santa Ana, Las Palmas de Gran Canaria · Auditorio de Tenerife, Santa Cruz de Tenerife |
+| Ceuta | Murallas Reales |
+| Melilla | Melilla la Vieja |
+
+La comprobación visual compara los rasgos del monumento, su silueta y su legibilidad a tamaño de tarjeta. Entre las referencias de detalle figuran la [Ciudadela de Pamplona](https://commons.wikimedia.org/wiki/File:Ciudadela_de_Pamplona.JPG), la [Catedral de Palma](https://commons.wikimedia.org/wiki/File:Kathedrale_von_Palma_II.jpg), la [Torre de Bujaco](https://commons.wikimedia.org/wiki/File:Caceres_torre_de_Bujaco_ermita_de_la_Paz.jpg) y el [frente de la Marina de Melilla](https://commons.wikimedia.org/wiki/File:Frente_de_La_Marina.jpg). Las fotografías de referencia quedan fuera del sitio publicado.
+
+### Revisión editorial y control
+
+Se contrastaron 15 páginas oficiales enlazadas desde las respuestas rápidas y las tablas. La sede navarra indica que la ayuda monoparental de 2026 está en resolución. El Gobierno de La Rioja marca el Bono Infantil 2026/27 fuera de plazo de solicitud. La Junta de Extremadura confirma que su convocatoria rural de 500 € cerró el 30 de septiembre de 2026. La orden de Murcia establece diez días hábiles desde el día siguiente a su publicación. Se conservan las fechas editoriales, el título principal, los metadatos y las URLs de los nueve hubs. En el control de 42 destinos externos, el único 404 fue el enlace antiguo a la guía sanitaria de Extremadura. Se sustituyó por el Centro de Salud Online del SES, cuya respuesta HTTP 200 se verificó.
+
+La comprobación GEO/AEO revisa si la respuesta identifica organismo, ámbito, ejercicio, estado y fuente, así como la sucesión de bloques y la validez del JSON-LD compilado. Los controles locales aportan evidencia técnica. El rendimiento de campo, la indexación efectiva y las métricas de búsqueda se validan en su entorno correspondiente cuando se publique.
+
+En esta tanda, la auditoría del sitio revisó 222 documentos y mantuvo 184 URLs en el sitemap, con 0 errores y 19 avisos. El control de imágenes cubrió 20 galerías, 58 archivos y 62 apariciones. Las nueve páginas y el hub de Aragón se comprobaron en 390, 768 y 1440 px, con 30 casos sin desbordamiento de página ni incidencias automáticas de axe en el contenido principal. Pasaron 115 pruebas de Python, 8 de Node y 133 de diseño global.
+
+En coordinación, DOT mantiene la vigilancia de convocatorias y la correspondencia entre resumen, tabla, guía y fuente oficial. Codex mantiene la galería compartida, los presupuestos de imágenes y las pruebas del build. Esta tanda se prepara en una única PR. La publicación en producción queda pendiente de la autorización del propietario.
