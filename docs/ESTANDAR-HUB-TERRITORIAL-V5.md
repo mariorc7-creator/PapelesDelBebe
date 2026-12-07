@@ -41,3 +41,5 @@ El SuperAgente audita la posición, longitud, unicidad, enlaces de las entradill
 | ayudas nacimiento Asturias, convocatoria Principado | /comunidades/asturias/ y /ayuda-nacimiento-asturias/ |
 
 Medir Core Web Vitals de campo cuando haya datos y contrastar LCP, INP y CLS por dispositivo. La revisión de navegador comprueba visibilidad, orden y desbordamiento de la entradilla y no sustituye los datos de campo. Las ilustraciones y su carga permanecen según el estándar visual aprobado. Las tarjetas sociales que carecen de imagen específica pueden abordarse con un recurso editorial común cuando esté disponible.
+
+La validación local del lote cubrió 20 páginas con una entradilla válida y 28 pares hub-guía sin incidencias. Compilar y auditar el sitio dio 0 errores y 19 avisos SEO. La auditoría de imágenes comprobó 43 WebP y 47 apariciones. Chromium pasó 80 comprobaciones específicas y 133 casos en el control general de diseño. También pasaron 115 pruebas de Python y 8 del calculador. La PR #156 queda pendiente de la comprobación jurídica directa de las referencias citadas.
