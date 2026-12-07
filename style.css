@@ -147,3 +147,17 @@ html body main section.hero a.cta-enlace:active,
 html body main section.hero a.cta-enlace:any-link span{
  color:#171717!important;-webkit-text-fill-color:#171717!important;text-shadow:none!important;
 }
+
+/* Estándar editorial: fuentes oficiales de guías, no bloques promocionales de hubs. */
+main:has(#accesos-guia) section.bloque-confianza {
+ display:block!important; background:transparent!important; border:0!important;
+ border-top:1px solid #e5e7eb!important; border-radius:0!important; box-shadow:none!important;
+ padding:16px 0 8px!important; margin:24px 0 8px!important; text-align:left!important;
+}
+main:has(#accesos-guia) section.bloque-confianza > div {display:block!important; width:100%!important; min-width:0!important;}
+main:has(#accesos-guia) section.bloque-confianza h2 {font-size:1rem!important; line-height:1.4!important; margin:0 0 8px!important; color:#22304a!important;}
+main:has(#accesos-guia) section.bloque-confianza p,
+main:has(#accesos-guia) section.bloque-confianza li {display:block!important; margin:5px 0!important; font-size:.875rem!important; line-height:1.55!important; overflow-wrap:anywhere; min-width:0;}
+main:has(#accesos-guia) section.bloque-confianza a {display:inline!important; padding:0!important; background:transparent!important; border:0!important; box-shadow:none!important; font-size:inherit!important; white-space:normal!important; overflow-wrap:anywhere;}
+main:has(#accesos-guia) section.bloque-confianza ul {display:block!important; padding:0!important; margin:0!important; list-style:none!important;}
+main:has(#accesos-guia) section.bloque-confianza li::before {content:none!important;}
