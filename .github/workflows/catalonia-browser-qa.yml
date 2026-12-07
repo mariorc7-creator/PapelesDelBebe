@@ -2,22 +2,27 @@ name: Catalonia bilingual browser QA
 on:
   pull_request:
     branches: [main]
+    paths:
+      - 'ca/**'
+      - 'comunidades/cataluna/index.html'
+      - '*-cataluna/index.html'
+      - 'analytics.js'
+      - 'global-ui.js'
+      - 'desktop-compact.css'
+      - 'scripts/build-static.cjs'
+      - 'scripts/qa-catalonia-browser.cjs'
+      - '.github/workflows/catalonia-browser-qa.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   browser:
-    if: github.event.pull_request.number == 112
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Overlay exact technical PR revision for isolated QA
-        run: |
-          git fetch origin 285705b3595d810da6d30eaef597b9c749cfe638
-          git show 285705b3595d810da6d30eaef597b9c749cfe638:global-ui.js > global-ui.js
-          git show 285705b3595d810da6d30eaef597b9c749cfe638:analytics.js > analytics.js
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

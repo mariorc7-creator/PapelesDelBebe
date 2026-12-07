@@ -17,6 +17,10 @@ from pathlib import Path
 import re
 
 SOURCE_URL="https://tramits.gencat.cat/es/tramits/tramits-temes/Prestacio-per-a-families-amb-infants?moda=1"
+CURRENT_GUIDE_LINKS = {
+    "es": "https://web.gencat.cat/es/seu-electronica/tramitacio/9070-prestacio-per-a-families-amb-infants-/mod/1",
+    "ca": "https://web.gencat.cat/ca/seu-electronica/tramitacio/distributive-tramit/9070-prestacio-per-a-families-amb-infants-.mod-1",
+}
 PAGES=(
     "ayuda-nacimiento-cataluna/index.html",
     "ca/ajut-naixement-catalunya-2026/index.html",
@@ -139,9 +143,13 @@ def propose(root,policy,report,snapshots,as_of=None):
         if root not in target.parents or not target.is_file() or target.is_symlink():
             raise ValueError("Missing/unsafe approved ES/CA page")
         html=target.read_text(encoding="utf-8")
-        expected_official_link=(SOURCE_URL.replace("/es/tramits/","/ca/tramits/")
-                                if rel.startswith("ca/") else SOURCE_URL)
-        if not (("Cataluña" in html or "Catalunya" in html) and expected_official_link in html):
+        language = "ca" if rel.startswith("ca/") else "es"
+        original_link = SOURCE_URL.replace("/es/tramits/", f"/{language}/tramits/")
+        parsed = StructuralTokens()
+        parsed.feed(html)
+        links = {value for tag, attr, value in parsed.urls if tag == "a" and attr == "href"}
+        if not (("Cataluña" in html or "Catalunya" in html)
+                and links.intersection({original_link, CURRENT_GUIDE_LINKS[language]})):
             raise ValueError("Missing Catalonia grant identity and official link: "+rel)
         match_counts={old[0]:0,old[1]:0}
         def replace(m):
