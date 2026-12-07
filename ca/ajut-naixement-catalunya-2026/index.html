@@ -20,37 +20,90 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#6D73F6">
-<style>.pb-lang{display:flex;justify-content:flex-end;gap:4px;margin:8px 0}.pb-lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #d5d9ea;border-radius:8px}.pb-lang [aria-current]{background:#eef0ff;font-weight:700}</style></head>
+<style>.pb-lang{display:flex;justify-content:flex-end;gap:4px;margin:8px 0}.pb-lang a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #d5d9ea;border-radius:8px}.pb-lang [aria-current]{background:#eef0ff;font-weight:700}</style><style id="pb-guide-aragon">
+.pb-guide-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;box-sizing:border-box}
+.pb-guide-nav a{white-space:normal;overflow-wrap:anywhere}
+.pb-guide-table-wrap{width:100%;max-width:100%;overflow-x:auto;margin:16px 0;border:1px solid #e6e2ec;border-radius:12px;box-sizing:border-box}
+.pb-guide-table{width:100%;border-collapse:collapse;text-align:left;font-size:.95rem;line-height:1.5}
+.pb-guide-table caption{padding:12px 14px;text-align:left;color:#514969;font-weight:600;background:#faf9fd}
+.pb-guide-table th,.pb-guide-table td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #ece9f0;white-space:normal;overflow-wrap:normal}
+.pb-guide-table thead th{background:#efedf8;color:#40396b;font-weight:700}
+.pb-guide-table tbody tr:nth-child(even){background:#faf9fd}
+.pb-guide-table tbody tr:last-child>*{border-bottom:0}
+.pb-guide-table tbody th{font-weight:600}
+@media(max-width:600px){.pb-guide-table{font-size:.85rem;min-width:340px}.pb-guide-table th,.pb-guide-table td{padding:10px 9px}.pb-guide-nav{gap:6px}}
+/* Ajuste de jerarquía visual exclusivo del hub de Aragón. */
+main .pb-guide-hero.hero{padding-top:8px!important;padding-bottom:12px!important}
+main .pb-guide-hero.hero>.badge{margin:0 auto 8px}
+main .pb-guide-hero.hero>h1{font-size:clamp(1.75rem,4.1vw,3.35rem);line-height:1.12;letter-spacing:-.035em;margin:8px auto 6px;max-width:880px;text-wrap:balance}
+main .pb-guide-hero.hero>.subtitle{font-size:clamp(1rem,1.5vw,1.125rem);line-height:1.5;margin:0 auto 16px}
+main .pb-guide-hero.hero>.cta-enlace{max-width:100%;box-sizing:border-box;white-space:normal;line-height:1.35}
+main .pb-guide-nav.nav-comunidad-rapida{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;max-width:100%;margin:22px auto 12px;padding:12px 0 0;border:0;border-top:1px solid #eeedf3;border-radius:0;background:transparent;box-shadow:none}
+main .pb-guide-nav.nav-comunidad-rapida>a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:32px;padding:6px 11px;box-sizing:border-box;line-height:1.35;font-size:.81rem;font-weight:700;color:#4d55bd;background:#f5f4f8;border-radius:999px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+main .pb-guide-nav.nav-comunidad-rapida>a:hover{background:#eae7f6;color:#393d9a}
+.pb-guide-nav a:focus-visible,.pb-guide-hero .cta-enlace:focus-visible{outline:2px solid #51479c;outline-offset:3px}
+@media(max-width:600px){
+ main .pb-guide-hero.hero{padding-top:6px!important}
+ main .pb-guide-hero.hero>h1{font-size:clamp(1.65rem,6.3vw,2.1rem);line-height:1.15}
+ main .pb-guide-nav.nav-comunidad-rapida{padding:10px 0 0;gap:6px;margin:16px auto 10px}
+ main .pb-guide-nav.nav-comunidad-rapida>a{min-height:44px;padding:6px 10px}
+ main .pb-guide-hero.hero>.cta-enlace{width:100%;max-width:360px;padding:13px 15px}
+}
+/* Eliminar únicamente la etiqueta decorativa generada por la plantilla en Aragón. */
+html:has(.pb-guide-hero) body>main:not([class])::before{content:none;display:none}
+/* Breadcrumb discreto, solo en este documento. Mantiene enlaces y foco. */
+body>main>.pb-breadcrumb-standard{margin:0 0 8px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:.8rem!important;line-height:1.55!important;gap:5px!important}
+body>main>.pb-breadcrumb-standard a{color:#596579!important;font-weight:500!important}
+body>main>.pb-breadcrumb-standard span[aria-current="page"]{color:#47546d!important;font-weight:600!important}
+body>main>.pb-breadcrumb-standard .pb-breadcrumb-sep{color:#778397!important}
+/* Regreso a los accesos rápidos, exclusivo de Aragón. */
+#accesos-guia{scroll-margin-top:100px}
+main [id]{scroll-margin-top:100px}
+.pb-guide-return{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid #dcdcf0;border-radius:999px;background:#fff;color:#4149ab;text-decoration:none;font-size:.85rem;font-weight:700;line-height:1.3;box-sizing:border-box;box-shadow:0 3px 14px #35316a18}
+.pb-guide-return:hover{background:#f2effa}
+.pb-guide-return:focus-visible,#accesos-guia:focus-visible{outline:2px solid #51479c;outline-offset:3px}
+.pb-guide-return[data-floating="true"]{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30}
+.pb-guide-return[hidden]{display:none!important}
+@media(max-width:600px){.pb-guide-return[data-floating="true"]{right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){html:has(#accesos-guia){scroll-behavior:auto!important}}
+/* Índice de contenidos: separado de la presentación y del contenido editorial. */
+main .pb-guide-nav.nav-comunidad-rapida{margin:22px auto 18px;padding:14px 0 16px;border-bottom:1px solid #eeedf3}
+main .pb-guide-nav .pb-guide-index-title{display:flex;flex:0 0 100%;align-items:center;justify-content:center;gap:7px;margin:0 0 5px;padding:0;color:#47546d;font-size:.95rem;font-weight:650;line-height:1.45;letter-spacing:normal}
+.pb-guide-index-title svg{color:#6469c5;flex:none}
+@media(max-width:600px){main .pb-guide-nav.nav-comunidad-rapida{margin:16px auto 14px;padding:12px 0}}
+
+
+main .pb-guide-authorship a{display:inline!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;font:inherit!important;color:#51479c!important;text-decoration:underline!important;white-space:normal!important;text-underline-offset:3px}</style></head>
 <body>
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace">Papeles del <span>Bebé</span></a><div class="header-acciones"><nav class="nav-principal" aria-label="Navegació principal"><a href="/checklist/">Els meus ajuts i tràmits</a><a href="/ayudas-nacimiento/">Ajuts</a><a href="/tramites-bebe/">Tràmits</a></nav><a href="/" class="boton-inicio enlace-inicio">← Inici</a></div></div></header>
 <main><nav class="pb-lang" aria-label="Idioma"><a href="/ayuda-nacimiento-cataluna/" lang="es">ES</a><a href="/ca/ajut-naixement-catalunya/" lang="ca" aria-current="page">CA</a></nav>
 <nav class="breadcrumbs-visibles" aria-label="Fil d'Ariadna"><a href="/">Inici</a><span class="sep">›</span><a href="/ayudas-nacimiento/">Ajuts</a><span class="sep">›</span><a href="/ca/comunitats/catalunya/">Catalunya</a><span class="sep">›</span><span>Ajut per naixement 2026</span></nav>
-<section class="hero seo-page">
+<section class="hero pb-guide-hero">
 <div class="badge">💰 Catalunya · 2026</div>
-<h1>Ajut per naixement a Catalunya 2026: 650 € o 750 €</h1>
+<h1>Ajut per naixement a Catalunya 2026: 650 € o 750 €</h1><p class="subtitle"><strong>Última actualització:</strong> <time datetime="2026-12-07">07/12/2026</time></p>
 <p class="subtitle"><strong>Resposta ràpida:</strong> l'ajut per naixement d'un fill a Catalunya és de 650 € per fill i pot arribar a 750 € per a famílies nombroses o monoparentals que compleixin els requisits. Està subjecte a nivell d'ingressos i a un termini de sol·licitud.</p>
 <p><a class="enlace-oficial" href="/ayuda-nacimiento-cataluna-2026/" hreflang="es">Veure aquesta guia en castellà →</a></p>
 <a class="cta-enlace" href="/checklist/?comunidad=Cataluña">Comprovar els meus ajuts i tràmits →</a>
-<section class="contenido-informativo seo-article">
+<nav id="accesos-guia" class="nav-comunidad-rapida pb-guide-nav"><h2 class="pb-guide-index-title">Explora la guia</h2><a href="#renta">Renda</a><a href="#plazo">Termini</a><a href="#faq">FAQ</a></nav><section class="contenido-informativo seo-article"><p><strong>Estat:</strong> consulta el termini aplicable a la seu oficial.</p>
 <div class="contenido-etiqueta">DADES CLAU</div>
 <div class="datos-seo-grid"><div class="dato-seo"><strong>Quantia general</strong><p>650 € per fill, en un únic pagament.</p></div><div class="dato-seo"><strong>Família nombrosa o monoparental</strong><p>750 € si el títol corresponent està reconegut o sol·licitat abans de demanar la prestació.</p></div><div class="dato-seo"><strong>Termini des del 14/07/2026</strong><p>3 mesos des de l'endemà del naixement, adopció, tutela o acolliment.</p></div><div class="dato-seo"><strong>Límit d'ingressos</strong><p>Depèn del nombre de membres de la unitat familiar.</p></div></div>
 <article class="seo-text-block">
 <h2>Ajut per naixement d'un fill a Catalunya: què cal saber</h2><p>La prestació autonòmica de la Generalitat està pensada per a famílies amb un nou fill per naixement i també preveu determinats supòsits d'adopció, tutela o acolliment. L'import general és de <strong>650 €</strong> i pot pujar a <strong>750 €</strong> quan es compleixen les condicions previstes per a famílies nombroses o monoparentals.</p>
 <h2>Qui pot demanar aquest ajut</h2><p>Va dirigida a famílies que hagin tingut un fill per naixement, adopció, tutela o acolliment i que no superin el límit d'ingressos establert. Cal residència legal a Catalunya i convivència familiar, amb les excepcions previstes. Un dels progenitors ha d’acreditar cinc anys de residència legal a Catalunya, inclosos els dos immediatament anteriors a la sol·licitud, llevat de les excepcions oficials.</p>
-<h2>Límits d'ingressos el 2026</h2><p>La Generalitat fixa com a referència 2,9 vegades l'IRSC. El 2026, els límits publicats són:</p><ul><li><strong>Fins a 3 membres:</strong> 27.904,32 € anuals.</li><li><strong>4 membres:</strong> 36.275,62 €.</li><li><strong>5 membres:</strong> 44.646,91 €.</li><li><strong>6 membres:</strong> 53.018,21 €.</li><li><strong>7 membres:</strong> 61.389,50 €.</li><li><strong>8 membres:</strong> 69.760,80 €.</li><li><strong>9 membres:</strong> 78.132,10 €.</li><li><strong>10 membres:</strong> 86.503,39 €.</li></ul><p>Si algun membre té una discapacitat reconeguda igual o superior al 33 %, s'aplica el límit corresponent a un membre més. En famílies monoparentals també s'aplica el límit d'un membre addicional i es considera un mínim de quatre membres.</p>
-<h2>Termini per sol·licitar-la</h2><p>Per a fets causants des del <strong>14 de juliol de 2026</strong>, hi ha <strong>3 mesos</strong> per presentar la sol·licitud. Per a fets causants fins al 13 de juliol de 2026 inclòs, el termini és d’un mes des de l’endemà. Consulta la seu oficial per al còmput exacte.</p>
+<h2 id="renta">Límits d'ingressos el 2026</h2><p>La Generalitat fixa com a referència 2,9 vegades l'IRSC. El 2026, els límits publicats són:</p><ul><li><strong>Fins a 3 membres:</strong> 27.904,32 € anuals.</li><li><strong>4 membres:</strong> 36.275,62 €.</li><li><strong>5 membres:</strong> 44.646,91 €.</li><li><strong>6 membres:</strong> 53.018,21 €.</li><li><strong>7 membres:</strong> 61.389,50 €.</li><li><strong>8 membres:</strong> 69.760,80 €.</li><li><strong>9 membres:</strong> 78.132,10 €.</li><li><strong>10 membres:</strong> 86.503,39 €.</li></ul><p>Si algun membre té una discapacitat reconeguda igual o superior al 33 %, s'aplica el límit corresponent a un membre més. En famílies monoparentals també s'aplica el límit d'un membre addicional i es considera un mínim de quatre membres.</p>
+<h2 id="plazo">Termini per sol·licitar-la</h2><p>Per a fets causants des del <strong>14 de juliol de 2026</strong>, hi ha <strong>3 mesos</strong> per presentar la sol·licitud. Per a fets causants fins al 13 de juliol de 2026 inclòs, el termini és d’un mes des de l’endemà. Consulta la seu oficial per al còmput exacte.</p>
 <h2>Com sol·licitar l'ajut per naixement a Catalunya</h2><ol><li>Comprova que el naixement, adopció, tutela o acolliment entra dins del termini aplicable.</li><li>Revisa el límit d'ingressos que correspon al nombre de membres de la unitat familiar.</li><li>Prepara les dades dels progenitors, del menor, un IBAN i la documentació addicional que correspongui a la teva situació.</li><li>Presenta la sol·licitud a Tràmits Gencat i guarda el justificant de registre.</li></ol>
 <h2>Documentació que convé tenir preparada</h2><p>Entre altres dades, poden demanar DNI o NIE, dades de l'altre progenitor, dades identificatives del menor, correu electrònic i IBAN. En situacions concretes poden sol·licitar documentació addicional sobre residència, separació o divorci, família nombrosa o representació.</p>
 <h2>Com consultar l’estat de la sol·licitud</h2><p>Consulta l’Àrea Privada de Gencat o truca al 012. Si han passat sis mesos des de la sol·licitud sense resolució, el silenci és desestimatori. El termini per recórrer una resolució notificada és d’un mes des de l’endemà de la notificació. <a href="https://web.gencat.cat/ca/seu-electronica/tramitacio/distributive-tramit/9070-prestacio-per-a-families-amb-infants-.mod-1">Informació oficial sobre seguiment i recursos</a>.</p><h2>Com es cobra</h2><p>Si la resolució és favorable, la prestació s'abona en <strong>un únic pagament</strong>. La Generalitat indica un termini màxim de resolució de sis mesos des de la presentació de la sol·licitud.</p>
 <h2>Altres ajuts i tràmits que convé revisar</h2><p>Consulta també les <a href="/ca/comunitats/catalunya/">ajudes i tràmits de Catalunya</a>, la guia general d'<a href="/ayudas-nacimiento/">ajudes per naixement</a>, la <a href="/deduccion-maternidad/">deducció per maternitat</a>, l'<a href="/alta-bebe-seguridad-social/">alta del nadó a la Seguretat Social</a> i els <a href="/tramites-bebe/">tràmits després de tenir un nadó</a>.</p>
 </article>
-<a class="enlace-oficial" href="https://tramits.gencat.cat/ca/tramits/tramits-temes/Prestacio-per-a-families-amb-infants?moda=1" target="_blank" rel="noopener noreferrer">Veure informació i sol·licitar a Tràmits Gencat →</a>
-<p class="revision">Informació revisada: 14 d'octubre de 2026</p>
+<a class="enlace-oficial" href="https://web.gencat.cat/ca/seu-electronica/tramitacio/distributive-tramit/9070-prestacio-per-a-families-amb-infants-.mod-1" target="_blank" rel="noopener noreferrer">Veure informació i sol·licitar a Tràmits Gencat →</a>
+
 </section>
-<section class="faq"><div class="contenido-etiqueta">PREGUNTES FREQÜENTS</div><h2>Dubtes habituals</h2><details><summary>Quant es cobra per naixement a Catalunya el 2026?</summary><p>650 € per fill. Per a famílies nombroses o monoparentals que compleixen els requisits, 750 €.</p></details><details><summary>Tinc tres mesos per demanar-la?</summary><p>Si el naixement, adopció, tutela o acolliment és des del 14 de juliol de 2026, sí: el termini és de tres mesos des de l'endemà.</p></details><details><summary>La pot demanar qualsevol família?</summary><p>No. La prestació està subjecta a límits d'ingressos i a requisits de residència i convivència.</p></details><details><summary>Com se sol·licita l'ajut per naixement a Catalunya?</summary><p>Es presenta a través de Tràmits Gencat. Abans convé comprovar el termini, el límit d'ingressos i la documentació aplicable a la teva situació.</p></details><details><summary>És compatible amb altres ajuts?</summary><p>La informació oficial de la Generalitat indica que aquesta prestació és compatible amb altres ajuts familiars concedits per administracions públiques.</p></details></section>
-<section class="metodologia-home"><div class="contenido-etiqueta">TRANSPARÈNCIA</div><h2>Font oficial revisada</h2><p>Aquesta guia resumeix la fitxa oficial de Tràmits Gencat. Els requisits administratius poden canviar, així que abans de sol·licitar comprova sempre la seu oficial enllaçada.</p><div class="metodologia-links"><a href="/metodologia/">Com revisem la informació →</a></div></section>
+<section class="faq"><div class="contenido-etiqueta">PREGUNTES FREQÜENTS</div><h2 id="faq">Dubtes habituals</h2><details><summary>Quant es cobra per naixement a Catalunya el 2026?</summary><p>650 € per fill. Per a famílies nombroses o monoparentals que compleixen els requisits, 750 €.</p></details><details><summary>Tinc tres mesos per demanar-la?</summary><p>Si el naixement, adopció, tutela o acolliment és des del 14 de juliol de 2026, sí: el termini és de tres mesos des de l'endemà.</p></details><details><summary>La pot demanar qualsevol família?</summary><p>No. La prestació està subjecta a límits d'ingressos i a requisits de residència i convivència.</p></details><details><summary>Com se sol·licita l'ajut per naixement a Catalunya?</summary><p>Es presenta a través de Tràmits Gencat. Abans convé comprovar el termini, el límit d'ingressos i la documentació aplicable a la teva situació.</p></details><details><summary>És compatible amb altres ajuts?</summary><p>La informació oficial de la Generalitat indica que aquesta prestació és compatible amb altres ajuts familiars concedits per administracions públiques.</p></details></section>
+<section class="bloque-confianza"><div class="contenido-etiqueta">TRANSPARÈNCIA</div><h2>Font oficial revisada</h2><p>Aquesta guia resumeix la fitxa oficial de Tràmits Gencat. Els requisits administratius poden canviar, així que abans de sol·licitar comprova sempre la seu oficial enllaçada.</p><div class="metodologia-links"><a href="/metodologia/">Com revisem la informació →</a></div><p>Imports, renda, residència i termini contrastats amb Gencat el 07/12/2026.</p></section>
 </section>
-<p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Darrera revisió: <time datetime="2026-10-19">19 d’octubre de 2026</time></p></main>
+<p class="revision-sitio">Última actualització editorial: <time datetime="2026-12-07">07/12/2026</time></p><a href="#accesos-guia" class="pb-guide-return">Tornar a dalt</a></main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menys paperassa. Més temps per al teu nadó.</p><p class="metodologia-footer"><a href="/metodologia/">Metodologia</a> · <a href="/privacidad/">Privacitat</a></p><p class="footer-copy">© 2026 Papeles del Bebé</p></div></footer>
 <script src="/analytics.js" defer></script>
 </body>
