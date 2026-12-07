@@ -8,6 +8,8 @@ Este documento es de aplicación para todos los agentes que trabajen sobre Papel
 
 Los 19 hubs y la versión catalana de Cataluña siguen la plantilla definitiva de [Estándar territorial V5](docs/ESTANDAR-HUB-TERRITORIAL-V5.md). DOT mantiene la vigencia, las fuentes y la evidencia editorial. Codex mantiene el componente común, el orden de los diez bloques y su validación en el sitio compilado. Los cambios se revisan en una PR consolidada y la producción requiere autorización del propietario.
 
+La ampliación de las galerías a Navarra, La Rioja, Castilla-La Mancha, Extremadura, Región de Murcia, Islas Baleares, Canarias, Ceuta y Melilla queda registrada en el estándar V5. DOT mantiene el seguimiento de fuentes y estados de las ayudas. Codex valida el orden editorial, las ilustraciones y los tamaños de archivo en el sitio compilado.
+
 ## Contexto estructural obligatorio
 Antes de preguntar al usuario por información técnica o estructural, revisar primero este documento y el repositorio.
 
