@@ -419,3 +419,19 @@ main .pb-hub-situation > a:hover {
 .pb-hub-table-hint {
   font-size: .875rem;
 }
+
+.pb-territorial-illustrations--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 13rem;
+}
+
+.pb-territorial-illustrations--pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 26rem;
+}
+
+@media (max-width: 480px) {
+  .pb-territorial-illustrations--pair {
+    max-width: 22rem;
+  }
+}
