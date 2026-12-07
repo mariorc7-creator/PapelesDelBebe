@@ -195,7 +195,10 @@ function applyTerritorialArchitecture(html, rel, root) {
     if (territory) {
       const folded = foldDuplicateRegionalMenus(html, root);
       html = addStyle(folded.html);
-      return injectAfterIntro(html, renderTerritoryHub(territory, root, folded.extras), true);
+      const directory = renderTerritoryHub(territory, root, folded.extras);
+      const placement = '<!-- pb-territorial-links -->';
+      return html.includes(placement) ? html.replace(placement, directory)
+        : injectAfterIntro(html, directory, true);
     }
   }
   const territorySlug = TERRITORY_BY_GUIDE[slug];
