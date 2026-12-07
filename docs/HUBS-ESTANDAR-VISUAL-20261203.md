@@ -37,3 +37,9 @@ python3 scripts/audit_site.py --root dist --strict --report /tmp/site-audit.json
 ```
 
 Para QA visual, servir `dist` y revisar las 11 galerías en móvil, tablet y escritorio. Confirmar que todas las imágenes se decodifican y que los pies son legibles, las proporciones se mantienen y no aparece desplazamiento horizontal. Revisar también el recorte de cada motivo sobre el fondo del hub.
+
+### Referencia visual de Pontevedra
+
+La ilustración del santuario de la Virgen Peregrina es la referencia de acabado de las diez galerías. El conjunto usa un contorno violeta fino, tonos piedra cálidos y poco saturados, vegetación verde salvia, sombras discretas y detalles que identifican cada monumento. Mantener el fondo transparente, el motivo completo y un margen de aire dentro del lienzo. Los paisajes y las estructuras horizontales conservan sus proporciones.
+
+Al revisar un cambio, comparar la lámina completa con Pontevedra y comprobar también las tarjetas en el sitio compilado. La auditoría automática comprueba formato, pesos, cobertura y marcado. La coherencia de trazo, paleta, encuadre y detalle se comprueba visualmente.
