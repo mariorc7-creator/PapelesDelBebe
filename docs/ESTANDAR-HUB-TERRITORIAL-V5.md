@@ -49,3 +49,12 @@ La validación local del lote cubrió 20 páginas con una entradilla válida y 2
 Una vez habilitado el acceso, respondieron 19 de las 22 referencias del lote inicial. Las fichas de Asturias y Aragón confirmaron el cierre de los plazos ordinarios; la Junta de Extremadura marcó su convocatoria fuera de plazo, y Navarra mostró la ayuda monoparental en resolución. En Murcia, la publicación del 30 de septiembre y el plazo de diez días hábiles confirman el cierre del plazo ordinario. Las fichas de Madrid y València distinguen el ámbito municipal del autonómico. El portal cántabro de natalidad devolvió un 403 y la entradilla enlaza ahora el manual de Renta 2025 de la Agencia Tributaria, consultado correctamente. Las dos referencias de Cataluña redirigen a la sede electrónica del nuevo dominio `web.gencat.cat`, pendiente de comprobación en este entorno.
 
 Las entradillas de Cataluña (ES y CA) enlazan al trámite estatal de deducción por maternidad, que la Agencia Tributaria documenta con sus requisitos y la opción de abono anticipado. La referencia de Gencat queda en el apartado previo sobre la prestación catalana. Su destino no se pudo consultar en este entorno.
+
+
+## Continuidad técnica — 2026-12-07
+
+- Main verificado en `6d9b4e634f958473148e81d71c526132bb26c136` (PR #156), estado Vercel success. PR #154 y #155 fusionadas: renovación y unificación de ilustraciones territoriales.
+- PR #157 abierta y fusionable, head `b1bafe3f37e43fac0186b39d7390ec9e7cf065e1`: adelanta respuesta y tabla de Aragón, índice único, título territorial y fuente/siguiente paso en siete filas. Según su descripción, build, auditoría, 115 pruebas Python, 8 del calculador y Chromium en cuatro tamaños superados. Zaragoza y Teruel pendientes de comprobación externa por bloqueo del proxy.
+- Retomar revisando PR #157 y sus checks, validar visualmente y contrastar fuentes pendientes; fusionar únicamente con autorización. Después documentar el patrón definitivo y adaptar los restantes hubs sin crear URLs ni duplicar contenido. Revisar Search Console antes de cambios de títulos adicionales.
+- Mantener auditorías automáticas de solo lectura y reglas de publicación factual existentes. Evitar duplicar tareas entre desarrollo asistido y SuperAgente. No afirmar revisión jurídica ni despliegue sin evidencia.
+- Revisar si PR #153 quedó sustituida por #154/#155 y si #147 sigue siendo necesaria; no cerrar ni fusionar automáticamente.
