@@ -224,7 +224,31 @@
 .pb-home-region-controls a:focus-visible,.pb-home-region-controls select:focus-visible{outline:3px solid #3646a5;outline-offset:3px}
 .pb-home-region-directory{margin-top:12px;font-size:.85rem}.pb-home-region-directory summary{cursor:pointer;color:#4354a7}.pb-home-region-directory ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-left:18px}
 @media(max-width:760px){.pb-home-region{margin:12px auto 20px;padding:16px}.pb-home-region-controls{grid-template-columns:1fr}.pb-home-region-directory ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"></head>
+</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style id="pb-home-first-screen">
+body #portada .pb-home-first-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 8px;max-width:100%}
+body #portada .pb-home-first-actions>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;text-align:center;max-width:100%}
+body #portada .pb-home-first-actions .pb-home-start-main{--pbb-fill:#4852ad!important;--pbb-border:#4852ad!important;--pbb-ink:#fff!important;--pbb-hover:#384399!important}
+body #portada .pb-home-first-note{font-size:.78rem;line-height:1.45;color:#536179;margin:0 auto 16px}
+body #portada .pb-home-region{max-width:600px;margin:12px auto 20px!important;padding:14px 16px!important;border-radius:14px!important}
+body #portada .pb-home-region h2{font-size:clamp(1rem,3vw,1.2rem)!important;margin:0 0 8px!important;line-height:1.25}
+body #portada .pb-home-region-controls{display:flex!important;align-items:center;gap:8px!important;margin:0!important}
+body #portada .pb-home-region-controls select{flex:1 1 0;min-width:0;width:100%;min-height:44px!important;font-size:16px}
+body #portada #pbHomeRegionGo{min-height:44px!important;flex:0 0 auto;white-space:nowrap!important;padding:7px 9px!important}
+body #portada #pbHomeRegionGo[hidden]{display:none!important}
+body #portada .pb-home-region-directory{margin-top:8px!important}
+body #portada .pb-home-region-directory summary{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;min-height:44px}
+body #portada .pb-home-region-directory summary::before{content:'▸';display:inline-block}
+body #portada .pb-home-region-directory[open] summary::before{content:'▾'}
+body #portada .pb-home-region-directory summary:focus-visible{outline:2px solid #3943a6;outline-offset:3px}
+body #portada .pb-home-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+@media(max-width:767px){
+body #portada .pb-home-ia-dock:not(:empty){display:flex;justify-content:center;margin:12px 0 18px}
+body #portada .pb-home-ia-dock #papelesia-launcher{position:static!important;width:auto!important;height:auto!important;min-height:44px!important;min-width:0!important;padding:7px 12px!important;font-size:.875rem!important;border-radius:8px!important;box-shadow:none!important;border:1px solid #d8dcf3!important;background:#fff!important;color:#414e72!important;gap:0!important;transform:none!important}
+body #portada .pb-home-ia-dock #papelesia-launcher span:first-child{display:none!important}
+body #portada .pb-home-ia-dock #papelesia-launcher span:last-child{display:inline!important}
+}
+</style>
+</head>
 
 <body class="pb-main-section pb-main-home">
 
@@ -244,38 +268,32 @@
     <section class="hero home-dashboard" id="portada">
       <div class="home-hero-principal">
         <div class="badge">Guía independiente para familias en España</div>
-        <h1>Todos los trámites y ayudas para tu bebé, en un solo lugar</h1>
-        <p class="subtitle">Descubre qué tienes que hacer y qué ayudas puedes solicitar según tu comunidad autónoma.</p>
+        <h1>Trámites y ayudas para tu bebé, paso a paso</h1>
+        <p class="subtitle">Encuentra el siguiente trámite, guarda tu progreso y consulta las ayudas de tu comunidad.</p>
+<nav class="pb-home-first-actions" aria-label="Empieza por tu situación">
+<a href="/mi-panel/" class="btn-primary pb-home-start-main">Ver mis trámites</a>
+<a href="/antes-del-parto/" class="btn-secondary">Estoy esperando un bebé</a>
+</nav>
+<p class="pb-home-first-note">Gratis y sin registro. Tu progreso se guarda en este navegador.</p>
 <section class="pb-home-region" aria-labelledby="pb-home-region-title">
-<h2 id="pb-home-region-title">¿En qué comunidad autónoma vives?</h2>
-<p>Encuentra tus trámites, ayudas y guías territoriales, junto a los trámites comunes a toda España.</p>
-<div class="pb-home-region-controls"><label for="pbHomeRegion">Tu comunidad o ciudad autónoma</label><select id="pbHomeRegion"><option value="">Selecciona tu comunidad</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><a class="pb-g-action" id="pbHomeRegionGo" href="/comunidades/">Ver trámites, ayudas y guías →</a></div>
-<p id="pbHomeRegionStatus" aria-live="polite">Selecciona tu territorio para personalizar este acceso.</p>
-<details class="pb-home-region-directory"><summary>Ver las 19 comunidades y ciudades autónomas</summary><ul><li><a href="/comunidades/andalucia/">Andalucía</a></li><li><a href="/comunidades/aragon/">Aragón</a></li><li><a href="/comunidades/asturias/">Asturias</a></li><li><a href="/comunidades/canarias/">Canarias</a></li><li><a href="/comunidades/cantabria/">Cantabria</a></li><li><a href="/comunidades/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/comunidades/castilla-y-leon/">Castilla y León</a></li><li><a href="/comunidades/cataluna/">Cataluña</a></li><li><a href="/comunidades/ceuta/">Ceuta</a></li><li><a href="/comunidades/comunidad-de-madrid/">Comunidad de Madrid</a></li><li><a href="/comunidades/comunidad-valenciana/">Comunitat Valenciana</a></li><li><a href="/comunidades/extremadura/">Extremadura</a></li><li><a href="/comunidades/galicia/">Galicia</a></li><li><a href="/comunidades/islas-baleares/">Illes Balears</a></li><li><a href="/comunidades/la-rioja/">La Rioja</a></li><li><a href="/comunidades/melilla/">Melilla</a></li><li><a href="/comunidades/navarra/">Navarra</a></li><li><a href="/comunidades/pais-vasco/">País Vasco</a></li><li><a href="/comunidades/region-de-murcia/">Región de Murcia</a></li></ul></details>
+<h2 id="pb-home-region-title">Ayudas en mi comunidad</h2>
+<div class="pb-home-region-controls"><label class="pb-home-visually-hidden" for="pbHomeRegion">Tu comunidad o ciudad autónoma</label><select id="pbHomeRegion"><option value="">Selecciona tu comunidad</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><a class="btn-secondary" id="pbHomeRegionGo" href="/comunidades/" hidden>Ver ayudas →</a></div>
+<p id="pbHomeRegionStatus" class="pb-home-visually-hidden" aria-live="polite"></p>
+<details class="pb-home-region-directory"><summary>Ver todas las comunidades</summary><ul><li><a href="/comunidades/andalucia/">Andalucía</a></li><li><a href="/comunidades/aragon/">Aragón</a></li><li><a href="/comunidades/asturias/">Asturias</a></li><li><a href="/comunidades/canarias/">Canarias</a></li><li><a href="/comunidades/cantabria/">Cantabria</a></li><li><a href="/comunidades/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/comunidades/castilla-y-leon/">Castilla y León</a></li><li><a href="/comunidades/cataluna/">Cataluña</a></li><li><a href="/comunidades/ceuta/">Ceuta</a></li><li><a href="/comunidades/comunidad-de-madrid/">Comunidad de Madrid</a></li><li><a href="/comunidades/comunidad-valenciana/">Comunitat Valenciana</a></li><li><a href="/comunidades/extremadura/">Extremadura</a></li><li><a href="/comunidades/galicia/">Galicia</a></li><li><a href="/comunidades/islas-baleares/">Illes Balears</a></li><li><a href="/comunidades/la-rioja/">La Rioja</a></li><li><a href="/comunidades/melilla/">Melilla</a></li><li><a href="/comunidades/navarra/">Navarra</a></li><li><a href="/comunidades/pais-vasco/">País Vasco</a></li><li><a href="/comunidades/region-de-murcia/">Región de Murcia</a></li></ul></details>
 </section>
-        <section class="pb-start-choice" aria-labelledby="pb-start-heading">
-          <h2 id="pb-start-heading">¿En qué momento estás?</h2>
-          <div class="pb-start-grid">
-            <a class="pb-start-option" href="/antes-del-parto/"><span class="pb-start-label">Estoy embarazada</span><span>Qué preparar antes del nacimiento</span><strong class="pb-g-action">Empezar →</strong></a>
-            <a class="pb-start-option pb-start-primary" href="/mi-panel/"><span class="pb-start-label">Mi bebé ya ha nacido</span><span>Trámites y seguimiento de los siete pasos</span><strong class="pb-g-action">Ver mi plan →</strong></a>
-            
-          </div>
-          
-          <p class="pb-start-note">Gratis y sin registro. Tus pasos revisados se guardan en este navegador; se pierden si borras sus datos o cambias de dispositivo.</p>
-          <p class="pb-start-trust">Fuentes oficiales enlazadas · Información orientativa, no sustituye los requisitos de cada administración</p>
-        </section>
+        
         <!-- Las herramientas no generan recordatorios de continuación en portada. -->
       </div>
 
-<section class="pb-tools-home"><div class="pb-home-heading"><h2>Herramientas gratuitas</h2><a href="/herramientas/">Ver todas →</a></div><div class="pb-tools-home-grid"><a href="/herramientas/calculadora-permiso-nacimiento/"><span>📅</span><strong>Calculadora de permisos</strong><small>Calcula tus semanas y organiza tu reincorporación.</small></a><a href="/herramientas/buscador-ayudas/"><span>💶</span><strong>Simulador de ayudas</strong><small>Descubre qué prestaciones puedes revisar.</small></a></div></section>      
+      
 
 
 
 <section class="pb-main-sections" aria-labelledby="pbMainSectionsTitle">
-  <h2 id="pbMainSectionsTitle">Explora Papeles del Bebé</h2>
-  <p>Accede directamente a las guías y herramientas principales, según lo que necesitas resolver.</p>
+  <h2 id="pbMainSectionsTitle">Encuentra lo que necesitas</h2>
   <nav class="pb-main-sections-grid" aria-label="Secciones principales de Papeles del Bebé"><a href="/tramites-bebe/"><strong>Trámites del bebé</strong><span>Qué hacer y en qué orden</span></a><a href="/guias-familias/"><strong>Guías para familias</strong><span>Cómo realizar cada gestión</span></a><a href="/ayudas-nacimiento/"><strong>Ayudas por nacimiento</strong><span>Prestaciones y deducciones</span></a></nav>
 </section>
+<section class="pb-tools-home"><div class="pb-home-heading"><h2>Herramientas gratuitas</h2><a href="/herramientas/">Ver todas →</a></div><div class="pb-tools-home-grid"><a href="/herramientas/calculadora-permiso-nacimiento/"><span>📅</span><strong>Calculadora de permisos</strong><small>Calcula tus semanas y organiza tu reincorporación.</small></a><a href="/herramientas/buscador-ayudas/"><span>💶</span><strong>Simulador de ayudas</strong><small>Descubre qué prestaciones puedes revisar.</small></a></div></section><div class="pb-home-ia-dock" id="pbHomeIaDock" aria-label="¿Necesitas ayuda con un trámite?"></div>
 <aside class="pb-home-shopping" aria-labelledby="pbHomeShopTitle"><div class="pb-home-shopping-copy"><span class="pb-home-shopping-icon" aria-hidden="true">🧸</span><div><h2 id="pbHomeShopTitle">Preparativos para tu bebé</h2><p>Lo imprescindible, comparativas y regalos. Sin comprar de más.</p></div></div><a href="/preparativos-bebe/#comprar-bebe" aria-label="Explorar preparativos y comparativas del bebé">Explorar <span aria-hidden="true">→</span></a></aside>
 <section class="pb-recu-home" aria-labelledby="pbRecuerdosTitle"><div class="pb-home-heading"><h2 id="pbRecuerdosTitle">Crea recuerdos únicos de tu bebé</h2></div><p>Plantillas bonitas, personalización fácil y descarga gratis. Sin registro.</p><div class="pb-recu-grid"><a href="/herramientas/invitaciones-cumpleanos/" class="pb-recu-card"><div class="pb-recu-poster fiesta"><span>🎈</span><b>¡Feliz cumple!</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Invitaciones de cumpleaños</strong><small>12 estilos infantiles y elegantes</small><em>Crear gratis →</em></div></a><a href="/herramientas/tarjetas-hitos-bebe/" class="pb-recu-card"><div class="pb-recu-poster hitos"><span>🧸</span><b>Mi primer mes</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Tarjetas de hitos</strong><small>8 plantillas para celebrar sus logros</small><em>Crear gratis →</em></div></a><a href="/herramientas/mi-primer-ano-fotos/" class="pb-recu-card"><div class="pb-recu-poster ano"><span>📸</span><b>Mi primer año</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Mi primer año en fotos</strong><small>12 meses en un recuerdo</small><em>Crear gratis →</em></div></a></div></section>      <section class="pb-home-context" aria-labelledby="pbHomeContextTitle"><h2 id="pbHomeContextTitle">Qué es Papeles del Bebé</h2><p>Papeles del Bebé es un portal independiente y gratuito para familias que esperan un hijo o acaban de tenerlo en España. Organiza los trámites del nacimiento, reúne las guías de documentación y orienta sobre las prestaciones, deducciones y ayudas de cada territorio.</p><p>Los trámites estatales son comunes, mientras que la tarjeta sanitaria, determinados títulos y muchas ayudas dependen de la comunidad o municipio. Cada guía enlaza a los organismos responsables. Consulta <a href="/metodologia/">cómo revisamos la información</a> y comprueba los requisitos oficiales antes de solicitar una prestación.</p></section><section class="home-cierre-compacto" aria-label="Confianza">
         <span>🏛️ Fuentes oficiales</span>
@@ -317,6 +335,6 @@ function abrirComunidadSeleccionada() {
   }
   </script>
   <script src="/analytics.js"></script>
-<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.textContent=select.value?'Ver trámites, ayudas y guías de '+selected.textContent+' →':'Ver todas las comunidades →';status.textContent=select.value?'Tu territorio: '+selected.textContent+'. Puedes cambiarlo cuando quieras.':'Selecciona tu territorio para personalizar este acceso.';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script></body>
+<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.hidden=!select.value;if(select.value)go.setAttribute('aria-label','Ver ayudas de '+selected.textContent);else go.removeAttribute('aria-label');status.textContent=select.value?'Comunidad seleccionada: '+selected.textContent+'.':'';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script></body>
 
 </html>
