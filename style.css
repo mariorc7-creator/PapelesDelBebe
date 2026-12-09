@@ -170,3 +170,65 @@ main:has(#accesos-guia) section.bloque-confianza li::before,
 main:has(#accesos-guia) section.bloque-confianza li::after {content:none!important; display:none!important;}
 main:has(#accesos-guia) section.bloque-confianza h2 {letter-spacing:normal!important;}
 main:has(#accesos-guia) .revision-sitio {font-size:1rem!important; line-height:1.55!important; margin:20px 0 8px!important; padding:0!important; border:0!important; color:#657184!important;}
+
+/* Botones: una geometría común, variantes por función y sin tocar los destinos.
+   Las declaraciones importantes de esta capa prevalecen frente al CSS antiguo sin alterar el HTML. */
+@layer pb-button-system {
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch) {
+    box-sizing:border-box!important;
+    min-block-size:44px!important;
+    max-inline-size:100%!important;
+    padding:7px 12px!important;
+    border:1px solid var(--pbb-border,#d8dcf3)!important;
+    border-radius:8px!important;
+    background:var(--pbb-fill,#fff)!important;
+    color:var(--pbb-ink,#414e72)!important;
+    -webkit-text-fill-color:currentColor!important;
+    font-family:inherit!important;
+    font-size:.875rem!important;
+    font-weight:750!important;
+    line-height:1.28!important;
+    letter-spacing:normal!important;
+    text-transform:none!important;
+    white-space:normal!important;
+    overflow-wrap:anywhere!important;
+    box-shadow:none!important;
+    text-shadow:none!important;
+    clip-path:none!important;
+    transform:none!important;
+    filter:none!important;
+    text-decoration:none!important;
+    vertical-align:middle!important;
+  }
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(a,input){align-items:center!important;justify-content:center!important;gap:6px!important}
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(.pb-g-action,.g-action,.cta-enlace,.cta,.tool-cta,.btn-primary,.primary,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-primary,.cb-cta,.pd-btn,.ts-btn-primary,.pb-route-next,.pb-next-step-link,#pbFinishPrint,#pbDownloadPlan,#pbReminderSave,#pb-ayudas-final-done,#pb-health-go,#pb-accept-analytics,[type="submit"]){
+    --pbb-fill:#f5f5ff;--pbb-ink:#363f9b;--pbb-border:#d8dcf3;--pbb-hover:#ebedff;
+  }
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(.secondary,.cta-secundaria,.cta-secondary,.pb-secondary,.btn-secondary,.next-mark-reviewed,.cb-secondary,.ghost,.pb-aid-edit,.pb-ayudas-panel,#pb-reject-analytics){
+    --pbb-fill:#fff;--pbb-ink:#414e72;--pbb-border:#d8dcf3;--pbb-hover:#f5f6fb;
+  }
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(.danger,.btn-danger,[data-variant="danger"],[data-pb-action="delete"]){
+    --pbb-fill:#fff5f5;--pbb-ink:#8f3038;--pbb-border:#e9bec2;--pbb-hover:#ffe9eb;
+  }
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is([aria-pressed="true"],[aria-selected="true"],.style-picker.active){
+    --pbb-fill:#e9ebff;--pbb-border:#a6afec;--pbb-ink:#303884;--pbb-hover:#e3e7ff;
+  }
+  #pb-route-context[data-pb-route-done="false"] :is([data-pb-toggle-progress],#pb-ayudas-final-toggle){
+    --pbb-fill:#4852ad;--pbb-border:#4852ad;--pbb-ink:#fff;--pbb-hover:#384399;
+  }
+  #pb-route-context[data-pb-route-done="false"] a.pb-route-next{
+    --pbb-fill:#fff;--pbb-ink:#414e72;--pbb-border:#d8dcf3;--pbb-hover:#f5f6fb;
+  }
+  #pb-route-context[data-pb-route-done="true"] :is([data-pb-toggle-progress],#pb-ayudas-final-toggle){
+    --pbb-fill:transparent;--pbb-border:transparent;--pbb-ink:#505987;--pbb-hover:#eef0fa;
+  }
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):hover:not(:disabled,[aria-disabled="true"]){background:var(--pbb-hover,#f5f6fb)!important}
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):focus-visible{outline:2px solid #3943a6!important;outline-offset:3px!important}
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(:disabled,[aria-disabled="true"]){opacity:.58!important;cursor:not-allowed!important}
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(.pb-g-action,.g-action)::before,
+  :is(main,#pb-route-context,#pb-consent-banner,.pb-share,.pb-reminder-actions) :is(button,input[type="button"],input[type="submit"],input[type="reset"],a:is([role="button"],.pb-g-action,.g-action,.cta-enlace,.cta-secundaria,.cta-secondary,.cta,.btn,.btn-primary,.btn-secondary,.button,.boton,.boton-guia,.boton-cta,.tool-cta,.primary,.secondary,.action,.pb-shop-guide,.pb-shop-primary,.pb-amazon-cta,.pb-marketing-action,.pb-marketing-primary,.obs-btn,.cb-cta,.cb-secondary,.pd-btn,.ts-btn,.pb-ayudas-panel,.pb-route-next,.pb-next-step-link),#pbReminderSave,.pb-finish .finish-actions>a,.pb-start-option>.pb-g-action):not([hidden],[aria-hidden="true"],[role="switch"],[data-color],[data-swatch],.pb-icon-button,.color-swatch):is(.pb-g-action,.g-action)::after{content:none!important;display:none!important}
+  /* Los tres botones de cierre se leen como grupo; el margen automático antiguo los separaba. */
+  main .pb-finish .finish-actions>*{margin-inline:0!important}
+  /* La ruta no presenta «Siguiente» con dos tamaños de texto distintos. */
+  #pb-route-context a.pb-route-next :is(.pb-route-next-label,strong){font-size:inherit!important;line-height:inherit!important}
+}
