@@ -45,6 +45,8 @@
 .pb-simple .next-review-controls{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:13px}
 .pb-simple .next-mark-reviewed{min-height:43px;border:1px solid #cfd7e9;border-radius:11px;background:#fff;padding:10px 14px;color:#414ba4;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
 .pb-simple .next-mark-reviewed:hover{background:#edf0ff}
+.pb-simple #pbReminderSave{display:inline-flex;align-items:center;margin:10px 0;max-width:100%;box-sizing:border-box}
+.pb-simple #pbReminderSave[aria-disabled=true]{opacity:.65;cursor:default}
 .pb-simple .next-mark-reviewed[hidden]{display:none}
 .pb-simple #nextReviewHint{color:#697589;font-size:.75rem;line-height:1.35;max-width:300px}
 @media(max-width:550px){.pb-simple .next-review-controls{align-items:flex-start;flex-direction:column}.pb-simple .next-mark-reviewed{width:100%}}
@@ -102,34 +104,47 @@
 .pb-simple .pb-panel-extras{border-top:1px solid #edf0f5!important;padding-top:14px!important;margin:15px 0 0!important}
 .pb-simple .progress-line{margin:20px 0 7px!important;font-size:.84rem!important}.pb-simple .track{height:6px!important}
 @media(max-width:550px){.pb-simple .main-action{padding:17px!important}.pb-simple .main-action .primary,.pb-simple .main-action .next-mark-reviewed{min-height:44px!important;width:auto!important}.pb-simple .main-action .next-review-controls{margin:8px 0 0!important;display:flex!important}.pb-simple .pb-steps-visible{padding:12px!important}.pb-simple .pb-steps-visible .task{gap:8px!important}.pb-simple .pb-steps-visible .task a{font-size:.77rem!important}}
-</style><style id="pb-ethical-pdf-ux">.pb-simple .pb-pdf-capture{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:20px 0}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{border:1px solid #dfe4ee;border-radius:16px;padding:20px;background:#fff}.pb-simple .pb-pdf-kicker,.pb-simple .pb-email-label{font-size:.7rem;letter-spacing:.07em;font-weight:800;color:#5962a5}.pb-simple .pb-pdf-copy h2,.pb-simple .pb-email-soon h3{font-size:1.16rem;line-height:1.35;margin:7px 0 9px;color:#273654}.pb-simple .pb-pdf-capture p{font-size:.87rem;line-height:1.55;color:#58657a;margin:0 0 12px}.pb-simple #pbDownloadPlan{min-height:44px;padding:11px 15px;border:0;border-radius:10px;background:#424bb5;color:white;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}.pb-simple #pbDownloadPlan:hover{background:#343d9c}.pb-simple #pbDownloadPlan:focus-visible{outline:3px solid #7e86ec;outline-offset:3px}.pb-simple .pb-pdf-capture .pb-pdf-note,.pb-simple .pb-pdf-capture .pb-email-note{font-size:.77rem;color:#748093;margin:12px 0 0}.pb-simple .pb-email-soon{background:#f8f9fc}.pb-simple .pb-email-label{display:inline-block;border:1px solid #e0e4ed;border-radius:999px;padding:5px 9px;color:#626b83;background:#fff}@media(max-width:700px){.pb-simple .pb-pdf-capture{grid-template-columns:1fr}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{padding:17px}.pb-simple #pbDownloadPlan{width:100%}}@media print{.pb-simple .pb-pdf-capture{display:none!important}}</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style>@media print{.pb-print-summary h2.pb-print-title{font-size:23pt;line-height:1.15;margin:20px 0 5px;color:#1d2a45!important}}</style></head><body class="pb-main-section">
+</style><style id="pb-ethical-pdf-ux">.pb-simple .pb-pdf-capture{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:20px 0}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{border:1px solid #dfe4ee;border-radius:16px;padding:20px;background:#fff}.pb-simple .pb-pdf-kicker,.pb-simple .pb-email-label{font-size:.7rem;letter-spacing:.07em;font-weight:800;color:#5962a5}.pb-simple .pb-pdf-copy h2,.pb-simple .pb-email-soon h3{font-size:1.16rem;line-height:1.35;margin:7px 0 9px;color:#273654}.pb-simple .pb-pdf-capture p{font-size:.87rem;line-height:1.55;color:#58657a;margin:0 0 12px}.pb-simple #pbDownloadPlan{min-height:44px;padding:11px 15px;border:0;border-radius:10px;background:#424bb5;color:white;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}.pb-simple #pbDownloadPlan:hover{background:#343d9c}.pb-simple #pbDownloadPlan:focus-visible{outline:3px solid #7e86ec;outline-offset:3px}.pb-simple .pb-pdf-capture .pb-pdf-note,.pb-simple .pb-pdf-capture .pb-email-note{font-size:.77rem;color:#748093;margin:12px 0 0}.pb-simple .pb-email-soon{background:#f8f9fc}.pb-simple .pb-email-label{display:inline-block;border:1px solid #e0e4ed;border-radius:999px;padding:5px 9px;color:#626b83;background:#fff}@media(max-width:700px){.pb-simple .pb-pdf-capture{grid-template-columns:1fr}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{padding:17px}.pb-simple #pbDownloadPlan{width:100%}}@media print{.pb-simple .pb-pdf-capture{display:none!important}}</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style>@media print{.pb-print-summary h2.pb-print-title{font-size:23pt;line-height:1.15;margin:20px 0 5px;color:#1d2a45!important}}</style><style>
+.pb-simple .pb-panel-region{background:#fff;border:1px solid #dfe4ef;border-radius:14px;margin:18px 0;padding:14px 16px}
+.pb-simple .pb-panel-region h2{margin:0 0 8px;font-size:1.04rem;color:#273654}
+.pb-simple .pb-panel-region label{font-size:.84rem;font-weight:700;display:block;margin:0 0 5px}
+.pb-simple .pb-panel-region select{width:100%;max-width:23rem;min-height:44px;background:white;border:1px solid #c8d1e8;border-radius:9px;padding:8px;font:inherit;color:#22304a}
+.pb-simple .pb-panel-region p{font-size:.84rem;color:#58657a;margin:7px 0 0;line-height:1.5}
+.pb-simple .pb-panel-regional-link:not([hidden]){display:inline-block;font-size:.84rem;font-weight:750;color:#414ba4;white-space:normal!important;margin:6px 6px 6px 0}
+.pb-simple .pb-panel-regional-link:focus-visible,.pb-simple .pb-panel-region select:focus-visible{outline:2px solid #414ba4;outline-offset:3px}
+.pb-simple .task label{min-width:0;overflow-wrap:anywhere}
+.pb-simple .task .pb-panel-task-links{min-width:0;max-width:49%;display:grid;justify-items:end;gap:3px}
+.pb-simple .task .pb-panel-regional-link:not([hidden]){margin:0}
+.pb-simple .task .pb-panel-regional-link[hidden],.pb-simple #nextRegional[hidden]{display:none!important}
+@media(max-width:550px){.pb-simple #nextRegional:not([hidden]){display:block;width:max-content;max-width:100%}.pb-simple .task .pb-panel-task-links{text-align:right}}
+</style></head><body class="pb-main-section">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="tools-hero"><h1>Tus trámites del bebé, paso a paso</h1><p class="intro">Revisa tu próximo trámite y sigue tu progreso sin perderte.</p></section>
-<section class="pb-finish" id="pbFinish" hidden aria-labelledby="pbFinishTitle" aria-live="polite"><div aria-hidden="true" style="font-size:2rem">🎉</div><h2 id="pbFinishTitle">¡Has revisado los 7 pasos!</h2><p>Has organizado las gestiones principales tras el nacimiento. Revisa las solicitudes y resoluciones pendientes: marcar un paso como revisado no significa que la Administración lo haya aprobado.</p><div class="finish-actions"><button id="pbFinishPrint" type="button" class="pb-g-action">Imprimir o guardar en PDF →</button><a href="/herramientas/calendario-primeros-90-dias/">Próximos meses →</a><a href="/ayudas-nacimiento/">Revisar nuevas ayudas →</a></div><p style="font-size:.77rem;margin-top:12px">El resumen se guarda como PDF desde el diálogo de impresión del navegador. No se envían tus marcas a ningún servidor.</p></section>
+<div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
+<div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+<section class="pb-finish" id="pbFinish" hidden aria-labelledby="pbFinishTitle" aria-live="polite"><div aria-hidden="true" style="font-size:2rem">🎉</div><h2 id="pbFinishTitle" tabindex="-1">¡Has revisado los 7 pasos!</h2><p>Has organizado las gestiones principales tras el nacimiento. Revisa las solicitudes y resoluciones pendientes: marcar un paso como revisado no significa que la Administración lo haya aprobado.</p><div class="finish-actions"><button id="pbFinishPrint" type="button" class="pb-g-action">Imprimir o guardar en PDF →</button><a href="/herramientas/calendario-primeros-90-dias/">Próximos meses →</a><a href="/ayudas-nacimiento/">Revisar nuevas ayudas →</a></div><p style="font-size:.77rem;margin-top:12px">El resumen se guarda como PDF desde el diálogo de impresión del navegador. No se envían tus marcas a ningún servidor.</p></section>
 <section class="main-action" aria-labelledby="nextTitle" aria-live="polite">
 <span class="overline" id="nextLabel">TU SIGUIENTE PASO</span>
 <h2 id="nextTitle">Revisar el Registro Civil</h2>
 <p id="nextDescription">Comprueba la inscripción del nacimiento antes de continuar.</p>
-<a class="primary pb-g-action" id="nextAction" href="/registro-civil-bebe/">Ver guía →</a>
+<a class="primary pb-g-action" id="nextAction" href="/registro-civil-bebe/">Ver guía →</a><a id="nextRegional" class="pb-panel-regional-link" hidden></a>
 <div class="next-review-controls"><button type="button" id="nextMarkReviewed" class="next-mark-reviewed">✓ Marcar revisado</button><span id="nextReviewHint" class="sr-only">Marca este paso solo cuando lo hayas comprobado.</span></div>
 </section>
+<section class="pb-panel-region" aria-labelledby="pbPanelRegionTitle"><h2 id="pbPanelRegionTitle">Personaliza por territorio</h2><label for="pbPanelRegion">Comunidad o ciudad autónoma</label><select id="pbPanelRegion"><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><p id="pbPanelRegionHint" aria-live="polite">Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.</p></section>
+<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
+<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca cada paso cuando lo hayas revisado. Puedes abrir su guía cuando lo necesites.</p><div id="allTasks" class="tasks"></div>
+<p class="pb-panel-extras"><a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
 <details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
 <summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">📅 Añadir a Google Calendar</summary>
 <div style="border-top:1px solid #ebedf4;padding:14px 16px">
 <p style="font-size:.88rem;line-height:1.55;color:#657086;margin:0 0 10px">Elige una fecha y abre el recordatorio en Google Calendar. Allí tendrás que pulsar «Guardar». Es una fecha personal, no un plazo legal.</p>
 <label for="pbReminderDate" style="display:block;font-size:.85rem;font-weight:750;margin-bottom:6px">Fecha que prefieres</label>
-<input type="date" id="pbReminderDate" style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
-<button type="button" id="pbReminderSave" style="display:inline-block;cursor:pointer;margin:10px 0;padding:12px 15px;border:0;border-radius:10px;background:#535bd6;color:#fff;font-weight:800;font:inherit">Abrir en Google Calendar →</button>
+<input type="date" id="pbReminderDate" required style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
+<a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar ↗</a>
 <p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
 </div></details>
 <section class="pb-pdf-capture" aria-labelledby="pbPdfTitle"><div class="pb-pdf-copy"><span class="pb-pdf-kicker">TU RESUMEN, SIN REGISTRO</span><h2 id="pbPdfTitle">Guarda tu plan de trámites en PDF</h2><p>Descarga los siete pasos con tu progreso actual, las gestiones pendientes y enlaces a sus guías. No necesitas dejar tu correo.</p><button type="button" id="pbDownloadPlan">Imprimir o guardar como PDF <span aria-hidden="true">↗</span></button><p class="pb-pdf-note">Se genera desde el navegador. El PDF recoge las marcas guardadas en este dispositivo; no verifica si un trámite está aprobado.</p></div><div class="pb-email-soon" aria-labelledby="pbEmailSoonTitle"><span class="pb-email-label">PRÓXIMAMENTE</span><h3 id="pbEmailSoonTitle">Recordatorios por email</h3><p>Estamos preparando avisos voluntarios según la edad del bebé, con trámites, ayudas y fechas a revisar.</p><p class="pb-email-note">Todavía no recogemos direcciones de correo. Cuando esté disponible, podrás suscribirte por separado y darte de baja cuando quieras.</p></div></section>
-<div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
-<div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
-
-<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
-<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca cada paso cuando lo hayas revisado. Puedes abrir su guía cuando lo necesites.</p><div id="allTasks" class="tasks"></div>
-<p class="pb-panel-extras"><a href="/herramientas/">Ver herramientas adicionales →</a> · <a href="/ayudas-nacimiento/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
 <p class="footnote">Tus marcas se guardan únicamente en este navegador, sin registro. «Revisado» significa que has comprobado ese trámite: no certifica su resolución administrativa. Comprueba siempre los requisitos y plazos oficiales.</p>
 <section class="pb-print-summary" id="pbPrintSummary">
 <div class="pb-print-brand">PAPELES DEL BEBÉ · RESUMEN PERSONAL</div>
@@ -146,12 +161,38 @@
 <script>
 (() => {
   const KEY = 'papelesbebe_que_me_falta_v1';
+  const REGION_KEY='pb-home-region-v1';
+  const selectRegion=document.getElementById('pbPanelRegion');
+  const healthByRegion={"andalucia":"/tarjeta-sanitaria-bebe-andalucia/?ruta=1","aragon":"/tarjeta-sanitaria-bebe-aragon/?ruta=1","asturias":"/tarjeta-sanitaria-bebe-asturias/?ruta=1","canarias":"/tarjeta-sanitaria-bebe-canarias/?ruta=1","cantabria":"/tarjeta-sanitaria-bebe-cantabria/?ruta=1","castilla-la-mancha":"/tarjeta-sanitaria-bebe-castilla-la-mancha/?ruta=1","castilla-y-leon":"/tarjeta-sanitaria-bebe-castilla-y-leon/?ruta=1","cataluna":"/tarjeta-sanitaria-bebe-cataluna/?ruta=1","ceuta":"/comunidades/ceuta/#tarjeta-sanitaria","comunidad-de-madrid":"/tarjeta-sanitaria-bebe-madrid/?ruta=1","comunidad-valenciana":"/tarjeta-sanitaria-bebe-comunitat-valenciana/?ruta=1","extremadura":"/tarjeta-sanitaria-bebe-extremadura/?ruta=1","galicia":"/tarjeta-sanitaria-bebe-galicia/?ruta=1","islas-baleares":"/tarjeta-sanitaria-bebe-baleares/?ruta=1","la-rioja":"/tarjeta-sanitaria-bebe-la-rioja/?ruta=1","melilla":"/comunidades/melilla/#tarjeta-sanitaria","navarra":"/tarjeta-sanitaria-bebe-navarra/?ruta=1","pais-vasco":"/tarjeta-sanitaria-bebe-pais-vasco/?ruta=1","region-de-murcia":"/tarjeta-sanitaria-bebe-murcia/?ruta=1"};
+  function selectedRegion(){return Object.hasOwn(healthByRegion,selectRegion.value)?selectRegion.value:'';}
+  function restoreRegion(){try{const saved=localStorage.getItem(REGION_KEY);selectRegion.value=Object.hasOwn(healthByRegion,saved)?saved:'';}catch(_){}}
+  function primaryHref(step){return step.key==='tarjeta-sanitaria'&&selectedRegion()?healthByRegion[selectedRegion()]:step.href;}
+  function supplementary(step){
+    const region=selectedRegion();
+    if(step.key!=='deduccion'&&step.key!=='ayudas')return null;
+    if(!region)return step.key==='deduccion'?{href:'/ayudas-nacimiento/#deducciones-autonomicas-titulo',label:'Ver deducciones por territorio'}:{href:'/comunidades/',label:'Ver ayudas por territorio'};
+    const hub='/comunidades/'+region+'/';
+    const name=selectRegion.options[selectRegion.selectedIndex].textContent;
+    return step.key==='deduccion'?{href:hub+(region==='aragon'?'#irpf-aragon':'#hub-economy-title'),label:'Fiscalidad de '+name}:{href:hub,label:'Ayudas de '+name};
+  }
+  function applySupplementary(el,step){
+    const extra=step?supplementary(step):null;
+    el.hidden=!extra;
+    if(extra){el.href=extra.href;el.textContent=extra.label+' →';}
+    else{el.removeAttribute('href');el.textContent='';}
+  }
+  function publicHref(path){const url=new URL(path,'https://www.papelesdelbebe.es');url.searchParams.delete('ruta');return url.href;}
+  restoreRegion();
+  selectRegion.addEventListener('change',()=>{
+    try{const region=selectedRegion();if(region)localStorage.setItem(REGION_KEY,region);else localStorage.removeItem(REGION_KEY);}catch(_){}
+    render();
+  });
   const steps = [
     {key:'registro',name:'Inscripción del nacimiento',desc:'Comprueba que el nacimiento está inscrito en el Registro Civil.',href:'/registro-civil-bebe/?ruta=1'},
     {key:'seguridad-social',name:'Alta del bebé en Seguridad Social',desc:'Revisa el reconocimiento de asistencia sanitaria del bebé.',href:'/incluir-bebe-beneficiario-seguridad-social/?ruta=1'},
     {key:'tarjeta-sanitaria',name:'Tarjeta sanitaria y pediatra',desc:'Solicita la tarjeta y comprueba la asignación del centro de salud.',href:'/tarjeta-sanitaria-bebe/?ruta=1'},
     {key:'padron',name:'Empadronamiento',desc:'Comprueba si el padrón se ha gestionado o requiere solicitud.',href:'/empadronar-bebe/?ruta=1'},
-    {key:'prestacion',name:'Permiso y prestación por nacimiento',desc:'Consulta el permiso y la solicitud de prestación cuando corresponda.',href:'/permiso-nacimiento-cuidado-menor-2026/?ruta=1'},
+    {key:'prestacion',name:'Permiso y prestación por nacimiento',desc:'Consulta el permiso y la solicitud de prestación cuando corresponda.',href:'/permiso-nacimiento-cuidado-menor/?ruta=1'},
     {key:'deduccion',name:'Deducciones familiares',desc:'Comprueba si puedes acceder a la deducción por maternidad.',href:'/deduccion-maternidad/?ruta=1'},
     {key:'ayudas',name:'Ayudas por nacimiento',desc:'Revisa las ayudas y prestaciones que podrían encajar.',href:'/ayudas-nacimiento/?ruta=1'}
   ];
@@ -159,15 +200,49 @@
   function write(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(_){}window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:v}));}
   let state=read();
   const all=document.getElementById('allTasks');
-  let serial=0;
+  const reminder = document.getElementById('pbReminderChoice');
+  const reminderDate = document.getElementById('pbReminderDate');
+  const reminderLink = document.getElementById('pbReminderSave');
+  const reminderStatus = document.getElementById('pbReminderStatus');
+  const fmtLocalDate = d => [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate()+7);
+  reminderDate.value=fmtLocalDate(tomorrow);
+  function updateReminder(next){
+    reminder.hidden=!next;
+    reminderDate.min=fmtLocalDate(new Date());
+    if(!next||!reminderDate.value||!reminderDate.validity.valid){
+      reminderLink.removeAttribute('href');
+      reminderLink.setAttribute('aria-disabled','true');
+      reminderStatus.textContent=next?'Elige una fecha de hoy en adelante.':'';
+      return;
+    }
+    const start = new Date(reminderDate.value+'T10:00:00');
+    if(Number.isNaN(start.getTime()))return;
+    const end = new Date(start.getTime()+30*60000);
+    const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g,'');
+    const params = new URLSearchParams({
+      action:'TEMPLATE',text:'Revisar: '+next.name,dates:stamp(start)+'/'+stamp(end),
+      details:'Recordatorio personal, no es un plazo legal. Guía: '+publicHref(primaryHref(next))
+    });
+    reminderLink.href='https://calendar.google.com/calendar/render?'+params;
+    reminderLink.removeAttribute('aria-disabled');
+    reminderStatus.textContent='';
+  }
+  reminderDate.addEventListener('input',()=>updateReminder(steps.find(step=>!state[step.key])));
+  reminderDate.addEventListener('change',()=>updateReminder(steps.find(step=>!state[step.key])));
   function taskRow(step){
     const row=document.createElement('div');row.className='task'+(state[step.key]?' is-done':'');
-    const box=document.createElement('input');box.type='checkbox';box.checked=!!state[step.key];box.dataset.key=step.key;box.id='panel-step-'+(++serial);
+    const box=document.createElement('input');box.type='checkbox';box.checked=!!state[step.key];box.dataset.key=step.key;box.id='panel-step-'+step.key;
     const label=document.createElement('label');label.htmlFor=box.id;label.textContent=step.name;
-    const link=document.createElement('a');link.href=step.href;link.textContent='Ver guía →';
-    box.addEventListener('change',()=>{state={...read(),[step.key]:box.checked};write(state);render();});
-    row.append(box,label,link);return row;
+    const link=document.createElement('a');link.href=step.href;link.textContent='Ver guía →';link.setAttribute('aria-label','Ver guía: '+step.name);
+    box.addEventListener('change',()=>{state={...read(),[step.key]:box.checked};write(state);});
+    const links=document.createElement('span');links.className='pb-panel-task-links';
+    const extra=document.createElement('a');extra.className='pb-panel-regional-link';extra.hidden=true;
+    links.append(link,extra);
+    row.append(box,label,links);return row;
   }
+  all.replaceChildren(...steps.map(taskRow));
   function render(){
     state=read();const pending=steps.filter(s=>!state[s.key]);const done=steps.length-pending.length;
     document.getElementById('progressText').textContent=done+' de 7 pasos revisados';
@@ -177,7 +252,6 @@
     // El orden de recomendaciones reutiliza exclusivamente los pasos existentes.
     // Nunca se considera completado un trámite sin una acción explícita del usuario.
     const finished = done === steps.length;
-    const nextPending=pending[0];
     
     document.getElementById('pbFinish').hidden = !finished;
     document.querySelector('.pb-simple').classList.toggle('is-finished', finished);
@@ -188,22 +262,36 @@
       const row=document.createElement('div');row.className='pb-print-item';
       const heading=document.createElement('strong');heading.textContent=(index+1)+'. '+step.name+' — '+(state[step.key]?'Revisado':'Pendiente');
       const note=document.createElement('p');note.textContent=step.desc;
-      const link=document.createElement('p');link.textContent='Guía: www.papelesdelbebe.es'+step.href;
-      row.append(heading,note,link);return row;
+      const link=document.createElement('p');link.append('Guía: ');
+      const guide=document.createElement('a');guide.href=publicHref(primaryHref(step));guide.textContent=guide.href;link.append(guide);
+      row.append(heading,note,link);
+      const extra=supplementary(step);
+      if(extra){const detail=document.createElement('p');const localGuide=document.createElement('a');localGuide.href=publicHref(extra.href);localGuide.textContent=extra.label;detail.append(localGuide);row.append(detail);}
+      return row;
     }));
     const next=pending[0];
     document.getElementById('nextLabel').textContent=next?'PRÓXIMA GESTIÓN POR REVISAR · '+(steps.indexOf(next)+1)+' DE 7':'RECORRIDO REVISADO';
     document.getElementById('nextTitle').textContent=next?next.name:'Has revisado los pasos principales';
     document.getElementById('nextDescription').textContent=next?next.desc:'Comprueba ahora que tus solicitudes se han resuelto y revisa si hay ayudas locales pendientes.';
-    const action=document.getElementById('nextAction');action.href=next?next.href:'/mi-panel/#moreSteps';action.textContent=next?'Ver guía paso a paso →':'Finalizado ✓ Ver mi resumen';
+    const action=document.getElementById('nextAction');action.href=next?primaryHref(next):'/mi-panel/#moreSteps';action.textContent=next?(next.key==='tarjeta-sanitaria'&&selectedRegion()?'Ver guía de mi territorio →':'Ver guía paso a paso →'):'Finalizado ✓ Ver mi resumen';
+    applySupplementary(document.getElementById('nextRegional'),next);
+    document.getElementById('pbPanelRegionHint').textContent=selectedRegion()?'Mostramos enlaces de sanidad, fiscalidad y ayudas de '+selectRegion.options[selectRegion.selectedIndex].textContent+'. Puedes cambiarlo cuando quieras.':'Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.';
     const review=document.getElementById('nextMarkReviewed');
     const reviewHint=document.getElementById('nextReviewHint');
     review.hidden=!next;
     review.dataset.step=next?.key||'';
     reviewHint.textContent=next ? 'Marca este paso tras comprobarlo.' : 'La revisión no certifica la resolución.';
-    const reminder=document.getElementById('pbReminderChoice');
-    if(reminder)reminder.hidden=!next;
-    all.replaceChildren(...steps.map(taskRow));
+    updateReminder(next);
+    for(const box of all.querySelectorAll('input')){
+      box.checked=!!state[box.dataset.key];
+      const row=box.parentElement;
+      row.classList.toggle('is-done',box.checked);
+      const step=steps.find(s=>s.key===box.dataset.key);
+      const [guide,extra]=row.querySelectorAll('a');
+      guide.href=primaryHref(step);
+      if(step.key==='tarjeta-sanitaria')guide.textContent=selectedRegion()?'Ver guía local →':'Ver guía →';
+      applySupplementary(extra,step);
+    }
   }
   document.getElementById('pbFinishPrint').addEventListener('click',()=>window.print());
   document.getElementById('pbDownloadPlan').addEventListener('click',()=>{render();window.print();});
@@ -212,13 +300,13 @@
     if(!steps.some(item=>item.key===key))return;
     state={...read(),[key]:true};
     write(state);
-    render();
+    if(document.getElementById('pbFinish').hidden===false)document.getElementById('pbFinishTitle').focus();
   });
   document.getElementById('resetProgress').addEventListener('click',()=>{
     if(!window.confirm('¿Quieres desmarcar los siete pasos? No se borrarán tus documentos ni otros datos guardados.'))return;
-    state={...read()};steps.forEach(s=>{state[s.key]=false;});write(state);render();
+    state={...read()};steps.forEach(s=>{state[s.key]=false;});write(state);
   });
-  window.addEventListener('storage',e=>{if(e.key===KEY)render();});
+  window.addEventListener('storage',e=>{if(e.key===REGION_KEY)restoreRegion();if(e.key===KEY||e.key===REGION_KEY)render();});
   function openAllStepsFromLink(){
     if(location.hash!=='#moreSteps')return;
     const details=document.getElementById('moreSteps');
@@ -227,9 +315,9 @@
   }
   window.addEventListener('hashchange',openAllStepsFromLink);
   window.addEventListener('pageshow',openAllStepsFromLink);
-    window.addEventListener('pageshow',render);
+    window.addEventListener('pageshow',()=>{restoreRegion();render();});
   window.addEventListener('papelesbebe:progress',render);
   render();
   openAllStepsFromLink();
 })();
-</script><script src="/herramientas/calendar-reminders.js?v=20261020-2" defer></script><script src="/mi-panel/reminder-panel.js?v=20261020-2" defer></script><script src="/pb-territory.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script></body></html>
+</script><script src="/pb-territory.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script></body></html>
