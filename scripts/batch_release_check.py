@@ -104,10 +104,17 @@ TOOLS_PAGES = frozenset({
     'documentos-tramites-bebe/index.html',
 })
 DIRECTORY_STYLESHEET = 'directorios-familias.css'
+DIRECTORY_PHOTOS = frozenset({
+    'tramites-bebe/portada.webp',
+    'guias-familias/portada.webp',
+    'ayudas-nacimiento/portada.webp',
+    'mi-panel/portada.webp',
+})
 DIRECTORY_PAGES = frozenset({
     'tramites-bebe/index.html',
     'guias-familias/index.html',
     'ayudas-nacimiento/index.html',
+    'mi-panel/index.html',
 })
 TERRITORIAL_IMAGE_STYLESHEET = "territorial-illustrations.css"
 TERRITORIAL_IMAGE_PAGES = frozenset(route + "index.html" for route in GALLERIES)
@@ -123,7 +130,7 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, t
         not any((technical_api, technical_tools, territorial_images, territorial_hubs))
         and DIRECTORY_STYLESHEET in changed
         and DIRECTORY_PAGES.intersection(changed)
-        and set(changed) <= DIRECTORY_PAGES | {DIRECTORY_STYLESHEET, 'scripts/batch_release_check.py'}
+        and set(changed) <= DIRECTORY_PAGES | DIRECTORY_PHOTOS | {DIRECTORY_STYLESHEET, 'scripts/batch_release_check.py'}
     )
     if not changed:
         problems.append("Empty release: no changed files")
