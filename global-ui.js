@@ -142,7 +142,7 @@
 
       header.pb-global-header{background:linear-gradient(112deg,#fbf2e7,#faf5f7 48%,#f0e9f8)!important;border-bottom:1px solid #e7ddea!important;box-shadow:none!important;position:relative!important;z-index:1000!important}
       header.pb-global-header .header-contenido{max-width:1280px!important;margin:0 auto!important;min-height:74px!important;padding:10px 24px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;box-sizing:border-box!important}
-      header.pb-global-header .logo-enlace{flex:0 0 auto!important;text-decoration:none!important}
+      header.pb-global-header .logo-enlace{flex:0 0 auto!important;text-decoration:none!important;mix-blend-mode:multiply}
       header.pb-global-header .nav-principal{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important}
       header.pb-global-header .nav-principal a{display:inline-flex!important;align-items:center!important;gap:6px!important;min-height:42px!important;padding:9px 11px!important;border-radius:12px!important;border:1px solid transparent!important;background:transparent!important;color:#586176!important;text-decoration:none!important;font-weight:750!important;font-size:.94rem!important;line-height:1.2!important;white-space:nowrap!important;box-shadow:none!important}
       header.pb-global-header .nav-principal a:hover{background:#eee5f6!important;color:#493668!important}
