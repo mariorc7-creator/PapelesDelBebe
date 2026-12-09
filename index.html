@@ -35,60 +35,9 @@
   <meta property="og:url" content="https://www.papelesdelbebe.es/">
   <link rel="canonical" href="https://www.papelesdelbebe.es/">
   <link rel="stylesheet" href="style.css?v=20261022">
-  <link rel="stylesheet" href="home-polish.css">
-  <link rel="stylesheet" href="home-community.css">
-  <link rel="stylesheet" href="home-professional.css?v=20261021-3">
-  <style>
-    @media (max-width: 760px) {
-      .header-acciones .nav-principal {
-        display:flex !important;
-        width:100% !important;
-        gap:6px !important;
-        overflow-x:auto !important;
-        padding-bottom:2px !important;
-        scroll-snap-type:x proximity;
-        scrollbar-width:none;
-      }
-      .header-acciones .nav-principal::-webkit-scrollbar{display:none}
-      .header-acciones .nav-principal a,
-      .header-acciones .nav-principal a:nth-child(2),
-      .header-acciones .nav-principal a:nth-child(3) {
-        flex:0 0 auto !important;
-        min-height:36px !important;
-        padding:7px 10px !important;
-        white-space:nowrap !important;
-        scroll-snap-align:start;
-      }
-    }
 
-    /* Obsequio: sello discreto dentro del hero, sin ocupar una fila entera */
-    #portada{position:relative}
-    .pb-gift-star{position:absolute;top:8px;right:20px;width:114px;height:114px;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3;text-align:center;text-decoration:none!important;color:#59381c!important;filter:drop-shadow(0 7px 11px rgba(124,86,36,.17));isolation:isolate;transform:rotate(8deg);transition:transform .2s ease,filter .2s ease}
-    .pb-gift-star::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,#fff1a7,#ffd46e 64%,#fbc166);clip-path:polygon(50% 0%,58% 10%,70% 4%,75% 17%,88% 14%,88% 28%,100% 35%,92% 48%,100% 60%,88% 68%,88% 82%,74% 82%,67% 96%,54% 90%,43% 100%,34% 88%,20% 93%,18% 79%,4% 76%,10% 62%,0% 53%,10% 42%,2% 29%,16% 23%,16% 9%,30% 15%,40% 3%)}
-    .pb-gift-star .pb-star-small{font-size:1.05rem;line-height:1;margin-bottom:4px}
-    .pb-gift-star .pb-star-copy{font-weight:950;font-size:.89rem;line-height:1.13;max-width:94px;letter-spacing:-.02em}
-    .pb-gift-star .pb-star-free{font-size:.65rem;line-height:1;margin-top:6px;font-weight:900;letter-spacing:.04em}
-    .pb-gift-star:hover{transform:rotate(0deg) scale(1.05);filter:drop-shadow(0 11px 16px rgba(124,86,36,.23))}
-    .pb-gift-star:focus-visible{outline:3px solid #545bd1;outline-offset:5px;border-radius:50%}
-    @media(max-width:1280px){.pb-gift-star{position:relative;top:auto;right:auto;width:118px;height:118px;margin:0 20px 6px auto;transform:rotate(7deg)}.pb-gift-star .pb-star-copy{font-size:.9rem;max-width:94px}.pb-gift-star .pb-star-free{font-size:.68rem}}
-    @media(max-width:760px){.pb-gift-star{width:110px;height:110px;margin:4px 12px 9px auto}.pb-gift-star .pb-star-copy{font-size:.82rem;max-width:82px}.pb-gift-star .pb-star-free{font-size:.61rem}}
-    @media(prefers-reduced-motion:reduce){.pb-gift-star{transition:none}}
-  </style>
 
-  <style id="pb-home-v2-entry">
-    .pb-start-choice{margin:24px 0 10px;text-align:left}
-    .pb-start-choice h2{font-size:clamp(1.2rem,2vw,1.55rem);margin:0 0 14px;color:#243454}
-    .pb-start-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .pb-start-option{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0;padding:19px 17px;border:1px solid #dbe2f4;border-radius:16px;background:#fff;color:#283854!important;text-decoration:none!important;box-shadow:0 4px 15px rgba(37,50,99,.04)}
-    .pb-start-label{display:block;font-size:1.08rem;font-weight:850;line-height:1.35}
-    .pb-start-option>span:nth-child(2){font-size:.9rem;line-height:1.45;color:#59677e}
-    .pb-start-option strong{font-size:.91rem;color:#3946b3}
-    .pb-start-option:hover,.pb-start-option:focus-visible{border-color:#5965d9;box-shadow:0 0 0 2px rgba(89,101,217,.11)}
-    .pb-start-primary{background:#f1f3ff;border:2px solid #5861d5}
-    .pb-start-reset:not([hidden]){display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:18px auto 8px;padding:8px 12px;border:0;border-radius:12px;background:transparent;color:#69728b;font-size:.86rem}\n    .pb-start-reset #pbStartOver{appearance:none!important;width:auto!important;min-width:0!important;max-width:max-content!important;min-height:40px!important;padding:8px 12px!important;border:1px solid #d3d9ea!important;border-radius:9px!important;background:#fff!important;color:#46527f!important;font-size:.84rem!important;line-height:1.2!important;font-weight:700!important;box-shadow:none!important;cursor:pointer!important}\n    .pb-start-reset button:focus-visible{outline:3px solid #5965d9;outline-offset:2px}\n    .pb-start-note,.pb-start-trust{font-size:.84rem;line-height:1.5;color:#536179;margin:12px 0 0}
-    .pb-start-trust{font-weight:650;color:#3d5a54}
-    @media(max-width:760px){.pb-start-grid{grid-template-columns:1fr}.pb-start-option{padding:15px 16px;gap:6px}.pb-start-choice{margin-top:18px}}
-  </style>
+
 
   <script type="application/ld+json">
   {
@@ -110,7 +59,7 @@
         "name": "Trámites, ayudas y guías del bebé en España | Papeles del Bebé",
         "isPartOf": {"@id":"https://www.papelesdelbebe.es/#website"},
         "inLanguage": "es",
-        "dateModified": "2026-11-25"
+        "dateModified": "2026-12-09"
       }
     ]
   }
@@ -120,140 +69,236 @@
   <link rel="shortcut icon" href="https://www.papelesdelbebe.es/favicon.svg?v=20261112" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#6D73F6">
-<style id="pb-home-ux34">.pb-tools-home,.pb-recu-home{width:min(100%,880px);box-sizing:border-box;margin:24px auto}.pb-home-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.pb-home-heading h2{margin:0;font-size:clamp(1.25rem,3vw,1.6rem)}.pb-home-heading a{color:#4b55b2;font-weight:750}.pb-tools-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pb-tools-home-grid a{display:grid;grid-template-columns:44px 1fr;gap:2px 13px;align-items:center;padding:18px;border:1px solid #dbe0f0;background:white;border-radius:15px;text-decoration:none;color:#24314a}.pb-tools-home-grid a span{grid-row:span 2;font-size:1.6rem}.pb-tools-home-grid a small{color:#62718b;line-height:1.4}.pb-secondary-links{text-align:center;font-size:.87rem;margin:11px 0}.pb-secondary-links a{color:#4c59ac}.pb-recu-home{background:#fffafc;border:1px solid #ebddea;border-radius:20px;padding:22px}.pb-recu-home>p{color:#677185;margin:0 0 16px}.pb-recu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.pb-recu-card{display:block;overflow:hidden;text-decoration:none;color:#25314a;background:white;border:1px solid #e6e0ec;border-radius:14px}.pb-recu-poster{min-height:172px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:11px;padding:12px;text-align:center;box-sizing:border-box}.pb-recu-poster span{font-size:1.6rem}.pb-recu-poster b{font:600 clamp(1.15rem,2vw,1.7rem) Georgia,serif}.pb-recu-poster small{font-size:.67rem;letter-spacing:.04em;text-transform:uppercase}.pb-recu-poster.fiesta{background:linear-gradient(145deg,#ffe2da,#fff2e5);color:#976175}.pb-recu-poster.hitos{background:linear-gradient(145deg,#e8ebff,#fcebf1);color:#6c6eaa}.pb-recu-poster.ano{background:linear-gradient(145deg,#efe5d9,#fcf6e9);color:#80705c}.pb-recu-info{display:flex;flex-direction:column;gap:6px;padding:14px}.pb-recu-info strong{font-size:.93rem}.pb-recu-info small{color:#677185}.pb-recu-info em{font-style:normal;color:#4e56bc;font-size:.8rem;font-weight:800}.pb-recu-card:hover{border-color:#9299dc}.pb-recu-card:focus-visible,.pb-tools-home-grid a:focus-visible{outline:3px solid #6673d6;outline-offset:2px}@media(max-width:650px){.pb-tools-home-grid{grid-template-columns:1fr}.pb-recu-home{padding:15px}.pb-recu-grid{grid-template-columns:1fr}.pb-recu-card{display:grid;grid-template-columns:112px minmax(0,1fr)}.pb-recu-poster{min-height:125px;gap:6px}.pb-recu-poster span{font-size:1.2rem}.pb-recu-poster b{font-size:1.05rem}.pb-recu-poster small{font-size:.55rem}.pb-recu-info{justify-content:center}}</style><style id="pb-home-mobile-compact">
-@media (max-width:700px){
- body .hero.home-dashboard{padding-top:12px!important;padding-bottom:12px!important}
- body .home-hero-principal{padding:0 4px!important;margin-bottom:10px!important}
- body .home-hero-principal>.badge{font-size:.65rem!important;padding:4px 9px!important;margin:0 auto 9px!important}
- body .home-hero-principal h1{font-size:clamp(1.55rem,7vw,2rem)!important;line-height:1.13!important;letter-spacing:-.035em!important;margin:4px auto 9px!important;max-width:370px!important}
- body .home-hero-principal>.subtitle{font-size:.84rem!important;line-height:1.4!important;margin:0 auto 18px!important;max-width:345px!important}
- body .pb-start-choice{padding:0!important;margin:0!important}
- body .pb-start-choice h2{font-size:1rem!important;margin:0 0 9px!important}
- body .pb-start-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
- body .pb-start-option{min-height:0!important;display:grid!important;grid-template-columns:1fr auto!important;gap:3px 10px!important;align-items:center!important;padding:11px 14px!important;border-radius:12px!important;text-align:left!important;box-shadow:none!important}
- body .pb-start-option .pb-start-label{font-size:.9rem!important;line-height:1.2!important;grid-column:1!important}
- body .pb-start-option>span:not(.pb-start-label){font-size:.75rem!important;line-height:1.25!important;grid-column:1!important}
- body .pb-start-option strong{grid-column:2!important;grid-row:1 / span 2!important;font-size:.74rem!important;white-space:nowrap!important}
- body .pb-start-note{font-size:.72rem!important;line-height:1.4!important;margin:10px 0 4px!important}
- body .pb-start-trust{font-size:.68rem!important;line-height:1.35!important;margin:4px 0 8px!important}
- body .pb-tools-home{margin:15px auto!important;padding:0 2px!important}
- body .pb-home-heading{margin:0 0 9px!important;gap:8px!important}
- body .pb-home-heading h2{font-size:1.1rem!important;line-height:1.25!important}
- body .pb-home-heading a{font-size:.78rem!important}
- body .pb-tools-home-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
- body .pb-tools-home-grid a{min-height:0!important;padding:10px 12px!important;grid-template-columns:30px 1fr!important;gap:2px 10px!important;border-radius:12px!important}
- body .pb-tools-home-grid a span{font-size:1.2rem!important;grid-row:span 2!important}
- body .pb-tools-home-grid a strong{font-size:.86rem!important}
- body .pb-tools-home-grid a small{font-size:.73rem!important;line-height:1.35!important}
- body .pb-secondary-links{font-size:.72rem!important;margin:9px 0 5px!important;line-height:1.5!important}
- body .pb-recu-home{margin:16px auto!important;padding:13px!important;border-radius:16px!important}
- body .pb-recu-home>p{font-size:.78rem!important;line-height:1.4!important;margin:0 0 10px!important;text-align:left!important}
- body .pb-recu-grid{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
- body .pb-recu-card{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;min-height:0!important;border-radius:11px!important}
- body .pb-recu-poster{min-height:96px!important;padding:6px!important;gap:4px!important}
- body .pb-recu-poster span{font-size:1.05rem!important}
- body .pb-recu-poster b{font-size:.94rem!important;line-height:1.08!important}
- body .pb-recu-poster small{display:none!important}
- body .pb-recu-info{padding:9px 11px!important;gap:3px!important;justify-content:center!important}
- body .pb-recu-info strong{font-size:.83rem!important;line-height:1.2!important}
- body .pb-recu-info small,body .pb-recu-info em{font-size:.72rem!important;line-height:1.25!important}
- body .home-cierre-compacto{margin:12px 0!important;padding:8px 0!important;gap:6px!important}
- body .home-cierre-compacto span{font-size:.64rem!important}
+
+
+
+
+
+<style id="pb-home-refresh">
+.pb-home-refresh {
+  background: #f7f6fb;
+  color: #252641;
 }
-</style>
-<script>
-/* Portada: nunca mostrar avisos de reanudación creados al usar herramientas. */
-(function(){
-  function limpiarAvisosHerramientas(){
-    document.querySelectorAll('body *').forEach(function(el){
-      if(el.children.length>12 || el.tagName==='BODY' || el.tagName==='MAIN')return;
-      var t=(el.textContent||'').trim();
-      if(!/continuar donde lo dejaste/i.test(t) || !/borrar progreso/i.test(t))return;
-      if(el.children.length && Array.from(el.children).some(function(c){return /continuar donde lo dejaste/i.test(c.textContent||'') && /borrar progreso/i.test(c.textContent||'');}))return;
-      var box=el.closest('[role="dialog"],[class*="resume"],[class*="continue"],[class*="progress"],[class*="progreso"],[class*="continuar"],aside,section') || el;
-      if(box===document.body || box===document.querySelector('main'))box=el;
-      box.remove();
-    });
+.pb-home-main {
+  width: min(1120px, calc(100% - 36px));
+  margin: clamp(14px, 3vw, 35px) auto 48px;
+}
+.pb-home-main [hidden] { display: none !important; }
+.pb-home-main :is(a, button, select, summary):focus-visible {
+  outline: 3px solid #735bb5;
+  outline-offset: 3px;
+}
+.pb-home-main :is(h1,h2,h3) { color: inherit; margin: 0; }
+.pb-home-main h2 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.025em; line-height: 1.15; }
+.pb-home-main h3 { font-size: 1.2rem; line-height: 1.25; }
+.pb-home-main p { line-height: 1.55; margin: 8px 0; }
+.pb-home-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(17px, 4vw, 48px);
+  padding: clamp(23px, 4.5vw, 54px);
+  border-radius: 27px;
+  color: #fff;
+  background: radial-gradient(ellipse at 86% 0%, #58477f, transparent 64%), #29243f;
+}
+.pb-home-cover h1 {
+  font-size: clamp(2.15rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -.048em;
+  text-wrap: balance;
+}
+.pb-home-cover p { margin: 16px 0 20px; color: #f0eafa; max-width: 39ch; font-size: clamp(1rem, 1.6vw, 1.18rem); }
+.pb-home-cover .pb-home-cover-note { margin: 12px 0 0; font-size: .88rem; color: #e9dff5; }
+.pb-home-cover-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.pb-home-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-home-main a.pb-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-weight: 750;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.pb-home-main a.pb-home-button:hover { text-decoration: underline; }
+.pb-home-main a.pb-home-button-main { background: #f4e3ba; color: #30243c; }
+.pb-home-main a.pb-home-button-ghost { border-color: #b7aaca; background: #2e2847; color: #fff; }
+.pb-home-main a.pb-home-button-purple { background: #e8defa; color: #44316f; }
+.pb-home-main a.pb-home-button-warm { background: #f8e0c3; color: #523923; }
+.pb-home-cover a:focus-visible { outline-color: #f4e3ba; }
+.pb-home-orientation {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 14px;
+  margin: 16px 0 34px;
+  align-items: start;
+}
+.pb-home-route, .pb-home-region {
+  min-width: 0;
+  padding: clamp(16px, 2.4vw, 25px);
+  border: 1px solid #e1dced;
+  border-radius: 20px;
+  background: #fff;
+}
+.pb-home-route { scroll-margin-top: 85px; }
+.pb-home-region { background: #eeebf7; }
+.pb-home-stage-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
+.pb-home-stage-controls button {
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid #d5cde5;
+  border-radius: 10px;
+  background: #fff;
+  color: #49365f;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pb-home-stage-controls button[aria-pressed=true] { background: #4e3b75; color: #fff; border-color: #4e3b75; }
+.pb-home-stage-controls:not([hidden]) ~ [data-home-route] h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+[data-home-route] ol { margin: 4px 0 0; padding-left: 1.5rem; }
+[data-home-route] li { padding-left: .35rem; }
+[data-home-route] li::marker { color: #635085; font-weight: 750; }
+[data-home-route] a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #44316c;
+  text-decoration: none;
+  font-weight: 700;
+}
+[data-home-route] a:hover { text-decoration: underline; }
+.pb-home-region-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.pb-home-region-controls select {
+  flex: 1 1 200px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid #c8bddb;
+  border-radius: 10px;
+  background: #fff;
+  color: #352b4a;
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+.pb-home-region-directory summary {
+  width: fit-content;
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 700;
+  color: #44316c;
+}
+.pb-home-region-directory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  padding-left: 1.1rem;
+  margin: 4px 0;
+}
+.pb-home-region-directory a { display: inline-flex; align-items: center; min-height: 36px; }
+.pb-home-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pb-home-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  margin-bottom: 12px;
+}
+.pb-home-section-heading a, .pb-home-editorial-card li a, .pb-home-memories a, .pb-home-context a {
+  color: #44316c;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+.pb-home-editorial-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.pb-home-editorial-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid #e1dced;
+  border-radius: 18px;
+  background: #fff;
+}
+.pb-home-editorial-tools { background: #f1ecfa; }
+.pb-home-editorial-shopping { overflow: hidden; padding: 0; background: #fff5e9; border-color: #eee1d4; }
+.pb-home-editorial-shopping > div { padding: 14px 18px 18px; }
+.pb-home-editorial-shopping img { display: block; width: 100%; height: 122px; object-fit: cover; object-position: center 53%; }
+.pb-home-editorial-card ul { margin: 3px 0 12px; padding-left: 1.1rem; }
+.pb-home-editorial-card li { margin: 5px 0; }
+.pb-home-editorial-card > .pb-home-button { margin-top: auto; }
+.pb-home-memories { margin: 28px 0 18px; padding: 18px 20px; border: 1px solid #dedde9; border-radius: 18px; background: #fff; }
+.pb-home-memories ul { display: flex; flex-wrap: wrap; gap: 0 18px; list-style: none; padding: 0; margin: 4px 0 0; }
+.pb-home-memories a { display: inline-flex; align-items: center; min-height: 44px; }
+.pb-home-context { margin-top: 22px; padding-top: 16px; border-top: 1px solid #dedde9; }
+.pb-home-context h2 { font-size: 1.15rem; }
+.pb-home-context p { max-width: 76ch; font-size: .92rem; color: #514e67; }
+@media (max-width: 810px) {
+  .pb-home-cover { gap: 16px; }
+  .pb-home-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pb-home-editorial-guide { grid-column: 1 / -1; }
+}
+@media (max-width: 690px) {
+  .pb-home-main { width: calc(100% - 28px); }
+  .pb-home-cover, .pb-home-orientation, .pb-home-editorial-grid { grid-template-columns: minmax(0,1fr); }
+  .pb-home-cover { padding: 20px; border-radius: 20px; }
+  .pb-home-cover-media img { aspect-ratio: 2.45 / 1; object-position: center 42%; max-height: 150px; }
+  .pb-home-cover p { margin: 12px 0 14px; }
+  .pb-home-orientation { margin-bottom: 25px; }
+}
+@media (max-width: 767px) {
+  .pb-home-ia-dock:not(:empty) { display: flex; justify-content: center; margin: 12px 0; }
+  .pb-home-ia-dock #papelesia-launcher {
+    position: static !important; width: auto !important; height: auto !important;
+    min-height: 44px !important; min-width: 0 !important; padding: 7px 12px !important;
+    font-size: .875rem !important; border-radius: 8px !important; box-shadow: none !important;
+    border: 1px solid #d8dcf3 !important; background: #fff !important; color: #414e72 !important;
+    transform: none !important;
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);
-  else iniciar();
-  function iniciar(){
-    limpiarAvisosHerramientas();
-    var queued=false;
-    new MutationObserver(function(){
-      if(queued)return;
-      queued=true;
-      queueMicrotask(function(){queued=false;limpiarAvisosHerramientas()});
-    }).observe(document.body,{childList:true,subtree:true});
-  }
-})();
-</script>
-<style id="pb-home-shopping-2026">
-.pb-home-shopping{width:min(100%,880px);max-width:880px;box-sizing:border-box;margin:16px auto 18px;padding:13px 17px;border:1px solid #e5e3ee;border-radius:13px;background:#fbfaff;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;box-shadow:none}
-.pb-home-shopping-copy{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.pb-home-shopping-icon{display:grid;place-items:center;flex:0 0 37px;width:37px;height:37px;border-radius:11px;background:#f0ecff;font-size:1.15rem}
-.pb-home-shopping h2{font-size:.96rem!important;line-height:1.3!important;letter-spacing:0!important;margin:0 0 3px!important;color:#2d3450!important}
-.pb-home-shopping p{margin:0!important;font-size:.8rem!important;line-height:1.45!important;color:#69738a!important;max-width:none!important}
-.pb-home-shopping a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:7px 9px;color:#4c52b7!important;text-decoration:none;font-size:.82rem;font-weight:800;white-space:nowrap;background:transparent;border:0;border-radius:8px}
-.pb-home-shopping a:hover{background:#f0efff;text-decoration:underline}
-.pb-home-shopping a:focus-visible{outline:2px solid #5961c9;outline-offset:2px}
-@media(max-width:600px){.pb-home-shopping{margin:13px 0;padding:12px 13px;gap:9px}.pb-home-shopping-copy{gap:9px}.pb-home-shopping-icon{flex-basis:32px;width:32px;height:32px}.pb-home-shopping a{margin-left:40px;padding:4px 0;min-height:28px}}
-</style><style id="pb-home-seo-context">.pb-home-context{width:min(100%,1024px);box-sizing:border-box;max-width:1024px;margin:24px auto 12px;padding:18px 20px;border-top:1px solid #e5e8f0;text-align:left;background:transparent}.pb-home-context h2{font-size:clamp(1.05rem,2vw,1.22rem)!important;line-height:1.3!important;margin:0 0 10px!important;color:#303d59!important}.pb-home-context p{font-size:.84rem!important;line-height:1.7!important;color:#657086!important;max-width:none!important;margin:0 0 10px!important}.pb-home-context a{color:#454fb4;text-underline-offset:3px}@media(max-width:600px){.pb-home-context{padding:15px 3px 6px;margin:20px 0 8px}}</style>
-<style id="pb-sitelinks-nav">
-/* Secciones visibles y legibles: señal de navegación, no marcado para forzar sitelinks. */
-.pb-main-sections{width:min(100%,880px);box-sizing:border-box;margin:22px auto;padding:18px 18px 20px;border:1px solid #e1e6f0;border-radius:16px;background:#fbfcff;text-align:left}
-.pb-main-sections h2{margin:0 0 7px;font-size:clamp(1.05rem,2vw,1.26rem);line-height:1.3;color:#2a3954}
-.pb-main-sections>p{margin:0 0 12px;font-size:.85rem;line-height:1.5;color:#5a687e}
-.pb-main-sections-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.pb-main-sections-grid a{display:flex;flex-direction:column;gap:4px;padding:12px 13px;background:#fff;border:1px solid #e0e6f3;border-radius:11px;color:#27374f;text-decoration:none;min-width:0}
-.pb-main-sections-grid a strong{font-size:.88rem;line-height:1.3;color:#3646a5}
-.pb-main-sections-grid a span{font-size:.76rem;line-height:1.4;color:#5e6a7f}
-.pb-main-sections-grid a:hover{border-color:#8e98d9}
-.pb-main-sections-grid a:focus-visible{outline:3px solid #6673d6;outline-offset:2px}
-@media(max-width:760px){.pb-main-sections{margin:16px auto;padding:13px}.pb-main-sections-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pb-main-sections-grid a{padding:11px}}
-@media(max-width:440px){.pb-main-sections-grid{grid-template-columns:1fr}}
-</style>
-<style id="pb-home-territorial-v45">
-.pb-home-region{width:100%;max-width:880px;box-sizing:border-box;margin:18px auto 24px;padding:clamp(16px,3vw,30px);background:#f1f3ff;border:1px solid #d5d9f5;border-radius:20px;text-align:left;color:#243454}
-.pb-home-region h2{font-size:clamp(1.2rem,2.5vw,1.6rem);margin:0 0 8px}
-.pb-home-region p{font-size:.91rem;line-height:1.5;margin:8px 0;color:#536179}
-.pb-home-region-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:16px}
-.pb-home-region-controls label{grid-column:1/-1;font-weight:700;font-size:.9rem}
-.pb-home-region-controls select{width:100%;min-width:0;box-sizing:border-box;min-height:48px;padding:10px 12px;background:white;border:1px solid #b9c1e4;border-radius:10px;font:inherit;color:#243454}
-.pb-home-region-controls a{display:flex;align-items:center;justify-content:center;min-height:48px;box-sizing:border-box;padding:12px 18px;background:#5059bd;color:white!important;border-radius:10px;font-weight:750;text-decoration:none;text-align:center}
-.pb-home-region-controls a:focus-visible,.pb-home-region-controls select:focus-visible{outline:3px solid #3646a5;outline-offset:3px}
-.pb-home-region-directory{margin-top:12px;font-size:.85rem}.pb-home-region-directory summary{cursor:pointer;color:#4354a7}.pb-home-region-directory ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-left:18px}
-@media(max-width:760px){.pb-home-region{margin:12px auto 20px;padding:16px}.pb-home-region-controls{grid-template-columns:1fr}.pb-home-region-directory ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style id="pb-home-first-screen">
-body #portada .pb-home-first-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:0 auto 8px;max-width:100%}
-body #portada .pb-home-first-actions>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;text-align:center;max-width:100%}
-body #portada .pb-home-first-actions .pb-home-start-main{--pbb-fill:#4852ad!important;--pbb-border:#4852ad!important;--pbb-ink:#fff!important;--pbb-hover:#384399!important}
-body #portada .pb-home-first-note{font-size:.78rem;line-height:1.45;color:#536179;margin:0 auto 16px}
-html body #portada > .pb-home-region{width:min(100%,880px)!important;max-width:880px!important;box-sizing:border-box;margin:12px auto 20px!important;padding:14px 16px!important;border-radius:14px!important}
-html body #portada .pb-home-quick-answer{max-width:680px!important;text-wrap:pretty}
-body #portada .pb-home-region h2{font-size:clamp(1rem,3vw,1.2rem)!important;margin:0 0 8px!important;line-height:1.25}
-body #portada .pb-home-region-controls{display:flex!important;align-items:center;gap:8px!important;margin:0!important}
-body #portada .pb-home-region-controls select{flex:1 1 0;min-width:0;width:100%;min-height:44px!important;font-size:16px}
-body #portada #pbHomeRegionGo{min-height:44px!important;flex:0 0 auto;white-space:nowrap!important;padding:7px 9px!important}
-body #portada #pbHomeRegionGo[hidden]{display:none!important}
-body #portada .pb-home-region-directory{margin-top:8px!important}
-body #portada .pb-home-region-directory summary{display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;min-height:44px}
-body #portada .pb-home-region-directory summary::before{content:'▸';display:inline-block}
-body #portada .pb-home-region-directory[open] summary::before{content:'▾'}
-body #portada .pb-home-region-directory summary:focus-visible{outline:2px solid #3943a6;outline-offset:3px}
-body #portada .pb-home-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
-@media(max-width:767px){
-body #portada .pb-home-ia-dock:not(:empty){display:flex;justify-content:center;margin:12px 0 18px}
-body #portada .pb-home-ia-dock #papelesia-launcher{position:static!important;width:auto!important;height:auto!important;min-height:44px!important;min-width:0!important;padding:7px 12px!important;font-size:.875rem!important;border-radius:8px!important;box-shadow:none!important;border:1px solid #d8dcf3!important;background:#fff!important;color:#414e72!important;gap:0!important;transform:none!important}
-body #portada .pb-home-ia-dock #papelesia-launcher span:first-child{display:none!important}
-body #portada .pb-home-ia-dock #papelesia-launcher span:last-child{display:inline!important}
+  .pb-home-ia-dock #papelesia-launcher span:first-child { display: none !important; }
+  .pb-home-ia-dock #papelesia-launcher span:last-child { display: inline !important; }
 }
 </style>
 </head>
 
-<body class="pb-main-section pb-main-home">
 
-  <header>
+<body class="pb-main-home pb-home-refresh">
+<header>
     <div class="header-contenido">
       <a href="/" class="logo logo-enlace" aria-label="Ir al inicio">
         Papeles del <span>Bebé</span>
@@ -265,42 +310,117 @@ body #portada .pb-home-ia-dock #papelesia-launcher span:last-child{display:inlin
     </div>
   </header>
 
-  <main>
-    <section class="hero home-dashboard" id="portada">
-      <div class="home-hero-principal">
-        <div class="badge">Guía independiente para familias en España</div>
-        <h1>Trámites y ayudas para tu bebé, paso a paso</h1>
-        <p class="subtitle pb-home-quick-answer"><strong>¿Qué hacer cuando nace tu bebé?</strong> Comprueba la inscripción en el Registro Civil, el alta en la Seguridad Social y la tarjeta sanitaria. Después, revisa las ayudas según tu situación y tu comunidad.</p>
-<nav class="pb-home-first-actions" aria-label="Empieza por tu situación">
-<a href="/mi-panel/" class="btn-primary pb-home-start-main">Ver mis trámites</a>
-<a href="/antes-del-parto/" class="btn-secondary">Estoy esperando un bebé</a>
-</nav>
-<p class="pb-home-first-note">Gratis y sin registro. Tu progreso se guarda en este navegador.</p>
-
-        
-        <!-- Las herramientas no generan recordatorios de continuación en portada. -->
+<main class="pb-home-main" id="portada">
+  <section class="pb-home-cover" aria-labelledby="pbHomeTitle">
+    <div class="pb-home-cover-copy">
+      <h1 id="pbHomeTitle">Trámites y ayudas para tu bebé, en orden</h1>
+      <p>Organiza el papeleo del nacimiento, consulta las ayudas de tu comunidad y prepara lo que necesitarás en casa.</p>
+      <div class="pb-home-hero-actions">
+        <a class="pb-home-button pb-home-button-main" href="/mi-panel/">Abrir Mi panel <span aria-hidden="true">→</span></a>
+        <a class="pb-home-button pb-home-button-ghost" href="#por-donde-empezar">Encontrar mi primer paso <span aria-hidden="true">↓</span></a>
       </div>
-<section class="pb-home-region" aria-labelledby="pb-home-region-title">
-<h2 id="pb-home-region-title">Ayudas en mi comunidad</h2>
-<div class="pb-home-region-controls"><label class="pb-home-visually-hidden" for="pbHomeRegion">Tu comunidad o ciudad autónoma</label><select id="pbHomeRegion"><option value="">Selecciona tu comunidad</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><a class="btn-secondary" id="pbHomeRegionGo" href="/comunidades/" hidden>Ver ayudas →</a></div>
-<p id="pbHomeRegionStatus" class="pb-home-visually-hidden" aria-live="polite"></p>
-<details class="pb-home-region-directory"><summary>Ver todas las comunidades</summary><ul><li><a href="/comunidades/andalucia/">Andalucía</a></li><li><a href="/comunidades/aragon/">Aragón</a></li><li><a href="/comunidades/asturias/">Asturias</a></li><li><a href="/comunidades/canarias/">Canarias</a></li><li><a href="/comunidades/cantabria/">Cantabria</a></li><li><a href="/comunidades/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/comunidades/castilla-y-leon/">Castilla y León</a></li><li><a href="/comunidades/cataluna/">Cataluña</a></li><li><a href="/comunidades/ceuta/">Ceuta</a></li><li><a href="/comunidades/comunidad-de-madrid/">Comunidad de Madrid</a></li><li><a href="/comunidades/comunidad-valenciana/">Comunitat Valenciana</a></li><li><a href="/comunidades/extremadura/">Extremadura</a></li><li><a href="/comunidades/galicia/">Galicia</a></li><li><a href="/comunidades/islas-baleares/">Illes Balears</a></li><li><a href="/comunidades/la-rioja/">La Rioja</a></li><li><a href="/comunidades/melilla/">Melilla</a></li><li><a href="/comunidades/navarra/">Navarra</a></li><li><a href="/comunidades/pais-vasco/">País Vasco</a></li><li><a href="/comunidades/region-de-murcia/">Región de Murcia</a></li></ul></details>
-</section>
-<section class="pb-main-sections" aria-labelledby="pbMainSectionsTitle">
-  <h2 id="pbMainSectionsTitle">Encuentra lo que necesitas</h2>
-  <nav class="pb-main-sections-grid" aria-label="Secciones principales de Papeles del Bebé"><a href="/tramites-bebe/"><strong>Trámites del bebé</strong><span>Qué hacer y en qué orden</span></a><a href="/guias-familias/"><strong>Guías para familias</strong><span>Cómo realizar cada gestión</span></a><a href="/ayudas-nacimiento/"><strong>Ayudas por nacimiento</strong><span>Prestaciones y deducciones</span></a></nav>
-</section>
-<section class="pb-tools-home"><div class="pb-home-heading"><h2>Herramientas gratuitas</h2><a href="/herramientas/">Ver todas →</a></div><div class="pb-tools-home-grid"><a href="/herramientas/calculadora-permiso-nacimiento/"><span>📅</span><strong>Calculadora de permisos</strong><small>Calcula tus semanas y organiza tu reincorporación.</small></a><a href="/herramientas/buscador-ayudas/"><span>💶</span><strong>Simulador de ayudas</strong><small>Descubre qué prestaciones puedes revisar.</small></a></div></section><div class="pb-home-ia-dock" id="pbHomeIaDock" aria-label="¿Necesitas ayuda con un trámite?"></div>
-<aside class="pb-home-shopping" aria-labelledby="pbHomeShopTitle"><div class="pb-home-shopping-copy"><span class="pb-home-shopping-icon" aria-hidden="true">🧸</span><div><h2 id="pbHomeShopTitle">Preparativos para tu bebé</h2><p>Lo imprescindible, comparativas y regalos. Sin comprar de más.</p></div></div><a href="/preparativos-bebe/#comprar-bebe" aria-label="Explorar preparativos y comparativas del bebé">Explorar <span aria-hidden="true">→</span></a></aside>
-<section class="pb-recu-home" aria-labelledby="pbRecuerdosTitle"><div class="pb-home-heading"><h2 id="pbRecuerdosTitle">Crea recuerdos únicos de tu bebé</h2></div><p>Plantillas bonitas, personalización fácil y descarga gratis. Sin registro.</p><div class="pb-recu-grid"><a href="/herramientas/invitaciones-cumpleanos/" class="pb-recu-card"><div class="pb-recu-poster fiesta"><span>🎈</span><b>¡Feliz cumple!</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Invitaciones de cumpleaños</strong><small>12 estilos infantiles y elegantes</small><em>Crear gratis →</em></div></a><a href="/herramientas/tarjetas-hitos-bebe/" class="pb-recu-card"><div class="pb-recu-poster hitos"><span>🧸</span><b>Mi primer mes</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Tarjetas de hitos</strong><small>8 plantillas para celebrar sus logros</small><em>Crear gratis →</em></div></a><a href="/herramientas/mi-primer-ano-fotos/" class="pb-recu-card"><div class="pb-recu-poster ano"><span>📸</span><b>Mi primer año</b><small>Un recuerdo para siempre</small></div><div class="pb-recu-info"><strong>Mi primer año en fotos</strong><small>12 meses en un recuerdo</small><em>Crear gratis →</em></div></a></div></section>      <section class="pb-home-context" aria-labelledby="pbHomeContextTitle"><h2 id="pbHomeContextTitle">Qué es Papeles del Bebé</h2><p>Papeles del Bebé es un portal independiente y gratuito para familias que esperan un hijo o acaban de tenerlo en España. Organiza los trámites del nacimiento, reúne las guías de documentación y orienta sobre las prestaciones, deducciones y ayudas de cada territorio.</p><p>Los trámites estatales son comunes, mientras que la tarjeta sanitaria, determinados títulos y muchas ayudas dependen de la comunidad o municipio. Cada guía enlaza a los organismos responsables. Consulta <a href="/metodologia/">cómo revisamos la información</a> y comprueba los requisitos oficiales antes de solicitar una prestación.</p></section><section class="home-cierre-compacto" aria-label="Confianza">
-        <span>🏛️ Fuentes oficiales</span>
-        <span>🔐 Sin registro</span>
-        <span>📍 Información por comunidad</span>
-        <span>🔄 Información revisada</span>
-      </section>
-    </section></main>
+      <p class="pb-home-cover-note">Gratis y sin registro.</p>
+    </div>
+    <div class="pb-home-cover-media">
+      <img src="/portada-familia.webp" width="1000" height="750" alt="" fetchpriority="high">
+    </div>
+  </section>
 
-  <footer>
+  <div class="pb-home-orientation">
+    <section class="pb-home-route" id="por-donde-empezar" aria-labelledby="pbHomeRouteTitle">
+      <h2 id="pbHomeRouteTitle">¿Por dónde empiezo?</h2>
+      <div class="pb-home-stage-controls" id="pbHomeStageControls" role="group" aria-label="Momento de la familia" hidden>
+        <button type="button" data-home-stage="espera" aria-pressed="false">Antes del parto</button>
+        <button type="button" data-home-stage="nacimiento" aria-pressed="true">Acaba de nacer</button>
+        <button type="button" data-home-stage="seguimiento" aria-pressed="false">En trámites</button>
+      </div>
+      <section data-home-route="espera" aria-labelledby="home-stage-espera">
+        <h3 id="home-stage-espera">Estoy esperando un bebé</h3>
+        <ol>
+          <li><a href="/herramientas/calculadora-permiso-nacimiento/">Calcula el permiso por nacimiento <span aria-hidden="true">→</span></a></li>
+          <li><a href="/preparativos-bebe/">Prepara lo imprescindible <span aria-hidden="true">→</span></a></li>
+          <li><a href="/antes-del-parto/">Revisa la lista antes del parto <span aria-hidden="true">→</span></a></li>
+        </ol>
+      </section>
+      <section data-home-route="nacimiento" aria-labelledby="home-stage-nacimiento">
+        <h3 id="home-stage-nacimiento">Acaba de nacer</h3>
+        <ol>
+          <li><a href="/registro-civil-bebe/">Comprueba el Registro Civil <span aria-hidden="true">→</span></a></li>
+          <li><a href="/alta-bebe-seguridad-social/">Da de alta al bebé en la Seguridad Social <span aria-hidden="true">→</span></a></li>
+          <li><a href="/tarjeta-sanitaria-bebe/">Solicita su tarjeta sanitaria <span aria-hidden="true">→</span></a></li>
+        </ol>
+      </section>
+      <section data-home-route="seguimiento" aria-labelledby="home-stage-seguimiento">
+        <h3 id="home-stage-seguimiento">Ya estoy con los trámites</h3>
+        <ol>
+          <li><a href="/mi-panel/">Continúa en Mi panel <span aria-hidden="true">→</span></a></li>
+          <li><a href="/herramientas/buscador-ayudas/">Consulta posibles ayudas <span aria-hidden="true">→</span></a></li>
+          <li><a href="/documentos-tramites-bebe/">Prepara los documentos pendientes <span aria-hidden="true">→</span></a></li>
+        </ol>
+      </section>
+    </section>
+    <section class="pb-home-region" aria-labelledby="pb-home-region-title">
+<h2 id="pb-home-region-title">Ayudas en tu comunidad</h2>
+<p>Consulta prestaciones y deducciones según dónde vivas.</p>
+<div class="pb-home-region-controls"><label class="pb-home-visually-hidden" for="pbHomeRegion">Tu comunidad o ciudad autónoma</label><select id="pbHomeRegion" disabled><option value="">Selecciona tu comunidad</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><a class="pb-home-button pb-home-button-purple" id="pbHomeRegionGo" href="/comunidades/" hidden>Ver ayudas →</a></div>
+<noscript><p>Elige tu territorio en el directorio.</p></noscript>
+<p id="pbHomeRegionStatus" class="pb-home-visually-hidden" aria-live="polite"></p>
+<details class="pb-home-region-directory"><summary>Ver los 19 territorios</summary><ul><li><a href="/comunidades/andalucia/">Andalucía</a></li><li><a href="/comunidades/aragon/">Aragón</a></li><li><a href="/comunidades/asturias/">Asturias</a></li><li><a href="/comunidades/canarias/">Canarias</a></li><li><a href="/comunidades/cantabria/">Cantabria</a></li><li><a href="/comunidades/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/comunidades/castilla-y-leon/">Castilla y León</a></li><li><a href="/comunidades/cataluna/">Cataluña</a></li><li><a href="/comunidades/ceuta/">Ceuta</a></li><li><a href="/comunidades/comunidad-de-madrid/">Comunidad de Madrid</a></li><li><a href="/comunidades/comunidad-valenciana/">Comunitat Valenciana</a></li><li><a href="/comunidades/extremadura/">Extremadura</a></li><li><a href="/comunidades/galicia/">Galicia</a></li><li><a href="/comunidades/islas-baleares/">Illes Balears</a></li><li><a href="/comunidades/la-rioja/">La Rioja</a></li><li><a href="/comunidades/melilla/">Melilla</a></li><li><a href="/comunidades/navarra/">Navarra</a></li><li><a href="/comunidades/pais-vasco/">País Vasco</a></li><li><a href="/comunidades/region-de-murcia/">Región de Murcia</a></li></ul></details>
+</section>
+  </div>
+
+  <section class="pb-home-explore" aria-labelledby="pbMainSectionsTitle">
+    <div class="pb-home-section-heading">
+      <h2 id="pbMainSectionsTitle">Encuentra lo que necesitas</h2>
+      <a href="/guias-familias/">Consultar todas las guías →</a>
+    </div>
+    <div class="pb-home-editorial-grid">
+      <article class="pb-home-editorial-card pb-home-editorial-tools">
+        <h3>Herramientas gratuitas</h3>
+        <p>Calcula tus fechas, busca ayudas o prepara la documentación de un trámite.</p>
+        <ul>
+          <li><a href="/herramientas/calculadora-permiso-nacimiento/">Calculadora del permiso por nacimiento</a></li>
+          <li><a href="/herramientas/buscador-ayudas/">Buscador de ayudas</a></li>
+        </ul>
+        <a href="/herramientas/" class="pb-home-button pb-home-button-purple">Explorar herramientas →</a>
+      </article>
+      <article class="pb-home-editorial-card pb-home-editorial-shopping">
+        <img src="/preparativos-bebe/basicos-recien-nacido.webp" width="900" height="900" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>Preparativos del bebé</h3>
+          <p>Prepara lo básico para el recién nacido y compara cunas, carritos y sillas de coche.</p>
+          <a href="/preparativos-bebe/" class="pb-home-button pb-home-button-warm">Ver qué comprar →</a>
+        </div>
+      </article>
+      <article class="pb-home-editorial-card pb-home-editorial-guide">
+        <h3>Guías de trámites y ayudas</h3>
+        <p>Consulta qué presentar, ante qué organismo y qué prestaciones puedes revisar.</p>
+        <ul>
+          <li><a href="/tramites-bebe/">Trámites del bebé en orden</a></li>
+          <li><a href="/ayudas-nacimiento/">Ayudas por nacimiento</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="pb-home-memories" aria-labelledby="pbRecuerdosTitle">
+    <h2 id="pbRecuerdosTitle">Crea un recuerdo de su primer año</h2>
+    <ul>
+      <li><a href="/lamina-nacimiento-gratis/">Lámina de nacimiento →</a></li>
+      <li><a href="/herramientas/tarjetas-hitos-bebe/">Tarjetas de hitos →</a></li>
+      <li><a href="/herramientas/mi-primer-ano-fotos/">Mi primer año en fotos →</a></li>
+      <li><a href="/herramientas/invitaciones-cumpleanos/">Invitaciones de cumpleaños →</a></li>
+    </ul>
+  </section>
+
+  <div class="pb-home-ia-dock" id="pbHomeIaDock" aria-label="Asistente para trámites"></div>
+  <section class="pb-home-context" aria-labelledby="pbHomeContextTitle">
+    <h2 id="pbHomeContextTitle">Qué es Papeles del Bebé</h2>
+    <p>Somos un portal independiente y gratuito para familias en España. Reunimos guías sobre trámites del nacimiento, documentación, permisos y ayudas. Cada guía enlaza a los organismos responsables. <a href="/metodologia/">Consulta cómo revisamos la información →</a></p>
+  </section>
+</main>
+
+<footer>
     <div class="footer-contenido">
       <div class="logo">Papeles del <span>Bebé</span></div>
       <p>Menos papeleo. Más tiempo para tu bebé.</p>
@@ -314,7 +434,7 @@ body #portada .pb-home-ia-dock #papelesia-launcher span:last-child{display:inlin
     </div>
   </footer>
 
-  <script src="app.js"></script>
+<script src="app.js"></script>
   <script src="qa-fixes.js?v=20261011-3"></script>
   <script src="config.js"></script>
   <script src="papelesia.js"></script>
@@ -332,6 +452,20 @@ function abrirComunidadSeleccionada() {
   }
   </script>
   <script src="/analytics.js"></script>
-<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.hidden=!select.value;if(select.value)go.setAttribute('aria-label','Ver ayudas de '+selected.textContent);else go.removeAttribute('aria-label');status.textContent=select.value?'Comunidad seleccionada: '+selected.textContent+'.':'';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script></body>
-
+<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;select.disabled=false;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.hidden=!select.value;if(select.value)go.setAttribute('aria-label','Ver ayudas de '+selected.textContent);else go.removeAttribute('aria-label');status.textContent=select.value?'Comunidad seleccionada: '+selected.textContent+'.':'';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script>
+<script>
+(() => {
+  const controls = document.getElementById('pbHomeStageControls');
+  const buttons = [...controls.querySelectorAll('button')];
+  const routes = [...document.querySelectorAll('[data-home-route]')];
+  function show(stage) {
+    for (const route of routes) route.hidden = route.dataset.homeRoute !== stage;
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.homeStage === stage));
+  }
+  for (const button of buttons) button.addEventListener('click', () => show(button.dataset.homeStage));
+  show('nacimiento');
+  controls.hidden = false;
+})();
+</script>
+</body>
 </html>
