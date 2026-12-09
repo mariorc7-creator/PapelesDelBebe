@@ -229,7 +229,8 @@ body #portada .pb-home-first-actions{display:flex;justify-content:center;align-i
 body #portada .pb-home-first-actions>a{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;text-align:center;max-width:100%}
 body #portada .pb-home-first-actions .pb-home-start-main{--pbb-fill:#4852ad!important;--pbb-border:#4852ad!important;--pbb-ink:#fff!important;--pbb-hover:#384399!important}
 body #portada .pb-home-first-note{font-size:.78rem;line-height:1.45;color:#536179;margin:0 auto 16px}
-body #portada .pb-home-region{max-width:600px;margin:12px auto 20px!important;padding:14px 16px!important;border-radius:14px!important}
+html body #portada > .pb-home-region{width:min(100%,880px)!important;max-width:880px!important;box-sizing:border-box;margin:12px auto 20px!important;padding:14px 16px!important;border-radius:14px!important}
+html body #portada .pb-home-quick-answer{max-width:680px!important;text-wrap:pretty}
 body #portada .pb-home-region h2{font-size:clamp(1rem,3vw,1.2rem)!important;margin:0 0 8px!important;line-height:1.25}
 body #portada .pb-home-region-controls{display:flex!important;align-items:center;gap:8px!important;margin:0!important}
 body #portada .pb-home-region-controls select{flex:1 1 0;min-width:0;width:100%;min-height:44px!important;font-size:16px}
@@ -269,26 +270,22 @@ body #portada .pb-home-ia-dock #papelesia-launcher span:last-child{display:inlin
       <div class="home-hero-principal">
         <div class="badge">Guía independiente para familias en España</div>
         <h1>Trámites y ayudas para tu bebé, paso a paso</h1>
-        <p class="subtitle">Encuentra el siguiente trámite, guarda tu progreso y consulta las ayudas de tu comunidad.</p>
+        <p class="subtitle pb-home-quick-answer"><strong>¿Qué hacer cuando nace tu bebé?</strong> Comprueba la inscripción en el Registro Civil, el alta en la Seguridad Social y la tarjeta sanitaria. Después, revisa las ayudas según tu situación y tu comunidad.</p>
 <nav class="pb-home-first-actions" aria-label="Empieza por tu situación">
 <a href="/mi-panel/" class="btn-primary pb-home-start-main">Ver mis trámites</a>
 <a href="/antes-del-parto/" class="btn-secondary">Estoy esperando un bebé</a>
 </nav>
 <p class="pb-home-first-note">Gratis y sin registro. Tu progreso se guarda en este navegador.</p>
+
+        
+        <!-- Las herramientas no generan recordatorios de continuación en portada. -->
+      </div>
 <section class="pb-home-region" aria-labelledby="pb-home-region-title">
 <h2 id="pb-home-region-title">Ayudas en mi comunidad</h2>
 <div class="pb-home-region-controls"><label class="pb-home-visually-hidden" for="pbHomeRegion">Tu comunidad o ciudad autónoma</label><select id="pbHomeRegion"><option value="">Selecciona tu comunidad</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><a class="btn-secondary" id="pbHomeRegionGo" href="/comunidades/" hidden>Ver ayudas →</a></div>
 <p id="pbHomeRegionStatus" class="pb-home-visually-hidden" aria-live="polite"></p>
 <details class="pb-home-region-directory"><summary>Ver todas las comunidades</summary><ul><li><a href="/comunidades/andalucia/">Andalucía</a></li><li><a href="/comunidades/aragon/">Aragón</a></li><li><a href="/comunidades/asturias/">Asturias</a></li><li><a href="/comunidades/canarias/">Canarias</a></li><li><a href="/comunidades/cantabria/">Cantabria</a></li><li><a href="/comunidades/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/comunidades/castilla-y-leon/">Castilla y León</a></li><li><a href="/comunidades/cataluna/">Cataluña</a></li><li><a href="/comunidades/ceuta/">Ceuta</a></li><li><a href="/comunidades/comunidad-de-madrid/">Comunidad de Madrid</a></li><li><a href="/comunidades/comunidad-valenciana/">Comunitat Valenciana</a></li><li><a href="/comunidades/extremadura/">Extremadura</a></li><li><a href="/comunidades/galicia/">Galicia</a></li><li><a href="/comunidades/islas-baleares/">Illes Balears</a></li><li><a href="/comunidades/la-rioja/">La Rioja</a></li><li><a href="/comunidades/melilla/">Melilla</a></li><li><a href="/comunidades/navarra/">Navarra</a></li><li><a href="/comunidades/pais-vasco/">País Vasco</a></li><li><a href="/comunidades/region-de-murcia/">Región de Murcia</a></li></ul></details>
 </section>
-        
-        <!-- Las herramientas no generan recordatorios de continuación en portada. -->
-      </div>
-
-      
-
-
-
 <section class="pb-main-sections" aria-labelledby="pbMainSectionsTitle">
   <h2 id="pbMainSectionsTitle">Encuentra lo que necesitas</h2>
   <nav class="pb-main-sections-grid" aria-label="Secciones principales de Papeles del Bebé"><a href="/tramites-bebe/"><strong>Trámites del bebé</strong><span>Qué hacer y en qué orden</span></a><a href="/guias-familias/"><strong>Guías para familias</strong><span>Cómo realizar cada gestión</span></a><a href="/ayudas-nacimiento/"><strong>Ayudas por nacimiento</strong><span>Prestaciones y deducciones</span></a></nav>
