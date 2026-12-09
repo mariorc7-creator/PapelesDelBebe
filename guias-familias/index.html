@@ -35,7 +35,50 @@ body.tools-page .tool-note{margin-top:18px;font-size:.86rem}
 .pb-find-quick{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 0}.pb-find-quick a{font-size:.83rem;text-decoration:none;border:1px solid #dce1ed;background:#f7f8ff;color:#36499a;padding:9px 12px;border-radius:10px;font-weight:750}
 .pb-find-results{display:grid;gap:7px;margin-top:12px}.pb-find-results[hidden]{display:none!important}.pb-find-results a{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:#29395c;padding:12px;border:1px solid #e1e5f0;border-radius:10px}.pb-find-results a:hover,.pb-find-quick a:hover{border-color:#7f89d5;background:#f3f4ff}.pb-find-results small{font-size:.78rem;color:#647188}.pb-find-results p{margin:6px 0}.pb-find-quick a:focus-visible,.pb-find-results a:focus-visible{outline:3px solid #7c87dd;outline-offset:2px}
 @media(max-width:600px){.pb-find-tramite{padding:14px;margin:12px 0 18px}.pb-find-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pb-find-quick a{font-size:.76rem;padding:10px 8px}.pb-find-tramite input{font-size:16px}}
-</style><style>.pb-guide-directory{cursor:default;min-width:0}.pb-guide-directory:hover{transform:none}.pb-guide-directory>div{min-width:0}.pb-guide-directory h2 a{color:inherit;text-decoration:none}.pb-guide-directory h2 a:hover{text-decoration:underline}.pb-guide-directory ul{padding-left:18px;margin:10px 0 0;line-height:1.6;font-size:.9rem}.pb-guide-directory li{margin:3px 0}.pb-guide-directory a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><link rel="stylesheet" href="/directorios-familias.css?v=20261209"></head><body class="tools-page pb-main-section pb-family-directory"><header><div class="header-contenido"><a href="/" class="logo logo-enlace">Papeles del <span>Bebé</span></a><nav class="nav-principal"><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a><a href="/comunidades/">Comunidades</a><a href="/herramientas/">Herramientas</a></nav></div></header><main class="tools-main"><div class="tool-breadcrumb"><a href="/">Inicio</a> › Guías para familias</div><section class="pb-directory-cover" aria-labelledby="pbDirectoryTitle">
+</style><style>.pb-guide-directory{cursor:default;min-width:0}.pb-guide-directory:hover{transform:none}.pb-guide-directory>div{min-width:0}.pb-guide-directory h2 a{color:inherit;text-decoration:none}.pb-guide-directory h2 a:hover{text-decoration:underline}.pb-guide-directory ul{padding-left:18px;margin:10px 0 0;line-height:1.6;font-size:.9rem}.pb-guide-directory li{margin:3px 0}.pb-guide-directory a{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><link rel="stylesheet" href="/directorios-familias.css?v=20261209"><style id="pb-guides-intro-layout">
+  /* Solo el directorio de guías. El menú común no cambia entre secciones. */
+  body.pb-family-directory .tools-main > :is(.tool-breadcrumb, .pb-breadcrumb-standard) {
+    display: flex; width: fit-content; flex-wrap: wrap; align-items: center; gap: .35em;
+    border: 0; background: transparent; box-shadow: none; padding: 3px 0; margin: 0 0 14px;
+    font-size: .88rem;
+  }
+  body.pb-family-directory .tools-main > .pb-directory-cover {
+    gap: clamp(18px, 3vw, 34px); padding: 0; margin: 0 0 24px;
+    border: 0; border-radius: 0; background: transparent; box-shadow: none;
+    align-items: center;
+  }
+  body.pb-family-directory .pb-directory-cover .pb-directory-intro h1 {
+    font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.12; letter-spacing: -.032em;
+  }
+  body.pb-family-directory .pb-directory-cover .pb-directory-intro p { margin: 10px 0 13px; }
+  body.pb-family-directory .pb-directory-cover .pb-directory-actions { gap: 8px; }
+  body.pb-family-directory .pb-directory-cover .pb-directory-actions a {
+    min-height: 44px; padding: 7px 12px; font-size: .9rem;
+  }
+  body.pb-family-directory .pb-directory-cover .pb-directory-actions a.pb-directory-secondary {
+    background: transparent; border-color: transparent; text-decoration: underline; text-underline-offset: .2em;
+  }
+  body.pb-family-directory .pb-directory-cover > .pb-find-tramite {
+    padding: clamp(15px, 2.2vw, 22px); border-color: #dce1f0; border-radius: 16px;
+  }
+  body.pb-family-directory .pb-directory-cover .pb-find-tramite h2 { font-size: 1.2rem; }
+  body.pb-family-directory .pb-directory-cover .pb-find-tramite p { margin-bottom: 10px; }
+  body.pb-family-directory .pb-directory-cover .pb-find-tramite input { min-height: 46px; padding-block: 9px; }
+  body.pb-family-directory .pb-directory-cover .pb-find-quick { margin-top: 9px; gap: 4px 8px; }
+  body.pb-family-directory .pb-directory-cover .pb-find-quick a {
+    display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+    background: #f7f8fd; border: 1px solid #e6e9f4; border-radius: 8px; padding: 7px 10px;
+  }
+  body.pb-family-directory .pb-directory-cover .pb-find-quick a:hover { background: #edf0fc; border-color: #b7c0e8; }
+  @media (max-width: 740px) {
+    body.pb-family-directory .tools-main > .pb-directory-cover { align-items: start; gap: 13px; margin-bottom: 16px; }
+    body.pb-family-directory .pb-directory-cover .pb-directory-intro h1 { font-size: clamp(1.7rem, 6.7vw, 2.25rem); }
+    body.pb-family-directory .pb-directory-cover .pb-directory-actions { gap: 4px; }
+  }
+  @media (max-width: 350px) {
+    body.pb-family-directory .pb-directory-cover .pb-find-quick { grid-template-columns: minmax(0, 1fr); }
+  }
+</style></head><body class="tools-page pb-main-section pb-family-directory"><header><div class="header-contenido"><a href="/" class="logo logo-enlace">Papeles del <span>Bebé</span></a><nav class="nav-principal"><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a><a href="/comunidades/">Comunidades</a><a href="/herramientas/">Herramientas</a></nav></div></header><main class="tools-main"><div class="tool-breadcrumb"><a href="/">Inicio</a> › Guías para familias</div><section class="pb-directory-cover" aria-labelledby="pbDirectoryTitle">
     <div class="pb-directory-intro">
       <h1 id="pbDirectoryTitle">Guías para familias: ayudas y trámites del bebé</h1>
       <p>Encuentra la guía que necesitas sobre documentación, permisos, tarjeta sanitaria o fiscalidad.</p>
