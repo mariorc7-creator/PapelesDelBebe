@@ -634,26 +634,12 @@
     if (shell && box.parentNode !== route && box.parentNode !== shell) shell.appendChild(box);
     else if (!shell && route && box.previousElementSibling !== route) route.insertAdjacentElement('afterend', box);
     const done = readMaster()[key] === true;
-    const reviewOnly = key === 'ayudas' || key === 'deduccion';
-    const steps = [
-      ['registro','Registro Civil','/registro-civil-bebe/'],
-      ['seguridad-social','Seguridad Social','/incluir-bebe-beneficiario-seguridad-social/'],
-      ['tarjeta-sanitaria','Tarjeta sanitaria','/tarjeta-sanitaria-bebe/'],
-      ['padron','Empadronamiento','/empadronar-bebe/'],
-      ['prestacion','Permiso y prestación','/permiso-nacimiento-cuidado-menor-2026/'],
-      ['deduccion','Deducciones','/deduccion-maternidad/?ruta=1'],
-      ['ayudas','Ayudas','/ayudas-nacimiento/?ruta=1']
-    ];
-    const nextStep = steps.find(([stepKey]) => readMaster()[stepKey] !== true);
-    const mobile = window.matchMedia('(max-width:700px)').matches;
-    const signature = `${key}:${done ? '1' : '0'}:${reviewOnly ? '1' : '0'}:${nextStep ? nextStep[0] : 'all'}`;
+    const complete=progressCount()===MASTER_KEYS.length;
+    const signature=`${key}:${done?'1':'0'}:${complete?'all':'pending'}`;
     if (box.dataset.pbRenderSignature === signature) return;
     box.dataset.pbRenderSignature = signature;
     box.className = `pb-article-progress${done ? ' is-done' : ''}`;
-    const forward = nextStep && (nextStep[0] !== key || done)
-      ? `<a class="pb-next-step-link" href="${nextStep[2]}">Paso siguiente: ${nextStep[1]} →</a>`
-      : (!nextStep ? '<a class="pb-next-step-link" href="/mi-panel/">Finalizado ✓ Ver mi resumen</a>' : '');
-    box.innerHTML = `<div class="pb-article-progress-actions"><button type="button" data-pb-toggle-progress="${key}">${done ? 'Marcar como pendiente' : 'Marcar como hecho'}</button>${!nextStep ? '<a class="pb-next-step-link" href="/mi-panel/">Ver resumen final →</a>' : ''}<a href="/mi-panel/" data-pb-open-panel>Abrir Mi panel →</a></div>`;
+    box.innerHTML = `<div class="pb-article-progress-actions"><button type="button" data-pb-toggle-progress="${key}">${done ? 'Marcar como pendiente' : 'Marcar como hecho'}</button>${complete ? '<a class="pb-next-step-link" href="/mi-panel/">Ver resumen final →</a>' : ''}<a href="/mi-panel/" data-pb-open-panel>Abrir Mi panel →</a></div>`;
     box.querySelector('button').addEventListener('click', () => {
       const next = readMaster();
       next[key] = !done;
@@ -661,11 +647,9 @@
       // Mantener a la vista la acción siguiente tras marcar el trámite.
       requestAnimationFrame(() => {
         const updated = document.getElementById('pb-article-progress');
-        const follow = updated && updated.querySelector('.pb-next-step-link');
-        if (follow && next[key]) {
-          updated.scrollIntoView({block:'start',behavior:'smooth'});
-          follow.focus({preventScroll:true});
-        }
+        const follow = document.querySelector('#pb-route-context .pb-route-next') || (updated && updated.querySelector('.pb-next-step-link'));
+        if (next[key] && follow) follow.focus();
+        else updated?.querySelector('button')?.focus({preventScroll:true});
       });
     });
   }
@@ -723,11 +707,11 @@
       ['/incluir-bebe-beneficiario-seguridad-social/?ruta=1','Seguridad Social','👶'],
       ['/tarjeta-sanitaria-bebe/?ruta=1','Tarjeta sanitaria','🏥'],
       ['/empadronar-bebe/?ruta=1','Empadronamiento','🏠'],
-      ['/permiso-nacimiento-cuidado-menor-2026/?ruta=1','Prestación y permiso','🗓️'],
+      ['/permiso-nacimiento-cuidado-menor/?ruta=1','Prestación y permiso','🗓️'],
       ['/deduccion-maternidad/?ruta=1','Deducciones','💳'],
       ['/ayudas-nacimiento/?ruta=1','Ayudas','💶']
     ];
-    const active = location.pathname === '/permiso-nacimiento-cuidado-menor/' ? '/permiso-nacimiento-cuidado-menor-2026/' : location.pathname;
+    const active = location.pathname === '/permiso-nacimiento-cuidado-menor-2026/' ? '/permiso-nacimiento-cuidado-menor/' : location.pathname;
     const i = steps.findIndex(step => step[0].split('?')[0] === active);
     if (i === -1 || !new URLSearchParams(location.search).has('ruta')) return;
     const main = document.querySelector('main');
@@ -745,12 +729,12 @@
     if (route.dataset.step !== signature) {
       route.dataset.step = signature;
       const prev = i > 0 ? `<a class="pb-route-prev" href="${steps[i-1][0]}">← Anterior: ${steps[i-1][1]}</a>` : '';
-      const next = i < 6 ? `<a class="pb-route-next" href="${steps[i+1][0]}">Siguiente: ${steps[i+1][1]} →</a>` : '';
+      const next = i < steps.length-1 ? `<a class="pb-route-next" href="${steps[i+1][0]}"><span class="pb-route-next-label">Siguiente trámite</span><strong>${steps[i+1][1]} <span aria-hidden="true">→</span></strong></a>` : '';
       // Conservar los controles interactivos antes de reconstruir la ruta.
       // Si no, innerHTML los destruye al cambiar de pendiente a hecho.
       const existingControl = route.querySelector(':scope > #pb-ayudas-final-control, :scope > #pb-article-progress');
       if (existingControl) existingControl.remove();
-      route.innerHTML = `<div class="pb-route-copy"><span>TU RUTA · ${number}/7</span><strong>${current[2]} ${current[1]}</strong><nav class="pb-route-step-nav" aria-label="Navegar entre los siete pasos">${prev}${next}</nav></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span><div class="pb-route-progress" aria-label="${completed} de 7 trámites revisados"><b>${percent}%</b><span class="pb-route-track"><i style="width:${percent}%"></i></span></div>`;
+      route.innerHTML = `<div class="pb-route-copy"><span>TU RUTA · ${number}/7</span><strong>${current[2]} ${current[1]}</strong><nav class="pb-route-step-nav" aria-label="Navegar entre los siete pasos">${next}${prev}</nav></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span><div class="pb-route-progress" aria-label="${completed} de 7 trámites revisados"><b>${percent}%</b><span class="pb-route-track"><i style="width:${percent}%"></i></span></div>`;
       if (existingControl) route.appendChild(existingControl);
     }
     if (route.parentNode !== shell || shell.firstElementChild !== route) shell.prepend(route);
@@ -929,6 +913,36 @@
       html.pb-journey #pb-route-context #pb-ayudas-final-done[hidden]{display:none!important}
       html.pb-journey #pb-route-context #pb-ayudas-final-done:not([hidden]){display:inline-flex!important}
       @media(max-width:700px){html.pb-journey #pb-route-context .pb-route-summary{grid-column:1/-1!important;width:100%!important;box-sizing:border-box!important}}
+    `;
+    /* La acción principal de la ruta se distingue en móvil y escritorio. */
+    style.textContent += `
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav{
+        display:flex!important;flex-wrap:wrap!important;gap:8px 14px!important;
+        width:100%!important;align-items:center!important;justify-content:flex-start!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next{
+        order:0!important;display:inline-flex!important;flex-direction:column!important;
+        align-items:flex-start!important;justify-content:center!important;gap:3px!important;
+        min-height:54px!important;width:auto!important;max-width:100%!important;
+        margin:0!important;padding:9px 16px!important;box-sizing:border-box!important;
+        border:1px solid #444db8!important;border-radius:11px!important;background:#444db8!important;
+        color:#fff!important;text-decoration:none!important;text-align:left!important;
+        line-height:1.26!important;white-space:normal!important;overflow-wrap:anywhere!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next:hover{background:#363f9b!important}
+      html.pb-journey #pb-route-context .pb-route-step-nav .pb-route-next-label{color:inherit;font-size:.73rem;font-weight:650}
+      html.pb-journey #pb-route-context .pb-route-step-nav .pb-route-next strong{color:inherit;font-size:1rem;font-weight:800}
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav .pb-route-prev{
+        order:1!important;display:inline-flex!important;align-items:center!important;
+        min-height:44px!important;width:auto!important;max-width:100%!important;
+        padding:4px 0!important;margin:0!important;background:transparent!important;
+        border:0!important;color:#414ba4!important;text-align:left!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a:focus-visible{outline:2px solid #343ca0!important;outline-offset:3px!important}
+      @media(max-width:767px){
+        html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next{width:100%!important}
+        html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav .pb-route-prev{min-height:44px!important}
+      }
     `;
     document.head.appendChild(style);
   }
