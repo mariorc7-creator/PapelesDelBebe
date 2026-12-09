@@ -87,8 +87,22 @@ def editorial_layout_problems(html):
 def uses_aragon_guide(html):
     return bool(re.search(r'<style\b[^>]*\bid=["\x27]pb-guide-aragon["\x27]', html, re.I))
 
-TOOLS_ASSETS = frozenset({'analytics.js','api/calcular-permiso.js','herramientas/calculadora-permiso-nacimiento/planificador-familiar.js'})
-TOOLS_PAGES = frozenset({'herramientas/index.html','herramientas/calculadora-permiso-nacimiento/index.html'})
+TOOLS_ASSETS = frozenset({
+    'analytics.js',
+    'api/calcular-permiso.js',
+    'api/calendario-90-dias.js',
+    'herramientas/calculadora-permiso-nacimiento/planificador-familiar.js',
+    'herramientas/calendario-primeros-90-dias/calendario-valor.js',
+    'herramientas/calendario-primeros-90-dias/exportar-calendario.js',
+    'herramientas/catalogo.css',
+    'herramientas/catalogo.js',
+})
+TOOLS_PAGES = frozenset({
+    'herramientas/index.html',
+    'herramientas/calculadora-permiso-nacimiento/index.html',
+    'herramientas/calendario-primeros-90-dias/index.html',
+    'documentos-tramites-bebe/index.html',
+})
 TERRITORIAL_IMAGE_STYLESHEET = "territorial-illustrations.css"
 TERRITORIAL_IMAGE_PAGES = frozenset(route + "index.html" for route in GALLERIES)
 
