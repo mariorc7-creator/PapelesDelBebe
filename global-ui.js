@@ -728,18 +728,19 @@
     const signature = `${number}:${completed}:${done ? 'hecho' : 'pendiente'}`;
     if (route.dataset.step !== signature) {
       route.dataset.step = signature;
+      route.dataset.pbRouteDone=done?'true':'false';
       const prev = i > 0 ? `<a class="pb-route-prev" href="${steps[i-1][0]}">← Anterior: ${steps[i-1][1]}</a>` : '';
       const next = i < steps.length-1 ? `<a class="pb-route-next" href="${steps[i+1][0]}"><span class="pb-route-next-label">Siguiente:</span><strong>${steps[i+1][1]}</strong><span class="pb-route-arrow" aria-hidden="true">→</span></a>` : '';
       // Conservar los controles interactivos antes de reconstruir la ruta.
       // Si no, innerHTML los destruye al cambiar de pendiente a hecho.
       const existingControl = route.querySelector(':scope > #pb-ayudas-final-control, :scope > #pb-article-progress');
       if (existingControl) existingControl.remove();
-      route.innerHTML = `<div class="pb-route-copy"><div class="pb-route-heading"><span class="pb-route-kicker">TU RUTA · ${number} DE 7</span><strong>${current[1]}</strong></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span></div><nav class="pb-route-step-nav" aria-label="Navegar entre los siete pasos">${next}${prev}</nav><div class="pb-route-progress" role="progressbar" aria-label="Trámites revisados" aria-valuenow="${completed}" aria-valuemin="0" aria-valuemax="7"><span class="pb-route-track"><i style="width:${percent}%"></i></span></div>`;
-      if (existingControl) route.appendChild(existingControl);
+      route.innerHTML = `<div class="pb-route-copy"><div class="pb-route-heading"><span class="pb-route-kicker">TU RUTA · ${number} DE 7</span><strong>${current[1]}</strong></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span></div><nav class="pb-route-step-nav" aria-label="Siguiente trámite">${next}</nav><div class="pb-route-progress" role="progressbar" aria-label="Trámites revisados" aria-valuenow="${completed}" aria-valuemin="0" aria-valuemax="7"><span class="pb-route-track"><i style="width:${percent}%"></i></span></div><nav class="pb-route-links" aria-label="Otros accesos de la ruta">${prev}<a href="/mi-panel/">Abrir Mi Panel →</a></nav>`;
+      if (existingControl) route.insertBefore(existingControl, route.querySelector('.pb-route-step-nav'));
     }
     if (route.parentNode !== shell || shell.firstElementChild !== route) shell.prepend(route);
     const status = document.getElementById('pb-article-progress') || document.getElementById('pb-ayudas-final-control');
-    if (status && status.parentNode !== route) route.appendChild(status);
+    if (status && status.parentNode !== route) route.insertBefore(status, route.querySelector('.pb-route-step-nav'));
     // Estado único en la banda superior; botón final únicamente en los controles inferiores.
     const duplicatedLabel = route.querySelector('.pb-progress-status-label, .pb-ayudas-final-copy');
     if (duplicatedLabel) duplicatedLabel.style.setProperty('display','none','important');
@@ -944,6 +945,43 @@
         html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-step-nav{justify-content:flex-start!important;gap:0 10px!important}
         html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{width:auto!important;min-height:44px!important}
         html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-arrow{margin-left:2px!important}
+      }
+    `;
+    style.textContent += `
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact{grid-template-columns:minmax(0,1fr) max-content minmax(0,max-content)!important;grid-template-areas:"copy mark nav" "progress progress progress" "links links links"!important;gap:7px 10px!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-step-nav:empty{display:none!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-article-control{display:contents}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions{display:contents!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>[data-pb-open-panel],
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions>.pb-ayudas-panel,
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>.pb-next-step-link{display:none!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>button,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions>button,
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{
+        display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;
+        min-height:44px!important;width:auto!important;max-width:100%!important;padding:6px 10px!important;border-radius:8px!important;
+        font-size:.84rem!important;line-height:1.28!important;white-space:normal!important;text-align:center!important
+      }
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>button,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions>button{grid-area:mark!important;cursor:pointer!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact[data-pb-route-done="false"] .pb-article-progress-actions>button,
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact[data-pb-route-done="false"] .pb-ayudas-final-actions>button{
+        border:1px solid #4852ad!important;background:#4852ad!important;color:#fff!important;font-weight:800!important
+      }
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact[data-pb-route-done="false"] .pb-article-progress-actions>button:hover,
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact[data-pb-route-done="false"] .pb-ayudas-final-actions>button:hover{background:#384399!important;text-decoration:none!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-next-label,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-next strong{font-size:inherit!important;line-height:inherit!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact[data-pb-route-done="false"] .pb-route-step-nav a.pb-route-next{background:white!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact #pb-ayudas-final-done:not([hidden]){grid-area:nav!important;border:1px solid #d8dcf3!important;border-radius:8px!important;background:#f5f5ff!important;padding:6px 10px!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-links{grid-area:links!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0 12px!important;margin:0!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-links>a{display:inline-flex!important;align-items:center!important;min-height:44px!important;color:#505987!important;font-weight:700!important;font-size:.76rem!important;text-decoration:none!important;line-height:1.25!important}
+      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-links>a:hover{text-decoration:underline!important}
+      @media(min-width:681px){
+        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>button,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions>button,
+        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{min-height:52px!important}
+      }
+      @media(max-width:680px){
+        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact{grid-template-columns:minmax(0,max-content) minmax(0,1fr)!important;grid-template-areas:"copy copy" "mark nav" "progress progress" "links links"!important;gap:7px 8px!important}
+        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{flex-wrap:wrap!important;gap:2px 4px!important;justify-content:flex-start!important;text-align:left!important}
+        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-arrow{margin-left:0!important}
       }
     `;
     document.head.appendChild(style);
