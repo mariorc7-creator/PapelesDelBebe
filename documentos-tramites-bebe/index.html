@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/herramientas/tools.css">
   <style>
-    .docs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.docs-result{min-height:280px}.docs-result h2{margin-top:0}.docs-list{display:grid;gap:9px;padding:0;list-style:none}.docs-list li{padding:11px 13px;border:1px solid #e7e8f0;border-radius:13px;background:#fafaff}.docs-badge{display:inline-block;margin-bottom:10px;padding:5px 9px;border-radius:999px;background:#eef0ff;color:#5058c5;font-size:.75rem;font-weight:900}.docs-extra{margin-top:14px;padding:14px;border-radius:14px;background:#fff8e8;color:#655629}.docs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:760px){.docs-grid{grid-template-columns:1fr}}
+    .docs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.docs-result{min-height:280px}.docs-result h2{margin-top:0}.docs-list{display:grid;gap:9px;padding:0;list-style:none}.docs-list label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;cursor:pointer;border:1px solid #e7e8f0;border-radius:13px;background:#fafaff}.docs-badge{display:inline-block;margin-bottom:10px;padding:5px 9px;border-radius:999px;background:#eef0ff;color:#5058c5;font-size:.75rem;font-weight:900}.docs-list input{width:20px;height:20px;flex:none;accent-color:#514183}.docs-list label:has(input:checked){background:#eaf6ef;border-color:#aad2ba}.docs-check-actions{display:flex;flex-wrap:wrap;gap:8px}.docs-check-actions button{min-height:44px}.docs-extra{margin-top:14px;padding:14px;border-radius:14px;background:#fff8e8;color:#655629}.docs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:760px){.docs-grid{grid-template-columns:1fr}}
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Qué documentos necesito para los trámites del bebé","url":"https://www.papelesdelbebe.es/documentos-tramites-bebe/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"es","description":"Comprobador orientativo de documentación habitual para los primeros trámites del bebé en España."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.papelesdelbebe.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.papelesdelbebe.es/herramientas/"},{"@type":"ListItem","position":3,"name":"Documentos por trámite","item":"https://www.papelesdelbebe.es/documentos-tramites-bebe/"}]}]}</script>
 <link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"></head>
@@ -38,7 +38,7 @@
       <div class="tool-note">No guardamos esta selección ni necesitas identificarte. No incluyas datos personales en ninguna herramienta de Papeles del Bebé.</div>
     </section>
 
-    <section class="tool-panel docs-result" id="docsResult" aria-live="polite"></section>
+    <section class="tool-panel docs-result" id="docsResult"></section>
   </div>
 
   <section class="tool-panel" style="margin-top:18px">
@@ -53,7 +53,7 @@
     <p>Esta herramienta ordena documentación habitual para que sepas qué buscar. Antes de presentar una solicitud, abre la guía enlazada y comprueba allí el organismo y la fuente oficial correspondiente. Si una administración cambia formularios o requisitos, prevalece siempre su publicación.</p>
     <p style="margin-top:10px"><strong>Herramienta revisada:</strong> 19/10/2026 · La fecha indica la revisión de esta herramienta, no la fecha de modificación de cada procedimiento administrativo.</p>
   </section>
-<p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Última revisión: <time datetime="2026-10-19">19 de octubre de 2026</time></p></main>
+<p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Última revisión: <time datetime="2026-12-09">9 de diciembre de 2026</time></p></main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="footer-aviso">Información orientativa. Verifica siempre la documentación definitiva en el organismo oficial correspondiente.</p></div></footer>
 <script>
 (() => {
@@ -65,10 +65,84 @@
     prestacion:{title:'Prestación y permiso por nacimiento',badge:'PRESTACIÓN',base:['Identificación de la persona solicitante.','Información laboral o de cotización que el procedimiento necesite comprobar.','Datos del nacimiento o hecho causante.','Cuenta bancaria para el abono, si la solicitud la requiere.'],extra:'Según tu situación pueden pedir documentación adicional. Consulta la guía específica de documentación antes de presentar la solicitud.',guide:'/documentacion-prestacion-nacimiento/',guideText:'Ver documentación de la prestación'},
     ayudas:{title:'Ayudas y deducciones',badge:'SEGÚN TU CASO',base:['Identificación y composición de la unidad familiar cuando sea relevante.','Datos de residencia o empadronamiento si la convocatoria los exige.','Información económica o fiscal cuando exista un requisito de renta.','Documentación específica de la situación familiar únicamente cuando la ayuda la contemple.'],extra:'No existe una lista única para todas las ayudas. Primero identifica cuáles debes revisar y después consulta la convocatoria o fuente oficial de cada una.',guide:'/herramientas/buscador-ayudas/',guideText:'Simular ayudas a revisar'}
   };
-  const select=document.getElementById('tramiteDocs');
-  const result=document.getElementById('docsResult');
-  function render(){const d=data[select.value];result.innerHTML='<span class="docs-badge">'+d.badge+'</span><h2>'+d.title+'</h2><p><strong>Prepara o localiza:</strong></p><ul class="docs-list">'+d.base.map(x=>'<li>✓ '+x+'</li>').join('')+'</ul><div class="docs-extra"><strong>Revisa también:</strong> '+d.extra+'</div><div class="docs-links"><a class="tool-cta pb-g-action" href="'+d.guide+'">'+d.guideText+' →</a><a href="/mi-panel/" class="tool-cta">Volver a mi panel</a></div>';}
-  select.addEventListener('change',render); render();
+  const select = document.getElementById('tramiteDocs');
+  const result = document.getElementById('docsResult');
+  const key = 'papelesbebe_document_checklist_v1';
+  let progress;
+  try {
+    progress = JSON.parse(localStorage.getItem(key)) || {};
+  } catch {
+    progress = {};
+  }
+  if (typeof progress !== 'object' || Array.isArray(progress)) progress = {};
+
+  function updateStatus() {
+    const boxes = [...result.querySelectorAll('input[type="checkbox"]')];
+    const checked = boxes.filter(box => box.checked).length;
+    result.querySelector('[role="status"]').textContent = checked + ' de ' + boxes.length + ' documentos localizados.';
+    result.querySelector('[data-action="copy"]').disabled = checked === boxes.length;
+    result.querySelector('[data-action="reset"]').disabled = checked === 0;
+  }
+
+  function save() {
+    progress[select.value] = [...result.querySelectorAll('input:checked')].map(box => box.value);
+    try {
+      localStorage.setItem(key, JSON.stringify(progress));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function render() {
+    const d = data[select.value];
+    const checked = Array.isArray(progress[select.value]) ? progress[select.value] : [];
+    result.innerHTML = `
+      <span class="docs-badge">${d.badge}</span>
+      <h2>${d.title}</h2>
+      <p>Marca los documentos que ya tienes a mano. Solo se guardan las marcas en este navegador.</p>
+      <ul class="docs-list">${d.base.map((text, index) => `
+        <li><label><input type="checkbox" value="${index}" ${checked.includes(String(index)) ? 'checked' : ''}><span>${text}</span></label></li>`
+      ).join('')}</ul>
+      <div class="docs-check-actions">
+        <button class="tool-cta" type="button" data-action="copy">Copiar lista pendiente</button>
+        <button class="tool-cta" type="button" data-action="reset">Desmarcar lista</button>
+      </div>
+      <p role="status"></p>
+      <div class="docs-extra"><strong>Revisa también:</strong> ${d.extra}</div>
+      <div class="docs-links"><a class="tool-cta pb-g-action" href="${d.guide}">${d.guideText} →</a><a href="/mi-panel/" class="tool-cta">Volver a mi panel</a></div>`;
+    updateStatus();
+  }
+
+  function updateProgress() {
+    const stored = save();
+    updateStatus();
+    if (!stored) result.querySelector('[role="status"]').append(' Las marcas duran mientras esta página siga abierta.');
+  }
+
+  result.addEventListener('change', updateProgress);
+  result.addEventListener('click', async event => {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    if (button.dataset.action === 'reset') {
+      for (const box of result.querySelectorAll('input:checked')) box.checked = false;
+      updateProgress();
+      return;
+    }
+    const selected = select.value;
+    const d = data[selected];
+    const pending = [...result.querySelectorAll('input:not(:checked)')].map(box => '• ' + d.base[box.value]);
+    let message;
+    try {
+      await navigator.clipboard.writeText(['Documentos pendientes · ' + d.title, ...pending].join('\n'));
+      message = 'Lista pendiente copiada.';
+    } catch {
+      message = 'No se pudo copiar. Puedes seleccionar el texto de la lista.';
+    }
+    if (select.value === selected) result.querySelector('[role="status"]').textContent = message;
+  });
+  select.addEventListener('change', render);
+  render();
 })();
 </script>
 <script src="/analytics.js" defer></script>
