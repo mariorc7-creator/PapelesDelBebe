@@ -91,9 +91,27 @@
     .pb-compact-guide-entry.hero h1 { max-width: 760px; margin: 9px auto 10px; font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.12; text-wrap: balance; }
     .pb-compact-intro { max-width: 680px; margin: 0 auto 16px; line-height: 1.55; }
     .pb-alta-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.25rem; align-items: center; }
-    .pb-alta-links a { max-width: 100%; white-space: normal; }
-    .pb-alta-index { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1rem; }
-    .pb-alta-guide [id] { scroll-margin-top: 84px; }
+    /* Neutraliza el margen automático del botón de cabecera: los dos se centran como grupo. */
+    body main .pb-compact-guide-entry.hero .pb-alta-links > a { display: inline-flex; flex: 0 1 auto; inline-size: auto !important; min-inline-size: 0; max-inline-size: 100%; margin: 0 !important; text-align: center; white-space: normal; }
+    .pb-alta-links .cta-secundaria, .pb-alta-panel .cta-secundaria, .pb-alta-guide .pb-next-step-link { display: inline-flex; }
+    main .pb-guide-nav.nav-comunidad-rapida { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; max-width: 100%; box-sizing: border-box; margin: 20px auto 0; padding: 14px 0 16px; border: 0; border-top: 1px solid #eeedf3; border-bottom: 1px solid #eeedf3; border-radius: 0; background: transparent; box-shadow: none; }
+    main .pb-guide-nav.nav-comunidad-rapida > a { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; box-sizing: border-box; min-height: 36px; padding: 6px 11px; line-height: 1.35; font-size: .81rem; font-weight: 700; color: #4d55bd; background: #f5f4f8; border-radius: 999px; text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
+    main .pb-guide-nav.nav-comunidad-rapida > a:hover { background: #eae7f6; color: #393d9a; }
+    main .pb-guide-nav .pb-guide-index-title { flex: 0 0 100%; margin: 0 0 5px; padding: 0; color: #47546d; font-size: .95rem; font-weight: 650; line-height: 1.45; letter-spacing: normal; text-align: center; }
+    main .pb-guide-nav a:focus-visible { outline: 2px solid #51479c; outline-offset: 3px; }
+    .pb-alta-guide [id], #accesos-guia { scroll-margin-top: 100px; }
+    .pb-alta-panel { margin-top: 20px; padding-top: 16px; border-top: 1px solid #eeedf3; }
+    .pb-alta-panel h2 { margin: 0 0 6px; font-size: 1.05rem; }
+    .pb-alta-panel p { margin: 0 0 10px; }
+    @media (max-width: 600px) {
+      main .pb-guide-nav.nav-comunidad-rapida { margin-top: 16px; padding: 10px 0 12px; }
+      main .pb-guide-nav.nav-comunidad-rapida > a { min-height: 44px; }
+    }
+    .pb-alta-guide .pb-alta-quick { margin: 0 0 22px; padding: 14px 16px; border: 1px solid #e6e5f1; border-radius: 12px; background: #faf9fd; text-align: left; }
+    .pb-alta-guide .pb-alta-quick h2 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.35; }
+    .pb-alta-guide .pb-alta-quick p { margin: 0; padding: 7px 0; line-height: 1.5; }
+    .pb-alta-guide .pb-alta-quick p + p { border-top: 1px solid #eeedf3; }
+    .pb-alta-guide .pb-alta-quick a { text-decoration: underline; text-underline-offset: 3px; }
     .pb-alta-guide li + li { margin-top: .5rem; }
   </style>
 </head>
@@ -118,29 +136,41 @@
     <p class="pb-compact-intro">Entra en <strong>Tu Seguridad Social</strong> y comprueba si el bebé figura como beneficiario de asistencia sanitaria. Si falta, solicita su inclusión en el INSS. Cuando se reconozca su derecho, descarga la acreditación y solicita la tarjeta sanitaria en tu comunidad autónoma.</p>
     <div class="pb-alta-links">
       <a class="cta-enlace" href="#pasos">Ver los pasos ↓</a>
-      <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Abrir el trámite oficial del INSS →</a>
+      <a class="cta-secundaria" href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Ir al INSS <span aria-hidden="true">↗</span></a>
     </div>
+    <nav id="accesos-guia" class="nav-comunidad-rapida pb-guide-nav" aria-labelledby="indice-guia">
+      <h2 id="indice-guia" class="pb-guide-index-title">Explora la guía</h2>
+      <a href="#pasos">Alta online</a><a href="#sin-clave">Sin Cl@ve</a><a href="#documentos">Documentos</a><a href="#si-no-aparece">Si el bebé no aparece</a><a href="#tarjeta-sanitaria">Tarjeta sanitaria</a><a href="#preguntas">Preguntas frecuentes</a>
+    </nav>
   </section>
 
   <div class="contenido-informativo seo-article pb-alta-guide">
-    <nav class="pb-alta-index" aria-label="En esta guía">
-      <a href="#pasos">Alta online</a><a href="#sin-clave">Sin Cl@ve</a><a href="#documentos">Documentos</a><a href="#si-no-aparece">Si el bebé no aparece</a><a href="#tarjeta-sanitaria">Tarjeta sanitaria</a>
-    </nav>
+
+    <section class="pb-alta-quick" aria-labelledby="respuesta-rapida">
+      <div class="contenido-etiqueta">Respuesta rápida</div>
+      <h2 id="respuesta-rapida">¿Qué hago según lo que veo en el INSS?</h2>
+      <p><strong>Mi bebé ya aparece.</strong> Descarga la acreditación y <a href="#tarjeta-sanitaria">solicita la tarjeta sanitaria</a> en tu comunidad.</p>
+      <p><strong>No aparece y aún no he solicitado el alta.</strong> Sigue los pasos para <a href="#pasos">añadirlo como beneficiario</a>.</p>
+      <p><strong>Ya solicité el alta y sigue sin aparecer.</strong> <a href="#si-no-aparece">Revisa el estado con el resguardo</a> antes de enviar otra solicitud.</p>
+    </section>
 
     <section class="seo-text-block" aria-labelledby="pasos">
-      <h2 id="pasos">Cómo dar de alta al bebé en la Seguridad Social online</h2>
+      <h2 id="pasos">Cómo dar de alta a tu hijo en la Seguridad Social por internet</h2>
       <ol>
         <li><strong>Accede al servicio de asistencia sanitaria del INSS.</strong> Entra desde la <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Sede Electrónica</a> e identifícate como titular del derecho. Para añadir un beneficiario, el portal puede pedir una identificación de mayor nivel que para consultar.</li>
-        <li><strong>Comprueba si ya figura.</strong> Revisa la lista de beneficiarios en Tu Seguridad Social. Si el bebé aparece, descarga la acreditación y pasa a la tarjeta sanitaria.</li>
+        <li><strong>Comprueba si ya figura.</strong> <a href="#consultar-beneficiarios">Consulta tus beneficiarios</a> antes de enviar una solicitud nueva.</li>
         <li><strong>Si falta, elige «Añadir nuevo beneficiario».</strong> Rellena los datos del menor y aporta los documentos que solicite el servicio.</li>
         <li><strong>Guarda el resultado.</strong> Si se reconoce el derecho, descarga la acreditación. Si el INSS tiene que revisar tu solicitud, conserva el resguardo para hacer el seguimiento.</li>
       </ol>
+      <h3 id="consultar-beneficiarios">Cómo saber si tu bebé ya está dado de alta: consulta tus beneficiarios</h3>
+      <p>Entra en <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Consulta del derecho y alta de beneficiarios</a> con la identificación del progenitor o titular que hizo el trámite. En el apartado de asistencia sanitaria puedes ver tus beneficiarios. Si el bebé figura, descarga la acreditación del derecho y continúa con la tarjeta sanitaria. Si no figura y ya presentaste la solicitud, consulta el expediente con el resguardo antes de repetirla.</p>
     </section>
 
     <section class="seo-text-block" aria-labelledby="sin-clave">
       <h2 id="sin-clave">Cómo hacer el alta sin Cl@ve ni certificado digital</h2>
       <p>Usa el <a href="https://pssc.seg-social.es/pssc-app-estructurados/asistencia">portal del INSS para trámites de asistencia sanitaria sin certificado</a>. La guía oficial indica que necesitarás acceso a un correo electrónico y una foto en la que muestres tu DNI o NIE para acreditar tu identidad.</p>
-      <p>Si prefieres atención presencial, consulta la <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/cita+previa+para+pensiones+y+otras+prestaciones/13cita+previa+para+pensiones+y+otras+prestaciones">cita previa para un Centro de Atención e Información de la Seguridad Social (CAISS)</a>.</p>
+      <h3 id="cita-previa">Cómo pedir cita para dar de alta a tu hijo en la Seguridad Social</h3>
+      <p>Si prefieres hacer el alta en persona, solicita <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/cita+previa+para+pensiones+y+otras+prestaciones/13cita+previa+para+pensiones+y+otras+prestaciones">cita previa en un Centro de Atención e Información de la Seguridad Social (CAISS)</a>. Indica que quieres incluir a tu hijo como beneficiario de asistencia sanitaria y prepara la <a href="#documentos">documentación del titular y del bebé</a>. Esta cita no es la del centro de salud para la tarjeta sanitaria.</p>
     </section>
 
     <section class="seo-text-block" aria-labelledby="documentos">
@@ -165,31 +195,49 @@
     <section class="seo-text-block" aria-labelledby="tarjeta-sanitaria">
       <h2 id="tarjeta-sanitaria">Después del alta, solicita la tarjeta sanitaria del bebé</h2>
       <p>El INSS reconoce el derecho a asistencia sanitaria. El servicio de salud autonómico emite la tarjeta sanitaria individual y te indica cómo se asignan centro de salud y pediatra. Guarda la acreditación del INSS y consulta los documentos que pide tu comunidad.</p>
-      <p><a class="enlace-oficial" href="/tarjeta-sanitaria-bebe/">Consultar la tarjeta sanitaria por comunidad →</a></p>
+      <p><a class="pb-next-step-link" href="/tarjeta-sanitaria-bebe/">Siguiente: tarjeta sanitaria <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="faq" aria-labelledby="preguntas">
       <h2 id="preguntas">Preguntas frecuentes sobre el alta del recién nacido</h2>
+      <details>
+        <summary>¿Cómo se hace la afiliación de un recién nacido?</summary>
+        <p>Para que el bebé tenga cobertura sanitaria como beneficiario, el trámite es solicitar su inclusión con el INSS si aún no figura. En esta guía, «afiliación» se refiere a esa gestión, no a la inscripción del nacimiento en el Registro Civil. Consulta los <a href="#pasos">pasos para añadirlo por internet</a>.</p>
+      </details>
+      <details>
+        <summary>¿Cómo pongo a mi hijo a cargo en la Seguridad Social?</summary>
+        <p>Si te refieres a que tenga cobertura sanitaria, comprueba primero si tu hijo ya figura y, si falta, <a href="#pasos">solicita su alta como beneficiario</a> en el INSS. Darlo de alta para asistencia sanitaria no equivale a solicitar una prestación económica.</p>
+      </details>
+      <details>
+        <summary>¿Cómo comunico al INSS el nacimiento de mi hijo?</summary>
+        <p>Depende de lo que quieras hacer. Para la cobertura sanitaria, comprueba si el bebé figura y, si falta, pide su alta como beneficiario. Si lo que buscas es cobrar durante el permiso, ese es otro trámite: la <a href="/permiso-nacimiento-cuidado-menor/">prestación por nacimiento y cuidado del menor</a>.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tiempo hay para inscribir al recién nacido en el Registro Civil?</summary>
+        <p>Según el <a href="https://www.mjusticia.gob.es/es/ciudadania/tramites/solicitud-inscripcion-nacimiento">Ministerio de Justicia</a>, el centro sanitario dispone de 72 horas para comunicar el nacimiento. Si no lo comunica, el plazo ordinario para declararlo en el Registro Civil es de 10 días desde el nacimiento. Consulta nuestra <a href="/registro-civil-nacimiento/">guía del Registro Civil</a> si tu caso es distinto. Estos plazos no son los del alta sanitaria en el INSS.</p>
+      </details>
   <details><summary>¿Tengo que dar de alta al bebé si el hospital inscribió el nacimiento?</summary><p>Sí, si todavía no figura como beneficiario. La inscripción del hospital corresponde al Registro Civil. En Tu Seguridad Social puedes comprobar el reconocimiento sanitario y pedir la inclusión si hace falta.</p></details>
   <details><summary>¿Hay un plazo de tres meses para dar de alta al bebé?</summary><p>La Sede del INSS señala los tres meses como umbral del reconocimiento automático en su servicio. A partir de esa edad puedes solicitar la inclusión y el INSS revisará el expediente.</p></details>
   <details><summary>¿Qué documento presento si el centro de salud me pide el P1?</summary><p>Descarga la acreditación del derecho a la asistencia sanitaria en la que figure el bebé. Si tu centro se refiere a ese documento como P1, confirma con él qué formato acepta.</p></details>
   <details><summary>¿Tengo que esperar a la tarjeta sanitaria para consultar al pediatra?</summary><p>Si ya tienes la acreditación del INSS y necesitas una cita, pregunta a tu centro de salud cómo identificar al bebé mientras tramitas la tarjeta. El procedimiento depende del servicio autonómico.</p></details>
     </section>
 
-    <section class="seo-text-block" aria-labelledby="fuentes">
-      <h2 id="fuentes">Fuentes oficiales</h2>
+    <section class="bloque-confianza" aria-labelledby="fuentes">
+      <div>
+      <h2 id="fuentes">Fuentes oficiales y revisión editorial</h2>
       <ul>
         <li><a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Sede de la Seguridad Social · Consulta del derecho y alta de beneficiarios</a></li>
         <li><a href="https://revista.seg-social.es/-/como-dar-de-alta-a-un-beneficiario-en-la-seguridad-social">Revista de la Seguridad Social · Canales de solicitud y documentos para añadir un beneficiario</a></li>
       </ul>
       <p class="revision revision-sitio">Última revisión: <time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+      </div>
     </section>
+    <aside class="pb-alta-panel" aria-labelledby="panel">
+      <h2 id="panel">Organiza los trámites del bebé</h2>
+      <p>Consulta qué pasos te quedan y guarda tu progreso.</p>
+      <a class="cta-secundaria" href="/mi-panel/">Abrir Mi Panel <span aria-hidden="true">→</span></a>
+    </aside>
   </div>
-
-  <section class="hub-cta-checklist" aria-labelledby="panel">
-    <div><h2 id="panel">Organiza los trámites del bebé</h2><p>Consulta qué pasos te quedan y guarda tu progreso.</p></div>
-    <a class="cta-enlace" href="/mi-panel/">Abrir Mi Panel →</a>
-  </section>
 </main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="metodologia-footer"><a href="/metodologia/">Metodología</a> · <a href="/privacidad/">Privacidad</a></p><p class="footer-copy">© 2026 Papeles del Bebé</p></div></footer>
 <script src="/analytics.js" defer></script>
