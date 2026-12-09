@@ -719,7 +719,7 @@
     let shell = document.getElementById('pb-journey-chrome');
     if (!shell) { shell = document.createElement('div'); shell.id = 'pb-journey-chrome'; main.parentNode.insertBefore(shell, main); }
     let route = document.getElementById('pb-route-context');
-    if (!route) { route = document.createElement('div'); route.id = 'pb-route-context'; route.className = 'pb-route-context pb-route-compact'; }
+    if (!route) { route = document.createElement('div'); route.id = 'pb-route-context'; route.className = 'pb-route-context'; }
     const number = i + 1;
     const completed = progressCount();
     const percent = Math.round(completed * 100 / 7);
@@ -729,12 +729,12 @@
     if (route.dataset.step !== signature) {
       route.dataset.step = signature;
       const prev = i > 0 ? `<a class="pb-route-prev" href="${steps[i-1][0]}">← Anterior: ${steps[i-1][1]}</a>` : '';
-      const next = i < steps.length-1 ? `<a class="pb-route-next" href="${steps[i+1][0]}"><span class="pb-route-next-label">Siguiente:</span><strong>${steps[i+1][1]}</strong><span class="pb-route-arrow" aria-hidden="true">→</span></a>` : '';
+      const next = i < steps.length-1 ? `<a class="pb-route-next" href="${steps[i+1][0]}"><span class="pb-route-next-label">Siguiente trámite</span><strong>${steps[i+1][1]} <span aria-hidden="true">→</span></strong></a>` : '';
       // Conservar los controles interactivos antes de reconstruir la ruta.
       // Si no, innerHTML los destruye al cambiar de pendiente a hecho.
       const existingControl = route.querySelector(':scope > #pb-ayudas-final-control, :scope > #pb-article-progress');
       if (existingControl) existingControl.remove();
-      route.innerHTML = `<div class="pb-route-copy"><div class="pb-route-heading"><span class="pb-route-kicker">TU RUTA · ${number} DE 7</span><strong>${current[1]}</strong></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span></div><nav class="pb-route-step-nav" aria-label="Navegar entre los siete pasos">${next}${prev}</nav><div class="pb-route-progress" role="progressbar" aria-label="Trámites revisados" aria-valuenow="${completed}" aria-valuemin="0" aria-valuemax="7"><span class="pb-route-track"><i style="width:${percent}%"></i></span></div>`;
+      route.innerHTML = `<div class="pb-route-copy"><span>TU RUTA · ${number}/7</span><strong>${current[2]} ${current[1]}</strong><nav class="pb-route-step-nav" aria-label="Navegar entre los siete pasos">${next}${prev}</nav></div><span class="pb-route-state ${done ? 'is-done' : ''}" role="status">${done ? '✓ Hecho' : 'Pendiente'}</span><div class="pb-route-progress" aria-label="${completed} de 7 trámites revisados"><b>${percent}%</b><span class="pb-route-track"><i style="width:${percent}%"></i></span></div>`;
       if (existingControl) route.appendChild(existingControl);
     }
     if (route.parentNode !== shell || shell.firstElementChild !== route) shell.prepend(route);
@@ -914,36 +914,34 @@
       html.pb-journey #pb-route-context #pb-ayudas-final-done:not([hidden]){display:inline-flex!important}
       @media(max-width:700px){html.pb-journey #pb-route-context .pb-route-summary{grid-column:1/-1!important;width:100%!important;box-sizing:border-box!important}}
     `;
-    /* Navegación del recorrido: tarjeta discreta, con el siguiente paso visible. */
+    /* La acción principal de la ruta se distingue en móvil y escritorio. */
     style.textContent += `
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"copy nav" "progress progress" "actions actions"!important;gap:7px 18px!important;align-items:center!important;padding:12px 17px 7px!important;background:#fafaff!important;border:1px solid #e1e4f2!important;box-shadow:none!important;border-radius:14px!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-copy{grid-area:copy!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;width:auto!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-heading{display:grid;min-width:0;gap:2px}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-kicker{display:block;color:#575e87;font-size:.68rem;letter-spacing:.06em;font-weight:800;line-height:1.28}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-heading>strong{display:block;color:#222d4b;font-size:1rem;font-weight:800;line-height:1.24;overflow-wrap:anywhere}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-copy>.pb-route-state{display:inline-flex!important;align-items:center!important;width:auto!important;flex:none!important;margin:0!important;padding:3px 8px!important;min-height:0!important;border-radius:999px!important;background:#eef0f7!important;color:#525d73!important;font-size:.73rem!important;font-weight:700!important;line-height:1.4!important;white-space:nowrap!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-copy>.pb-route-state.is-done{background:#e8f5ed!important;color:#225f40!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-step-nav{grid-area:nav!important;display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;align-items:center!important;justify-content:flex-end!important;margin:0!important;width:auto!important;min-width:0!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{display:inline-flex!important;align-items:center!important;flex-direction:row!important;justify-content:flex-start!important;gap:5px!important;min-height:52px!important;width:auto!important;max-width:100%!important;padding:5px 10px!important;margin:0!important;box-sizing:border-box!important;border:1px solid #d8dcf3!important;border-radius:8px!important;background:#f5f5ff!important;color:#363f9b!important;text-decoration:none!important;text-align:left!important;font-size:.85rem!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere!important;box-shadow:none!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next:hover{background:#e4e6ff!important;border-color:#bac1f3!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-next-label{color:inherit!important;font-size:.73rem!important;font-weight:650!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-next strong{color:inherit!important;font-size:.85rem!important;font-weight:800!important;line-height:1.25!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-arrow{color:inherit!important;flex:none!important;line-height:1!important;font-size:1rem!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-prev{display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;min-height:44px!important;width:auto!important;max-width:100%!important;padding:4px 0!important;margin:0!important;background:transparent!important;border:0!important;line-height:1.25!important;color:#505987!important;text-align:left!important;font-size:.76rem!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-progress{grid-area:progress!important;display:flex!important;width:100%!important;margin:0!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-progress .pb-route-track{display:block!important;background:#e6e9f4!important;height:4px!important;flex:1!important;max-width:none!important;border-radius:99px!important;overflow:hidden!important;margin:0!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-track i{display:block!important;height:100%!important;background:#636bd3!important;border-radius:99px!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>#pb-article-progress,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>#pb-ayudas-final-control{display:contents!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions{grid-area:actions!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:0 12px!important;width:auto!important;margin:0!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>*,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-ayudas-final-actions>*{display:inline-flex!important;flex:none!important;align-items:center!important;min-height:44px!important;min-width:0!important;width:auto!important;max-width:100%!important;margin:0!important;padding:0 2px!important;border:0!important;border-radius:5px!important;background:transparent!important;color:#505987!important;font-size:.76rem!important;line-height:1.25!important;text-align:left!important;font-weight:700!important;box-shadow:none!important;white-space:normal!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>button:hover,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-article-progress-actions>a:hover{color:#323a9b!important;text-decoration:underline!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact a:focus-visible,html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact button:focus-visible{outline:2px solid #3943a6!important;outline-offset:2px!important}
-      html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact #pb-ayudas-final-done[hidden]{display:none!important}
-      @media(max-width:680px){
-        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"copy" "nav" "progress" "actions"!important;gap:7px!important;padding:11px 12px 5px!important}
-        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact>.pb-route-step-nav{justify-content:flex-start!important;gap:0 10px!important}
-        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-step-nav a.pb-route-next{width:auto!important;min-height:44px!important}
-        html.pb-journey body #pb-journey-chrome > #pb-route-context.pb-route-compact .pb-route-arrow{margin-left:2px!important}
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav{
+        display:flex!important;flex-wrap:wrap!important;gap:8px 14px!important;
+        width:100%!important;align-items:center!important;justify-content:flex-start!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next{
+        order:0!important;display:inline-flex!important;flex-direction:column!important;
+        align-items:flex-start!important;justify-content:center!important;gap:3px!important;
+        min-height:54px!important;width:auto!important;max-width:100%!important;
+        margin:0!important;padding:9px 16px!important;box-sizing:border-box!important;
+        border:1px solid #444db8!important;border-radius:11px!important;background:#444db8!important;
+        color:#fff!important;text-decoration:none!important;text-align:left!important;
+        line-height:1.26!important;white-space:normal!important;overflow-wrap:anywhere!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next:hover{background:#363f9b!important}
+      html.pb-journey #pb-route-context .pb-route-step-nav .pb-route-next-label{color:inherit;font-size:.73rem;font-weight:650}
+      html.pb-journey #pb-route-context .pb-route-step-nav .pb-route-next strong{color:inherit;font-size:1rem;font-weight:800}
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav .pb-route-prev{
+        order:1!important;display:inline-flex!important;align-items:center!important;
+        min-height:44px!important;width:auto!important;max-width:100%!important;
+        padding:4px 0!important;margin:0!important;background:transparent!important;
+        border:0!important;color:#414ba4!important;text-align:left!important;
+      }
+      html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a:focus-visible{outline:2px solid #343ca0!important;outline-offset:3px!important}
+      @media(max-width:767px){
+        html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav a.pb-route-next{width:100%!important}
+        html.pb-journey #pb-journey-chrome #pb-route-context .pb-route-step-nav .pb-route-prev{min-height:44px!important}
       }
     `;
     document.head.appendChild(style);
