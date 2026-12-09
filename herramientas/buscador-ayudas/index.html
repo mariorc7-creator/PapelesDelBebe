@@ -126,8 +126,39 @@
 body.pb-aid-results-view #pbAidQuestions,body.pb-aid-results-view .tools-main .tools-hero,body.pb-aid-results-view .pb-aid-explainer{display:none!important}
 body.pb-aid-results-view #resultados{margin-top:26px}
 @media(max-width:600px){.tools-main:has(#pbAidQuestions){padding-inline:14px}#pbAidQuestions>.tool-panel,#resultados>.tool-panel{padding:18px 15px}#resultados .sim-result-top{flex-wrap:wrap}#resultados .sim-tag{order:-1}}
-</style><link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"></head>
-<body class="tools-page pb-tool-standard pb-main-section pb-tool-detail">
+</style><link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style id="pb-aid-layout">
+  /* Misma columna y jerarquía que la calculadora; el resto de la web no cambia. */
+  html:has(body.pb-aid-layout) { zoom: 1; }
+  html body.pb-aid-layout main.tools-main { box-sizing: border-box; width: min(100%, 840px); max-width: 840px !important; margin-inline: auto; padding: 22px 24px 48px !important; }
+  html body.pb-aid-layout main.tools-main > .tools-hero { width: auto; max-width: none !important; margin: 0 0 18px !important; padding: 4px 0 0 !important; text-align: left !important; }
+  html body.pb-aid-layout main.tools-main > .tools-hero h1 { max-width: none !important; margin: 0 0 10px !important; font-size: clamp(1.75rem, 3.8vw, 2.6rem) !important; line-height: 1.12 !important; }
+  html body.pb-aid-layout main.tools-main > .tools-hero p { max-width: 66ch !important; margin: 0 0 8px !important; line-height: 1.55 !important; }
+  body.pb-aid-layout .tools-main :is(#pbAidQuestions,#resultados) { width: 100%; max-width: none; margin-inline: 0; }
+  html body.pb-aid-layout main.tools-main .tool-panel { border-radius: 16px; padding: clamp(16px, 3vw, 28px); box-shadow: none; }
+  html body.pb-aid-layout main.tools-main .tool-panel h2 { font-size: 1.3rem !important; line-height: 1.3; }
+  body.pb-aid-layout .tools-main #pbAidQuestions > .tool-panel { margin: 0; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-progress { align-self: flex-start; margin: 0 0 4px; padding: 6px 12px; border-radius: 8px; text-align: left; font-size: .875rem; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-step { padding: 10px 0 4px; }
+  body.pb-aid-layout #pbAidQuestions select,
+  body.pb-aid-layout .tools-main #pbSiteSearchInput { box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; min-inline-size: 0; min-height: 46px; font-size: 1rem; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-nav { align-items: center; flex-wrap: wrap; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-nav button { flex: 0 1 auto; min-height: 44px; border: 1px solid #d5daf0; border-radius: 11px; padding: 9px 16px; box-shadow: none; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-back { background: #fff; color: #414b81; }
+  body.pb-aid-layout #pbAidQuestions .pb-wizard-next { background: #e5e8fc; color: #232b48; }
+  body.pb-aid-layout .tools-main :is(button,input,select):focus-visible { outline: 2px solid #51479c; outline-offset: 3px; }
+  body.pb-aid-layout .tools-main #pbAidSiteSearch { margin: 18px 0 0; scroll-margin-top: 85px; }
+  body.pb-aid-layout #pbAidSiteSearch label { display: block; font-weight: 700; margin: 10px 0 6px; }
+  body.pb-aid-layout #pbSiteSearchInput { padding: 10px 13px; border-radius: 10px; border: 1px solid #bdc6dc; }
+  body.pb-aid-layout #pbSiteSearchResults:empty { margin-top: 0 !important; }
+  @media (max-width: 600px) {
+    html body.pb-aid-layout main.tools-main { padding: 14px 14px 36px !important; }
+    html body.pb-aid-layout main.tools-main > .tools-hero { margin-bottom: 14px !important; }
+    html body.pb-aid-layout main.tools-main .tool-panel { padding: 16px; }
+    body.pb-aid-layout .tools-main :is(.sim-result-card,#pbSiteSearchResults) { overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body class="tools-page pb-tool-standard pb-main-section pb-tool-detail pb-aid-layout">
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
 
 <main class="tools-main">
@@ -137,14 +168,6 @@ body.pb-aid-results-view #resultados{margin-top:26px}
     <span class="tool-kicker">GRATIS · SIN REGISTRO</span>
     <h1>Simulador de ayudas por nacimiento</h1>
     <p>Indica dónde vives y tu situación familiar y laboral. Te mostraremos qué prestaciones, deducciones y ayudas conviene revisar en tu caso, sin prometer una concesión que depende de la Administración.</p>
-  </section>
-
-  <section class="tool-panel" aria-labelledby="pbSiteSearchTitle" style="margin:0 0 20px">
-    <h2 id="pbSiteSearchTitle">Buscar ayudas y guías en toda la web</h2>
-    <p>Escribe una comunidad, deducción, ayuda o trámite. El buscador incluye automáticamente las páginas publicadas y no depende de una lista manual.</p>
-    <label for="pbSiteSearchInput" style="display:block;font-weight:700;margin:10px 0 6px">¿Qué necesitas encontrar?</label>
-    <input id="pbSiteSearchInput" type="search" autocomplete="off" placeholder="Ej.: deducción nacimiento La Rioja" aria-controls="pbSiteSearchResults" style="width:100%;max-width:660px;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #bdc6dc;font:inherit">
-    <div id="pbSiteSearchResults" aria-live="polite" role="region" style="display:grid;gap:8px;margin-top:12px"></div>
   </section>
 
   <div class="sim-grid" id="pbAidQuestions">
@@ -216,6 +239,14 @@ body.pb-aid-results-view #resultados{margin-top:26px}
 
       <div class="tool-note">Resultado orientativo. Que una ayuda aparezca aquí no significa que esté concedida ni que cumplas todos sus requisitos de renta, residencia, cotización, edad o plazo. Comprueba siempre la fuente oficial enlazada desde cada guía.</div>
     </div>
+  </section>
+
+  <section class="tool-panel" id="pbAidSiteSearch" aria-labelledby="pbSiteSearchTitle">
+    <h2 id="pbSiteSearchTitle">Buscar ayudas y guías en toda la web</h2>
+    <p>Escribe una comunidad, deducción, ayuda o trámite. El buscador incluye automáticamente las páginas publicadas y no depende de una lista manual.</p>
+    <label for="pbSiteSearchInput">¿Qué necesitas encontrar?</label>
+    <input id="pbSiteSearchInput" type="search" autocomplete="off" placeholder="Ej.: deducción nacimiento La Rioja" aria-controls="pbSiteSearchResults">
+    <div id="pbSiteSearchResults" aria-live="polite" role="region" style="display:grid;gap:8px;margin-top:12px"></div>
   </section>
 
   <section class="tool-panel pb-aid-explainer" style="margin-top:18px">
