@@ -103,6 +103,12 @@ TOOLS_PAGES = frozenset({
     'herramientas/calendario-primeros-90-dias/index.html',
     'documentos-tramites-bebe/index.html',
 })
+DIRECTORY_STYLESHEET = 'directorios-familias.css'
+DIRECTORY_PAGES = frozenset({
+    'tramites-bebe/index.html',
+    'guias-familias/index.html',
+    'ayudas-nacimiento/index.html',
+})
 TERRITORIAL_IMAGE_STYLESHEET = "territorial-illustrations.css"
 TERRITORIAL_IMAGE_PAGES = frozenset(route + "index.html" for route in GALLERIES)
 
@@ -113,6 +119,12 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, t
     changed = [line for line in git("diff", "--name-only", base, "HEAD", "--",root=root).splitlines() if line]
     problems = []
     pages = []
+    directory_style_release = (
+        not any((technical_api, technical_tools, territorial_images, territorial_hubs))
+        and DIRECTORY_STYLESHEET in changed
+        and DIRECTORY_PAGES.intersection(changed)
+        and set(changed) <= DIRECTORY_PAGES | {DIRECTORY_STYLESHEET, 'scripts/batch_release_check.py'}
+    )
     if not changed:
         problems.append("Empty release: no changed files")
     if technical_api:
@@ -128,6 +140,7 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, t
             if path in ("vercel.json", "sitemap.xml", "robots.txt") or path.endswith(".css") or path.endswith(".js"):
                 if not ((technical_api and path in API_INTEGRATION_ASSETS)
                         or (technical_tools and path in TOOLS_ASSETS)
+                        or (directory_style_release and path == DIRECTORY_STYLESHEET)
                         or (territorial_images and path == TERRITORIAL_IMAGE_STYLESHEET)
                         or (territorial_hubs and path == "regional-hubs.css")):
                     problems.append(f"Non-content change {path} requires separate technical release")

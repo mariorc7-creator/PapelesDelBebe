@@ -1,0 +1,83 @@
+/* Directorios de Trámites, Guías y Ayudas. */
+.pb-family-directory .pb-directory-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3.5vw, 38px);
+  margin: 0 0 23px;
+  padding: clamp(18px, 3.2vw, 38px);
+  border: 1px solid #e8dfeb;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #fcf2e7, #faf5f7 55%, #eee8f8);
+}
+.pb-family-directory .pb-directory-intro {
+  align-self: center;
+}
+.pb-family-directory .pb-directory-intro h1 {
+  margin: 0;
+  color: #302641;
+  font-size: clamp(2.15rem, 4.5vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+.pb-family-directory .pb-directory-intro p {
+  max-width: 46ch;
+  margin: 13px 0 16px;
+  color: #51465d;
+  line-height: 1.56;
+}
+.pb-family-directory .pb-directory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.pb-family-directory .pb-directory-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #d5c9e2;
+  border-radius: 10px;
+  color: #44316f;
+  font-weight: 750;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.pb-family-directory a.pb-directory-primary { background: #e8defa; border-color: #cbbce5; }
+.pb-family-directory a.pb-directory-secondary { background: #fffcfa; }
+.pb-family-directory .pb-directory-actions a:hover { text-decoration: underline; }
+.pb-family-directory .pb-directory-cover > :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: clamp(13px, 2vw, 19px);
+  border: 1px solid #e5daec;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: none;
+}
+.pb-family-directory .pb-directory-cover h2 { color: #302641; }
+.pb-family-directory .pb-directory-cover input { font-size: max(1rem, 16px); }
+.pb-family-directory .pb-directory-cover :is(a, button, input):focus-visible {
+  outline: 3px solid #71539e;
+  outline-offset: 3px;
+}
+.pb-family-directory .tools-grid > .pb-guide-directory {
+  min-width: 0;
+  border-color: #e5daec;
+  border-radius: 17px;
+  background: #fff;
+}
+.pb-family-directory .tools-grid > .pb-guide-directory:is(:hover, :focus-within) {
+  border-color: #b6a7ce;
+}
+.pb-family-directory :is(#pasos-tramites, #temas-guias, #pb-choose-region) {
+  scroll-margin-top: 85px;
+}
+@media (max-width: 740px) {
+  .pb-family-directory .pb-directory-cover { grid-template-columns: minmax(0, 1fr); border-radius: 19px; }
+  .pb-family-directory .pb-directory-intro h1 { font-size: clamp(1.95rem, 7.5vw, 2.85rem); }
+}
