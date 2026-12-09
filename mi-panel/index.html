@@ -131,12 +131,18 @@ html body main.pb-simple .main-action #nextAction:focus-visible,html body main.p
 html body main.pb-simple .main-action #nextMarkReviewed[hidden]{display:none!important}
 html body main.pb-simple .main-action>.next-review-controls{vertical-align:middle!important}
 @media(min-width:551px){html body main.pb-simple .main-action>.primary#nextAction,html body main.pb-simple .main-action #nextMarkReviewed{min-height:50px!important;vertical-align:middle!important}}
-</style></head><body class="pb-main-section">
+</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
-<section class="tools-hero"><h1>Tus trámites del bebé, paso a paso</h1><p class="intro">Revisa tu próximo trámite y sigue tu progreso sin perderte.</p></section>
-<div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
+<section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
+  <div class="pb-directory-intro">
+    <h1 id="pbPanelTitle">Tus trámites del bebé, paso a paso</h1>
+    <p>Consulta qué trámite te toca revisar y guarda tu progreso en este navegador.</p>
+    <div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
 <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+  </div>
+  <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
+</section>
 <section class="pb-finish" id="pbFinish" hidden aria-labelledby="pbFinishTitle" aria-live="polite"><div aria-hidden="true" style="font-size:2rem">🎉</div><h2 id="pbFinishTitle" tabindex="-1">¡Has revisado los 7 pasos!</h2><p>Has organizado las gestiones principales tras el nacimiento. Revisa las solicitudes y resoluciones pendientes: marcar un paso como revisado no significa que la Administración lo haya aprobado.</p><div class="finish-actions"><button id="pbFinishPrint" type="button" class="pb-g-action">Imprimir o guardar en PDF →</button><a href="/herramientas/calendario-primeros-90-dias/">Próximos meses →</a><a href="/ayudas-nacimiento/">Revisar nuevas ayudas →</a></div><p style="font-size:.77rem;margin-top:12px">El resumen se guarda como PDF desde el diálogo de impresión del navegador. No se envían tus marcas a ningún servidor.</p></section>
 <section class="main-action" aria-labelledby="nextTitle" aria-live="polite">
 <span class="overline" id="nextLabel">TU SIGUIENTE PASO</span>
