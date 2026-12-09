@@ -61,6 +61,12 @@ jobs:
             python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
             node --check observatorio/observatorio.js
             node --check datos/ayudas-oficiales-verificadas.js
+          elif printf '%s\n' "$changed" | grep -Exq 'api/(calcular-permiso|calendario-90-dias)\.js|herramientas/catalogo\.(css|js)|herramientas/calculadora-permiso-nacimiento/planificador-familiar\.js|herramientas/calendario-primeros-90-dias/(calendario-valor|exportar-calendario)\.js'; then
+            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-tools
+            node --test tests/permiso-v2.test.cjs
+            for file in api/calendario-90-dias.js herramientas/catalogo.js herramientas/calendario-primeros-90-dias/calendario-valor.js; do
+              node --check "$file"
+            done
           elif printf '%s\n' "$changed" | grep -Eq '(^|/)index\.html$'; then
             python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json
           else
