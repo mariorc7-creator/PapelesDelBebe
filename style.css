@@ -62,7 +62,7 @@ img,video,svg{max-width:100%}
 
 /* Etiquetas de la plantilla según la sección real, sin alterar el diseño */
 body>main[data-page-kind="ayudas"]::before{content:'PAPELES DEL BEBÉ · AYUDAS 2026'}
-body>main[data-page-kind="tramite"]::before{content:'PAPELES DEL BEBÉ · TRÁMITES 2026'}
+body>main[data-page-kind="tramite"]::before{content:none;display:none}
 
 /* Auditoría de navegación: etiqueta contextual por URL canónica.
    Se aplica solo a páginas con plantilla automática; los data-page-kind explícitos prevalecen. */
@@ -89,7 +89,7 @@ html:has(head link[rel="canonical"][href*="/documentacion-prestacion-"]) body>ma
 html:has(head link[rel="canonical"][href*="/comunicar-nuevo-hijo-"]) body>main:not([class]):not([data-page-kind])::before,
 html:has(head link[rel="canonical"][href*="/certificado-"]) body>main:not([class]):not([data-page-kind])::before,
 html:has(head link[rel="canonical"][href*="/autonomos-permiso-"]) body>main:not([class]):not([data-page-kind])::before{
-  content:'PAPELES DEL BEBÉ · TRÁMITES 2026';
+  content:none;display:none;
 }
 html:has(head link[rel="canonical"][href*="/comunidades/"]) body>main:not([class]):not([data-page-kind])::before{
   content:'PAPELES DEL BEBÉ · COMUNIDADES';
