@@ -131,7 +131,15 @@ html body main.pb-simple .main-action #nextAction:focus-visible,html body main.p
 html body main.pb-simple .main-action #nextMarkReviewed[hidden]{display:none!important}
 html body main.pb-simple .main-action>.next-review-controls{vertical-align:middle!important}
 @media(min-width:551px){html body main.pb-simple .main-action>.primary#nextAction,html body main.pb-simple .main-action #nextMarkReviewed{min-height:50px!important;vertical-align:middle!important}}
-</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"></head><body class="pb-main-section pb-family-directory pb-family-panel">
+</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"><style>
+.pb-simple .task:has(.pb-task-status){flex-wrap:wrap}
+.pb-task-status{flex:0 0 100%;min-width:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.88rem}
+.pb-simple .task .pb-task-status label{flex:0 1 auto}
+.pb-task-status select{max-width:100%;min-height:44px;padding:6px;border:1px solid #cdd2e7;border-radius:8px;background:#fff;color:inherit;font:inherit}
+.pb-simple .pb-task-status a{white-space:normal}
+.pb-task-status p{margin:0}
+.pb-task-status [hidden],#nextAction[hidden],#nextStatusNote:empty,.pb-task-status p:empty{display:none!important}
+</style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
@@ -149,11 +157,11 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
 <h2 id="nextTitle">Revisar el Registro Civil</h2>
 <p id="nextDescription">Comprueba la inscripción del nacimiento antes de continuar.</p>
 <a class="primary pb-g-action" id="nextAction" href="/registro-civil-bebe/">Ver guía →</a><a id="nextRegional" class="pb-panel-regional-link" hidden></a>
-<div class="next-review-controls"><button type="button" id="nextMarkReviewed" class="next-mark-reviewed">✓ Marcar revisado</button><span id="nextReviewHint" class="sr-only">Marca este paso solo cuando lo hayas comprobado.</span></div>
+<p id="nextStatusNote" role="status"></p><div class="next-review-controls"><button type="button" id="nextMarkReviewed" class="next-mark-reviewed">✓ Marcar revisado</button><span id="nextReviewHint" class="sr-only">Marca este paso solo cuando lo hayas comprobado.</span></div>
 </section>
 <section class="pb-panel-region" aria-labelledby="pbPanelRegionTitle"><h2 id="pbPanelRegionTitle">Personaliza por territorio</h2><label for="pbPanelRegion">Comunidad o ciudad autónoma</label><select id="pbPanelRegion"><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><p id="pbPanelRegionHint" aria-live="polite">Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.</p></section>
 <section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
-<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca cada paso cuando lo hayas revisado. Puedes abrir su guía cuando lo necesites.</p><div id="allTasks" class="tasks"></div>
+<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca cada paso cuando lo hayas revisado. Puedes anotar aparte el estado de tres gestiones. El estado se guarda en este navegador.</p><div id="allTasks" class="tasks"></div>
 <p class="pb-panel-extras"><a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
 <details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
 <summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">📅 Añadir a Google Calendar</summary>
@@ -181,6 +189,17 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
 <script>
 (() => {
   const KEY = 'papelesbebe_que_me_falta_v1';
+  const STATUS_KEY='papelesbebe_estado_tramites_v1';
+  const labels={pending:'Por pedir',submitted:'Presentado',documents:'Me piden documentación',resolved:'Resuelto'};
+  const submittedLinks={
+    prestacion:'https://prestaciones.seg-social.es/servicio/consulta.html',
+    'seguridad-social':'https://sede-tu.seg-social.gob.es/'
+  };
+  const tracked=new Set([...Object.keys(submittedLinks),'tarjeta-sanitaria']);
+  const healthOffices={
+    'comunidad-de-madrid':'https://www.comunidad.madrid/salud/tarjeta-sanitaria',
+    cataluna:'https://catsalut.gencat.cat/ca/coneix-catsalut/acces-sistema-salut/la-tsi/obtencio-tsi/index.html'
+  };
   const REGION_KEY='pb-home-region-v1';
   const selectRegion=document.getElementById('pbPanelRegion');
   const healthByRegion={"andalucia":"/tarjeta-sanitaria-bebe-andalucia/?ruta=1","aragon":"/tarjeta-sanitaria-bebe-aragon/?ruta=1","asturias":"/tarjeta-sanitaria-bebe-asturias/?ruta=1","canarias":"/tarjeta-sanitaria-bebe-canarias/?ruta=1","cantabria":"/tarjeta-sanitaria-bebe-cantabria/?ruta=1","castilla-la-mancha":"/tarjeta-sanitaria-bebe-castilla-la-mancha/?ruta=1","castilla-y-leon":"/tarjeta-sanitaria-bebe-castilla-y-leon/?ruta=1","cataluna":"/tarjeta-sanitaria-bebe-cataluna/?ruta=1","ceuta":"/comunidades/ceuta/#tarjeta-sanitaria","comunidad-de-madrid":"/tarjeta-sanitaria-bebe-madrid/?ruta=1","comunidad-valenciana":"/tarjeta-sanitaria-bebe-comunitat-valenciana/?ruta=1","extremadura":"/tarjeta-sanitaria-bebe-extremadura/?ruta=1","galicia":"/tarjeta-sanitaria-bebe-galicia/?ruta=1","islas-baleares":"/tarjeta-sanitaria-bebe-baleares/?ruta=1","la-rioja":"/tarjeta-sanitaria-bebe-la-rioja/?ruta=1","melilla":"/comunidades/melilla/#tarjeta-sanitaria","navarra":"/tarjeta-sanitaria-bebe-navarra/?ruta=1","pais-vasco":"/tarjeta-sanitaria-bebe-pais-vasco/?ruta=1","region-de-murcia":"/tarjeta-sanitaria-bebe-murcia/?ruta=1"};
@@ -216,7 +235,7 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
     {key:'deduccion',name:'Deducciones familiares',desc:'Comprueba si puedes acceder a la deducción por maternidad.',href:'/deduccion-maternidad/?ruta=1'},
     {key:'ayudas',name:'Ayudas por nacimiento',desc:'Revisa las ayudas y prestaciones que podrían encajar.',href:'/ayudas-nacimiento/?ruta=1'}
   ];
-  function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(_){return {};}}
+  function read(key=KEY){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(_){return {};}}
   function write(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(_){}window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:v}));}
   let state=read();
   const all=document.getElementById('allTasks');
@@ -251,6 +270,52 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
   }
   reminderDate.addEventListener('input',()=>updateReminder(steps.find(step=>!state[step.key])));
   reminderDate.addEventListener('change',()=>updateReminder(steps.find(step=>!state[step.key])));
+  let statuses=read(STATUS_KEY);
+  function currentStatus(step){
+    return Object.hasOwn(labels,statuses[step.key])?statuses[step.key]:'';
+  }
+  function statusAction(step){
+    switch(currentStatus(step)){
+      case 'submitted': {
+        const href=submittedLinks[step.key]||healthOffices[selectedRegion()];
+        return href?{href,text:step.key==='prestacion'?'Consultar el estado en Seguridad Social':step.key==='seguridad-social'?'Consultar en Tu Seguridad Social':'Consultar con el servicio de salud'}:
+          {href:primaryHref(step),text:'Ver en la guía dónde consultar'};
+      }
+      case 'documents': return {text:'Revisa el requerimiento y aporta la documentación por la vía que indique.'};
+      case 'resolved': return {text:'Conserva el justificante o la resolución.'};
+      default: return {href:primaryHref(step),text:step.key==='tarjeta-sanitaria'&&selectedRegion()?'Ver guía local':'Ver guía del trámite'};
+    }
+  }
+  function applyStatusAction(link,note,{href,text}){
+    link.hidden=!href;
+    link.textContent=href?text+' →':'';
+    if(href)link.href=href;
+    else link.removeAttribute('href');
+    note.textContent=href?'':text;
+  }
+  function addTracking(row,step,link){
+    const controls=document.createElement('div');controls.className='pb-task-status';
+    const select=document.createElement('select');select.id='estado-'+step.key;
+    select.setAttribute('aria-label','Estado de la gestión: '+step.name);
+    const label=document.createElement('label');label.htmlFor=select.id;label.textContent='Estado de la gestión';
+    select.add(new Option('Sin indicar',''));
+    for(const [value,text] of Object.entries(labels))select.add(new Option(text,value));
+    select.addEventListener('change',()=>{
+      const next=read(STATUS_KEY);
+      const saved={};
+      for(const key of tracked){
+        const value=key===step.key?select.value:next[key];
+        if(Object.hasOwn(labels,value))saved[key]=value;
+      }
+      try{localStorage.setItem(STATUS_KEY,JSON.stringify(saved));}catch(_){}
+      statuses=saved;
+      render();
+    });
+    const note=document.createElement('p');note.setAttribute('role','status');
+    link.removeAttribute('aria-label');
+    controls.append(label,select,link,note);
+    row.append(controls);
+  }
   function taskRow(step){
     const row=document.createElement('div');row.className='task'+(state[step.key]?' is-done':'');
     const box=document.createElement('input');box.type='checkbox';box.checked=!!state[step.key];box.dataset.key=step.key;box.id='panel-step-'+step.key;
@@ -260,7 +325,10 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
     const links=document.createElement('span');links.className='pb-panel-task-links';
     const extra=document.createElement('a');extra.className='pb-panel-regional-link';extra.hidden=true;
     links.append(link,extra);
-    row.append(box,label,links);return row;
+    row.append(box,label);
+    if(tracked.has(step.key))addTracking(row,step,link);
+    else row.append(links);
+    return row;
   }
   all.replaceChildren(...steps.map(taskRow));
   function render(){
@@ -294,6 +362,10 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
     document.getElementById('nextTitle').textContent=next?next.name:'Has revisado los pasos principales';
     document.getElementById('nextDescription').textContent=next?next.desc:'Comprueba ahora que tus solicitudes se han resuelto y revisa si hay ayudas locales pendientes.';
     const action=document.getElementById('nextAction');action.href=next?primaryHref(next):'/mi-panel/#moreSteps';action.textContent=next?(next.key==='tarjeta-sanitaria'&&selectedRegion()?'Ver guía de mi territorio →':'Ver guía paso a paso →'):'Finalizado ✓ Ver mi resumen';
+    const nextNote=document.getElementById('nextStatusNote');
+    nextNote.textContent='';
+    action.hidden=false;
+    if(next&&tracked.has(next.key))applyStatusAction(action,nextNote,statusAction(next));
     applySupplementary(document.getElementById('nextRegional'),next);
     document.getElementById('pbPanelRegionHint').textContent=selectedRegion()?'Mostramos enlaces de sanidad, fiscalidad y ayudas de '+selectRegion.options[selectRegion.selectedIndex].textContent+'. Puedes cambiarlo cuando quieras.':'Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.';
     const review=document.getElementById('nextMarkReviewed');
@@ -308,6 +380,11 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
       row.classList.toggle('is-done',box.checked);
       const step=steps.find(s=>s.key===box.dataset.key);
       const [guide,extra]=row.querySelectorAll('a');
+      if(tracked.has(step.key)){
+        row.querySelector('select').value=currentStatus(step);
+        applyStatusAction(guide,row.querySelector('[role="status"]'),statusAction(step));
+        continue;
+      }
       guide.href=primaryHref(step);
       if(step.key==='tarjeta-sanitaria')guide.textContent=selectedRegion()?'Ver guía local →':'Ver guía →';
       applySupplementary(extra,step);
@@ -326,7 +403,11 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
     if(!window.confirm('¿Quieres desmarcar los siete pasos? No se borrarán tus documentos ni otros datos guardados.'))return;
     state={...read()};steps.forEach(s=>{state[s.key]=false;});write(state);
   });
-  window.addEventListener('storage',e=>{if(e.key===REGION_KEY)restoreRegion();if(e.key===KEY||e.key===REGION_KEY)render();});
+  window.addEventListener('storage',e=>{
+    if(e.key===REGION_KEY||e.key===null)restoreRegion();
+    if(e.key===STATUS_KEY||e.key===null)statuses=read(STATUS_KEY);
+    if([KEY,REGION_KEY,STATUS_KEY,null].includes(e.key))render();
+  });
   function openAllStepsFromLink(){
     if(location.hash!=='#moreSteps')return;
     const details=document.getElementById('moreSteps');
@@ -335,7 +416,7 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
   }
   window.addEventListener('hashchange',openAllStepsFromLink);
   window.addEventListener('pageshow',openAllStepsFromLink);
-    window.addEventListener('pageshow',()=>{restoreRegion();render();});
+    window.addEventListener('pageshow',()=>{restoreRegion();statuses=read(STATUS_KEY);render();});
   window.addEventListener('papelesbebe:progress',render);
   render();
   openAllStepsFromLink();
