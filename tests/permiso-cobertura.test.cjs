@@ -48,3 +48,18 @@ test('#184: cuatro días laborables dejan la vuelta en lunes 18/01/2027', () => 
   assert.deepEqual(returnDate, parse('2027-01-18'));
   assert.equal(returnDate.getUTCDay(), 1);
 });
+
+test('el resultado de reincorporación abre el planificador con los datos del formulario', () => {
+  const handler = require('../api/calcular-permiso.js');
+  const render = query => {
+    let html;
+    handler({query}, {setHeader(){}, status(){return this;}, send(value){html = value;}});
+    return html;
+  };
+  const query = {fecha: '2026-12-01', tipo: 'mono', objetivo: 'volver'};
+  assert.match(render(query), /\?tipo=mono&amp;fecha=2026-12-01&amp;plan=1#pb-familia-plan/);
+  const special = render({...query, hospitalizacion: '1'});
+  assert.match(special, /&amp;hospitalizacion=1&amp;plan=1#pb-familia-plan/);
+  assert.match(special, /Confirma la duración y la forma de disfrute/);
+  assert.doesNotMatch(special, /Primer día orientativo tras disfrutar seguidas/);
+});
