@@ -26,10 +26,10 @@ module.exports=function handler(req,res){
   else {
     var provisional=fecha>new Date();
     var mono=tipo==='mono',reform=q.fecha>='2026-11-26',total=reform?(mono?34:20):(mono?32:19),ob=6,h12=mono?22:11,h8=reform?(mono?6:3):(mono?4:2);
-    var finInicial=addDays(fecha,42), limite12=addYears(fecha,1), limite8=addYears(fecha,8);
+    var ultimoDiaInicial=addDays(fecha,41), primerDiaTrasInicial=addDays(fecha,42), limite12=addYears(fecha,1), limite8=addYears(fecha,8);
     var focus={
       entender:'Aquí tienes la estructura completa para entender qué parte es fija y qué parte puedes organizar.',
-      volver:'Tu primera fecha útil de planificación es el final orientativo de las 6 semanas iniciales obligatorias.',
+      volver:'Distingue el último día del bloque obligatorio del primer día después; la vuelta efectiva depende de cómo organices el resto del permiso.',
       guardar:'Lo importante en tu caso es distinguir las semanas iniciales de las que puedes reservar para más adelante.'
     }[objetivo];
     // La fecha exacta de reincorporación depende de qué semanas se disfruten seguidas.
@@ -50,10 +50,10 @@ module.exports=function handler(req,res){
     if(special.hospitalizacion) alerts.push('Hospitalización del recién nacido');
     if(provisional) alerts.push('Nacimiento aún no ocurrido: fechas provisionales');
     var alertHtml=alerts.length?'<div class="perm-alert"><strong>⚠ Revisión prioritaria antes de cerrar fechas</strong><p>Has marcado: '+alerts.map(esc).join(', ')+'. Estas circunstancias pueden modificar la duración o la forma de disfrute. No hemos añadido semanas automáticamente: compruébalo en Seguridad Social antes de tomar este plan como definitivo.</p></div>':'';
-    var share='Permiso por nacimiento: '+total+' semanas en el escenario general de esta herramienta. 6 semanas iniciales obligatorias hasta aprox. '+fmt(finInicial)+'. '+h12+' semanas distribuibles hasta '+fmt(limite12)+' y '+h8+' semanas hasta '+fmt(limite8)+'. Papeles del Bebé.';
+    var share='Permiso por nacimiento: '+total+' semanas en el escenario general de esta herramienta. 6 semanas iniciales obligatorias hasta el '+fmt(ultimoDiaInicial)+' inclusive (orientativo). Primer día tras el bloque: '+fmt(primerDiaTrasInicial)+'. '+h12+' semanas distribuibles hasta '+fmt(limite12)+' y '+h8+' semanas hasta '+fmt(limite8)+'. Papeles del Bebé.';
     body='<div class="perm-hero-result"><span>'+(provisional?'PREVISIÓN ANTES DEL PARTO':'MAPA DE TU PERMISO')+'</span><strong>'+total+' semanas</strong><p>'+esc(focus)+ '</p></div>'+(reform?'<div class="perm-alert">La ampliación de '+(mono?2:1)+' semana(s) del RDL 42/2026 solo puede solicitarse desde el 1 de marzo de 2027. <a href="https://www.boe.es/eli/es/rdl/2026/11/24/42">Consultar BOE</a>.</div>':'')+alertHtml+
     '<div class="perm-map">'+
-      '<div class="perm-stage now"><span>1 · AL NACER</span><strong>'+ob+' semanas obligatorias</strong><p>Seis primeras semanas ininterrumpidas después del nacimiento, si se cumplen los requisitos de la prestación.</p><b>Fin orientativo: '+fmt(finInicial)+'</b></div>'+
+      '<div class="perm-stage now"><span>1 · AL NACER</span><strong>'+ob+' semanas obligatorias</strong><p>Seis primeras semanas ininterrumpidas después del nacimiento, si se cumplen los requisitos de la prestación.</p><b>Último día del bloque obligatorio: '+fmt(ultimoDiaInicial)+'</b><p>Primer día tras el bloque: '+fmt(primerDiaTrasInicial)+'. No implica reincorporación si disfrutas más permiso.</p></div>'+
       '<div class="perm-stage plan"><span>2 · PUEDES ORGANIZAR</span><strong>'+h12+' semanas</strong><p>Parte distribuible por semanas dentro del marco general aplicable.</p><b>Límite orientativo: '+fmt(limite12)+'</b></div>'+
       '<div class="perm-stage later"><span>3 · RESERVA A LARGO PLAZO</span><strong>'+h8+' semanas</strong><p>Parte adicional que puede disfrutarse por semanas más adelante.</p><b>Límite orientativo: '+fmt(limite8)+'</b></div>'+
     '</div>'+

@@ -4,6 +4,7 @@
  const DAY=86400000;
  function parse(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;let [y,m,d]=s.split('-').map(Number);let a=new Date(Date.UTC(y,m-1,d,12));return a.getUTCFullYear()===y&&a.getUTCMonth()===m-1&&a.getUTCDate()===d?a:null;}
  function add(d,n){return new Date(d.getTime()+n*DAY);}
+ function nextWorkday(d){let next=add(d,1);while([0,6].includes(next.getUTCDay()))next=add(next,1);return next;}
  function workdays(d,n){let cur=new Date(d),days=0;while(days<n){let w=cur.getUTCDay();if(w!==0&&w!==6)days++;if(days<n)cur=add(cur,1);}return cur;}
  function format(d){return new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d);}
  function init(){
@@ -45,8 +46,8 @@
     if(input.value<'2025-07-31'){out.textContent='Consulta el régimen transitorio en Seguridad Social: esta simulación no cubre esa fecha.';return;}
     if(v.some((x,i)=>!Number.isInteger(x)||x<0||x>max[i]||raw[i]==='')){out.textContent='Revisa los números: las semanas y días deben ser enteros dentro de los límites indicados.';return;}
     const start=add(birth,42),oneEnd=add(start,v[0]*7),twoEnd=add(start,v[1]*7);
-    const afterVac=v[2]?add(workdays(oneEnd,v[2]),1):oneEnd;
-    const afterLac=v[3]?add(workdays(afterVac,v[3]),1):afterVac;
+    const afterVac=v[2]?nextWorkday(workdays(oneEnd,v[2])):oneEnd;
+    const afterLac=v[3]?nextWorkday(workdays(afterVac,v[3])):afterVac;
     const chunks=['<h3>Tu escenario orientativo</h3>','<p><strong>Tras seis semanas obligatorias:</strong> '+format(start)+'</p>',
      '<p><strong>Progenitor 1:</strong> '+v[0]+' semanas voluntarias seguidas · vuelta estimada antes de vacaciones y lactancia: '+format(oneEnd)+'</p>'];
     if(!mono)chunks.push('<p><strong>Progenitor 2:</strong> '+v[1]+' semanas voluntarias seguidas · vuelta estimada: '+format(twoEnd)+'</p>');

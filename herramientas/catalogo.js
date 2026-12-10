@@ -11,8 +11,21 @@
   const filters = [...document.querySelectorAll('button[data-filter]')];
   const favoriteCount = document.querySelector('#saved-count');
   const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const fillers = new Set(('a al como cual cuales cuanto cuanta cuantos cuantas de del el la las los mi mis me para por que quien se un una unos unas y puedo necesito quiero saber pedir solicitar hacer sacar obtener corresponde toca dura dan').split(' '));
+  const alternatives = {
+    permiso: 'baja permiso licencia nacimiento maternidad paternidad progenitores laboral',
+    sanitaria: 'tarjeta sanitaria pediatra seguridad social inss tsi sip cip catsalut beneficiario alta',
+    padron: 'padron padronal empadronamiento empadronar domicilio municipio residencia',
+    buscador: 'beneficio subvencion subsidio prestacion ayuda cheque deduccion cobrar',
+    fotos: 'fotos fotografia fotografias collage'
+  };
+  function queryWords(value) {
+    const words = normalize(value).match(/[a-z0-9]+/g) || [];
+    const meaningful = words.filter(word => !fillers.has(word));
+    return meaningful.length ? meaningful : words;
+  }
   const index = new Map(cards.map(card => [
-    card, normalize(card.textContent + ' ' + card.dataset.keywords)
+    card, normalize(card.textContent + ' ' + (card.dataset.keywords || '') + ' ' + (alternatives[card.dataset.tool] || ''))
   ]));
 
   function read(key) {
@@ -33,7 +46,7 @@
   const favoriteButtons = new Map();
 
   function render() {
-    const words = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
+    const words = queryWords(search.value);
     let count = 0;
     for (const card of cards) {
       const id = card.dataset.tool;
