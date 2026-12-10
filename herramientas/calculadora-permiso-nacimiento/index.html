@@ -56,8 +56,6 @@ body.tools-page .tools-main:has(#pbPermitWizard)>.tools-hero{max-width:820px;mar
 #integrar-calculadora summary{cursor:pointer;font-weight:700;color:#27334d}
 #integrar-calculadora textarea{margin-top:8px;padding:12px;border:1px solid #d5daeb;border-radius:12px;font:inherit;resize:vertical}
 </style><link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style id="pb-permit-layout">
-  /* Esta herramienta necesita espacio para el formulario, sin escalar las demás páginas. */
-  html:has(body.pb-permit-layout) { zoom: 1; }
   body.pb-permit-layout main.tools-main { box-sizing: border-box; width: min(100%, 840px); max-width: 840px; margin-inline: auto; padding: 22px 24px 48px; }
   body.pb-permit-layout main.tools-main > .tools-hero { width: auto; max-width: none; margin: 0 0 18px; padding: 4px 0 0; text-align: left; }
   body.pb-permit-layout main.tools-main > .tools-hero h1 { max-width: none; margin: 0 0 10px; font-size: clamp(1.75rem, 3.8vw, 2.6rem); line-height: 1.12; }
@@ -72,6 +70,9 @@ body.tools-page .tools-main:has(#pbPermitWizard)>.tools-hero{max-width:820px;mar
   body.pb-permit-layout #pbPermitWizard .pb-permit-nav { align-items: center; }
   body.pb-permit-layout .tools-main > .tool-panel { border-radius: 14px; box-shadow: none; }
   body.pb-permit-layout .tools-main > .pb-permit-advanced { max-width: none; text-align: left; }
+  @media (min-width: 1024px) {
+    html body.pb-permit-layout main.tools-main > .tools-hero h1 { font-size: clamp(1.75rem, 3.8vw, 2.6rem) !important; }
+  }
   @media (max-width: 600px) {
     body.pb-permit-layout main.tools-main { padding: 14px 14px 36px; }
     body.pb-permit-layout main.tools-main > .tools-hero { margin-bottom: 14px; }
@@ -98,4 +99,4 @@ back.addEventListener('click',()=>{current=Math.max(0,current-1);render();});
 form.addEventListener('submit',e=>{if(!document.getElementById('fecha').value){e.preventDefault();current=1;render();document.getElementById('fecha').focus();}});
 render();
 })();
-</script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script></body></html>
+</script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=20261210-1" defer></script><script src="/analytics.js" defer></script></body></html>
