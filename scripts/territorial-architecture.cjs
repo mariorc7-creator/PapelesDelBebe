@@ -16,17 +16,6 @@ function sourceExists(root, slug) {
   return fs.existsSync(path.join(root, slug, 'index.html')) ||
     fs.existsSync(path.join(root, slug + '-2026', 'index.html'));
 }
-const MADRID_SELECTOR_SECTIONS = {
-  'tramites-bebe': 'hub-checklist',
-  'guias-familias': 'guias-de-madrid',
-  'ayudas-nacimiento': 'resumen-economico-v5'
-};
-
-function territorySelectorUrl(context, slug) {
-  const section = slug === 'comunidad-de-madrid' && MADRID_SELECTOR_SECTIONS[context];
-  return regionalUrl(slug) + (section ? '#' + section : '');
-}
-
 // Un único selector compacto para Trámites, Guías y Ayudas.
 function renderCompactTerritorySelector(context) {
   const variants = {
@@ -49,7 +38,7 @@ function renderCompactTerritorySelector(context) {
   const current = variants[context];
   if (!current) throw new Error('Selector territorial sin contexto: ' + context);
   const options = TERRITORIES.map(t =>
-    '<option value="' + territorySelectorUrl(context, t.slug) + '">' + esc(t.name) + '</option>'
+    '<option value="' + regionalUrl(t.slug) + '">' + esc(t.name) + '</option>'
   ).join('');
   return '<section class="pb-territory-compact" aria-labelledby="pb-choose-region">' +
     '<h2 id="pb-choose-region">' + current.title + '</h2>' +
@@ -174,7 +163,7 @@ function renderTerritoryHub(t, root, extraLinks = []) {
   const body = [
     '<div><h3>Ayudas y deducciones del territorio</h3>',
     aids.length ? '<ul>' + aids.join('') + '</ul>' : '<p>Consulta los recursos oficiales indicados en esta página y el buscador; no todas las ayudas existen en todas las comunidades.</p>',
-    '</div><div><h3' + (t.slug === 'comunidad-de-madrid' ? ' id="guias-de-madrid"' : '') + '>Guías de ' + esc(t.name) + '</h3>',
+    '</div><div><h3>Guías de ' + esc(t.name) + '</h3>',
     guides.length || otherLinks.length ? '<ul>' + guides.concat(otherLinks).join('') + '</ul>' : '<p>Consulta la información territorial existente y los trámites comunes para toda España.</p>',
     '</div><div><h3>Trámites comunes a toda España</h3><ul>',
     link('registro-civil-bebe','Registro Civil: inscripción del nacimiento'),
@@ -274,7 +263,7 @@ function validateTerritorialArchitecture(dist) {
   }
   for (const slug of ['guias-familias','ayudas-nacimiento','tramites-bebe']) {
     const html = fs.readFileSync(path.join(dist, slug, 'index.html'), 'utf8');
-    const missing = TERRITORIES.filter(t => !html.includes('value="' + territorySelectorUrl(slug, t.slug) + '"'));
+    const missing = TERRITORIES.filter(t => !html.includes('value="' + regionalUrl(t.slug) + '"'));
     const count = (html.match(/class="pb-territory-compact"/g) || []).length;
     if (missing.length || count !== 1 || !html.includes('id="pb-territory-select"') ||
         !html.includes('src="/regional-selector.js"'))
