@@ -49,7 +49,9 @@ window.PBPlan = (() => {
 
   function setAidProgress(state, ids, reviewed) {
     const marked = ids.filter(id => reviewed.includes(id));
-    state.ayudas = ids.length > 0 && marked.length === ids.length;
+    const complete = ids.length > 0 && marked.length === ids.length;
+    if (state.estados && complete !== (state.ayudas === true)) delete state.estados.ayudas;
+    state.ayudas = complete;
     if (marked.length && !state.ayudas) state.ayudasParciales = marked;
     else delete state.ayudasParciales;
   }
@@ -129,7 +131,7 @@ window.PBPlan = (() => {
         delete workspace.progress;
         localStorage.setItem(workspaceKey, JSON.stringify(workspace));
       }
-      for (const key of [answersKey, regionKey, 'tramitesFacilesCompletados', progressKey]) {
+      for (const key of [answersKey, regionKey, 'tramitesFacilesCompletados', 'papelesbebe_document_checklist_v1', progressKey]) {
         localStorage.removeItem(key);
       }
       return true;

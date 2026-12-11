@@ -166,6 +166,7 @@ body.tools-page .tool-note{margin-top:18px;font-size:.86rem}
    const state=read();
    state.ayudas=state.ayudas!==true;
    delete state.ayudasParciales;
+   if (state.estados) delete state.estados.ayudas;
    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}
    window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:state}));
    // El recorrido global recoloca los controles tras el evento. Sincronizar
