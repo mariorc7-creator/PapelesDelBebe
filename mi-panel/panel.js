@@ -27,7 +27,7 @@
   }
   clearPlan.addEventListener('click',()=>{
     if(!window.confirm('¿Borrar tu comunidad, respuestas, preferencia de acceso, estados y marcas de documentos en este navegador?'))return;
-    if(!PBPlan.clear()){
+    if(!PBPlan.clear({includeDocuments:true})){
       const error=document.getElementById('saveError');
       error.textContent='No se ha podido borrar el plan. Revisa los permisos del navegador.';
       error.hidden=false;
