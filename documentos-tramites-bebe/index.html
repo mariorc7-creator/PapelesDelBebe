@@ -32,6 +32,7 @@
           <option value="sanitaria">Tarjeta sanitaria / pediatría</option>
           <option value="padron">Empadronamiento</option>
           <option value="prestacion">Prestación y permiso por nacimiento</option>
+          <option value="deduccion">Deducción por maternidad</option>
           <option value="ayudas">Ayudas y deducciones</option>
         </select>
       </form>
@@ -55,27 +56,15 @@
   </section>
 <p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Última revisión: <time datetime="2026-12-09">9 de diciembre de 2026</time></p></main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="footer-aviso">Información orientativa. Verifica siempre la documentación definitiva en el organismo oficial correspondiente.</p></div></footer>
+<script src="/plan-familiar.js"></script>
+<script src="/documentos-tramites-bebe/documentos.js"></script>
 <script>
 (() => {
-  const data = {
-    registro:{title:'Registro Civil / inscripción del nacimiento',badge:'PRIMER PASO',base:['Documento de identidad de los progenitores, cuando el procedimiento lo requiera.','Datos o documentación del nacimiento facilitados por el centro sanitario o el Registro Civil.','Documentación familiar o registral que corresponda a tu situación.'],extra:'La vía de inscripción y la documentación pueden variar según cómo se haya comunicado el nacimiento y la situación familiar.',guide:'/registro-civil-bebe/',guideText:'Ver guía de Registro Civil'},
-    ss:{title:'Alta del bebé en la Seguridad Social',badge:'SEGURIDAD SOCIAL',base:['Datos de identificación de los progenitores o representantes.','Datos identificativos o registrales del bebé.','Información de afiliación o cobertura de Seguridad Social del progenitor con quien se tramite la condición de beneficiario.'],extra:'Comprueba en la Seguridad Social si tu caso puede resolverse online y qué acreditaciones adicionales solicita.',guide:'/alta-bebe-seguridad-social/',guideText:'Ver guía de Seguridad Social'},
-    sanitaria:{title:'Tarjeta sanitaria y pediatría',badge:'SALUD',base:['Datos identificativos del bebé.','Acreditación o información de cobertura sanitaria cuando corresponda.','Datos de domicilio o centro de salud de referencia si el servicio autonómico los solicita.'],extra:'La gestión depende del servicio de salud de cada comunidad autónoma; usa la guía general para llegar a la información territorial.',guide:'/tarjeta-sanitaria-bebe/',guideText:'Ver guía de tarjeta sanitaria'},
-    padron:{title:'Empadronamiento del bebé',badge:'AYUNTAMIENTO',base:['Documentación identificativa de progenitores o representantes.','Documento o dato que acredite el nacimiento o filiación cuando el ayuntamiento lo requiera.','Información del domicilio donde se solicita el alta.'],extra:'Algunos ayuntamientos reciben información automáticamente y otros pueden requerir una gestión. Comprueba tu municipio antes de desplazarte.',guide:'/empadronar-bebe/',guideText:'Ver guía de empadronamiento'},
-    prestacion:{title:'Prestación y permiso por nacimiento',badge:'PRESTACIÓN',base:['Identificación de la persona solicitante.','Información laboral o de cotización que el procedimiento necesite comprobar.','Datos del nacimiento o hecho causante.','Cuenta bancaria para el abono, si la solicitud la requiere.'],extra:'Según tu situación pueden pedir documentación adicional. Consulta la guía específica de documentación antes de presentar la solicitud.',guide:'/documentacion-prestacion-nacimiento/',guideText:'Ver documentación de la prestación'},
-    ayudas:{title:'Ayudas y deducciones',badge:'SEGÚN TU CASO',base:['Identificación y composición de la unidad familiar cuando sea relevante.','Datos de residencia o empadronamiento si la convocatoria los exige.','Información económica o fiscal cuando exista un requisito de renta.','Documentación específica de la situación familiar únicamente cuando la ayuda la contemple.'],extra:'No existe una lista única para todas las ayudas. Primero identifica cuáles debes revisar y después consulta la convocatoria o fuente oficial de cada una.',guide:'/herramientas/buscador-ayudas/',guideText:'Simular ayudas a revisar'}
-  };
+  const {data, key} = PBDocuments;
   const select = document.getElementById('tramiteDocs');
   const result = document.getElementById('docsResult');
-  const key = 'papelesbebe_document_checklist_v1';
-  let progress;
-  try {
-    progress = JSON.parse(localStorage.getItem(key)) || {};
-  } catch {
-    progress = {};
-  }
-  if (typeof progress !== 'object' || Array.isArray(progress)) progress = {};
-
+  const requested = new URLSearchParams(location.search).get('tramite');
+  if (Object.hasOwn(data, requested)) select.value = requested;
   function updateStatus() {
     const boxes = [...result.querySelectorAll('input[type="checkbox"]')];
     const checked = boxes.filter(box => box.checked).length;
@@ -84,24 +73,14 @@
     result.querySelector('[data-action="reset"]').disabled = checked === 0;
   }
 
-  function save() {
-    progress[select.value] = [...result.querySelectorAll('input:checked')].map(box => box.value);
-    try {
-      localStorage.setItem(key, JSON.stringify(progress));
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
   function render() {
     const d = data[select.value];
-    const checked = Array.isArray(progress[select.value]) ? progress[select.value] : [];
+    const checked = PBDocuments.checked(select.value);
     result.innerHTML = `
       <span class="docs-badge">${d.badge}</span>
       <h2>${d.title}</h2>
       <p>Marca los documentos que ya tienes a mano. Solo se guardan las marcas en este navegador.</p>
-      <ul class="docs-list">${d.base.map((text, index) => `
+      <ul class="docs-list">${PBDocuments.items(select.value).map(([index, text]) => `
         <li><label><input type="checkbox" value="${index}" ${checked.includes(String(index)) ? 'checked' : ''}><span>${text}</span></label></li>`
       ).join('')}</ul>
       <div class="docs-check-actions">
@@ -115,7 +94,8 @@
   }
 
   function updateProgress() {
-    const stored = save();
+    const marks = [...result.querySelectorAll('input:checked')].map(box => box.value);
+    const stored = PBDocuments.save(select.value, marks);
     updateStatus();
     if (!stored) result.querySelector('[role="status"]').append(' Las marcas duran mientras esta página siga abierta.');
   }
@@ -131,7 +111,7 @@
     }
     const selected = select.value;
     const d = data[selected];
-    const pending = [...result.querySelectorAll('input:not(:checked)')].map(box => '• ' + d.base[box.value]);
+    const pending = [...result.querySelectorAll('input:not(:checked)')].map(box => '• ' + box.nextElementSibling.textContent);
     let message;
     try {
       await navigator.clipboard.writeText(['Documentos pendientes · ' + d.title, ...pending].join('\n'));
@@ -141,6 +121,8 @@
     }
     if (select.value === selected) result.querySelector('[role="status"]').textContent = message;
   });
+  window.addEventListener('storage', e => { if (!e.key || e.key === key || e.key === PBPlan.answersKey) render(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) render(); });
   select.addEventListener('change', render);
   render();
 })();
