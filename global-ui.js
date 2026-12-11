@@ -26,6 +26,13 @@
     return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
   }
   function writeMaster(state) {
+    // Las guías solo cambian la marca de revisión del paso que se acaba de tocar.
+    if (state.estados) {
+      const previous = readMaster();
+      for (const key of MASTER_KEYS) {
+        if ((previous[key] === true) !== (state[key] === true)) delete state.estados[key];
+      }
+    }
     if (state.ayudas) delete state.ayudasParciales;
     try {
       localStorage.setItem(MASTER_KEY, JSON.stringify(state));

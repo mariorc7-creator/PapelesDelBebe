@@ -95,6 +95,8 @@
       const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {};
       // La copia de herramientas solo necesita el estado de los apartados.
       delete p.ayudasParciales;
+      delete p.estados;
+      delete p.canal;
       if (Object.keys(p).length) state.progress = p;
       else if (state.progress) delete state.progress;
     } catch (_) {}
@@ -106,6 +108,7 @@
       localStorage.removeItem(KEY);
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(DOCS_KEY);
+      localStorage.removeItem('papelesbebe_document_checklist_v1');
       localStorage.removeItem(LEGACY_PROGRESS_KEY);
       localStorage.removeItem('tramitesFacilesRespuestas');
       localStorage.removeItem('pb-home-region-v1');
