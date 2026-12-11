@@ -144,6 +144,7 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
   <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
 </section>
 <section class="pb-finish" id="pbFinish" hidden aria-labelledby="pbFinishTitle" aria-live="polite"><div aria-hidden="true" style="font-size:2rem">🎉</div><h2 id="pbFinishTitle" tabindex="-1">¡Has revisado los 7 pasos!</h2><p>Has organizado las gestiones principales tras el nacimiento. Revisa las solicitudes y resoluciones pendientes: marcar un paso como revisado no significa que la Administración lo haya aprobado.</p><div class="finish-actions"><button id="pbFinishPrint" type="button" class="pb-g-action">Imprimir o guardar en PDF →</button><a href="/herramientas/calendario-primeros-90-dias/">Próximos meses →</a><a href="/ayudas-nacimiento/">Revisar nuevas ayudas →</a></div><p style="font-size:.77rem;margin-top:12px">El resumen se guarda como PDF desde el diálogo de impresión del navegador. No se envían tus marcas a ningún servidor.</p></section>
+<p id="saveError" role="alert" hidden></p>
 <section class="main-action" aria-labelledby="nextTitle" aria-live="polite">
 <span class="overline" id="nextLabel">TU SIGUIENTE PASO</span>
 <h2 id="nextTitle">Revisar el Registro Civil</h2>
@@ -217,7 +218,20 @@ html body main.pb-simple .main-action>.next-review-controls{vertical-align:middl
     {key:'ayudas',name:'Ayudas por nacimiento',desc:'Revisa las ayudas y prestaciones que podrían encajar.',href:'/ayudas-nacimiento/?ruta=1'}
   ];
   function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(_){return {};}}
-  function write(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(_){}window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:v}));}
+  function write(v){
+    const error=document.getElementById('saveError');
+    try {
+      localStorage.setItem(KEY,JSON.stringify(v));
+      error.hidden=true;
+    } catch (_) {
+      render();
+      error.hidden=false;
+      error.textContent='No se ha guardado el cambio. Permite que este sitio guarde datos en el navegador y vuelve a intentarlo.';
+      error.scrollIntoView({block:'nearest'});
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:v}));
+  }
   let state=read();
   const all=document.getElementById('allTasks');
   const reminder = document.getElementById('pbReminderChoice');

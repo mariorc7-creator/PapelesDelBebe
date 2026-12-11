@@ -37,6 +37,31 @@ function empezar() {
 // PASO 1 - COMUNIDAD AUTÓNOMA
 // ==========================================
 
+function mostrarErrorPaso(mensaje) {
+  const error = document.getElementById("error");
+  if (mensaje) error.textContent = mensaje;
+  error.style.display = "block";
+  const campo = document.querySelector("#cuestionario select, #cuestionario input");
+  campo.setAttribute("aria-invalid", "true");
+  campo.focus();
+}
+
+function prepararPregunta(cuestionario) {
+  const titulo = cuestionario.querySelector("h2");
+  titulo.id = "preguntaActual";
+  titulo.tabIndex = -1;
+  cuestionario.querySelectorAll("input, select").forEach(campo => {
+    if (campo.type !== "radio") campo.setAttribute("aria-labelledby", titulo.id);
+    campo.setAttribute("aria-describedby", "error");
+    campo.addEventListener("input", () => {
+      cuestionario.querySelector("#error").style.display = "none";
+      cuestionario.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");
+    });
+  });
+  titulo.focus({preventScroll:true});
+  titulo.scrollIntoView({block:"nearest"});
+}
+
 function mostrarPaso1() {
 
   pasoActual = 1;
@@ -102,6 +127,7 @@ function mostrarPaso1() {
     </div>
   `;
 
+  prepararPregunta(cuestionario);
   if (respuestas.comunidad) {
     document.getElementById("comunidad").value = respuestas.comunidad;
   }
@@ -113,7 +139,7 @@ function guardarComunidad() {
   const comunidad = document.getElementById("comunidad").value;
 
   if (!comunidad) {
-    document.getElementById("error").style.display = "block";
+    mostrarErrorPaso();
     return;
   }
 
@@ -128,13 +154,20 @@ function guardarComunidad() {
 // PASO 2 - FECHA DE NACIMIENTO
 // ==========================================
 
+function fechaLocalHoy() {
+  const ahora = new Date();
+  const mes = String(ahora.getMonth() + 1).padStart(2, "0");
+  const dia = String(ahora.getDate()).padStart(2, "0");
+  return `${ahora.getFullYear()}-${mes}-${dia}`;
+}
+
 function mostrarPaso2() {
 
   pasoActual = 2;
 
   const cuestionario = document.getElementById("cuestionario");
 
-  const hoy = new Date().toISOString().split("T")[0];
+  const hoy = fechaLocalHoy();
 
   cuestionario.innerHTML = `
     <div class="progreso">
@@ -185,15 +218,17 @@ function mostrarPaso2() {
 
     </div>
   `;
+  prepararPregunta(cuestionario);
 }
 
 
 function guardarFechaNacimiento() {
-
-  const fecha = document.getElementById("fechaNacimiento").value;
-
-  if (!fecha) {
-    document.getElementById("error").style.display = "block";
+  const campo = document.getElementById("fechaNacimiento");
+  if (!campo) return;
+  campo.max = fechaLocalHoy();
+  const fecha = campo.value;
+  if (!fecha || campo.validity.rangeOverflow) {
+    mostrarErrorPaso(fecha ? "La fecha de nacimiento no puede ser futura." : "Introduce la fecha de nacimiento.");
     return;
   }
 
@@ -275,6 +310,7 @@ function mostrarPaso3() {
     </div>
   `;
 
+  prepararPregunta(cuestionario);
   restaurarOpcion(respuestas.situacionLaboral);
 }
 
@@ -333,7 +369,7 @@ function guardarSituacionLaboral() {
   );
 
   if (!seleccion) {
-    document.getElementById("error").style.display = "block";
+    mostrarErrorPaso();
     return;
   }
 
@@ -500,6 +536,7 @@ function mostrarPreguntaSiNo(
   `;
 
 
+  prepararPregunta(cuestionario);
   const inputs = document.querySelectorAll(
     'input[name="respuestaSiNo"]'
   );
@@ -547,7 +584,7 @@ function mostrarPreguntaSiNo(
       );
 
       if (!seleccion) {
-        document.getElementById("error").style.display = "block";
+        mostrarErrorPaso();
         return;
       }
 

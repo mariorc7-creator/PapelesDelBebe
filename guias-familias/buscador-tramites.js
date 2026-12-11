@@ -9,19 +9,30 @@
   const normalize = value => (value || '').toLowerCase().normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const filler = new Set('a al como de del el en la las los mi para por que quiero un una y'.split(' '));
+  const aliases = {
+    '/permiso-nacimiento-cuidado-menor/': 'baja maternidad paternidad',
+    '/registro-civil-bebe/': 'registrar inscribir',
+    '/empadronar-bebe/': 'empadronamiento padron',
+    '/tarjeta-sanitaria-bebe/': 'cartilla sanitaria'
+  };
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  status.style.display = 'block';
+  field.after(status);
   let pages = [];
   let loading = true;
   let unavailable = false;
 
   const showMessage = message => {
-    const p = document.createElement('p');
-    p.textContent = message;
-    results.append(p);
+    status.textContent = message;
+    results.hidden = true;
   };
 
   function render() {
     const q = normalize(field.value);
     results.replaceChildren();
+    status.textContent = '';
     if (!q) {
       results.hidden = true;
       return;
@@ -35,15 +46,22 @@
       showMessage('No se pudo cargar el buscador. Prueba a recargar la página o utiliza las categorías de abajo.');
       return;
     }
-    const words = q.split(' ').filter(Boolean);
+    const terms = q.split(' ').filter(word => !filler.has(word));
+    const specific = terms.filter(word => word !== 'bebe');
+    const words = specific.length ? specific : terms;
+    if (!words.length) {
+      results.hidden = true;
+      return;
+    }
     const matches = pages.map(page => {
-      const title = normalize(page.title);
+      const title = normalize([page.title, aliases[page.url]].join(' '));
       const region = normalize(page.region);
       const slug = normalize(page.url);
-      const searchable = normalize([page.title, page.description, page.keywords, page.region, page.url].join(' '));
+      const searchable = normalize([title, page.description, page.keywords, page.region, page.url].join(' '));
       if (!words.every(word => searchable.includes(word))) return null;
       const score = words.reduce((total, word) =>
-        total + (title.includes(word) ? 6 : 0)
+        total + (aliases[page.url]?.split(' ').includes(word) ? 5 : 0)
+              + (title.includes(word) ? 6 : 0)
               + (region.includes(word) ? 4 : 0)
               + (slug.includes(word) ? 3 : 0), 0);
       return { page, score };
@@ -54,6 +72,7 @@
       showMessage('No encontramos esa búsqueda. Prueba con menos palabras o consulta las categorías de abajo.');
       return;
     }
+    status.textContent = matches.length === 1 ? '1 guía encontrada' : matches.length + ' guías destacadas';
     for (const { page } of matches) {
       const a = document.createElement('a');
       a.href = page.url;
@@ -67,6 +86,14 @@
   }
 
   field.addEventListener('input', render);
+  field.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    const first = results.querySelector('a');
+    if (first) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   fetch('/site-search-index.json', { cache: 'no-cache' })
     .then(response => {
       if (!response.ok) throw new Error('Índice HTTP ' + response.status);
