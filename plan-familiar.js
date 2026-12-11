@@ -49,7 +49,9 @@ window.PBPlan = (() => {
 
   function setAidProgress(state, ids, reviewed) {
     const marked = ids.filter(id => reviewed.includes(id));
-    state.ayudas = ids.length > 0 && marked.length === ids.length;
+    const complete = ids.length > 0 && marked.length === ids.length;
+    if (state.estados && complete !== (state.ayudas === true)) delete state.estados.ayudas;
+    state.ayudas = complete;
     if (marked.length && !state.ayudas) state.ayudasParciales = marked;
     else delete state.ayudasParciales;
   }
@@ -119,7 +121,7 @@ window.PBPlan = (() => {
     return 7;
   }
 
-  function clear() {
+  function clear({includeDocuments = false} = {}) {
     try {
       // Evitar que las guías recuperen marcas desde la copia de las herramientas.
       const workspaceKey = 'papelesbebe_workspace_v1';
@@ -129,6 +131,8 @@ window.PBPlan = (() => {
         delete workspace.progress;
         localStorage.setItem(workspaceKey, JSON.stringify(workspace));
       }
+      // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
+      if (includeDocuments) localStorage.removeItem('papelesbebe_document_checklist_v1');
       for (const key of [answersKey, regionKey, 'tramitesFacilesCompletados', progressKey]) {
         localStorage.removeItem(key);
       }

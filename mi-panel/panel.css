@@ -1,0 +1,111 @@
+@media screen {
+  .pb-family-panel main.pb-simple {
+    --ink: #322643;
+    --purple: #624592;
+    --line: #e6deed;
+    --soft: #f7f3fb;
+    --muted: #60566d;
+    color: var(--ink);
+  }
+  .pb-family-panel main [hidden] {display: none !important}
+  .pb-family-panel .pb-panel-cover h1 {font-size:clamp(1.7rem,4vw,2.4rem)}
+  .pb-family-panel .pb-panel-cover .progress-line {flex-wrap:wrap; gap:4px 12px}
+  .pb-family-panel #pbFamilySummary {font-size:.98rem; line-height:1.45}
+  .pb-family-panel main :is(button,input,select,summary,a):focus-visible {
+    outline:3px solid #794dab; outline-offset:3px;
+  }
+  .pb-family-panel main :is(#stepCard, #moreSteps, #nextTitle, #saveError, input, select) {scroll-margin-block:96px}
+  .pb-family-panel #saveError {background:#fff1e9; color:#8c3522; border-radius:12px; padding:14px}
+  .pb-simple .panel-focus, .pb-simple .panel-note {
+    background:#fff; border:1px solid var(--line); border-radius:20px; margin:16px 0;
+    padding:clamp(16px,3vw,26px); line-height:1.5;
+  }
+  .pb-simple .panel-focus {box-shadow:0 6px 26px #4731660b}
+  .panel-top, .panel-links, .panel-controls, .panel-item>div {
+    display:flex; gap:4px 18px; align-items:center; flex-wrap:wrap;
+  }
+  .panel-top {justify-content:space-between}
+  #nextLabel {color:var(--purple); font-weight:800; letter-spacing:.075em; font-size:.74rem; text-transform:uppercase}
+  .pb-simple .panel-focus h2 {
+    margin:6px 0 8px; line-height:1.18; letter-spacing:-.03em; font-size:clamp(1.45rem,3vw,1.85rem); color:var(--ink)
+  }
+  .pb-simple .panel-focus p, .pb-simple .panel-note p {margin:0 0 12px; color:var(--muted); line-height:1.55}
+  .pb-simple :is(.panel-focus,.panel-note,.panel-item) a, .pb-simple .panel-text {
+    display:inline-flex; align-items:center; min-height:44px; font:inherit; font-size:.9rem;
+    color:var(--purple); font-weight:720; text-align:left; text-decoration:underline;
+    text-decoration-color:#cfc1e4; text-underline-offset:.2em;
+  }
+  .pb-simple .panel-text {border:0; cursor:pointer; padding:0; background:transparent}
+  .pb-simple :is(.panel-focus,.panel-note,.panel-item) a:hover, .pb-simple .panel-text:hover {text-decoration-color:currentColor}
+  .pb-simple .panel-top :is(a,button) {min-height:36px; font-size:.84rem}
+  .panel-links {margin:16px 0}
+  .pb-simple #nextAction, .pb-simple #nextMarkReviewed {
+    background:var(--purple); color:white; padding:11px 17px; font:inherit; font-size:.95rem; line-height:1.4;
+    font-weight:750; text-align:center; text-decoration:none; border:1px solid var(--purple);
+    border-radius:12px; cursor:pointer; min-height:46px; justify-content:center;
+  }
+  .pb-simple #nextAction:hover {background:#4f3579}
+  .pb-simple #nextMarkReviewed {background:var(--soft); color:var(--purple); border-color:#d6c6e7; margin-left:auto}
+  .pb-simple #nextMarkReviewed:hover {background:#ede4fb}
+  .pb-simple .panel-focus details {border:0; border-top:1px solid var(--line); margin:0; border-radius:0}
+  .pb-simple .panel-focus summary {min-height:54px; padding:10px 0; gap:10px; align-items:center; color:var(--ink); font-size:.98rem}
+  .pb-simple .panel-focus summary::after {color:var(--purple); margin-left:auto}
+  .pb-simple .panel-focus details p {font-size:.86rem}
+  #docsCount {font-weight:750; color:var(--purple); background:var(--soft); border-radius:18px; font-size:.82rem; padding:3px 10px; white-space:nowrap}
+  #docsChoices label, .pb-simple .pb-panel-region .panel-preference {
+    display:flex; gap:12px; cursor:pointer; align-items:flex-start; line-height:1.5; min-height:44px; padding:10px 0;
+    font-size:.94rem; font-weight:500;
+  }
+  .pb-simple :is(.panel-item, #docsChoices, .panel-preference) input {
+    width:21px; height:21px; flex:none; margin:1px 0 0; accent-color:var(--purple); cursor:pointer;
+  }
+  .panel-controls {padding-top:16px; border-top:1px solid var(--line); gap:8px 12px}
+  .panel-controls label {font-size:.92rem; font-weight:700}
+  .pb-simple :is(.panel-item,.panel-controls) select {
+    color:var(--ink); font:inherit; font-size:1rem; border:1px solid #ccc0da; border-radius:10px;
+    min-height:46px; padding:8px 10px; min-width:0; max-width:100%; background:#fff; cursor:pointer;
+  }
+  .pb-simple .panel-note {background:#faf7fd; padding-block:16px}
+  .pb-simple .panel-note h2 {margin:0 0 4px; font-size:1.1rem}
+  .pb-simple .panel-note p {margin:0; font-size:.91rem}
+  #issueLinks, #suggestedLinks, #waitingList {display:grid; justify-items:start}
+  #waitingList {background:#fff6ee; border-color:#f4dfd0}
+  .pb-simple .pb-steps-visible {border-color:var(--line)}
+  .pb-simple #moreSteps .detail-inner {border:none}
+  .pb-simple #allStepsHeading {margin:4px 0 8px}
+  .panel-item {
+    display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:0 12px;
+    padding:12px 14px 5px; background:white; border:1px solid var(--line); border-radius:14px;
+  }
+  .panel-item.is-done {background:#f5faf7; border-color:#d6e8df}
+  .panel-item.is-current {background:var(--soft); border-color:#c3b0df}
+  .panel-item label {font-size:1rem; font-weight:720; cursor:pointer; padding:8px 0; line-height:1.35}
+  .panel-item>div {grid-column:2 / -1}
+  #reminderStep {display:block; margin-bottom:12px}
+  .pb-family-panel #stepCard select, .pb-family-panel #allTasks select, .pb-family-panel #pbPanelRegion {margin:0}
+  .pb-family-panel #stepCard select, .pb-family-panel #allTasks select {width:auto}
+  .pb-family-panel #nextTitle {text-wrap:balance}
+  .pb-family-panel #docsChoices label:last-child {margin-bottom:6px}
+  .pb-family-panel main.pb-simple .panel-item .panel-text {font-size:.87rem!important; padding-inline:9px!important}
+  @media(max-width:650px) {
+    .pb-family-panel .pb-panel-photo {display:none}
+    .pb-family-panel .pb-panel-cover .progress-line {margin-top:12px!important}
+    .pb-family-panel .pb-panel-cover {padding:16px}
+    .pb-simple .panel-top {gap:0 8px}
+    .pb-simple .panel-focus h2 {margin-top:4px}
+    .pb-simple #nextDescription {font-size:.95rem}
+    .pb-simple .panel-links {flex-direction:column; gap:4px; margin:12px 0 8px}
+    .pb-simple .panel-links a {text-align:center}
+    .pb-simple #nextAction, .pb-simple #nextMarkReviewed {width:100%}
+    .panel-controls select {flex:1}
+    .panel-item {grid-template-columns:auto 1fr; gap:6px 10px; padding:8px 12px 4px}
+    .panel-item select, .panel-item>div {grid-column:1 / -1; width:100%}
+    .panel-item>div {justify-content:space-between; gap:0 8px}
+    .pb-simple .pb-steps-visible {padding:12px!important}
+    .pb-simple .panel-note {padding:12px 16px}
+    .pb-family-panel #allTasks select {width:100%}
+    .pb-family-panel .pb-panel-cover #pbFamilySummary {font-size:.92rem}
+    .pb-family-panel main.pb-simple .panel-top a {font-size:.8rem}
+    .pb-family-panel main.pb-simple .panel-top #nextLabel {font-size:.68rem}
+  }
+}
