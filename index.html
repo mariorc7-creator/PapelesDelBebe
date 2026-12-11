@@ -435,7 +435,7 @@
     </div>
   </footer>
 
-<script src="app.js"></script>
+<script src="/plan-familiar.js"></script>
   <script src="qa-fixes.js?v=20261011-3"></script>
   <script src="config.js"></script>
   <script src="papelesia.js"></script>
@@ -453,7 +453,38 @@ function abrirComunidadSeleccionada() {
   }
   </script>
   <script src="/analytics.js"></script>
-<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;select.disabled=false;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.hidden=!select.value;if(select.value)go.setAttribute('aria-label','Ver ayudas de '+selected.textContent);else go.removeAttribute('aria-label');status.textContent=select.value?'Comunidad seleccionada: '+selected.textContent+'.':'';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script>
+<script>
+(() => {
+  const select = document.getElementById('pbHomeRegion');
+  const go = document.getElementById('pbHomeRegionGo');
+  const status = document.getElementById('pbHomeRegionStatus');
+  select.disabled = false;
+  const params = new URLSearchParams(location.search);
+  const comunidad = PBPlan.regionName(params.get('comunidad'));
+  if (comunidad) PBPlan.setRegion(comunidad);
+  if (params.get('empezar') === '1') location.replace('/checklist/');
+  function render(saved = true) {
+    const name = select.options[select.selectedIndex].textContent;
+    go.href = select.value ? '/comunidades/' + select.value + '/' : '/comunidades/';
+    go.hidden = !select.value;
+    if (select.value) go.setAttribute('aria-label', 'Ver ayudas de ' + name);
+    else go.removeAttribute('aria-label');
+    status.classList.toggle('pb-home-visually-hidden', saved);
+    status.textContent = saved ? (select.value ? 'Comunidad seleccionada: ' + name + '.' : '')
+      : 'Puedes consultar las ayudas, pero tu navegador no ha guardado la comunidad.';
+  }
+  function restore() {
+    select.value = PBPlan.getRegion();
+    render();
+  }
+  select.addEventListener('change', () => render(PBPlan.setRegion(select.value)));
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
+  });
+  restore();
+})();
+</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script>
 <script>
 (() => {
   const controls = document.getElementById('pbHomeStageControls');

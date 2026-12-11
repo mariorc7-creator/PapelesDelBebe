@@ -93,6 +93,8 @@
   function syncLegacyProgress(state) {
     try {
       const p = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {};
+      // La copia de herramientas solo necesita el estado de los apartados.
+      delete p.ayudasParciales;
       if (Object.keys(p).length) state.progress = p;
       else if (state.progress) delete state.progress;
     } catch (_) {}
@@ -105,6 +107,8 @@
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(DOCS_KEY);
       localStorage.removeItem(LEGACY_PROGRESS_KEY);
+      localStorage.removeItem('tramitesFacilesRespuestas');
+      localStorage.removeItem('pb-home-region-v1');
       sessionStorage.removeItem(CONTEXT_KEY);
     } catch (_) {}
   }

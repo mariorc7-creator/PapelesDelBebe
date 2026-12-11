@@ -1,0 +1,35 @@
+# Hoja de ruta de experiencia de usuario
+
+Papeles del Bebé · 11 de diciembre de 2026
+
+Queremos que una familia obtenga un plan útil en menos de un minuto desde el móvil, sin registro y sin repetir información. Falta medir ese tiempo con familias.
+
+| Orden | Prioridad | Impacto estimado | Resultado esperado |
+| --- | --- | --- | --- |
+| 1 | Unificar cuestionario, comunidad y Mi panel | Muy alto | Elegir el territorio una vez y retomar las respuestas y las marcas en el mismo navegador. |
+| 2 | Simplificar la portada | Muy alto | Elegir entre «Antes del parto», «Acaba de nacer» y «Continuar mis trámites» desde la primera pantalla. |
+| 3 | Personalizar las siguientes gestiones | Muy alto | Ver la siguiente acción, la documentación y lo que queda pendiente según la situación familiar. |
+| 4 | Incorporar un calendario de plazos | Muy alto | Distinguir plazos oficiales de recomendaciones y añadir recordatorios a Google Calendar y Apple Calendar. |
+| 5 | Mejorar el buscador personalizado de ayudas | Muy alto | Mostrar requisitos, compatibilidades, importes orientativos y fuentes oficiales sin dar por concedida ninguna ayuda. |
+| 6 | Simplificar las guías | Alto | Encontrar dónde, cómo y cuándo hacer cada trámite, su coste, los documentos necesarios y el enlace oficial antes del detalle. |
+| 7 | Mejorar el diseño móvil | Alto | Poder completar el recorrido con una mano, con teclado o con lector de pantalla y retomarlo tras una interrupción. |
+| 8 | Evolucionar PapelesIA | Alto | Resolver dudas concretas con fuentes oficiales y fechas de revisión. Pedir consentimiento antes de usar información personal. |
+
+## Entrega 1 · Un único recorrido
+
+Implementada en la rama de trabajo. Pendiente de publicación. Las prioridades 2 a 8 quedan pendientes.
+
+- La portada, el cuestionario y Mi panel comparten la selección de las 17 comunidades y las dos ciudades autónomas. La selección más reciente sustituye a la anterior. Al quitarla se conservan las demás respuestas.
+- Desde Mi panel se puede empezar, continuar o abrir el plan. El cuestionario omite la pregunta de territorio si ya se conoce. Se puede volver atrás para cambiarlo.
+- El panel resume siete apartados. La lista personalizada puede contener varias ayudas dentro de un mismo apartado. Revisar una de ellas conserva las demás pendientes. Una marca indica revisión, nunca aprobación administrativa.
+- Los datos se guardan en el navegador. No se envían respuestas en los enlaces entre pantallas. Reiniciar las marcas y borrar el plan completo son acciones distintas.
+
+### Verificación
+
+Probar desde el móvil y el escritorio con una familia nueva, otra con respuestas anteriores y otra con varias ayudas. Interrumpir el cuestionario, volver desde Mi panel, cambiar de territorio y comprobar los enlaces sanitarios. Repetir tras recargar, con dos pestañas y con el almacenamiento bloqueado.
+
+Las pruebas de `scripts/qa-plan-familiar.py` cubren estos recorridos y la incorporación de ayudas al modificar las respuestas. Ejecutarlas junto con `scripts/qa-tramites-ux.py` tras compilar con `node scripts/build-static.cjs` y servir `dist` en `127.0.0.1:8012`.
+
+### Métricas para la siguiente revisión
+
+Medir el tiempo hasta el primer plan, los abandonos por paso y cuántas veces hay que introducir el territorio en un recorrido. No registrar fechas de nacimiento ni respuestas familiares en analítica.

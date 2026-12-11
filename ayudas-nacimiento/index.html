@@ -165,6 +165,7 @@ body.tools-page .tool-note{margin-top:18px;font-size:.86rem}
  button.addEventListener('click',()=>{
    const state=read();
    state.ayudas=state.ayudas!==true;
+   delete state.ayudasParciales;
    try{localStorage.setItem(KEY,JSON.stringify(state))}catch(_){}
    window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:state}));
    // El recorrido global recoloca los controles tras el evento. Sincronizar

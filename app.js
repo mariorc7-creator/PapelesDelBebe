@@ -16,24 +16,6 @@ let pasoActual = 1;
 
 
 // ==========================================
-// INICIO
-// ==========================================
-
-function empezar() {
-  document.getElementById("portada").style.display = "none";
-  document.getElementById("resultado").style.display = "none";
-  document.getElementById("cuestionario").style.display = "block";
-
-  mostrarPaso1();
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-
-
-// ==========================================
 // PASO 1 - COMUNIDAD AUTÓNOMA
 // ==========================================
 
@@ -58,6 +40,13 @@ function prepararPregunta(cuestionario) {
       cuestionario.querySelector("[aria-invalid]")?.removeAttribute("aria-invalid");
     });
   });
+  if (pasoActual > 1) {
+    const link = document.createElement("a");
+    link.className = "plan-exit";
+    link.href = "/mi-panel/";
+    link.textContent = "Volver a Mi panel";
+    cuestionario.append(link);
+  }
   titulo.focus({preventScroll:true});
   titulo.scrollIntoView({block:"nearest"});
 }
@@ -75,37 +64,17 @@ function mostrarPaso1() {
 
     <div class="pregunta">
 
-      <h2>¿En qué comunidad autónoma resides?</h2>
+      <h2>¿En qué comunidad o ciudad autónoma resides?</h2>
 
       <p>
-        Esto nos permitirá mostrarte trámites y ayudas
-        que dependan de tu comunidad autónoma.
+        Usaremos tu elección en la portada, en Mi panel y en tu plan personalizado.
       </p>
 
       <select id="comunidad">
 
         <option value="">Selecciona tu comunidad autónoma</option>
 
-        <option>Andalucía</option>
-        <option>Aragón</option>
-        <option>Asturias</option>
-        <option>Islas Baleares</option>
-        <option>Canarias</option>
-        <option>Cantabria</option>
-        <option>Castilla-La Mancha</option>
-        <option>Castilla y León</option>
-        <option>Cataluña</option>
-        <option>Comunidad Valenciana</option>
-        <option>Extremadura</option>
-        <option>Galicia</option>
-        <option>Comunidad de Madrid</option>
-        <option>Región de Murcia</option>
-        <option>Navarra</option>
-        <option>País Vasco</option>
-        <option>La Rioja</option>
-        <option>Ceuta</option>
-        <option>Melilla</option>
-
+        ${PBPlan.regions.map(name => `<option>${name}</option>`).join("")}
       </select>
 
       <div class="error" id="error">
@@ -143,10 +112,10 @@ function guardarComunidad() {
     return;
   }
 
+  const retomar = !respuestas.comunidad && respuestas.fechaNacimiento;
   respuestas.comunidad = comunidad;
-
-  guardarProgreso();
-  mostrarPaso2();
+  if (guardarProgreso() && retomar) abrirCuestionario();
+  else mostrarPaso2();
 }
 
 
@@ -177,6 +146,7 @@ function mostrarPaso2() {
     <div class="pregunta">
 
       <h2>¿Cuándo nació tu bebé?</h2>
+      <p><strong id="comunidadActual">${respuestas.comunidad}</strong> · <a href="#comunidad" id="cambiarComunidad">Cambiar comunidad</a></p>
 
       <p>
         Utilizaremos la fecha para avisarte de posibles
@@ -219,6 +189,10 @@ function mostrarPaso2() {
     </div>
   `;
   prepararPregunta(cuestionario);
+  document.getElementById("cambiarComunidad").addEventListener("click", event => {
+    event.preventDefault();
+    mostrarPaso1();
+  });
 }
 
 
@@ -446,14 +420,9 @@ function mostrarPaso6() {
 
     function(valor) {
       respuestas.discapacidadProgenitor = valor;
-      guardarProgreso();
-
-      // V8: ruta separada para poder medir finalizaciones como pageviews.
-      if (window.location.pathname.startsWith("/checklist")) {
-        window.location.href = "/checklist/completada/";
-      } else {
-        mostrarResultadoProvisional();
-      }
+      // Sin almacenamiento no podemos llevar las respuestas a otra página.
+      if (guardarProgreso()) abrirCuestionario();
+      else mostrarResultadoProvisional();
     },
 
     mostrarPaso5
@@ -633,15 +602,12 @@ function mostrarResultadoProvisional() {
   resultado.innerHTML = `
     <div class="resultado-cabecera">
 
-      <div class="badge">
-        ✓ Checklist personalizada
-      </div>
+      <div class="badge">✓ Ayudas y trámites personalizados</div>
 
       <h2>Tu plan después del nacimiento</h2>
 
       <p>
-        Hemos preparado estos pasos según las respuestas
-        que nos has dado.
+        Mi panel agrupa estas gestiones en siete apartados. Marca cada una cuando la hayas revisado.
       </p>
 
       <p>
@@ -650,6 +616,7 @@ function mostrarResultadoProvisional() {
         <strong>${formatearFecha(respuestas.fechaNacimiento)}</strong>
       </p>
 
+      <a href="/mi-panel/" class="plan-panel-link">Volver a Mi panel →</a>
       <div
         id="contadorProgreso"
         style="
@@ -661,49 +628,16 @@ function mostrarResultadoProvisional() {
           color:#2856b6;
         "
       >
-      <div class="barra-progreso">
-  <div
-    class="barra-progreso-interior"
-    id="barraProgreso"
-  ></div>
-</div>
+        <span id="textoProgreso" role="status"></span>
+        <div class="barra-progreso" aria-hidden="true">
+          <div class="barra-progreso-interior" id="barraProgreso"></div>
+        </div>
       </div>
-
     </div>
 
     <div id="listaTramites">
       ${tramites.map(crearTarjetaTramite).join("")}
     </div>
-
-    <section class="upsell-gestoria">
-
-      <div class="upsell-premium-badge">
-        🤝 AYUDA PROFESIONAL
-      </div>
-
-      <h3>
-        ¿Prefieres que una gestoría te ayude?
-      </h3>
-
-      <p>
-        Puedes solicitar contacto profesional para revisar
-        o gestionar tus trámites.
-      </p>
-
-      <a
-        class="cta-gestoria"
-        href="/gestoria/?origen=checklist"
-      >
-        Quiero ayuda profesional →
-      </a>
-
-      <small>
-        Opcional. Tu checklist gratuita seguirá disponible.
-      </small>
-
-    </section>
-
-
 
     <div style="margin-top:30px;">
 
@@ -727,50 +661,8 @@ function mostrarResultadoProvisional() {
     </p>
   `;
 
-  restaurarTramitesCompletados();
-  function actualizarContador() {
-
-  const checks = document.querySelectorAll(".checkTramite");
-
-  const completados = document.querySelectorAll(
-    ".checkTramite:checked"
-  );
-
-  const contador = document.getElementById(
-    "contadorProgreso"
-  );
-
-  const barra = document.getElementById(
-    "barraProgreso"
-  );
-
-  if (!contador) return;
-
-  const total = checks.length;
-  const hechos = completados.length;
-
-  const porcentaje =
-    total === 0
-      ? 0
-      : Math.round((hechos / total) * 100);
-
-
-  contador.childNodes[0].textContent =
-    `${hechos} de ${total} trámites completados`;
-
-
-  if (barra) {
-    barra.style.width = `${porcentaje}%`;
-  }
-
-
-  if (total > 0 && hechos === total) {
-
-    contador.childNodes[0].textContent =
-      `🎉 ¡Checklist completada! ${hechos} de ${total}`;
-
-  }
-}
+  window.dispatchEvent(new Event("papelesbebe:checklist-ready"));
+  window.insertarChecklistIA?.();
 
   window.scrollTo({
     top: 0,
@@ -1153,10 +1045,9 @@ function crearTarjetaTramite(tramite) {
             type="checkbox"
             class="checkTramite"
             data-id="${tramite.id}"
-            onchange="cambiarEstadoTramite(this)"
           >
 
-          <span>Ya lo he hecho</span>
+          <span>Ya lo he revisado</span>
 
         </label>
 
@@ -2389,75 +2280,6 @@ function formatearEuros(numero) {
   ).format(numero);
 }
 // ==========================================
-// GUARDAR TRÁMITES COMPLETADOS
-// ==========================================
-
-function cambiarEstadoTramite(checkbox) {
-
-  const completados = obtenerTramitesCompletados();
-
-  const id = checkbox.dataset.id;
-
-  if (checkbox.checked) {
-
-    if (!completados.includes(id)) {
-      completados.push(id);
-    }
-
-  } else {
-
-    const posicion = completados.indexOf(id);
-
-    if (posicion !== -1) {
-      completados.splice(posicion, 1);
-    }
-
-  }
-
-  localStorage.setItem(
-    "tramitesFacilesCompletados",
-    JSON.stringify(completados)
-  );
-
-  actualizarAspectoTramite(checkbox);
-  actualizarContador();
-}
-
-
-function obtenerTramitesCompletados() {
-
-  try {
-
-    return JSON.parse(
-      localStorage.getItem("tramitesFacilesCompletados")
-    ) || [];
-
-  } catch {
-
-    return [];
-
-  }
-}
-
-
-function restaurarTramitesCompletados() {
-
-  const completados = obtenerTramitesCompletados();
-
-  document.querySelectorAll(".checkTramite").forEach(
-    checkbox => {
-
-      if (completados.includes(checkbox.dataset.id)) {
-        checkbox.checked = true;
-      }
-
-      actualizarAspectoTramite(checkbox);
-    }
-  );
-}
-
-
-// ==========================================
 // ASPECTO COMPLETADO
 // ==========================================
 
@@ -2487,31 +2309,12 @@ function actualizarAspectoTramite(checkbox) {
 // ==========================================
 
 function actualizarContador() {
-
-  const checks = document.querySelectorAll(".checkTramite");
-
-  const completados = document.querySelectorAll(
-    ".checkTramite:checked"
-  );
-
-  const contador = document.getElementById(
-    "contadorProgreso"
-  );
-
+  const contador = document.getElementById("textoProgreso");
   if (!contador) return;
-
-  contador.textContent =
-    `${completados.length} de ${checks.length} trámites completados`;
-
-  if (
-    checks.length > 0 &&
-    completados.length === checks.length
-  ) {
-
-    contador.textContent =
-      `🎉 ¡Checklist completada! ${checks.length} de ${checks.length}`;
-
-  }
+  const total = document.querySelectorAll(".checkTramite").length;
+  const hechos = document.querySelectorAll(".checkTramite:checked").length;
+  contador.textContent = `${hechos} de ${total} gestiones revisadas`;
+  document.getElementById("barraProgreso").style.width = total ? `${100 * hechos / total}%` : "0%";
 }
 
 
@@ -2589,25 +2392,7 @@ function formatearFechaObjeto(fecha) {
 // ==========================================
 
 function volverPortada() {
-
-  if (window.location.pathname.startsWith("/checklist")) {
-    window.location.href = "/";
-    return;
-  }
-
-  document.getElementById("cuestionario").style.display =
-    "none";
-
-  document.getElementById("resultado").style.display =
-    "none";
-
-  document.getElementById("portada").style.display =
-    "block";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  window.location.href = "/mi-panel/";
 }
 
 
@@ -2633,12 +2418,13 @@ function reiniciarCuestionario() {
 // ==========================================
 
 function guardarProgreso() {
-
-  localStorage.setItem(
-    "tramitesFacilesRespuestas",
-    JSON.stringify(respuestas)
-  );
+  const saved = PBPlan.saveAnswers(respuestas);
+  const warning = document.getElementById("planSaveError");
+  warning.hidden = saved;
+  warning.textContent = saved ? "" : "El navegador no ha guardado tus respuestas. Puedes continuar aquí, pero al salir podrías perder los cambios.";
+  return saved;
 }
+
 // ==========================================
 // EVALUADOR DEDUCCIÓN POR MATERNIDAD
 // ==========================================
@@ -3332,190 +3118,54 @@ crearContenidoGuia = function(tramite) {
 // PERSISTENCIA Y REANUDACIÓN — V4
 // ============================================================================
 
-function cargarProgresoGuardado() {
-  try {
-    const guardado = JSON.parse(
-      localStorage.getItem("tramitesFacilesRespuestas")
-    );
-
-    if (!guardado || typeof guardado !== "object") return;
-
-    Object.keys(respuestas).forEach(clave => {
-      if (Object.prototype.hasOwnProperty.call(guardado, clave)) {
-        respuestas[clave] = guardado[clave];
-      }
-    });
-  } catch (error) {
-    // Si el navegador tiene datos corruptos, simplemente no los usamos.
-  }
-}
-
-function hayProgresoGuardado() {
-  return Boolean(
-    respuestas.comunidad ||
-    respuestas.fechaNacimiento ||
-    respuestas.situacionLaboral ||
-    respuestas.monoparental !== null ||
-    respuestas.nacimientoMultiple !== null ||
-    respuestas.discapacidadProgenitor !== null
-  );
-}
-
-function cuestionarioCompleto() {
-  return Boolean(
-    respuestas.comunidad &&
-    respuestas.fechaNacimiento &&
-    respuestas.situacionLaboral &&
-    respuestas.monoparental !== null &&
-    respuestas.nacimientoMultiple !== null &&
-    respuestas.discapacidadProgenitor !== null
-  );
-}
-
-function obtenerPasoPendiente() {
-  if (!respuestas.comunidad) return 1;
-  if (!respuestas.fechaNacimiento) return 2;
-  if (!respuestas.situacionLaboral) return 3;
-  if (respuestas.monoparental === null) return 4;
-  if (respuestas.nacimientoMultiple === null) return 5;
-  if (respuestas.discapacidadProgenitor === null) return 6;
-  return 7;
-}
-
-function continuarProgreso() {
-  document.getElementById("portada").style.display = "none";
-  document.getElementById("resultado").style.display = "none";
-  document.getElementById("cuestionario").style.display = "block";
-
-  const paso = obtenerPasoPendiente();
-
-  if (paso === 1) mostrarPaso1();
-  if (paso === 2) mostrarPaso2();
-  if (paso === 3) mostrarPaso3();
-  if (paso === 4) mostrarPaso4();
-  if (paso === 5) mostrarPaso5();
-  if (paso === 6) mostrarPaso6();
-
+function abrirCuestionario() {
+  const cuestionario = document.getElementById("cuestionario");
+  const resultado = document.getElementById("resultado");
+  const paso = PBPlan.nextStep(respuestas);
   if (paso === 7) {
-    document.getElementById("cuestionario").style.display = "none";
+    if (!location.pathname.startsWith("/checklist/completada/")) {
+      location.replace("/checklist/completada/");
+      return;
+    }
     mostrarResultadoProvisional();
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function empezarDeNuevo() {
-  localStorage.removeItem("tramitesFacilesRespuestas");
-  localStorage.removeItem("tramitesFacilesCompletados");
-
-  respuestas.comunidad = "";
-  respuestas.fechaNacimiento = "";
-  respuestas.situacionLaboral = "";
-  respuestas.monoparental = null;
-  respuestas.nacimientoMultiple = null;
-  respuestas.discapacidadProgenitor = null;
-
-  const reanudar = document.getElementById("reanudarProgreso");
-  if (reanudar) reanudar.innerHTML = "";
-
-  empezar();
-}
-
-function mostrarTarjetaReanudacion() {
-  const contenedor = document.getElementById("reanudarProgreso");
-
-  if (!contenedor || !hayProgresoGuardado()) return;
-
-  let texto = "Tienes una checklist empezada en este navegador.";
-
-  if (cuestionarioCompleto()) {
-    texto = "Tu checklist anterior sigue guardada en este navegador.";
-  } else {
-    const paso = obtenerPasoPendiente();
-    texto = `Dejaste la checklist a medias. Puedes continuar desde el paso ${paso} de 6.`;
-  }
-
-  contenedor.innerHTML = `
-    <div class="reanudar-card">
-      <div class="reanudar-icono">👋</div>
-
-      <div class="reanudar-contenido">
-        <strong>¿Continuamos donde lo dejaste?</strong>
-        <p>${texto}</p>
-
-        <div class="reanudar-botones">
-          <button type="button" onclick="continuarProgreso()">
-            Continuar mi checklist →
-          </button>
-
-          <button
-            type="button"
-            class="boton-secundario"
-            onclick="empezarDeNuevo()"
-          >
-            Empezar de nuevo
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function volverInicio() {
-  document.getElementById("cuestionario").style.display = "none";
-  document.getElementById("resultado").style.display = "none";
-  document.getElementById("portada").style.display = "block";
-
-  mostrarTarjetaReanudacion();
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// Desde V4, si ya hay progreso y el usuario pulsa el CTA principal,
-// continuamos automáticamente en lugar de mandarle otra vez al paso 1.
-const empezarOriginalPapelesBebe = empezar;
-
-empezar = function() {
-  if (hayProgresoGuardado()) {
-    continuarProgreso();
     return;
   }
+  if (location.pathname.startsWith("/checklist/completada/")) {
+    location.replace("/checklist/");
+    return;
+  }
+  resultado.style.display = "none";
+  cuestionario.style.display = "block";
+  const pasos = [mostrarPaso1, mostrarPaso2, mostrarPaso3, mostrarPaso4, mostrarPaso5, mostrarPaso6];
+  pasos[paso - 1]();
+}
 
-  empezarOriginalPapelesBebe();
-};
+// Mantener la pregunta en curso si solo cambia el territorio en otra pestaña.
+function restaurarPlan() {
+  const data = PBPlan.answers();
+  if (Object.keys(data).every(key => data[key] === respuestas[key])) return;
+  const soloComunidad = Object.keys(data).every(key => key === "comunidad" || data[key] === respuestas[key]);
+  Object.assign(respuestas, data);
+  if (soloComunidad && data.comunidad && document.getElementById("cuestionario").style.display === "block") {
+    if (pasoActual === 1) document.getElementById("comunidad").value = data.comunidad;
+    if (pasoActual === 2) document.getElementById("comunidadActual").textContent = data.comunidad;
+    return;
+  }
+  abrirCuestionario();
+}
 
-
-document.addEventListener("DOMContentLoaded", function() {
-  cargarProgresoGuardado();
-
-  const params = new URLSearchParams(window.location.search);
-  const comunidad = params.get("comunidad");
-
-  if (comunidad && datosComunidadesPapelesBebe[comunidad]) {
+document.addEventListener("DOMContentLoaded", () => {
+  const comunidad = PBPlan.regionName(new URLSearchParams(location.search).get("comunidad"));
+  Object.assign(respuestas, PBPlan.answers());
+  if (comunidad) {
     respuestas.comunidad = comunidad;
     guardarProgreso();
   }
-
-  mostrarTarjetaReanudacion();
-
-  if (params.get("empezar") === "1") {
-    setTimeout(function() {
-      empezar();
-    }, 0);
-  }
+  abrirCuestionario();
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key === PBPlan.regionKey || event.key === PBPlan.answersKey) restaurarPlan();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restaurarPlan();
+  });
 });
-
-
-// ============================================================================
-// V8 · FUNNEL MEDIBLE
-// /checklist/              = inicio de checklist
-// /checklist/completada/   = cuestionario completado
-// ============================================================================
-
-function irChecklist() {
-  window.location.href = "/checklist/";
-}
-
-function irInicio() {
-  window.location.href = "/";
-}

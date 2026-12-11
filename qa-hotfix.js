@@ -11,10 +11,6 @@
   function readLocal(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { return {}; }
   }
-  function writeLocal(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
-  }
-
   function addHardeningStyles() {
     if (document.getElementById('pb-qa-hardening-style')) return;
     const style = document.createElement('style');
@@ -29,24 +25,6 @@
       }
     `;
     document.head.appendChild(style);
-  }
-
-  function fixPanelReset() {
-    if (location.pathname !== '/mi-panel/' && location.pathname !== '/mi-panel') return;
-    const reset = document.getElementById('resetProgress');
-    if (!reset || reset.dataset.qaResetFixed === '1') return;
-    reset.dataset.qaResetFixed = '1';
-    reset.addEventListener('click', () => {
-      setTimeout(() => {
-        const workspace = readLocal(WORKSPACE_KEY);
-        if (workspace.progress) delete workspace.progress;
-        workspace.updatedAt = new Date().toISOString();
-        writeLocal(WORKSPACE_KEY, workspace);
-        const state = readLocal(PROGRESS_KEY);
-        Object.keys(state).forEach(k => { state[k] = false; });
-        writeLocal(PROGRESS_KEY, state);
-      }, 0);
-    });
   }
 
   function hardenStartOverButton() {
@@ -144,7 +122,6 @@
 
   function boot() {
     addHardeningStyles();
-    fixPanelReset();
     fixDynamicHashTarget();
     improveHubFormA11y();
     reconcile();
