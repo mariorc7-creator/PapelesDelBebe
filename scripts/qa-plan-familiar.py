@@ -65,9 +65,10 @@ def check_journey(page):
         page.locator("#cuestionario label").first.click()
         advance.click()
     expect(page).to_have_url(PLAN)
-    check_width(page)
     expect(page.locator('#tramite-registro-civil input.checkTramite')).to_be_checked()
     expect(page.locator("#textoProgreso")).to_contain_text("1 de 9")
+    # El cambio de URL puede adelantarse al montaje de las tarjetas.
+    check_width(page)
     page.check("#tramite-ayuda-nacimiento-multiple .checkTramite")
     page.reload()
     expect(page.locator("#textoProgreso")).to_contain_text("2 de 9")

@@ -15,9 +15,9 @@ Queremos que una familia obtenga un plan útil en menos de un minuto desde el m�
 | 7 | Mejorar el diseño móvil | Alto | Poder completar el recorrido con una mano, con teclado o con lector de pantalla y retomarlo tras una interrupción. |
 | 8 | Evolucionar PapelesIA | Alto | Resolver dudas concretas con fuentes oficiales y fechas de revisión. Pedir consentimiento antes de usar información personal. |
 
-## Entrega 1 · Un único recorrido
+Las prioridades 1 y 2 están implementadas en la rama de trabajo y pendientes de publicación. La siguiente es la prioridad 3.
 
-Implementada en la rama de trabajo. Pendiente de publicación. Las prioridades 2 a 8 quedan pendientes.
+## Entrega 1 · Un único recorrido
 
 - La portada, el cuestionario y Mi panel comparten la selección de las 17 comunidades y las dos ciudades autónomas. La selección más reciente sustituye a la anterior. Al quitarla se conservan las demás respuestas.
 - Desde Mi panel se puede empezar, continuar o abrir el plan. El cuestionario omite la pregunta de territorio si ya se conoce. Se puede volver atrás para cambiarlo.
@@ -30,6 +30,17 @@ Probar desde el móvil y el escritorio con una familia nueva, otra con respuesta
 
 Las pruebas de `scripts/qa-plan-familiar.py` cubren estos recorridos y la incorporación de ayudas al modificar las respuestas. Ejecutarlas junto con `scripts/qa-tramites-ux.py` tras compilar con `node scripts/build-static.cjs` y servir `dist` en `127.0.0.1:8012`.
 
-### Métricas para la siguiente revisión
+## Entrega 2 · Una portada con tres rutas
+
+- «Antes del parto» lleva a las tres gestiones que se pueden adelantar durante el embarazo.
+- «Acaba de nacer» lleva al organizador y los siete pasos tras el nacimiento.
+- «Continuar mis trámites» abre Mi panel, retoma la pregunta pendiente o muestra el plan personalizado según las respuestas guardadas en el navegador. En la portada solo se muestra el estado del cuestionario.
+- Los accesos al Registro Civil, la Seguridad Social, la tarjeta sanitaria y los documentos siguen disponibles junto al selector de ayudas por territorio.
+
+### Verificación
+
+Tras compilar y servir la web localmente, ejecutar `python scripts/qa-portada.py`. La prueba verifica en Chromium que las tres rutas son visibles con el aviso de cookies en diez tamaños de pantalla, desde 320 × 568 hasta 1920 × 1080. También recorre los enlaces con teclado y comprueba que el acceso al plan cambia al continuar el cuestionario en otra pestaña, terminarlo o borrarlo.
+
+## Métricas para la siguiente revisión
 
 Medir el tiempo hasta el primer plan, los abandonos por paso y cuántas veces hay que introducir el territorio en un recorrido. No registrar fechas de nacimiento ni respuestas familiares en analítica.
