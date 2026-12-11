@@ -21,16 +21,19 @@
       return value == null ? fallback : value;
     } catch (_) { return fallback; }
   }
-  function writeLocal(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
-  }
   function readMaster() {
     const state = readLocal(MASTER_KEY, {});
-    return state && typeof state === 'object' ? state : {};
+    return state && typeof state === 'object' && !Array.isArray(state) ? state : {};
   }
   function writeMaster(state) {
-    writeLocal(MASTER_KEY, state);
+    if (state.ayudas) delete state.ayudasParciales;
+    try {
+      localStorage.setItem(MASTER_KEY, JSON.stringify(state));
+    } catch (_) {
+      return false;
+    }
     window.dispatchEvent(new CustomEvent('papelesbebe:progress', { detail: state }));
+    return true;
   }
   function progressCount() {
     const master = readMaster();
@@ -49,15 +52,21 @@
   }
 
   function migrateLegacyProgress() {
-    let master = readMaster();
     const completed = readLocal(APP_COMPLETED_KEY, []);
-    if (!Object.keys(master).length && Array.isArray(completed) && completed.length) {
-      master = {};
-      completed.forEach((id) => {
-        const key = masterKeyForAppId(id);
-        if (key) master[key] = true;
-      });
-      if (Object.keys(master).length) writeMaster(master);
+    if (!Array.isArray(completed) || !completed.length) return;
+    const master = readMaster();
+    for (const id of completed) {
+      const key = masterKeyForAppId(id);
+      if (key && key !== 'ayudas' && !(key in master)) master[key] = true;
+    }
+    const hasAids = completed.some(id => masterKeyForAppId(id) === 'ayudas');
+    // Las guías no necesitan leer respuestas familiares. La portada, el
+    // cuestionario y el panel concilian las ayudas al abrir el plan.
+    if (hasAids && window.PBPlan && master.ayudas !== false) {
+      PBPlan.setAidProgress(master, PBPlan.aidIds(PBPlan.answers()), completed);
+    }
+    if (writeMaster(master) && (!hasAids || window.PBPlan)) {
+      try { localStorage.removeItem(APP_COMPLETED_KEY); } catch (_) {}
     }
   }
 
@@ -532,7 +541,7 @@
       link.appendChild(badge);
     }
     const text = count === MASTER_KEYS.length ? `${count}/7 ✓` : `${count}/7`;
-    const aria = `${count} de 7 bloques completados`;
+    const aria = `${count} de 7 apartados revisados`;
     if (badge.textContent !== text) badge.textContent = text;
     if (badge.getAttribute('aria-label') !== aria) badge.setAttribute('aria-label', aria);
   }
@@ -657,25 +666,34 @@
     const boxes = Array.from(document.querySelectorAll('.checkTramite[data-id]'));
     if (!boxes.length) return;
     const master = readMaster();
-    let completed = readLocal(APP_COMPLETED_KEY, []);
-    if (!Array.isArray(completed)) completed = [];
-    const completedSet = new Set(completed);
+    const aids = boxes.filter(box => masterKeyForAppId(box.dataset.id) === 'ayudas');
+    const partial = Array.isArray(master.ayudasParciales) ? master.ayudasParciales : [];
     boxes.forEach((box) => {
       const id = box.dataset.id;
       const key = masterKeyForAppId(id);
       if (!key) return;
-      if (typeof master[key] === 'boolean') {
-        box.checked = master[key];
-        if (master[key]) completedSet.add(id); else completedSet.delete(id);
-      }
+      box.checked = master[key] === true || (key === 'ayudas' && partial.includes(id));
       if (!box.dataset.pbMasterBound) {
         box.dataset.pbMasterBound = '1';
-        box.addEventListener('change', () => { const next = readMaster(); next[key] = box.checked; writeMaster(next); });
+        box.addEventListener('change', () => {
+          const next = readMaster();
+          if (key === 'ayudas') {
+            PBPlan.setAidProgress(next, aids.map(a => a.dataset.id), aids.filter(a => a.checked).map(a => a.dataset.id));
+          } else {
+            next[key] = box.checked;
+          }
+          if (!writeMaster(next)) {
+            syncAppChecklist();
+            const error = document.getElementById('planSaveError');
+            error.textContent = 'No se ha guardado la marca. Permite guardar datos en el navegador y vuelve a intentarlo.';
+            error.hidden = false;
+            error.scrollIntoView({block:'nearest'});
+          }
+        });
       }
-      if (typeof window.actualizarAspectoTramite === 'function') { try { window.actualizarAspectoTramite(box); } catch (_) {} }
+      window.actualizarAspectoTramite(box);
     });
-    writeLocal(APP_COMPLETED_KEY, Array.from(completedSet));
-    if (typeof window.actualizarContador === 'function') { try { window.actualizarContador(); } catch (_) {} }
+    window.actualizarContador();
   }
 
   function syncPrintableChecklist() {
@@ -691,6 +709,8 @@
   }
 
   function syncSimpleProgress() {
+    // Mi panel gestiona sus propias marcas y los errores de escritura.
+    if (document.getElementById('allTasks')) return;
     document.querySelectorAll('input[type="checkbox"][data-key]').forEach((box) => {
       const key = box.dataset.key; if (!MASTER_KEYS.includes(key)) return;
       const master = readMaster();
@@ -988,6 +1008,8 @@
 
   migrateLegacyProgress();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aplicar, { once:true }); else aplicar();
+  window.addEventListener('papelesbebe:checklist-ready', syncAppChecklist);
+  window.addEventListener('pageshow', event => { if (event.persisted) aplicar(); });
   window.addEventListener('storage', aplicar);
   window.addEventListener('papelesbebe:progress', aplicar);
 

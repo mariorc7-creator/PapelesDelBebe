@@ -239,3 +239,16 @@ main:has(#accesos-guia) .revision-sitio {font-size:1rem!important; line-height:1
   /* La ruta no presenta «Siguiente» con dos tamaños de texto distintos. */
   #pb-route-context a.pb-route-next :is(.pb-route-next-label,strong){font-size:inherit!important;line-height:inherit!important}
 }
+
+/* Acceso al resumen desde el plan personalizado. */
+#resultado .plan-panel-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #c8d1e8;border-radius:10px;color:#414ba4;text-decoration:none}
+#resultado .plan-panel-link:hover{background:#eef3ff}
+#resultado .plan-panel-link:focus-visible{outline:3px solid #414ba4;outline-offset:3px}
+#planSaveError{max-width:760px;margin:12px auto}
+#planSaveError[hidden]{display:none}
+#cuestionario .plan-exit{display:inline-flex;align-items:center;min-height:44px;margin:6px 0;color:#414ba4}
+#cuestionario #preguntaActual:focus:not(:focus-visible){outline:none}
+@media(max-width:840px){
+  body:has(#cuestionario)>main:not([class]){padding-inline:14px}
+  #cuestionario .opcion-texto{min-width:0}
+}

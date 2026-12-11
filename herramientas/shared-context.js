@@ -1,8 +1,8 @@
 (() => {
   const STORAGE_KEY = 'papelesbebe_shared_context_v1';
   const path = window.location.pathname;
-  const eligible = path.startsWith('/herramientas/') || path.startsWith('/checklist/');
-  if (!eligible) return;
+  // La comunidad del cuestionario pertenece al plan, no a una simulación anterior.
+  if (!path.startsWith('/herramientas/')) return;
 
   function readContext() {
     try {

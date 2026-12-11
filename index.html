@@ -59,7 +59,7 @@
         "name": "Trámites, ayudas y guías del bebé en España | Papeles del Bebé",
         "isPartOf": {"@id":"https://www.papelesdelbebe.es/#website"},
         "inLanguage": "es",
-        "dateModified": "2026-12-09"
+        "dateModified": "2026-12-11"
       }
     ]
   }
@@ -80,7 +80,8 @@
   color: #252641;
 }
 .pb-home-main {
-  width: min(1120px, calc(100% - 36px));
+  width: min(1220px, calc(100% - 40px));
+  padding: 0;
   margin: clamp(14px, 3vw, 35px) auto 48px;
 }
 .pb-home-main [hidden] { display: none !important; }
@@ -88,38 +89,85 @@
   outline: 3px solid #735bb5;
   outline-offset: 3px;
 }
-.pb-home-main :is(h1,h2,h3) { color: inherit; margin: 0; }
+.pb-home-main :is(h1,h2,h3) { color: #302641; margin: 0; }
 .pb-home-main h2 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.025em; line-height: 1.15; }
 .pb-home-main h3 { font-size: 1.2rem; line-height: 1.25; }
 .pb-home-main p { line-height: 1.55; margin: 8px 0; }
 .pb-home-cover {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(17px, 4vw, 48px);
-  padding: clamp(23px, 4.5vw, 54px);
-  border-radius: 27px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .94fr);
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(24px, 3vw, 44px);
+  border-radius: 26px;
   color: #302641;
   border: 1px solid #e8dfeb;
-  background: linear-gradient(120deg, #fcf2e7, #faf5f7 55%, #eee8f8);
+  background: linear-gradient(120deg, #fcf2e7, #fcf6f7 55%, #eee8f8);
 }
 .pb-home-cover h1 {
-  font-size: clamp(2.15rem, 5vw, 4.25rem);
-  line-height: 1.02;
-  letter-spacing: -.048em;
+  font-size: clamp(2.1rem, 4.65vw, 3.8rem);
+  line-height: 1.04;
+  letter-spacing: -.047em;
   text-wrap: balance;
 }
-.pb-home-cover p { margin: 16px 0 20px; color: #51465d; max-width: 39ch; font-size: clamp(1rem, 1.6vw, 1.18rem); }
-.pb-home-cover .pb-home-cover-note { margin: 12px 0 0; font-size: .88rem; color: #5e5267; }
+.pb-home-cover h1 span { color: #654999; white-space: nowrap; }
+.pb-home-cover p { margin: 18px 0 12px; color: #51465d; font-size: 1.18rem; }
+.pb-home-cover .pb-home-cover-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 0 0;
+  font-size: .96rem;
+  color: #5e5267;
+}
+.pb-home-cover-note svg { flex: none; color: #347165; }
+.pb-home-cover-media { position: relative; }
 .pb-home-cover-media img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
+  object-position: 52% 38%;
   border-radius: 18px;
 }
-.pb-home-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-home-paths { display: grid; gap: 10px; scroll-margin-top: 16px; }
+.pb-home-path {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 18px 12px 12px;
+  background: #fff;
+  color: #302641;
+  border: 1px solid #e3dce8;
+  border-radius: 16px;
+  text-decoration: none;
+  box-shadow: 0 3px 8px #49325706;
+}
+.pb-home-path svg {
+  background: #ffebdb;
+  color: #95491d;
+  border-radius: 12px;
+  padding: 10px;
+  width: 48px;
+  height: 48px;
+}
+.pb-home-path[data-home-stage="nacimiento"] svg { background: #def4ef; color: #166555; }
+.pb-home-path[data-home-stage="seguimiento"] svg { background: #ede7fc; color: #604095; }
+.pb-home-path strong { display: block; font-size: 1.22rem; letter-spacing: -.015em; line-height: 1.3; }
+.pb-home-path small { display: block; margin-top: 2px; color: #5e586e; font-size: .97rem; line-height: 1.35; }
+.pb-home-path::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #685782;
+  border-top: 2px solid #685782;
+  transform: rotate(45deg);
+}
+.pb-home-path.has-plan { background: #f5f0ff; border-color: #b6a2de; }
+.pb-home-path:hover, .pb-home-path:focus-visible { background: #faf8ff; border-color: #896fbb; }
+.pb-home-path:active { background: #efe8fc; }
 .pb-home-main a.pb-home-button {
   display: inline-flex;
   align-items: center;
@@ -136,8 +184,6 @@
   text-decoration: none;
 }
 .pb-home-main a.pb-home-button:hover { text-decoration: underline; }
-.pb-home-main a.pb-home-button-main { background: #e8defa; border-color: #cbbce5; color: #44316f; }
-.pb-home-main a.pb-home-button-ghost { border-color: #d7cce1; background: #fffcfa; color: #49365f; }
 .pb-home-main a.pb-home-button-purple { background: #e8defa; color: #44316f; }
 .pb-home-main a.pb-home-button-warm { background: #f8e0c3; color: #523923; }
 .pb-home-cover a:focus-visible { outline-color: #71539e; }
@@ -146,7 +192,7 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 14px;
   margin: 16px 0 34px;
-  align-items: start;
+  align-items: stretch;
 }
 .pb-home-route, .pb-home-region {
   min-width: 0;
@@ -155,45 +201,29 @@
   border-radius: 20px;
   background: #fff;
 }
-.pb-home-route { scroll-margin-top: 85px; }
 .pb-home-region { background: #eeebf7; }
-.pb-home-stage-controls { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 10px; }
-.pb-home-stage-controls button {
-  min-height: 44px;
-  padding: 6px 9px;
-  border: 1px solid #d5cde5;
-  border-radius: 10px;
-  background: #fff;
-  color: #49365f;
-  font: inherit;
-  font-size: .86rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pb-home-stage-controls button[aria-pressed=true] { background: #4e3b75; color: #fff; border-color: #4e3b75; }
-.pb-home-stage-controls:not([hidden]) ~ [data-home-route] h3 {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+.pb-home-route ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 0 20px;
+  margin: 15px 0 0;
   padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  list-style: none;
 }
-[data-home-route] ol { margin: 4px 0 0; padding-left: 1.5rem; }
-[data-home-route] li { padding-left: .35rem; }
-[data-home-route] li::marker { color: #635085; font-weight: 750; }
-[data-home-route] a {
-  display: inline-flex;
+.pb-home-route li { border-top: 1px solid #ebe6f0; }
+.pb-home-route a {
+  display: flex;
   align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  color: #44316c;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  padding: 8px 0;
+  color: #49356e;
   text-decoration: none;
   font-weight: 700;
 }
-[data-home-route] a:hover { text-decoration: underline; }
+.pb-home-route a:hover { text-decoration: underline; }
+.pb-home-route a span { font-size: 1.25rem; }
 .pb-home-region-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
 .pb-home-region-controls select {
   flex: 1 1 200px;
@@ -270,19 +300,55 @@
 .pb-home-context h2 { font-size: 1.15rem; }
 .pb-home-context p { max-width: 76ch; font-size: .92rem; color: #514e67; }
 @media (max-width: 810px) {
-  .pb-home-cover { gap: 16px; }
+  .pb-home-route ul { grid-template-columns: 1fr; }
+  .pb-home-route a { min-height: 46px; }
+  .pb-home-cover { gap: 18px; grid-template-columns: 1.2fr 1fr; }
+  .pb-home-path { gap: 10px; padding: 10px 15px 10px 10px; }
+  .pb-home-path strong { font-size: 1.06rem; }
+  .pb-home-path small { font-size: .9rem; }
+  .pb-home-path svg { width: 40px; height: 40px; padding: 8px; }
   .pb-home-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pb-home-editorial-guide { grid-column: 1 / -1; }
 }
 @media (max-width: 690px) {
-  .pb-home-main { width: calc(100% - 28px); }
+  .pb-home-main { width: calc(100% - 24px); margin-top: 12px; }
   .pb-home-cover, .pb-home-orientation, .pb-home-editorial-grid { grid-template-columns: minmax(0,1fr); }
-  .pb-home-cover { padding: 20px; border-radius: 20px; }
-  .pb-home-cover-media img { aspect-ratio: 2.45 / 1; object-position: center 42%; max-height: 150px; }
-  .pb-home-cover p { margin: 12px 0 14px; }
+  .pb-home-cover { padding: clamp(14px, 4.5vw, 23px); border-radius: 20px; gap: 12px; }
+  .pb-home-cover h1 { font-size: clamp(1.82rem, 8.6vw, 2.5rem); }
+  .pb-home-cover p { margin: 12px 0 9px; font-size: 1rem; }
+  .pb-home-cover .pb-home-cover-note { font-size: .875rem; margin-top: 10px; }
+  .pb-home-cover-media { height: clamp(132px, 40vw, 220px); }
+  .pb-home-cover-media img { border-radius: 13px; object-position: 52% 23%; }
+  .pb-home-paths { gap: 8px; }
+  .pb-home-path { min-height: 58px; padding: 8px 14px 8px 9px; border-radius: 13px; }
+  .pb-home-path:not(.has-plan) small { display: none; }
+  .pb-home-path strong { font-size: 1rem; }
+  .pb-home-path svg { width: 38px; height: 38px; }
+  .pb-home-route ul { margin-top: 12px; }
   .pb-home-orientation { margin-bottom: 25px; }
 }
-@media (max-width: 767px) {
+@media (max-width: 360px), (max-width: 690px) and (max-height: 680px) {
+  .pb-home-path { min-height: 50px; padding-block: 6px; gap: 8px; }
+  .pb-home-path svg { width: 34px; height: 34px; padding: 6px; }
+  .pb-home-path strong { font-size: .95rem; }
+  .pb-home-cover p { margin: 8px 0; }
+}
+/* Mantener las opciones de la portada y los dos controles de consentimiento al alcance. */
+@media (max-width: 690px) {
+  .pb-home-refresh #pb-consent-banner {
+    inset: auto 8px 8px !important;
+    padding: 12px !important;
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+  }
+  .pb-home-refresh #pb-consent-banner button { min-height: 44px; }
+}
+@media (max-width: 690px) and (max-height: 610px) {
+  .pb-home-cover #pbHomeQuestion { position: absolute; clip-path: inset(50%); height: 1px; overflow: hidden; }
+  .pb-home-paths { margin-top: 10px; gap: 6px; }
+  .pb-home-refresh #pb-consent-banner > div:nth-child(2) { line-height: 1.4 !important; margin-bottom: 8px !important; }
+}
+@media (max-width: 1340px) {
   .pb-home-ia-dock:not(:empty) { display: flex; justify-content: center; margin: 12px 0; }
   .pb-home-ia-dock #papelesia-launcher {
     position: static !important; width: auto !important; height: auto !important;
@@ -314,13 +380,34 @@
 <main class="pb-home-main" id="portada">
   <section class="pb-home-cover" aria-labelledby="pbHomeTitle">
     <div class="pb-home-cover-copy">
-      <h1 id="pbHomeTitle">Trámites y ayudas para tu bebé, en orden</h1>
-      <p>Organiza el papeleo del nacimiento, consulta las ayudas de tu comunidad y prepara lo que necesitarás en casa.</p>
-      <div class="pb-home-hero-actions">
-        <a class="pb-home-button pb-home-button-main" href="/mi-panel/">Abrir Mi panel <span aria-hidden="true">→</span></a>
-        <a class="pb-home-button pb-home-button-ghost" href="#por-donde-empezar">Encontrar mi primer paso <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="pb-home-cover-note">Gratis y sin registro.</p>
+      <h1 id="pbHomeTitle">Trámites y ayudas para <span>tu bebé</span></h1>
+      <p id="pbHomeQuestion">¿En qué momento estás?</p>
+      <nav class="pb-home-paths" id="por-donde-empezar" aria-labelledby="pbHomeQuestion">
+        <a class="pb-home-path" data-home-stage="espera" href="/antes-del-parto/#preparacion-embarazo">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M12 18l-3-3a1.8 1.8 0 0 1 3-2 1.8 1.8 0 0 1 3 2z"/>
+          </svg>
+          <span><strong>Antes del parto</strong><small>Prepara los documentos y consulta las ayudas</small></span>
+        </a>
+        <a class="pb-home-path" data-home-stage="nacimiento" href="/tramites-bebe/#pasos-tramites">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.3 10a9 9 0 0 1 17.4 0 2.5 2.5 0 0 1 0 5 9.2 9.2 0 0 1-17.4 0 2.5 2.5 0 0 1 0-5ZM12 3.3c-3 3.6 1 5 2 2.7M9 12v.6m6-.6v.6M10 16q2 2 4 0"/>
+          </svg>
+          <span><strong>Acaba de nacer</strong><small>Consulta los siete trámites tras el nacimiento</small></span>
+        </a>
+        <a class="pb-home-path" data-home-stage="seguimiento" id="pbHomeContinue" href="/mi-panel/">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="2.5" width="8" height="4.5" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 14l2.5 2.5L16 11"/>
+          </svg>
+          <span><strong>Continuar mis trámites</strong><small>Abre Mi panel y revisa lo que te queda</small></span>
+        </a>
+      </nav>
+      <p class="pb-home-cover-note">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 4.5-5"/>
+        </svg>
+        Gratis y sin registro
+      </p>
     </div>
     <div class="pb-home-cover-media">
       <img src="/portada-familia.webp" width="1000" height="750" alt="" fetchpriority="high">
@@ -328,37 +415,14 @@
   </section>
 
   <div class="pb-home-orientation">
-    <section class="pb-home-route" id="por-donde-empezar" aria-labelledby="pbHomeRouteTitle">
-      <h2 id="pbHomeRouteTitle">¿Por dónde empiezo?</h2>
-      <div class="pb-home-stage-controls" id="pbHomeStageControls" role="group" aria-label="Momento de la familia" hidden>
-        <button type="button" data-home-stage="espera" aria-pressed="false">Antes del parto</button>
-        <button type="button" data-home-stage="nacimiento" aria-pressed="true">Acaba de nacer</button>
-        <button type="button" data-home-stage="seguimiento" aria-pressed="false">En trámites</button>
-      </div>
-      <section data-home-route="espera" aria-labelledby="home-stage-espera">
-        <h3 id="home-stage-espera">Estoy esperando un bebé</h3>
-        <ol>
-          <li><a href="/herramientas/calculadora-permiso-nacimiento/">Calcula el permiso por nacimiento <span aria-hidden="true">→</span></a></li>
-          <li><a href="/preparativos-bebe/">Prepara lo imprescindible <span aria-hidden="true">→</span></a></li>
-          <li><a href="/antes-del-parto/">Revisa la lista antes del parto <span aria-hidden="true">→</span></a></li>
-        </ol>
-      </section>
-      <section data-home-route="nacimiento" aria-labelledby="home-stage-nacimiento">
-        <h3 id="home-stage-nacimiento">Acaba de nacer</h3>
-        <ol>
-          <li><a href="/registro-civil-bebe/">Comprueba el Registro Civil <span aria-hidden="true">→</span></a></li>
-          <li><a href="/alta-bebe-seguridad-social/">Da de alta al bebé en la Seguridad Social <span aria-hidden="true">→</span></a></li>
-          <li><a href="/tarjeta-sanitaria-bebe/">Solicita su tarjeta sanitaria <span aria-hidden="true">→</span></a></li>
-        </ol>
-      </section>
-      <section data-home-route="seguimiento" aria-labelledby="home-stage-seguimiento">
-        <h3 id="home-stage-seguimiento">Ya estoy con los trámites</h3>
-        <ol>
-          <li><a href="/mi-panel/">Continúa en Mi panel <span aria-hidden="true">→</span></a></li>
-          <li><a href="/herramientas/buscador-ayudas/">Consulta posibles ayudas <span aria-hidden="true">→</span></a></li>
-          <li><a href="/documentos-tramites-bebe/">Prepara los documentos pendientes <span aria-hidden="true">→</span></a></li>
-        </ol>
-      </section>
+    <section class="pb-home-route" aria-labelledby="pbHomeRouteTitle">
+      <h2 id="pbHomeRouteTitle">Acceso directo a trámites</h2>
+      <ul>
+        <li><a href="/registro-civil-bebe/">Registro Civil <span aria-hidden="true">→</span></a></li>
+        <li><a href="/alta-bebe-seguridad-social/">Seguridad Social <span aria-hidden="true">→</span></a></li>
+        <li><a href="/tarjeta-sanitaria-bebe/">Tarjeta sanitaria <span aria-hidden="true">→</span></a></li>
+        <li><a href="/documentos-tramites-bebe/">Documentos necesarios <span aria-hidden="true">→</span></a></li>
+      </ul>
     </section>
     <section class="pb-home-region" aria-labelledby="pb-home-region-title">
 <h2 id="pb-home-region-title">Ayudas en tu comunidad</h2>
@@ -435,37 +499,73 @@
     </div>
   </footer>
 
-<script src="app.js"></script>
+<script src="/plan-familiar.js"></script>
   <script src="qa-fixes.js?v=20261011-3"></script>
   <script src="config.js"></script>
   <script src="papelesia.js"></script>
-  <script>
-function abrirComunidadSeleccionada() {
-    const sel = document.getElementById("selectorComunidadHome");
-    if (sel && sel.value) window.location.href = sel.value;
-  }
-
-  function abrirPapelesIA() {
-    const panel = document.getElementById('papelesia-panel');
-    const launcher = document.getElementById('papelesia-launcher');
-    if (panel && panel.classList.contains('abierto')) return;
-    if (launcher) launcher.click();
-  }
-  </script>
   <script src="/analytics.js"></script>
-<script>(function(){const select=document.getElementById('pbHomeRegion'),go=document.getElementById('pbHomeRegionGo'),status=document.getElementById('pbHomeRegionStatus');if(!select||!go||!status)return;select.disabled=false;const key='pb-home-region-v1';try{const saved=localStorage.getItem(key);if(saved&&Array.from(select.options).some(o=>o.value===saved))select.value=saved;}catch(_){}function render(){const selected=select.options[select.selectedIndex];go.href=select.value?'/comunidades/'+select.value+'/':'/comunidades/';go.hidden=!select.value;if(select.value)go.setAttribute('aria-label','Ver ayudas de '+selected.textContent);else go.removeAttribute('aria-label');status.textContent=select.value?'Comunidad seleccionada: '+selected.textContent+'.':'';}select.addEventListener('change',function(){try{if(select.value)localStorage.setItem(key,select.value);else localStorage.removeItem(key);}catch(_){}render();});render();})();</script><script>(function(){const dock=document.getElementById('pbHomeIaDock'), launcher=document.getElementById('papelesia-launcher');if(!dock||!launcher)return;const mq=window.matchMedia('(max-width:767px)');const label=launcher.querySelector('span:last-child');function place(){if(mq.matches){dock.appendChild(launcher);if(label)label.textContent='Preguntar a PapelesIA';}else{document.body.appendChild(launcher);if(label)label.textContent='PapelesIA';}}if(mq.addEventListener)mq.addEventListener('change',place);place();})();</script>
 <script>
 (() => {
-  const controls = document.getElementById('pbHomeStageControls');
-  const buttons = [...controls.querySelectorAll('button')];
-  const routes = [...document.querySelectorAll('[data-home-route]')];
-  function show(stage) {
-    for (const route of routes) route.hidden = route.dataset.homeRoute !== stage;
-    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.homeStage === stage));
+  const select = document.getElementById('pbHomeRegion');
+  const go = document.getElementById('pbHomeRegionGo');
+  const status = document.getElementById('pbHomeRegionStatus');
+  const resume = document.getElementById('pbHomeContinue');
+  const hint = resume.querySelector('small');
+  const defaultHint = hint.textContent;
+  select.disabled = false;
+  const params = new URLSearchParams(location.search);
+  const comunidad = PBPlan.regionName(params.get('comunidad'));
+  if (comunidad) PBPlan.setRegion(comunidad);
+  if (params.get('empezar') === '1') location.replace('/checklist/');
+  function refreshPlan() {
+    const started = PBPlan.hasAnswers();
+    resume.classList.toggle('has-plan', started);
+    if (!started) {
+      resume.href = '/mi-panel/';
+      hint.textContent = defaultHint;
+      return;
+    }
+    const step = PBPlan.nextStep(PBPlan.answers());
+    resume.href = step === 7 ? '/checklist/completada/' : '/checklist/';
+    hint.textContent = step === 7 ? 'Ver mi plan personalizado' : 'Cuestionario · Paso ' + step + ' de 6';
   }
-  for (const button of buttons) button.addEventListener('click', () => show(button.dataset.homeStage));
-  show('nacimiento');
-  controls.hidden = false;
+  function render(saved = true) {
+    refreshPlan();
+    const name = select.options[select.selectedIndex].textContent;
+    go.href = select.value ? '/comunidades/' + select.value + '/' : '/comunidades/';
+    go.hidden = !select.value;
+    if (select.value) go.setAttribute('aria-label', 'Ver ayudas de ' + name);
+    else go.removeAttribute('aria-label');
+    status.classList.toggle('pb-home-visually-hidden', saved);
+    status.textContent = saved ? (select.value ? 'Comunidad seleccionada: ' + name + '.' : '')
+      : 'Puedes consultar las ayudas, pero tu navegador no ha guardado la comunidad.';
+  }
+  function restore() {
+    select.value = PBPlan.getRegion();
+    render();
+  }
+  select.addEventListener('change', () => render(PBPlan.setRegion(select.value)));
+  window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
+  });
+  restore();
+})();
+</script>
+<script>
+(() => {
+  const dock = document.getElementById('pbHomeIaDock');
+  const launcher = document.getElementById('papelesia-launcher');
+  if (!dock || !launcher) return;
+  const narrow = window.matchMedia('(max-width: 1340px)');
+  const label = launcher.querySelector('span:last-child');
+  function place() {
+    (narrow.matches ? dock : document.body).appendChild(launcher);
+    if (label) label.textContent = narrow.matches ? 'Preguntar a PapelesIA' : 'PapelesIA';
+  }
+  if (narrow.addEventListener) narrow.addEventListener('change', place);
+  else narrow.addListener(place);
+  place();
 })();
 </script>
 </body>

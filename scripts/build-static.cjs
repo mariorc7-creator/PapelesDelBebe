@@ -153,8 +153,8 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<a\b[^>]*href=["']\/checklist\/\?comunidad=[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, '');
     html = html.replace(/<a\b[^>]*href=["']\/checklist\/["'][^>]*>\s*Mi checklist\s*<\/a>/gi, '');
   }
-  // No dirigir al usuario a una experiencia de checklist que ya no promocionamos.
-  html = html.replace(/href=(["'])\/checklist\/(?:\?comunidad=[^"']*)?\1/gi, 'href="/mi-panel/"');
+  // El panel es el punto de entrada al cuestionario personalizado.
+  if (rel !== 'mi-panel/index.html') html = html.replace(/href=(["'])\/checklist\/(?:\?comunidad=[^"']*)?\1/gi, 'href="/mi-panel/"');
   html = html.replace(/(<a\b[^>]*href=["']\/mi-panel\/["'][^>]*>)\s*Crear mi checklist personalizada[^<]*(<\/a>)/gi, '$1Abrir mis trámites$2');
   html = html.replace(/(<a\b[^>]*href=["']\/mi-panel\/["'][^>]*>)\s*Mi checklist\s*(<\/a>)/gi, '$1Mis trámites$2');
   html = html.replace(/(<a\b[^>]*href=["']\/mi-panel\/["'][^>]*>)\s*lista de ayudas y trámites\s*(<\/a>)/gi, '$1panel de trámites$2');
