@@ -15,7 +15,7 @@ Queremos que una familia obtenga un plan útil en menos de un minuto desde el m�
 | 7 | Mejorar el diseño móvil | Alto | Poder completar el recorrido con una mano, con teclado o con lector de pantalla y retomarlo tras una interrupción. |
 | 8 | Evolucionar PapelesIA | Alto | Resolver dudas concretas con fuentes oficiales y fechas de revisión. Pedir consentimiento antes de usar información personal. |
 
-Las prioridades 1 y 2 están publicadas. La prioridad 3 está implementada en la rama de trabajo y pendiente de publicación. La siguiente es la prioridad 4.
+Las prioridades 1, 2 y 3 están publicadas. La siguiente es la prioridad 4, el calendario de plazos y recordatorios.
 
 ## Entrega 1 · Un único recorrido
 
