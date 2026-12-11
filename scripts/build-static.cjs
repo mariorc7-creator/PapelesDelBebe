@@ -130,7 +130,6 @@ function applyPageFixes(html, relPath) {
     'deduccion-nacimiento-castilla-la-mancha-2026/index.html',
     'tarjeta-sanitaria-bebe-comunitat-valenciana/index.html',
     'tarjeta-sanitaria-bebe-galicia/index.html',
-    'titulo-familia-numerosa-andalucia/index.html',
     'titulo-familia-numerosa-la-rioja/index.html',
     'titulo-familia-monoparental-comunitat-valenciana/index.html',
     'ayuda-partos-multiples-aragon/index.html',
