@@ -170,6 +170,9 @@
     select.addEventListener('change', () => changeStatus(step, select.value));
     const links = document.createElement('div');
     const button = stepButton(step, 'Documentos y ayuda', true);
+    const docs = document.createElement('span');
+    docs.textContent = 'Documentos y ';
+    button.replaceChildren(docs, 'ayuda');
     button.setAttribute('aria-label','Documentos y ayuda de ' + step.name);
     const guide = linkTo(['Ver guía →',step.href]);
     guide.setAttribute('aria-label','Ver guía de ' + step.name);
