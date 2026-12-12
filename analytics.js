@@ -148,6 +148,18 @@
       banner.querySelector('#pb-reject-analytics').textContent = 'Rebutja';
       banner.querySelector('#pb-accept-analytics').textContent = 'Accepta l’analítica';
     }
+    if (window.matchMedia('(max-width: 650px)').matches) {
+      banner.children[0].remove();
+      const info = banner.firstElementChild;
+      info.firstChild.textContent = ca
+        ? 'Si acceptes, Google Analytics 4 mesurarà les visites. '
+        : 'Si aceptas, Google Analytics 4 medirá las visitas. ';
+      info.querySelector('a').textContent = ca ? 'Galetes' : 'Cookies';
+      info.style.cssText = 'font-size:14px;line-height:1.35;margin-bottom:8px';
+      banner.style.padding = '10px 12px';
+      banner.lastElementChild.style.justifyContent = 'space-evenly';
+      banner.querySelector('#pb-accept-analytics').textContent = ca ? 'Accepta' : 'Aceptar';
+    }
     document.body.appendChild(banner);
     document.getElementById('pb-accept-analytics').addEventListener('click', () => { saveChoice('accepted'); removeBanner(); loadGa4(); });
     document.getElementById('pb-reject-analytics').addEventListener('click', () => { saveChoice('rejected'); removeBanner(); });

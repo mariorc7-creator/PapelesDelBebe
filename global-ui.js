@@ -1030,3 +1030,77 @@
   // Páginas estáticas: aplicar al cargar y cuando cambie el progreso.
   // Evitar reescaneos y mutaciones en cascada del DOM en dispositivos móviles.
 })();
+// Guías de lectura en móvil. El primer bloque conserva la respuesta rápida.
+(() => {
+  const mobile = matchMedia('(max-width: 650px)');
+  const sections = [...document.querySelectorAll('main > section.contenido-informativo, main > .hero > section.contenido-informativo, main [data-hub-block=detail] > section.contenido-informativo')];
+  if (sections.length < 2 || !document.querySelector('main > .hero')) return;
+  const folds = [];
+  function reveal() {
+    if (!location.hash) return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); }
+    catch { return; }
+    if (!target) return;
+    const fold = folds.find(el => el.contains(target) || el.parentElement === target);
+    if (fold) {
+      fold.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  function layout() {
+    if (!mobile.matches) {
+      for (const fold of folds.splice(0)) {
+        const summary = fold.firstElementChild;
+        fold.replaceWith(...summary.childNodes, ...Array.from(fold.childNodes).slice(1));
+      }
+      return;
+    }
+    if (folds.length) return;
+    for (const section of sections.slice(1)) {
+      if (section.querySelector('form,script,input,iframe')) continue;
+      const titles = [...section.querySelectorAll(':scope > h2')];
+      for (const [index,title] of titles.entries()) {
+        if (title.id === 'respuesta-rapida' || title.querySelector('a,button')) continue;
+        const content = [];
+        for (let node = title.nextSibling; node && node !== titles[index+1]; node = node.nextSibling) {
+          content.push(node);
+        }
+        if (!content.some(node => node.textContent.trim())) continue;
+        const fold = document.createElement('details');
+        fold.className = 'pb-guide-fold';
+        const summary = document.createElement('summary');
+        title.before(fold);
+        summary.append(title);
+        fold.append(summary,...content);
+        folds.push(fold);
+      }
+    }
+    reveal();
+  }
+  for (const table of document.querySelectorAll('main table.pb-hub-table')) {
+    const headers = [...table.querySelectorAll('thead th')];
+    if (!headers.length || !table.tBodies.length) continue;
+    const rows = [...table.tBodies[0].rows];
+    if (rows.some(row => row.cells.length !== headers.length)) continue;
+    for (const row of rows) {
+      [...row.cells].forEach((cell,i) => cell.dataset.label = headers[i].textContent.trim());
+    }
+    table.classList.add('pb-stacked');
+  }
+  layout();
+  mobile.addEventListener('change',layout);
+  window.addEventListener('hashchange',reveal);
+  window.addEventListener('beforeprint',() => {
+    for (const fold of folds) if (!fold.open) {
+      fold.dataset.restoreClosed = '1';
+      fold.open = true;
+    }
+  });
+  window.addEventListener('afterprint',() => {
+    for (const fold of folds) if (fold.dataset.restoreClosed) {
+      fold.open = false;
+      delete fold.dataset.restoreClosed;
+    }
+  });
+})();

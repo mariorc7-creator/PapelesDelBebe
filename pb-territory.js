@@ -14,6 +14,19 @@
   function save(value){
     try{if(valid(value))localStorage.setItem(KEY,value);else localStorage.removeItem(KEY)}catch(_){}
   }
+  if (simulator && window.PBPlan) {
+    const restore = () => {
+      const name = PBPlan.regionName(PBPlan.getRegion());
+      simulator.value = valid(name) ? name : '';
+    };
+    if (!simulator.value) restore();
+    simulator.addEventListener('change', () => PBPlan.setRegion(simulator.value));
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
+    return;
+  }
   const stored=read();
   if(stored && !input.value)input.value=stored;
   input.addEventListener('change',()=>{

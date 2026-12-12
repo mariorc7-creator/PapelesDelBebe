@@ -125,3 +125,21 @@
     .pb-family-panel main.pb-simple .panel-top #nextLabel {font-size:.68rem}
   }
 }
+
+@media screen {
+  .pb-family-panel .plan-links, #planDates>div {
+    display:flex; align-items:center; justify-content:space-between; gap:0 12px;
+  }
+  .pb-family-panel .plan-links {flex-wrap:wrap; margin-top:6px}
+  .pb-family-panel .plan-links a {
+    display:inline-flex; min-height:44px; align-items:center; color:var(--purple);
+    font-size:.875rem; font-weight:650; text-underline-offset:3px;
+  }
+  #planDates:not(:empty) {border-top:1px solid var(--line); padding-top:10px}
+  #planDates>div {font-size:.875rem}
+  #planDates button {cursor:pointer}
+  .pb-family-panel #pbReminderChoice input {width:100%; box-sizing:border-box; margin-bottom:8px}
+}
+@media print {
+  .plan-links, #pbReminderChoice {display:none!important}
+}

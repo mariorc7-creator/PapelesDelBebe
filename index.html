@@ -518,6 +518,21 @@
   if (comunidad) PBPlan.setRegion(comunidad);
   if (params.get('empezar') === '1') location.replace('/checklist/');
   function refreshPlan() {
+    let progress;
+    try { progress = JSON.parse(localStorage.getItem(PBPlan.progressKey)); } catch (_) {}
+    const keys = ['registro','seguridad-social','tarjeta-sanitaria','padron','prestacion','deduccion','ayudas'];
+    const done = keys.filter(key => progress?.[key] === true).length;
+    const active = done || keys.some(key => progress?.estados?.[key] || progress?.fechas?.[key]) || progress?.ayudasParciales?.length;
+    const nav = resume.parentElement;
+    resume.querySelector('strong').textContent = active ? 'Continuar mi plan' : 'Continuar mis trámites';
+    if (active) {
+      nav.prepend(resume);
+      resume.classList.add('has-plan');
+      resume.href = '/mi-panel/';
+      hint.textContent = done + ' de 7 trámites revisados';
+      return;
+    }
+    nav.append(resume);
     const started = PBPlan.hasAnswers();
     resume.classList.toggle('has-plan', started);
     if (!started) {
@@ -547,7 +562,7 @@
   select.addEventListener('change', () => render(PBPlan.setRegion(select.value)));
   window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
   window.addEventListener('storage', e => {
-    if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
+    if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey || e.key === PBPlan.progressKey) restore();
   });
   restore();
 })();

@@ -55,6 +55,7 @@
     const data = {};
     root.querySelectorAll('input,select').forEach(el => {
       const key = el.name || el.id;
+      if (key === 'comunidad' && window.PBPlan) return;
       if (!ALLOWED.has(key)) return;
       if (el.type === 'radio') {
         if (el.checked) data[key] = el.value;
@@ -70,6 +71,7 @@
   function restoreAllowedFields(toolState) {
     if (!toolState || !toolState.fields) return;
     Object.entries(toolState.fields).forEach(([key,value]) => {
+      if (key === "comunidad" && window.PBPlan) return;
       if (!ALLOWED.has(key)) return;
       const nodes = [...document.querySelectorAll(`[name="${CSS.escape(key)}"],#${CSS.escape(key)}`)];
       nodes.forEach(el => {
@@ -167,6 +169,9 @@
     const note = document.createElement('div');
     note.className = 'pb-autosave-note';
     note.innerHTML = '<span aria-hidden="true">✓</span><div><strong>Puedes continuar mañana</strong><small>Guardamos en este navegador las opciones administrativas básicas. Los datos de circunstancias especiales no se conservan. Al generar un resultado, las respuestas del formulario se envían para calcularlo.</small></div>';
+    if (path === '/herramientas/buscador-ayudas/') {
+      note.querySelector('small').textContent = 'Guardamos las opciones básicas en este navegador. El simulador calcula aquí el resultado, sin enviar tus respuestas al servidor.';
+    }
     note.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;padding:11px 13px;border:1px solid #cfe7d8;background:#f7fcf9;border-radius:13px;color:#25563a';
     note.querySelector('small').style.cssText='display:block;margin-top:2px;color:#5d6f64;line-height:1.4';
     form.appendChild(note);
@@ -178,6 +183,7 @@
     // En portada, el hero de regreso ya ofrece continuar y reiniciar.
     if (path === '/' && document.body.classList.contains('pb-returning')) return;
     const state = read();
+    if (['visit','leave'].includes(state.last?.reason) && !Object.keys(state.tools?.[state.last.path]?.fields || {}).length) return;
     if (!state.last || !state.last.path || state.last.path === '/mi-panel/') return;
     if (document.getElementById('pb-resume-card')) return;
     const target = state.last.path;
@@ -214,12 +220,12 @@
       if (ALLOWED.has(key) || el.matches('[data-key]')) saveCurrent('change');
     }, true);
     document.addEventListener('submit', () => saveCurrent('submit'), true);
-    window.addEventListener('pagehide', () => { if (!journeyCleared) saveCurrent('leave'); });
+
 
     setTimeout(() => {
       addAutosaveNotice();
       addResumeCard();
-      if (TOOL_LABELS[path]) saveCurrent('visit');
+
     }, 0);
 
     window.PapelesBebeWorkspace = { read, save: saveCurrent, clear: clearJourney };

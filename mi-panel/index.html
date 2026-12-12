@@ -96,6 +96,12 @@
     <p id="pbFamilySummary">Guarda tu progreso en este navegador, sin registrarte.</p>
     <div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
 <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+    <nav class="plan-links" aria-label="Mi plan">
+      <a href="#moreSteps">Trámites</a>
+      <a href="/documentos-tramites-bebe/" id="planDocs">Documentos</a>
+      <a href="/herramientas/buscador-ayudas/">Buscar ayudas</a>
+    </nav>
+    <div id="planDates" aria-live="polite"></div>
   </div>
   <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
 </section>
@@ -130,6 +136,16 @@
     <select id="currentStatus"></select>
     <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
   </div>
+<details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
+<summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">Anotar un plazo o recordatorio</summary>
+<div style="border-top:1px solid #ebedf4;padding:14px 16px">
+<p style="font-size:.88rem;line-height:1.55;color:#657086;margin:0 0 10px">Guarda una fecha personal en este navegador. Comprueba el plazo oficial en la guía. Para recibir avisos, guarda también el evento en Google Calendar.</p>
+<strong id="reminderStep"></strong><label for="pbReminderDate" style="display:block;font-size:.85rem;font-weight:750;margin-bottom:6px">Fecha que prefieres</label>
+<input type="date" id="pbReminderDate" required style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
+<button type="button" id="saveDate">Guardar en mi panel</button>
+<a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar →</a>
+<p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
+</div></details>
 </section>
 <div id="waitingList" class="panel-note" hidden></div>
 <aside id="suggestions" class="panel-note" hidden>
@@ -149,15 +165,7 @@
 <section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
 <h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca la casilla si ya lo has revisado o elige su estado. «Finalizado» y «No me corresponde» también cuentan como revisados. Solo tú actualizas estos estados.</p><div id="allTasks" class="tasks"></div>
 <p class="pb-panel-extras"><a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
-<details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
-<summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">📅 Añadir a Google Calendar</summary>
-<div style="border-top:1px solid #ebedf4;padding:14px 16px">
-<p style="font-size:.88rem;line-height:1.55;color:#657086;margin:0 0 10px">Elige una fecha y abre el recordatorio en Google Calendar. Allí tendrás que pulsar «Guardar». Es una fecha personal, no un plazo legal.</p>
-<strong id="reminderStep"></strong><label for="pbReminderDate" style="display:block;font-size:.85rem;font-weight:750;margin-bottom:6px">Fecha que prefieres</label>
-<input type="date" id="pbReminderDate" required style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
-<a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar →</a>
-<p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
-</div></details>
+
 <section class="pb-pdf-capture" aria-labelledby="pbPdfTitle"><div class="pb-pdf-copy"><span class="pb-pdf-kicker">TU RESUMEN, SIN REGISTRO</span><h2 id="pbPdfTitle">Guarda tu plan de trámites en PDF</h2><p>Descarga los siete pasos con tu progreso actual, las gestiones pendientes y enlaces a sus guías. No necesitas dejar tu correo.</p><button type="button" id="pbDownloadPlan">Imprimir o guardar como PDF <span aria-hidden="true">→</span></button><p class="pb-pdf-note">Se genera desde el navegador. El PDF recoge tus marcas personales y no acredita la aprobación de trámites.</p></div><div class="pb-email-soon" aria-labelledby="pbEmailSoonTitle"><span class="pb-email-label">PRÓXIMAMENTE</span><h3 id="pbEmailSoonTitle">Recordatorios por email</h3><p>Estamos preparando avisos voluntarios según la edad del bebé, con trámites, ayudas y fechas a revisar.</p><p class="pb-email-note">Todavía no recogemos direcciones de correo. Cuando esté disponible, podrás suscribirte por separado y darte de baja cuando quieras.</p></div></section>
 <p class="footnote">Tus marcas se guardan únicamente en este navegador, sin registro. No confirman la resolución de ningún trámite. Comprueba siempre los requisitos y plazos oficiales.</p>
 <section class="pb-print-summary" id="pbPrintSummary">

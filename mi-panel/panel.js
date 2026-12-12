@@ -26,7 +26,7 @@
     clearPlan.hidden=!started && !answers.comunidad && !Object.keys(state).length && !PBDocuments.hasMarks();
   }
   clearPlan.addEventListener('click',()=>{
-    if(!window.confirm('¿Borrar tu comunidad, respuestas, preferencia de acceso, estados y marcas de documentos en este navegador?'))return;
+    if(!window.confirm('¿Borrar tu comunidad, respuestas, preferencia de acceso, fechas, estados y marcas de documentos en este navegador?'))return;
     if(!PBPlan.clear({includeDocuments:true})){
       const error=document.getElementById('saveError');
       error.textContent='No se ha podido borrar el plan. Revisa los permisos del navegador.';
@@ -97,6 +97,44 @@
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate()+7);
   reminderDate.value=fmtLocalDate(tomorrow);
+  function renderOverview() {
+    const ready = steps.reduce((sum, step) => sum + PBDocuments.checked(step.docs || step.key).length, 0);
+    byId('planDocs').textContent = ready ? 'Documentos · ' + ready : 'Documentos';
+    const dates = steps.filter(step => /^\d{4}-\d{2}-\d{2}$/.test(state.fechas?.[step.key]) &&
+      !['finalizado','no-aplica'].includes(guidance.status(state,step.key)));
+    const list = byId('planDates');
+    list.replaceChildren();
+    if (!dates.length) return;
+    const heading = document.createElement('strong');
+    heading.textContent = 'Mis fechas';
+    list.append(heading);
+    const today = fmtLocalDate(new Date());
+    dates.sort((a,b) => state.fechas[a.key].localeCompare(state.fechas[b.key]));
+    for (const step of dates) {
+      const value = state.fechas[step.key];
+      const date = value.split('-').reverse().join('/');
+      const row = document.createElement('div');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Quitar';
+      remove.setAttribute('aria-label','Quitar fecha de ' + step.name);
+      remove.onclick = () => {
+        const updated = read();
+        if (updated.fechas) delete updated.fechas[step.key];
+        write(updated);
+      };
+      row.append(stepButton(step, (value === today ? 'Hoy' : value < today ? 'Pasó · ' + date : date) + ' · ' + step.name),remove);
+      list.append(row);
+    }
+  }
+  byId('saveDate').onclick = () => {
+    updateReminder(current);
+    if (!current || !reminderLink.hasAttribute('href')) return;
+    const updated = read();
+    updated.fechas = {...updated.fechas, [current.key]:reminderDate.value};
+    write(updated);
+    if (byId('saveError').hidden) reminderStatus.textContent = 'Fecha guardada en Mi panel.';
+  };
   function updateReminder(next){
     reminder.hidden=!next;
     reminderDate.min=fmtLocalDate(new Date());
@@ -242,6 +280,7 @@
         if (PBDocuments.save(id, marks)) {
           error.hidden = true;
           renderPlan();
+          renderOverview();
         } else {
           box.checked = !box.checked;
           error.hidden = false;
@@ -314,7 +353,10 @@
       byId('stepDocs').open = false;
       byId('stepHelp').open = false;
     }
+    if (current !== selected) reminder.open = false;
     current = selected;
+    renderOverview();
+    reminderDate.value = state.fechas?.[current?.key] || fmtLocalDate(tomorrow);
     byId('preferWithoutId').checked = state.canal === 'sin-certificado';
     byId('pbFamilySummary').textContent = guidance.summary(profile,new Date());
     byId('progressText').textContent = done + ' de 7 pasos revisados';

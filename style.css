@@ -252,3 +252,43 @@ main:has(#accesos-guia) .revision-sitio {font-size:1rem!important; line-height:1
   body:has(#cuestionario)>main:not([class]){padding-inline:14px}
   #cuestionario .opcion-texto{min-width:0}
 }
+
+@media screen and (max-width:650px) {
+  body main section.contenido-informativo:has(> .pb-guide-fold):not(:has(> h2)) {
+    padding:0 14px!important; margin-block:8px!important; border-radius:12px!important;
+    box-shadow:none!important; scroll-margin-top:80px;
+  }
+  .pb-guide-fold > summary {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:48px; padding-block:8px; cursor:pointer; list-style:none;
+  }
+  .pb-guide-fold > summary::-webkit-details-marker {display:none}
+  .pb-guide-fold > summary::after {content:'+'; color:#644889; font-size:1.35rem}
+  .pb-guide-fold[open] > summary::after {content:'−'}
+  body main .pb-guide-fold > summary h2 {
+    margin:0!important; font-size:1rem!important; line-height:1.35!important; text-align:left;
+  }
+  .pb-guide-fold[open] {padding-bottom:12px}
+  .pb-hub-table-hint:has(+ .pb-hub-table-scroll .pb-stacked) {display:none}
+  body main table.pb-stacked, body main table.pb-stacked :is(tbody,tr,td,th[scope=row]) {
+    display:block!important; min-width:0!important; width:100%!important;
+    box-sizing:border-box; white-space:normal!important; overflow-wrap:anywhere;
+  }
+  body main table.pb-stacked caption {display:block!important; width:100%; padding:8px 0; box-sizing:border-box}
+  body main table.pb-stacked thead {position:absolute; clip-path:inset(50%); width:1px; overflow:hidden}
+  body main table.pb-stacked tr {margin-bottom:12px; border:1px solid #e7e1ef; border-radius:10px; overflow:hidden}
+  body main table.pb-stacked :is(td,th[scope=row]) {padding:8px 10px!important; text-align:left!important}
+  table.pb-stacked td::before {content:attr(data-label); display:block; font-size:.8rem; font-weight:700; color:#58437d}
+  body main :is(.tool-panel,.sim-card,.pb-guide-hero,.pb-regional-v2-hero) {
+    padding:16px!important; border-radius:14px!important; box-shadow:none!important;
+  }
+  body main :is(.pb-guide-hero,.pb-regional-v2-hero) h1 {font-size:1.55rem!important; line-height:1.2!important}
+}
+@media screen and (max-width:650px) {
+  main .contenido-etiqueta:has(+ .pb-guide-fold),
+  body main .pb-regional-v2-hero .pb-territorial-illustrations {display:none!important}
+  body main .pb-regional-v2-hero p {font-size:.96rem!important; line-height:1.45!important}
+}
+@media screen and (max-width:650px) {
+  .pb-guide-fold + .pb-guide-fold {border-top:1px solid #e7e1ef}
+}
