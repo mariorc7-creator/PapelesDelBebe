@@ -1,0 +1,221 @@
+{
+  "comunidad-de-madrid": [
+    {
+      "name": "Comunidad de Madrid · ayuda mensual",
+      "prepare": "Comprueba edad, renta y empadronamiento.",
+      "apply": "https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-economicas-natalidad",
+      "channel": "Revisa las notificaciones en Cuenta Digital.",
+      "follow": "https://digital.comunidad.madrid/",
+      "label": "Cómo consultar la solicitud autonómica",
+      "anchor": "estado-solicitud"
+    },
+    {
+      "name": "Ayuntamiento de Madrid · cheque bebé",
+      "prepare": "Comprueba el padrón en Madrid capital y la fecha de nacimiento o adopción.",
+      "apply": "https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=2cb9a38813180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default&vgnextoid=a9f09bcc9a861a10VgnVCM200000f921e388RCRD",
+      "channel": "Busca los requerimientos del BOAM en la ficha municipal.",
+      "follow": "https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=2cb9a38813180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default&vgnextoid=a9f09bcc9a861a10VgnVCM200000f921e388RCRD",
+      "label": "Fases y avisos del Ayuntamiento",
+      "guide": 1,
+      "anchor": "estado-cheque-bebe"
+    }
+  ],
+  "andalucia": [
+    {
+      "name": "Junta de Andalucía · parto múltiple",
+      "prepare": "Reúne la acreditación del parto y la renta familiar.",
+      "apply": "https://www.juntadeandalucia.es/organismos/serviciossocialesfamiliaseigualdad/areas/familias/ayudas-partos.html",
+      "channel": "Busca avisos de la Junta. No hemos confirmado que este expediente aparezca en línea. Si falta, contacta con la delegación territorial que recibió la solicitud.",
+      "follow": "https://www.juntadeandalucia.es/carpetaciudadana/",
+      "label": "Carpeta Ciudadana de la Junta"
+    }
+  ],
+  "aragon": [
+    {
+      "name": "Gobierno de Aragón · parto o adopción múltiple",
+      "prepare": "Plazo 2026 cerrado. Revisa las bases antes de preparar otra solicitud.",
+      "apply": "https://www.aragon.es/tramitador/-/tramite/solicitud-ayudas-partos-adopciones-multiples-1",
+      "channel": "En MiA, busca la convocatoria del año en que registraste el parto o la adopción.",
+      "follow": "https://mia.aragon.es/",
+      "label": "Trámites y notificaciones en MiA"
+    }
+  ],
+  "asturias": [
+    {
+      "name": "Principado · nacimiento o adopción",
+      "prepare": "Convocatoria 2026 cerrada. Comprueba el concejo de residencia y el año de la solicitud.",
+      "apply": "https://miprincipado.asturias.es/ast/-/dboid-6269000076025486507573",
+      "channel": "Localiza la ayuda AYUD0408T01 en miPrincipado.",
+      "follow": "https://miprincipado.asturias.es/ast/consultar-tramites",
+      "label": "Consultar mis trámites"
+    }
+  ],
+  "canarias": [
+    {
+      "name": "Canarias · deducción por nacimiento en el IRPF",
+      "prepare": "Comprueba el orden de los hijos y si corresponde un incremento por discapacidad. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Canarias.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "cantabria": [
+    {
+      "name": "Cantabria · deducción por nacimiento en el IRPF",
+      "prepare": "Comprueba qué ejercicios dan derecho a deducción por cada hijo. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Cantabria.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "castilla-la-mancha": [
+    {
+      "name": "Castilla-La Mancha · deducción por nacimiento en el IRPF",
+      "prepare": "Cuenta los menores del mismo parto o adopción. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Castilla-La Mancha.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "comunidad-valenciana": [
+    {
+      "name": "Comunitat Valenciana · deducción por nacimiento en el IRPF",
+      "prepare": "Distingue nacimiento, adopción y acogimiento. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Comunitat Valenciana.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "islas-baleares": [
+    {
+      "name": "Illes Balears · deducción por nacimiento en el IRPF",
+      "prepare": "Si recibiste un anticipo del Govern, compruébalo antes de declarar. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Illes Balears.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "la-rioja": [
+    {
+      "name": "La Rioja · deducción por nacimiento en el IRPF",
+      "prepare": "Comprueba el orden del hijo y el reparto entre progenitores. Revisa los justificantes y el ejercicio en Renta WEB.",
+      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
+      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de La Rioja.",
+      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
+      "label": "Notificaciones de la AEAT",
+      "tax": true
+    }
+  ],
+  "castilla-y-leon": [
+    {
+      "name": "Junta de Castilla y León · Bono Nacimiento",
+      "prepare": "Revisa la fecha de nacimiento o adopción y los requisitos de la Tarjeta Familia.",
+      "apply": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1284933058677/Ayuda012/1285613048295/Propuesta",
+      "channel": "Comprueba los avisos del Bono en CAUCE antes de consultar el saldo de la tarjeta.",
+      "follow": "https://www.tramitacastillayleon.jcyl.es/web/es/carpeta-ciudadana-notificaciones-electronicas.html",
+      "label": "Carpeta Ciudadana y notificaciones"
+    }
+  ],
+  "cataluna": [
+    {
+      "name": "Generalitat · prestación para familias con hijos",
+      "prepare": "Comprueba la renta familiar y el plazo desde el nacimiento o la adopción.",
+      "apply": "https://web.gencat.cat/es/seu-electronica/tramitacio/9070-prestacio-per-a-families-amb-infants-/mod/1",
+      "channel": "Busca la prestación en el Área privada y abre la resolución si ya está disponible.",
+      "follow": "https://ovt.gencat.cat/carpetaciutadana360/mfe-main-app/#/acces",
+      "label": "Área privada de la Generalitat"
+    }
+  ],
+  "ca": [
+    {
+      "name": "Generalitat · prestació per a famílies amb infants",
+      "prepare": "Comprova la renda familiar i el termini des del naixement o l’adopció.",
+      "apply": "https://web.gencat.cat/ca/seu-electronica/tramitacio/9070-prestacio-per-a-families-amb-infants-/mod/1",
+      "channel": "Busca la prestació a l’Àrea privada i obre la resolució si ja està disponible.",
+      "follow": "https://ovt.gencat.cat/carpetaciutadana360/mfe-main-app/#/acces",
+      "label": "Àrea privada de la Generalitat"
+    }
+  ],
+  "ceuta": [
+    {
+      "name": "Ciudad de Ceuta · admisión en escuelas infantiles",
+      "prepare": "Plazo ordinario 2026/27 cerrado. Pregunta a Educación por vacantes antes de presentar documentos.",
+      "apply": "https://sede.ceuta.es/controlador/controlador?cmd=tramite&modulo=tramites&tramite=SDAEE",
+      "channel": "Busca la admisión en «Mis Expedientes». Confirma con Educación la lista de plazas adjudicadas.",
+      "follow": "https://sede.ceuta.es/controlador/controlador?cmd=expedientes&modulo=carpeta",
+      "label": "Mi Carpeta de Ceuta"
+    }
+  ],
+  "extremadura": [
+    {
+      "name": "Junta de Extremadura · natalidad",
+      "prepare": "Convocatoria 2026 cerrada. Comprueba la residencia y las fechas de la próxima convocatoria.",
+      "apply": "https://www.juntaex.es/es/w/0702824",
+      "channel": "Revisa el correo postal o la notificación electrónica según elegiste al solicitarla. No hemos confirmado una consulta en línea del expediente.",
+      "follow": "https://www.juntaex.es/es/w/0702824",
+      "label": "Modalidades de notificación y órgano gestor"
+    }
+  ],
+  "galicia": [
+    {
+      "name": "Xunta · Tarxeta Benvida",
+      "prepare": "Comprueba el límite de renta y la fecha del nacimiento o la adopción.",
+      "apply": "https://sede.xunta.gal/detalle-procedemento?codtram=BS403B",
+      "channel": "Busca el procedimiento BS403B en la carpeta de la Xunta para revisar requerimientos.",
+      "follow": "https://sede.xunta.gal/a-mina-sede",
+      "label": "Acceder a A miña sede"
+    }
+  ],
+  "melilla": [
+    {
+      "name": "Ciudad de Melilla · ayuda de escuela infantil",
+      "prepare": "Consulta con Servicios Sociales los documentos del primer ciclo para menores de tres años y la convocatoria aplicable.",
+      "apply": "https://sede.melilla.es/sta/Relec/CatalogDetail?action=info&dboidProcedure=6262601011903142907187&dboidRequest=6269001034741491007187&urlBack=NO",
+      "channel": "Localiza la ayuda de acceso a escuelas infantiles de Servicios Sociales, distinta de la solicitud de plaza.",
+      "follow": "https://sede.melilla.es/sta/CarpetaPrivate/Login?APP_CODE=STA&PAGE_CODE=EXPEDIENTES_FULL",
+      "label": "Mis Expedientes de Melilla",
+      "officialOnly": true
+    }
+  ],
+  "navarra": [
+    {
+      "name": "Gobierno de Navarra · conciliación monoparental",
+      "prepare": "Plazo 2026 cerrado. Antes de solicitar, comprueba si hay nueva convocatoria y qué acreditación familiar exige.",
+      "apply": "https://www.navarra.es/es/tramites/on/-/line/ayudas-a-familias-monoparentales-para-favorecer-la-conciliacion",
+      "channel": "Revisa los avisos de conciliación de la convocatoria que presentaste.",
+      "follow": "https://www.navarra.es/es/mi-carpeta",
+      "label": "Mi carpeta de Navarra",
+      "officialOnly": true
+    }
+  ],
+  "pais-vasco": [
+    {
+      "name": "Gobierno Vasco · ayuda mensual por hijos",
+      "prepare": "Comprueba la edad del menor y la modalidad familiar.",
+      "apply": "https://www.euskadi.eus/ayuda_subvencion/2026/ayudas-mensuales-a-familias-con-hijas-o-hijos/web01-tramite/es/",
+      "channel": "Busca la ayuda mensual en Mi carpeta y revisa si te piden documentación.",
+      "follow": "https://www.euskadi.eus/mi-carpeta/web01-sede/es/",
+      "label": "Mi carpeta de Euskadi"
+    }
+  ],
+  "region-de-murcia": [
+    {
+      "name": "Región de Murcia · ayudas a familias",
+      "prepare": "Plazo 2026 cerrado. Comprueba el tipo de familia admitido en el procedimiento 2792.",
+      "apply": "https://sede.carm.es/web/pagina?IDCONTENIDO=2792&IDTIPO=240",
+      "channel": "Abre la Carpeta ciudadana de la sede y busca el procedimiento 2792 en tus expedientes y notificaciones.",
+      "follow": "https://sede.carm.es/",
+      "label": "Sede de la Región de Murcia"
+    }
+  ]
+}
