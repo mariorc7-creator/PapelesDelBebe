@@ -459,7 +459,7 @@ body.pb-aid-results-view #resultados{margin-top:26px}
 })();
 </script>
 <script src="/papelesia.js"></script>
-<script src="/plan-familiar.js"></script><script src="/pb-territory.js?v=20261020-1" defer></script><script src="/herramientas/buscador-ayudas/exportar-lista.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script>
+<script src="/plan-familiar.js"></script><script src="/pb-territory.js?v=20261213-1" defer></script><script src="/herramientas/buscador-ayudas/exportar-lista.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script>
 <script id="pb-ux22-wizard">
 (() => {
 const form=document.getElementById('simuladorForm');
@@ -481,7 +481,7 @@ const back=document.createElement('button');back.type='button';back.textContent=
 const next=document.createElement('button');next.type='button';next.textContent='Siguiente →';next.className='pb-wizard-next';
 nav.append(back,next);submit.parentNode.insertBefore(nav,submit);
 submit.textContent='Ver mis ayudas →';
-const privacy=form.querySelector('.sim-privacy');if(privacy)privacy.textContent='Tus respuestas básicas se guardan en este navegador.';
+const privacy=form.querySelector('.sim-privacy');if(privacy)privacy.textContent='Puedes probar otra comunidad: la simulación no cambia tu comunidad ni tu progreso en Mi panel.';
 let current=0;
 function render(){
  steps.forEach((el,i)=>el.hidden=i!==current);
