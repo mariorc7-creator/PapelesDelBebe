@@ -164,7 +164,10 @@
   function changeStatus(step, value) {
     const updated = guidance.change(read(), step.key, value);
     if (step.key === 'ayudas' && value === 'pendiente') delete updated.ayudasParciales;
-    write(updated, true);
+    // Mantener a la vista el recordatorio del trámite que se acaba de anotar.
+    const keepStep = viewing === step && location.hash === '#seguimiento-' + step.key
+      && ['tramite', 'espera'].includes(value);
+    write(updated, !keepStep);
   }
   function openStep(step) {
     viewing = step;
@@ -397,16 +400,22 @@
     if(!e.key||e.key===PBPlan.regionKey||e.key===PBPlan.answersKey)restoreRegion();
     if(!e.key||[KEY,PBDocuments.key,PBPlan.regionKey,PBPlan.answersKey].includes(e.key))render();
   });
-  function openAllStepsFromLink(){
+  function openPanelLink(){
+    const requested = steps.find(step => ['ayudas', 'deduccion'].includes(step.key)
+      && location.hash === '#seguimiento-' + step.key);
+    if (requested) {
+      openStep(requested);
+      return;
+    }
     if(location.hash!=='#moreSteps')return;
     const details=document.getElementById('moreSteps');
     if(!details)return;
     requestAnimationFrame(()=>details.scrollIntoView({block:'start',behavior:'auto'}));
   }
-  window.addEventListener('hashchange',openAllStepsFromLink);
-  window.addEventListener('pageshow',openAllStepsFromLink);
+  window.addEventListener('hashchange',openPanelLink);
+  window.addEventListener('pageshow',openPanelLink);
   window.addEventListener('pageshow',e=>{if(e.persisted){restoreRegion();render();}});
   window.addEventListener('papelesbebe:progress',render);
   render();
-  openAllStepsFromLink();
+  openPanelLink();
 })();
