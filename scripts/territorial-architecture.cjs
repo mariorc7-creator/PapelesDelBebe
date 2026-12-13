@@ -2,6 +2,7 @@
 // No crea páginas ni inventa importes, plazos o ayudas vigentes.
 const fs = require('fs');
 const path = require('path');
+const {addAidRoutes} = require('./aid-routes.cjs');
 const { TERRITORIES, TERRITORY_BY_SLUG, TERRITORY_BY_GUIDE, regionalUrl } = require('./territories.cjs');
 const HOST = 'https://www.papelesdelbebe.es';
 
@@ -216,7 +217,7 @@ function applyTerritorialArchitecture(html, rel, root) {
     return injectAfterIntro(html, renderCompactTerritorySelector(slug));
   }
   if (slug === 'ca/comunitats/catalunya') {
-    return addStyle(html).replace('<!-- pb-territorial-links -->', renderCatalanTerritoryHub());
+    return addAidRoutes(addStyle(html), TERRITORY_BY_SLUG.cataluna, esc, true).replace('<!-- pb-territorial-links -->', renderCatalanTerritoryHub());
   }
   if (slug.startsWith('comunidades/')) {
     const territory = TERRITORY_BY_SLUG[slug.slice('comunidades/'.length)];
@@ -225,7 +226,7 @@ function applyTerritorialArchitecture(html, rel, root) {
       html = addStyle(folded.html);
       const directory = renderTerritoryHub(territory, root, folded.extras);
       const placement = '<!-- pb-territorial-links -->';
-      return html.replace(placement, directory);
+      return addAidRoutes(html, territory, esc).replace(placement, directory);
     }
   }
   const territorySlug = TERRITORY_BY_GUIDE[slug];
