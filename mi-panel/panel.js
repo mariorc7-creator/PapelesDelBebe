@@ -164,7 +164,10 @@
   function changeStatus(step, value) {
     const updated = guidance.change(read(), step.key, value);
     if (step.key === 'ayudas' && value === 'pendiente') delete updated.ayudasParciales;
-    write(updated, true);
+    // Mantener a la vista el recordatorio del trámite que se acaba de anotar.
+    const keepStep = viewing === step && location.hash === '#seguimiento-' + step.key
+      && ['tramite', 'espera'].includes(value);
+    write(updated, !keepStep);
   }
   function openStep(step) {
     viewing = step;
@@ -310,8 +313,11 @@
     const inss = ['Consultar el alta en el INSS','https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es'];
     const alternative = guidance.alternatives[key];
     const standard = key === 'seguridad-social' ? inss : guide;
-    const main = following ? guidance.followUp[key] : state.canal === 'sin-certificado' ? alternative : standard;
-    const second = main === alternative ? guide : alternative;
+    const renta = key === 'deduccion' && location.hash === '#seguimiento-deduccion';
+    const notices = ['Notificaciones de la AEAT','https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html'];
+    const declaration = ['Declaraciones de Renta','https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml'];
+    const main = renta ? notices : following ? guidance.followUp[key] : state.canal === 'sin-certificado' ? alternative : standard;
+    const second = renta ? declaration : main === alternative ? guide : alternative;
     byId('nextAction').textContent = main[0] + ' →';
     byId('nextAction').href = main[1];
     byId('withoutId').textContent = second[0];
@@ -320,7 +326,7 @@
     byId('currentStatus').value = value;
     byId('nextMarkReviewed').hidden = value !== 'pendiente';
     renderDocuments(step);
-    const issues = [
+    const issues = renta ? [notices, declaration] : [
       ['No tengo certificado digital', alternative[1]],
       ...guidance.problems[key],
       ['No he recibido respuesta · ' + guidance.followUp[key][0], guidance.followUp[key][1]]
@@ -397,16 +403,22 @@
     if(!e.key||e.key===PBPlan.regionKey||e.key===PBPlan.answersKey)restoreRegion();
     if(!e.key||[KEY,PBDocuments.key,PBPlan.regionKey,PBPlan.answersKey].includes(e.key))render();
   });
-  function openAllStepsFromLink(){
+  function openPanelLink(){
+    const requested = steps.find(step => ['ayudas', 'deduccion'].includes(step.key)
+      && location.hash === '#seguimiento-' + step.key);
+    if (requested) {
+      openStep(requested);
+      return;
+    }
     if(location.hash!=='#moreSteps')return;
     const details=document.getElementById('moreSteps');
     if(!details)return;
     requestAnimationFrame(()=>details.scrollIntoView({block:'start',behavior:'auto'}));
   }
-  window.addEventListener('hashchange',openAllStepsFromLink);
-  window.addEventListener('pageshow',openAllStepsFromLink);
+  window.addEventListener('hashchange',openPanelLink);
+  window.addEventListener('pageshow',openPanelLink);
   window.addEventListener('pageshow',e=>{if(e.persisted){restoreRegion();render();}});
   window.addEventListener('papelesbebe:progress',render);
   render();
-  openAllStepsFromLink();
+  openPanelLink();
 })();

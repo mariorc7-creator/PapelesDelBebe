@@ -285,8 +285,7 @@ main:has(#accesos-guia) .revision-sitio {font-size:1rem!important; line-height:1
   body main :is(.pb-guide-hero,.pb-regional-v2-hero) h1 {font-size:1.55rem!important; line-height:1.2!important}
 }
 @media screen and (max-width:650px) {
-  main .contenido-etiqueta:has(+ .pb-guide-fold),
-  body main .pb-regional-v2-hero .pb-territorial-illustrations {display:none!important}
+  main .contenido-etiqueta:has(+ .pb-guide-fold) {display:none!important}
   body main .pb-regional-v2-hero p {font-size:.96rem!important; line-height:1.45!important}
 }
 @media screen and (max-width:650px) {
