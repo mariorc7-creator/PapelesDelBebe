@@ -23,9 +23,11 @@ function addAidRoutes(html, territory, esc, ca = false) {
     <a href="#seguir-ayuda">${tr('Ya la presenté', 'Ja l’he presentat')}</a></div>
     <div id="preparar-ayuda" tabindex="-1">${actions.map(a => a.before).join('')}</div>
     <div id="seguir-ayuda" tabindex="-1">${actions.map(a => a.after).join('')}
-      <p><a href="/mi-panel/#seguimiento-${panel}">${tr('Abrir Mi Panel', 'Obre El meu tauler (en castellà)')}</a>
-      ${tr('para anotar «En trámite» o «Esperando respuesta». La fecha personal es opcional y no es un plazo oficial.',
-        'per anotar «En tràmit» o «Esperant resposta». La data personal és opcional i no és un termini oficial.')}</p>
+      <div class="pb-aid-panel">
+        <a href="/mi-panel/#seguimiento-${panel}">${tr('Abrir Mi Panel', 'Obre el meu tauler')} <span aria-hidden="true">→</span></a>
+        <p>${tr('Anota «En trámite» o «Esperando respuesta». Puedes guardar una fecha personal opcional. No es un plazo oficial.',
+          'Anota «En tràmit» o «Esperant resposta» al tauler en castellà. Pots desar una data personal opcional. No és un termini oficial.')}</p>
+      </div>
     </div>
   </div>`;
   return html.replace('</head>', `<style>
@@ -36,6 +38,12 @@ function addAidRoutes(html, territory, esc, ca = false) {
     .pb-aid>div[id]{scroll-margin-top:7rem}
     .pb-aid>div[id]:not(:target){display:none}
     .pb-aid p{margin:.5rem 0}
+    .pb-aid-panel{display:flex;align-items:center;gap:1rem;margin-top:1rem;padding:1rem;background:#f2f3ff;border-radius:12px}
+    .pb-aid .pb-aid-panel a{display:flex;flex:none;align-items:center;justify-content:center;gap:.6rem;min-height:48px;padding:0 1rem;border-radius:10px;background:#4645ad;color:#fff!important;text-decoration:none}
+    .pb-aid .pb-aid-panel a:hover{background:#323184}
+    .pb-aid-panel a:focus-visible{outline:3px solid #252452;outline-offset:3px}
+    .pb-aid .pb-aid-panel p{margin:0!important;font-size:.95rem;line-height:1.45}
+    @media(max-width:650px){.pb-aid-panel{flex-direction:column;align-items:stretch;gap:.6rem}}
   </style></head>`).replace('<!-- pb-territorial-links -->', box + '<!-- pb-territorial-links -->');
 }
 module.exports = {addAidRoutes};
