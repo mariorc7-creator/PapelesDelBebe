@@ -20,7 +20,7 @@
       simulator.value = valid(name) ? name : '';
     };
     if (!simulator.value) restore();
-    simulator.addEventListener('change', () => PBPlan.setRegion(simulator.value));
+    // La comunidad elegida aquí solo se usa en la simulación; no edita Mi panel.
     window.addEventListener('storage', e => {
       if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
     });
