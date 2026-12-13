@@ -313,8 +313,11 @@
     const inss = ['Consultar el alta en el INSS','https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es'];
     const alternative = guidance.alternatives[key];
     const standard = key === 'seguridad-social' ? inss : guide;
-    const main = following ? guidance.followUp[key] : state.canal === 'sin-certificado' ? alternative : standard;
-    const second = main === alternative ? guide : alternative;
+    const renta = key === 'deduccion' && location.hash === '#seguimiento-deduccion';
+    const notices = ['Notificaciones de la AEAT','https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html'];
+    const declaration = ['Declaraciones de Renta','https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml'];
+    const main = renta ? notices : following ? guidance.followUp[key] : state.canal === 'sin-certificado' ? alternative : standard;
+    const second = renta ? declaration : main === alternative ? guide : alternative;
     byId('nextAction').textContent = main[0] + ' →';
     byId('nextAction').href = main[1];
     byId('withoutId').textContent = second[0];
@@ -323,7 +326,7 @@
     byId('currentStatus').value = value;
     byId('nextMarkReviewed').hidden = value !== 'pendiente';
     renderDocuments(step);
-    const issues = [
+    const issues = renta ? [notices, declaration] : [
       ['No tengo certificado digital', alternative[1]],
       ...guidance.problems[key],
       ['No he recibido respuesta · ' + guidance.followUp[key][0], guidance.followUp[key][1]]
