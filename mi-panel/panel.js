@@ -87,6 +87,8 @@
     const total=steps.filter(s=>state[s.key]===true).length;
     const {next}=guidance.recommend(steps,state,profile);
     byId('progressText').textContent=total+' de 7 pasos revisados';
+    byId('progressTrack').setAttribute('aria-valuenow',String(total));
+    byId('progressFill').style.width=(total/steps.length*100)+'%';
     byId('pbPanelRegionHint').textContent=selectRegion.value?'La tarjeta sanitaria y las ayudas muestran opciones de tu comunidad.':'Es opcional. Si no eliges ninguna, verás las guías generales.';
     for(const {row,box,label,select,guide,date,step} of rows){
       const status=guidance.status(state,step.key);

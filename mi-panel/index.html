@@ -5,6 +5,9 @@
 <meta name="description" content="Consulta el siguiente trámite del bebé, prepara tus documentos y guarda el estado de cada gestión. Gratis y sin registro.">
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://www.papelesdelbebe.es/mi-panel/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4">
+<link rel="stylesheet" href="/directorios-familias.css?v=20261209-2">
+<link rel="stylesheet" href="/mi-panel/panel.css">
 <style>
 .pb-simple{max-width:1060px;margin:auto;padding:20px 16px 54px;color:#29223b}
 .pb-simple [hidden]{display:none!important}.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{border:1px solid #e6deef;background:white;border-radius:16px;padding:18px;margin:0 0 14px}
@@ -24,18 +27,36 @@
 .pb-simple .pb-option-inner{margin:6px 0 10px;display:grid;justify-items:start;gap:8px}.pb-simple [role=alert]{color:#8f2d45}.pb-simple .pb-print-summary{display:none}
 @media(max-width:550px){.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{padding:12px}.pb-simple .panel-item{grid-template-columns:21px minmax(0,1fr) minmax(100px,125px);gap:0 6px;padding:6px}.pb-simple .panel-item label{font-size:.89rem}.pb-simple .panel-item select{font-size:.75rem;padding:4px}.pb-simple .pb-row-link{min-height:44px}}
 @media print{header,footer,#pb-mobile-nav,main.pb-simple>:not(.pb-print-summary){display:none!important}main.pb-simple>.pb-print-summary{display:block!important}.pb-print-item{break-inside:avoid;padding:8px 0;border-bottom:1px solid #ddd}}
+
+.pb-family-panel .pb-panel-cover .progress-line{min-height:44px;margin:12px 0 0!important;font-size:.84rem;color:#554461}
+.pb-family-panel .pb-panel-cover .track{height:6px;border-radius:30px;background:#e6deed;overflow:hidden}
+.pb-family-panel .pb-panel-cover .track span{display:block;width:0;height:100%;background:#775eaa}
+.pb-family-panel .pb-panel-cover #pbFamilySummary{max-width:none}
+.pb-family-panel .pb-region-block{padding:0 0 11px;margin:0 0 12px;border-bottom:1px solid #e6deed}
+.pb-family-panel .pb-region-block .pb-region-line{border:0;margin:0;padding:0}
+.pb-family-panel .pb-steps-visible .panel-item.is-done:not(.is-current){background:#f5faf7;border-color:#d6e8df}
+@media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
 </style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
-<section class="pb-checklist-head" aria-labelledby="pbPanelTitle">
-<h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1>
-<div class="pb-headrow"><p class="pb-progress" id="progressText" role="status">0 de 7 pasos revisados</p><button type="button" class="pb-text" id="pbClearPlan" hidden>Borrar mi plan</button></div>
-<div class="pb-region-line"><label for="pbPanelRegion">¿En qué comunidad vives?</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select></div>
-<p id="pbPanelRegionHint">Es opcional. Si no eliges ninguna, verás las guías generales.</p>
-<p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
-<p id="saveError" role="alert" hidden></p>
+<section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
+  <div class="pb-directory-intro">
+    <h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1>
+    <p id="pbFamilySummary">Guarda tu progreso en este navegador, sin registrarte.</p>
+    <div class="pb-headrow progress-line" role="group" aria-label="Progreso del plan">
+      <strong id="progressText" role="status">0 de 7 pasos revisados</strong>
+      <button type="button" class="pb-text" id="pbClearPlan" hidden>Borrar mi plan</button>
+    </div>
+    <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+  </div>
+  <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
 </section>
 <section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading">
+<div class="pb-region-block"><div class="pb-region-line"><label for="pbPanelRegion">¿En qué comunidad vives?</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select></div>
+<p id="pbPanelRegionHint">Si no eliges ninguna, verás las guías generales.</p>
+<p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
+<p id="saveError" role="alert" hidden></p>
+</div>
 <h2 id="allStepsHeading">Tus 7 trámites</h2><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
 <noscript><p>Para guardar el progreso necesitas JavaScript. Puedes consultar <a href="/tramites-bebe/">los siete trámites y sus guías</a> sin activarlo.</p></noscript>
 </section>
@@ -62,4 +83,4 @@
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel.js?v=20261214-list2"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel.js?v=20261214-list3"></script><script src="/analytics.js" defer></script></body></html>
