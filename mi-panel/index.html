@@ -94,6 +94,20 @@
 .pb-simple .pb-panel-resources .pb-pdf-capture{margin-top:4px}
 .pb-simple #stepCard .panel-controls{margin-block:12px}
 @media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
+
+.pb-simple #stepCard.panel-focus{padding:clamp(14px,2.1vw,22px)!important}
+.pb-simple #stepCard #nextTitle{font-size:clamp(1.22rem,2.3vw,1.66rem)!important;margin:5px 0!important;line-height:1.2}
+.pb-simple #stepCard #nextDescription{font-size:.93rem!important;line-height:1.45;margin:6px 0 10px!important}
+.pb-simple .pb-step-primary,.pb-simple .pb-step-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:6px 0}
+.pb-simple #stepCard .pb-step-primary :is(#nextAction,#nextMarkReviewed), .pb-simple #stepCard .pb-step-navigation button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:100%;min-height:44px;padding:7px 11px!important;border-radius:8px;font-size:.86rem!important;line-height:1.25;text-align:left;box-sizing:border-box}
+.pb-simple #stepCard .pb-step-navigation[hidden],.pb-simple #stepCard .pb-step-navigation button[hidden],.pb-simple #stepCard #nextMarkReviewed[hidden],.pb-simple #stepCard .pb-step-note[hidden]{display:none!important}
+.pb-simple #stepCard .pb-step-navigation button{display:inline-block!important;color:#493771;background:#fff;border:1px solid #dcd5ec;font-weight:650;cursor:pointer}
+.pb-simple #stepCard .pb-step-navigation button:hover{background:#f5f1fb}
+.pb-simple #stepCard .pb-step-note{font-size:.79rem;margin:4px 0 8px;color:#505a71}
+.pb-simple #pbStepOptions{border-top:1px solid #e8e3f1;margin:8px 0 0;padding:0}
+.pb-simple #pbStepOptions>summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 0;box-sizing:border-box}
+.pb-simple #pbStepStatus{font-size:.76rem;color:#505a71;font-weight:600}
+.pb-simple #pbStepOptionContent .panel-links:empty{display:none}
 </style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
@@ -111,7 +125,7 @@
 <p id="saveError" role="alert" hidden></p>
 <section class="panel-focus" id="stepCard" aria-labelledby="nextTitle">
   <div class="panel-top">
-    <span id="nextLabel">Tu siguiente paso</span>
+    <span id="nextLabel">Paso 1 de 7</span>
     <button id="backToNext" type="button" class="panel-text" hidden>Volver a la recomendación</button>
     <a href="#moreSteps" id="viewAll">Ver los 7 trámites ↓</a>
   </div>
@@ -119,15 +133,25 @@
     <h2 id="nextTitle" tabindex="-1">Inscripción del nacimiento</h2>
     <p id="nextDescription">Comprueba la inscripción antes de continuar.</p>
   </div>
-  <div class="panel-links">
+  <div class="pb-step-primary">
     <a id="nextAction" rel="noreferrer" href="/registro-civil-bebe/">Ver guía →</a>
+    <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
+  </div>
+  <div id="pbStepNavigation" class="pb-step-navigation" role="group" aria-label="Cambiar de trámite" hidden>
+    <button id="pbPrevStep" type="button" hidden>← Anterior</button>
+    <button id="pbNextStep" type="button" aria-describedby="pbStepSkipNote" hidden>Siguiente: <span id="pbNextStepName"></span> →</button>
+  </div>
+  <p id="pbStepSkipNote" class="pb-step-note" hidden>Puedes avanzar sin marcar este trámite.</p>
+  <details id="pbStepOptions">
+    <summary>Más opciones <span id="pbStepStatus"></span></summary>
+    <div class="pb-step-option-content" id="pbStepOptionContent">
+  <div class="panel-links">
     <a id="withoutId"></a>
     <a id="nextRegional" class="pb-panel-regional-link" hidden></a>
   </div>
   <div class="panel-controls">
     <label for="currentStatus">Estado</label>
     <select id="currentStatus"></select>
-    <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
   </div>
   <details id="stepDocs">
     <summary>Documentos <span id="docsCount" role="status"></span></summary>
@@ -148,6 +172,8 @@
 <a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar →</a>
 <p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
 </div></details>
+    </div>
+  </details>
 </section>
 <div id="waitingList" class="panel-note" hidden></div>
 <aside id="suggestions" class="panel-note" hidden>
@@ -187,4 +213,4 @@
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel.js"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel.js?v=20261214-2"></script><script src="/analytics.js" defer></script></body></html>
