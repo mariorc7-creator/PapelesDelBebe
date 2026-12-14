@@ -104,8 +104,8 @@
       : 'Selecciona un trámite para ver qué te falta y dónde conseguirlo.';
   }
 
-  function link(id, label) {
-    return `<a href="${sources[id]}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+  function link(id, label, action = false) {
+    return `<a ${action ? 'class="tool-cta pb-g-action" ' : ''}href="${sources[id]}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   }
 
   function render() {
@@ -117,8 +117,8 @@
     root.querySelector('.filter').hidden = !visible.length;
     print.hidden = !visible.length;
     root.querySelector('#official').innerHTML = selected.length
-      ? 'Abre tu siguiente trámite oficial en otra pestaña<br>' +
-        selected.map(id => link(id === "tsi" ? "form" : id, names[id])).join(' → ') : '';
+      ? 'Abre tu siguiente trámite oficial en otra pestaña<div class="docs-links">' +
+        selected.map(id => link(id === "tsi" ? "form" : id, names[id] + " →", true)).join("") + "</div>" : '';
     list.innerHTML = visible.map(paper => {
       const uses = selected.filter(id => paper.uses[id]).map(id => {
         const source = id === 'ss' && paper.guide ? 'guia' : id;
@@ -128,7 +128,7 @@
         <h3>${paper.title}</h3>
         <p><strong>Dónde conseguirlo</strong> · ${paper.where}</p>
         ${uses.join('')}
-        <div class="mark"><span class="state"></span>
+        <div class="mark"><span class="state docs-badge"></span>
           <label><input type="checkbox" value="${paper.id}" aria-label="Ya lo tengo · ${paper.title}">Ya lo tengo</label>
         </div></li>`;
     }).join('');

@@ -12,24 +12,20 @@
   <link rel="stylesheet" href="/herramientas/tools.css">
   <style>
     .docs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.docs-result{min-height:280px}.docs-result h2{margin-top:0}.docs-list{display:grid;gap:9px;padding:0;list-style:none}.docs-list label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;cursor:pointer;border:1px solid #e7e8f0;border-radius:13px;background:#fafaff}.docs-badge{display:inline-block;margin-bottom:10px;padding:5px 9px;border-radius:999px;background:#eef0ff;color:#5058c5;font-size:.75rem;font-weight:900}.docs-list input{width:20px;height:20px;flex:none;accent-color:#514183}.docs-list label:has(input:checked){background:#eaf6ef;border-color:#aad2ba}.docs-check-actions{display:flex;flex-wrap:wrap;gap:8px}.docs-check-actions button{min-height:44px}.docs-extra{margin-top:14px;padding:14px;border-radius:14px;background:#fff8e8;color:#655629}.docs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:760px){.docs-grid{grid-template-columns:1fr}}
-    #prepara { margin-bottom: 20px; line-height: 1.5; }
-    #prepara h2, #prepara h3, #prepara p { margin: 0 0 8px; }
-    #prepara a { color: #41369b; text-decoration: underline; }
-    #prepara .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    #prepara label { min-height: 44px; padding: 8px 12px; font-weight: 700; }
-    #prepara label:has(:checked) { border-color: #428367; }
-    #prepara .summary { background: #f1f1ff; border-radius: 14px; padding: 14px; }
-    #papers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 12px; padding: 0; list-style: none; }
-    #papers li { display: flex; flex-direction: column; padding: 16px; border: 1px solid #dedfed; border-radius: 16px; }
-    #papers .mark { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
-    #papers .state { color: #884514; font-weight: 700; }
-    #papers li:has(:checked) .state { color: #206344; }
-    #papers input, #prepara .choices input { margin: 0; }
-    @media(max-width:540px) {
-      #prepara { padding: 14px; }
-      #prepara .choices label { width: 100%; }
-      #papers .mark { flex-wrap: wrap; }
-    }
+    #prepara { margin-bottom: 18px; }
+    #prepara .choices { grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+    #prepara .choices label { font-weight: 700; }
+    #prepara input { margin: 0; }
+    #prepara .filter, #papers { margin: 16px 0; }
+    #official:not(:empty) { margin-top: 12px; }
+    #official .docs-links { margin-top: 8px; }
+    #papers { grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 16px; }
+    #papers li { display: flex; flex-direction: column; padding: 16px; border: 1px solid #e7e8f0; border-radius: 13px; }
+    #papers h3, #papers p { margin: 0 0 10px; }
+    #papers .mark { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    #papers .state { margin: 0; }
+    #papers li:has(:checked) .state { background: #eaf6ef; color: #206344; }
+    #storageNotice:empty, #papers:empty { display: none; }
     #prepara [hidden] { display: none; }
     @media screen {
       #prepara:has(#onlyMissing:checked) #papers li:has(:checked) { display: none; }
@@ -48,17 +44,17 @@
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
 <main class="tools-main">
   <nav class="tool-breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> › <a href="/herramientas/">Herramientas</a> › Documentos por trámite</nav>
-  <section class="tools-hero"><span class="tool-kicker">GRATIS · SIN REGISTRO</span><h1>¿Qué documentos necesito para cada trámite del bebé?</h1><p>Combina los primeros trámites o consulta <a href="#tramiteDocs">un trámite por separado</a>. Comprueba siempre los requisitos en la sede oficial.</p></section>
+  <section class="tools-hero"><span class="tool-kicker">GRATIS · SIN REGISTRO</span><h1>¿Qué documentos necesito para cada trámite del bebé?</h1><p>Elige varios trámites para preparar una sola lista o <a href="#tramiteDocs">consulta un trámite por separado</a>.</p></section>
 
   <section id="prepara" class="tool-panel" hidden>
     <h2>Prepara una vez los papeles de tu bebé</h2>
-    <p class="intro">Elige uno o varios trámites. Si el mismo papel sirve para dos gestiones, lo verás una sola vez.</p>
+    <p class="intro">Marca los trámites que necesitas. Si un documento sirve para varios, solo aparecerá una vez.</p>
     <div class="choices docs-list" role="group" aria-label="Trámites para combinar">
       <label><input type="checkbox" value="registro">Registro Civil</label>
       <label><input type="checkbox" value="ss">Alta como beneficiario del INSS</label>
       <label><input type="checkbox" value="tsi">Primera tarjeta sanitaria en Catalunya</label>
     </div>
-    <div class="summary">
+    <div class="tool-result show">
       <strong role="status" id="balance"></strong>
       <div id="official"></div>
     </div>
@@ -66,7 +62,7 @@
     <div class="docs-list filter" hidden>
       <label><input id="onlyMissing" type="checkbox">Ocultar lo que ya tengo</label>
     </div>
-    <p>«Ya lo tengo» solo indica que lo has localizado. No implica presentación ni aprobación. Las marcas se guardan en este navegador, separadas de las listas individuales de Mi Panel. Aquí no se piden datos ni archivos.</p>
+    <div class="tool-note">«Ya lo tengo» indica que has localizado el documento. No implica presentación ni aprobación. Las marcas se guardan solo en este navegador, separadas de Mi Panel.</div>
     <ul class="docs-list" id="papers"></ul>
     <button class="tool-cta" type="button" id="printPapers" hidden>Imprimir lista completa</button>
   </section>
