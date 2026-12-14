@@ -119,3 +119,25 @@ html body.pb-family-panel main.pb-simple .main-action>.primary#nextAction {
   .pb-family-panel .pb-panel-cover { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .pb-family-panel .pb-panel-photo { height: 84px; }
 }
+
+/* En escritorio, iguala el borde inferior de la foto y el buscador en reposo.
+   Cuando hay resultados, deja que el buscador crezca sin desplazar la foto. */
+@media (min-width: 741px) {
+  .pb-family-directory .pb-directory-cover:has(> :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) > :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) > .pb-directory-intro {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .pb-family-directory .pb-directory-cover:has(> :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) > :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) > .pb-directory-intro .pb-directory-actions {
+    margin-bottom: 13px;
+  }
+  .pb-family-directory .pb-directory-cover:has(> :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) > :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) > .pb-directory-intro .pb-directory-photo {
+    margin-top: auto;
+  }
+  .pb-family-directory .pb-directory-cover > :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search):has(> :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
