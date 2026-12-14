@@ -12,6 +12,35 @@
   <link rel="stylesheet" href="/herramientas/tools.css">
   <style>
     .docs-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:start}.docs-result{min-height:280px}.docs-result h2{margin-top:0}.docs-list{display:grid;gap:9px;padding:0;list-style:none}.docs-list label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 13px;cursor:pointer;border:1px solid #e7e8f0;border-radius:13px;background:#fafaff}.docs-badge{display:inline-block;margin-bottom:10px;padding:5px 9px;border-radius:999px;background:#eef0ff;color:#5058c5;font-size:.75rem;font-weight:900}.docs-list input{width:20px;height:20px;flex:none;accent-color:#514183}.docs-list label:has(input:checked){background:#eaf6ef;border-color:#aad2ba}.docs-check-actions{display:flex;flex-wrap:wrap;gap:8px}.docs-check-actions button{min-height:44px}.docs-extra{margin-top:14px;padding:14px;border-radius:14px;background:#fff8e8;color:#655629}.docs-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}@media(max-width:760px){.docs-grid{grid-template-columns:1fr}}
+    #prepara { margin-bottom: 20px; line-height: 1.5; }
+    #prepara h2, #prepara h3, #prepara p { margin: 0 0 8px; }
+    #prepara a { color: #41369b; text-decoration: underline; }
+    #prepara .choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    #prepara label { min-height: 44px; padding: 8px 12px; font-weight: 700; }
+    #prepara label:has(:checked) { border-color: #428367; }
+    #prepara .summary { background: #f1f1ff; border-radius: 14px; padding: 14px; }
+    #papers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,390px),1fr)); gap: 12px; padding: 0; list-style: none; }
+    #papers li { display: flex; flex-direction: column; padding: 16px; border: 1px solid #dedfed; border-radius: 16px; }
+    #papers .mark { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 6px; }
+    #papers .state { color: #884514; font-weight: 700; }
+    #papers li:has(:checked) .state { color: #206344; }
+    #papers input, #prepara .choices input { margin: 0; }
+    @media(max-width:540px) {
+      #prepara { padding: 14px; }
+      #prepara .choices label { width: 100%; }
+      #papers .mark { flex-wrap: wrap; }
+    }
+    #prepara [hidden] { display: none; }
+    @media screen {
+      #prepara:has(#onlyMissing:checked) #papers li:has(:checked) { display: none; }
+    }
+    @media print {
+      body:has(#papers li) > :not(main), body:has(#papers li) main > :not(#prepara),
+      #prepara .choices, #prepara .filter, #prepara button, #papers label, #prepara .intro { display: none !important; }
+      #papers { display: block; }
+      #papers li { break-inside: avoid; margin-bottom: 8px; padding: 8px; }
+      #prepara { box-shadow: none; padding: 0; font-size: 10pt; }
+    }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Qué documentos necesito para los trámites del bebé","url":"https://www.papelesdelbebe.es/documentos-tramites-bebe/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"es","description":"Comprobador orientativo de documentación habitual para los primeros trámites del bebé en España."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.papelesdelbebe.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.papelesdelbebe.es/herramientas/"},{"@type":"ListItem","position":3,"name":"Documentos por trámite","item":"https://www.papelesdelbebe.es/documentos-tramites-bebe/"}]}]}</script>
 <link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"></head>
@@ -19,7 +48,28 @@
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
 <main class="tools-main">
   <nav class="tool-breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> › <a href="/herramientas/">Herramientas</a> › Documentos por trámite</nav>
-  <section class="tools-hero"><span class="tool-kicker">GRATIS · SIN REGISTRO</span><h1>¿Qué documentos necesito para cada trámite del bebé?</h1><p>Selecciona la gestión que vas a revisar y prepara una carpeta de trabajo antes de entrar en la sede u organismo correspondiente. La lista es orientativa: el requisito definitivo es siempre el publicado por la Administración competente.</p></section>
+  <section class="tools-hero"><span class="tool-kicker">GRATIS · SIN REGISTRO</span><h1>¿Qué documentos necesito para cada trámite del bebé?</h1><p>Combina los primeros trámites o consulta <a href="#tramiteDocs">un trámite por separado</a>. Comprueba siempre los requisitos en la sede oficial.</p></section>
+
+  <section id="prepara" class="tool-panel" hidden>
+    <h2>Prepara una vez los papeles de tu bebé</h2>
+    <p class="intro">Elige uno o varios trámites. Si el mismo papel sirve para dos gestiones, lo verás una sola vez.</p>
+    <div class="choices docs-list" role="group" aria-label="Trámites para combinar">
+      <label><input type="checkbox" value="registro">Registro Civil</label>
+      <label><input type="checkbox" value="ss">Alta como beneficiario del INSS</label>
+      <label><input type="checkbox" value="tsi">Primera tarjeta sanitaria en Catalunya</label>
+    </div>
+    <div class="summary">
+      <strong role="status" id="balance"></strong>
+      <div id="official"></div>
+    </div>
+    <p id="storageNotice"></p>
+    <div class="docs-list filter" hidden>
+      <label><input id="onlyMissing" type="checkbox">Ocultar lo que ya tengo</label>
+    </div>
+    <p>«Ya lo tengo» solo indica que lo has localizado. No implica presentación ni aprobación. Las marcas se guardan en este navegador, separadas de las listas individuales de Mi Panel. Aquí no se piden datos ni archivos.</p>
+    <ul class="docs-list" id="papers"></ul>
+    <button class="tool-cta" type="button" id="printPapers" hidden>Imprimir lista completa</button>
+  </section>
 
   <div class="docs-grid">
     <section class="tool-panel">
@@ -52,9 +102,9 @@
   <section class="tool-panel" style="margin-top:18px">
     <h2>Cómo usamos las fuentes</h2>
     <p>Esta herramienta ordena documentación habitual para que sepas qué buscar. Antes de presentar una solicitud, abre la guía enlazada y comprueba allí el organismo y la fuente oficial correspondiente. Si una administración cambia formularios o requisitos, prevalece siempre su publicación.</p>
-    <p style="margin-top:10px"><strong>Herramienta revisada:</strong> 19/10/2026 · La fecha indica la revisión de esta herramienta, no la fecha de modificación de cada procedimiento administrativo.</p>
+    <p style="margin-top:10px"><strong>Herramienta revisada:</strong> 14/12/2026 · La fecha indica la revisión de esta herramienta, no la fecha de modificación de cada procedimiento administrativo.</p>
   </section>
-<p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Última revisión: <time datetime="2026-12-09">9 de diciembre de 2026</time></p></main>
+<p class="revision revision-sitio" style="font-size:.88rem;color:#657184;margin:24px 0 12px">Última revisión: <time datetime="2026-12-14">14 de diciembre de 2026</time></p></main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="footer-aviso">Información orientativa. Verifica siempre la documentación definitiva en el organismo oficial correspondiente.</p></div></footer>
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
@@ -127,6 +177,7 @@
   render();
 })();
 </script>
+<script src="/documentos-tramites-bebe/prepara.js"></script>
 <script src="/analytics.js" defer></script>
 </body>
 </html>
