@@ -39,19 +39,24 @@ async function run(browser, width) {
     }
     await box.locator('a[href^="/mi-panel/"]').click();
     await page.waitForURL('**/mi-panel/#*');
-    await page.waitForFunction(t=>document.querySelector('#nextTitle').textContent===t,rows[0].tax?'Deducciones familiares':'Ayudas por nacimiento');
+    await page.locator('#seguimiento-'+(rows[0].tax?'deduccion':'ayudas')).waitFor();
     assert(await page.evaluate(pairs=>pairs.every(([k,v])=>localStorage.getItem(k)===v),initial));
     console.log(width,slug);
   }
   for(const key of ['ayudas','deduccion']){
     await page.goto('/mi-panel/#seguimiento-'+key);
-    await page.waitForFunction(k=>document.querySelector('#nextTitle').textContent.startsWith(k==='ayudas'?'Ayudas':'Deducciones'),key);
+    const row=page.locator('#seguimiento-'+key);
+    await row.waitFor();
     for(const value of ['tramite','espera']){
-      await page.selectOption('#currentStatus',value);
-      await page.locator('#pbReminderChoice:not([open]) summary').click();
-      await page.fill('#pbReminderDate','2031-02-01');
-      await page.click('#saveDate');
-      await page.reload();
+      await page.selectOption('#status-'+key,value);
+      await row.locator('a').click();
+      assert.equal(new URL(page.url()).searchParams.get('ruta'),null);
+      await page.locator('#preparar-tramite summary').filter({hasText:'Guardar un recordatorio'}).click();
+      await page.fill('#preparar-tramite input[type=date]','2031-02-01');
+      await page.click('#preparar-tramite button[type=submit]');
+      await page.getByText('Fecha guardada en Mi Panel.',{exact:true}).waitFor();
+      await page.locator('#preparar-tramite a[href^="/mi-panel/"]').click();
+      await page.locator('#seguimiento-'+key).getByText('Recordatorio: 01/02/2031').waitFor();
       const state=await page.evaluate(()=>JSON.parse(localStorage.getItem(PBPlan.progressKey)));
       assert.equal(state.estados[key],value);
       assert.equal(state.fechas[key],'2031-02-01');

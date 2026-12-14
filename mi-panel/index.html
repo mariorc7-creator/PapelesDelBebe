@@ -6,212 +6,46 @@
 <meta name="robots" content="index,follow"><link rel="canonical" href="https://www.papelesdelbebe.es/mi-panel/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
 <style>
-.pb-simple{max-width:760px;margin:0 auto;padding:30px 20px 72px;color:#263249;font-family:inherit}
-.pb-simple *{box-sizing:border-box}.pb-simple a{color:#4a51b7}.pb-simple .crumb{font-size:.84rem;color:#777f91;margin-bottom:24px}
-.pb-simple .intro-label{display:block;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#5c61ba;font-weight:800}
-.pb-simple h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:10px 0}
-.pb-simple .intro{color:#647086;line-height:1.65;margin:0 0 26px}
-.pb-simple .primary{background:#535bd6;color:#fff!important;padding:13px 21px;border-radius:12px;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;justify-content:center;min-height:48px}
-.pb-simple .primary:hover{background:#4149bd}.pb-simple .primary:focus-visible,.pb-simple button:focus-visible,.pb-simple summary:focus-visible,.pb-simple a:focus-visible{outline:3px solid #9198ff;outline-offset:3px}
-.pb-simple .progress-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px;color:#56637c;font-size:.92rem}
-.pb-simple .track{width:100%;height:8px;background:#edf0f7;border-radius:30px;overflow:hidden}
-.pb-simple .track span{display:block;height:100%;background:#6269e8;width:0%;transition:width .2s}
-.pb-simple .section-title{font-size:1.27rem;margin:32px 0 8px;line-height:1.3}
-.pb-simple .subtle{color:#6b7588;font-size:.91rem;line-height:1.6;margin:0 0 14px}
-.pb-simple .simple-link{display:inline-flex;padding:10px 0;font-weight:780;text-decoration:none}
-.pb-simple .aid{margin-top:26px;padding:19px 21px;border:1px solid #e2e6ef;border-radius:17px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.pb-simple .aid strong{font-size:1.12rem}.pb-simple .aid p{font-size:.9rem;color:#647087;line-height:1.55;margin:5px 0 0}
-.pb-simple .aid a{white-space:nowrap;text-decoration:none;font-size:.88rem;font-weight:800}
-.pb-simple details{margin-top:23px;border:1px solid #e2e6ef;border-radius:16px;background:#fff;overflow:hidden}
-.pb-simple summary{padding:18px 20px;list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:800}
-.pb-simple summary::-webkit-details-marker{display:none}.pb-simple summary::after{content:"+";font-size:1.35rem;color:#5660cb}
-.pb-simple details[open] summary::after{content:"−"}.pb-simple .detail-inner{border-top:1px solid #edf0f5;padding:6px 18px 19px}
-.pb-simple .detail-inner h3{font-size:1rem;margin:18px 0 8px}.pb-simple .detail-inner p{font-size:.9rem;color:#677287;line-height:1.6}
-.pb-simple .resources{display:flex;flex-direction:column;gap:8px}.pb-simple .resources a{padding:8px 0;text-decoration:none;font-weight:700}
-.pb-simple .reset{border:0;background:transparent;padding:10px 0;font:inherit;color:#68738c;text-decoration:underline;cursor:pointer}
-.pb-simple .footnote{margin-top:24px;font-size:.83rem;color:#798295;line-height:1.55}
-@media(max-width:550px){.pb-simple{padding:20px 15px 70px}.pb-simple .aid{align-items:flex-start;flex-direction:column;gap:9px}.pb-simple .task{padding:13px 12px}.pb-simple .task a{font-size:.8rem}.pb-simple .primary{width:100%}}
-@media(prefers-reduced-motion:reduce){.pb-simple .track span{transition:none}}
-
-.pb-simple #pbReminderSave{display:inline-flex;align-items:center;margin:10px 0;max-width:100%;box-sizing:border-box}
-.pb-simple #pbReminderSave[aria-disabled=true]{opacity:.65;cursor:default}
-
-/* Cierre del recorrido al revisar los siete pasos. */
-.pb-finish{background:#f5f8ff;border:1px solid #dce5f5;border-radius:20px;padding:24px;margin:0 0 20px;text-align:center}
-.pb-finish[hidden]{display:none!important}.pb-simple .main-action[hidden]{display:none!important}.pb-finish h2{font-size:clamp(1.35rem,3.5vw,1.9rem);margin:8px 0}.pb-finish p{line-height:1.6;color:#5b677c;max-width:550px;margin:8px auto 16px}.pb-finish .finish-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pb-finish .finish-actions a,.pb-finish .finish-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:11px;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.pb-finish .finish-actions button{background:#535bd6;border:1px solid #535bd6;color:#fff}.pb-finish .finish-actions a{background:#fff;border:1px solid #d3d9ef;color:#4a51b7}.pb-print-summary{display:none}
-@media(max-width:700px){.pb-simple.is-finished{padding-top:12px!important}.pb-simple.is-finished>.intro-label,.pb-simple.is-finished>h1,.pb-simple.is-finished>.intro{display:none!important}.pb-simple.is-finished .pb-finish{display:block;margin:8px 0 18px;padding:22px 16px;border-radius:16px;box-shadow:none}.pb-simple.is-finished .pb-finish h2{font-size:1.4rem;line-height:1.22}.pb-simple.is-finished .pb-finish p{font-size:.88rem;line-height:1.5}.pb-simple .finish-actions{flex-direction:column}.pb-simple .finish-actions a,.pb-simple .finish-actions button{width:100%!important;box-sizing:border-box}.pb-simple.is-finished .aid{margin-top:18px}.pb-simple.is-finished .section-title{margin-top:20px}}
-@media print{header,footer,#pb-mobile-nav,.pb-simple>:not(.pb-print-summary){display:none!important}.pb-simple{max-width:none;padding:0!important}.pb-print-summary{display:block!important;color:#222!important}.pb-print-summary li{padding:9px 0;border-bottom:1px solid #ddd}.pb-print-summary a{color:#222!important;text-decoration:none}.pb-print-summary .pb-print-title{font-size:22pt}.pb-print-summary p{font-size:11pt}}
-
-@page{size:A4;margin:17mm}
-@media print{
- html,body{background:#fff!important;color:#152438!important;height:auto!important;overflow:visible!important}
- body>header,body>footer,body>#pb-mobile-nav,body>#papelesia-launcher,body>#papelesia-panel{display:none!important}
- main.pb-simple{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
- main.pb-simple>*:not(.pb-print-summary){display:none!important}
- main.pb-simple>.pb-print-summary{display:block!important;visibility:visible!important;font-family:Arial,sans-serif!important;font-size:10pt;line-height:1.43;color:#263249!important}
- .pb-print-summary .pb-print-brand{font-weight:800;letter-spacing:.12em;color:#505ab0;font-size:9pt;border-bottom:2px solid #545dcc;padding-bottom:10px}
- .pb-print-summary .pb-print-title{font-size:23pt;line-height:1.15;margin:20px 0 5px;color:#1d2a45!important}
- .pb-print-summary h2{font-size:13pt;margin:20px 0 10px;color:#2d3a69!important}
- .pb-print-summary .pb-print-meta{color:#6c7484;font-size:9pt}
- .pb-print-summary .pb-print-intro{padding:10px 12px;background:#f0f3ff!important;border-left:3px solid #6870e7}
- .pb-print-summary .pb-print-item{break-inside:avoid;padding:8px 0;border-bottom:1px solid #e1e5ee}
- .pb-print-summary .pb-print-item strong{font-size:10pt;color:#182a47}
- .pb-print-summary .pb-print-item p{margin:3px 0;font-size:9pt;color:#4d586b;overflow-wrap:anywhere}
- .pb-print-summary li{padding:0;margin:5px 0;border:0!important}
- .pb-print-summary .pb-print-footer{margin-top:20px;border-top:1px solid #d7dce8;padding-top:8px;font-size:8pt;color:#697386}
-}
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mi panel de trámites y ayudas","url":"https://www.papelesdelbebe.es/mi-panel/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"es"}</script>
-<style id="pb-panel-ux26">
-.pb-steps-visible{margin:22px 0 12px;background:#fff;border:1px solid #dde4f0;border-radius:17px;padding:20px}
-.pb-steps-visible .detail-inner{padding:0!important}
-.pb-steps-visible .tasks{display:grid;gap:8px}
-.pb-steps-visible .task{min-height:48px}
-.pb-panel-extras{font-size:.86rem;color:#60708a;margin:19px 0}
-.pb-panel-extras a{color:#4856b7;font-weight:750}
-.pb-steps-visible .reset{margin-top:8px}
-@media(max-width:650px){.pb-steps-visible{padding:14px}.pb-steps-visible .task{min-height:50px}.pb-steps-visible .task a{white-space:nowrap}}
-</style><style id="pb-ux261-final">
-.pb-simple .pb-steps-visible{padding:18px 20px!important;border-radius:16px!important}
-.pb-simple .pb-steps-visible .reset{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;width:auto!important;max-width:max-content!important;float:none!important;margin:10px 0 0!important;padding:9px 11px!important;border:1px solid #dce1ed!important;background:#fff!important;color:#657089!important;border-radius:9px!important;font-size:.81rem!important;font-weight:600!important;text-decoration:none!important;box-shadow:none!important}
-.pb-simple .pb-steps-visible .reset:hover{background:#f7f8fb!important}
-.pb-simple .pb-panel-extras{border-top:1px solid #edf0f5!important;padding-top:14px!important;margin:15px 0 0!important}
-.pb-simple .progress-line{margin:20px 0 7px!important;font-size:.84rem!important}.pb-simple .track{height:6px!important}
-</style><style id="pb-ethical-pdf-ux">.pb-simple .pb-pdf-capture{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:20px 0}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{border:1px solid #dfe4ee;border-radius:16px;padding:20px;background:#fff}.pb-simple .pb-pdf-kicker,.pb-simple .pb-email-label{font-size:.7rem;letter-spacing:.07em;font-weight:800;color:#5962a5}.pb-simple .pb-pdf-copy h2,.pb-simple .pb-email-soon h3{font-size:1.16rem;line-height:1.35;margin:7px 0 9px;color:#273654}.pb-simple .pb-pdf-capture p{font-size:.87rem;line-height:1.55;color:#58657a;margin:0 0 12px}.pb-simple #pbDownloadPlan{min-height:44px;padding:11px 15px;border:0;border-radius:10px;background:#424bb5;color:white;font:inherit;font-size:.88rem;font-weight:750;cursor:pointer}.pb-simple #pbDownloadPlan:hover{background:#343d9c}.pb-simple #pbDownloadPlan:focus-visible{outline:3px solid #7e86ec;outline-offset:3px}.pb-simple .pb-pdf-capture .pb-pdf-note,.pb-simple .pb-pdf-capture .pb-email-note{font-size:.77rem;color:#748093;margin:12px 0 0}.pb-simple .pb-email-soon{background:#f8f9fc}.pb-simple .pb-email-label{display:inline-block;border:1px solid #e0e4ed;border-radius:999px;padding:5px 9px;color:#626b83;background:#fff}@media(max-width:700px){.pb-simple .pb-pdf-capture{grid-template-columns:1fr}.pb-simple .pb-pdf-copy,.pb-simple .pb-email-soon{padding:17px}.pb-simple #pbDownloadPlan{width:100%}}@media print{.pb-simple .pb-pdf-capture{display:none!important}}</style><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><style>@media print{.pb-print-summary h2.pb-print-title{font-size:23pt;line-height:1.15;margin:20px 0 5px;color:#1d2a45!important}}</style><style>
-.pb-simple .pb-panel-region{background:#fff;border:1px solid #dfe4ef;border-radius:14px;margin:18px 0;padding:14px 16px}
-.pb-simple .pb-plan-links{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap;margin-top:8px;border-top:1px solid #e8ebf6}
-.pb-simple .pb-plan-links>*{min-height:44px;align-items:center;font-size:.92rem}
-.pb-simple #pbRegionError{color:#952e28}
-.pb-simple .pb-panel-region h2{margin:0 0 8px;font-size:1.04rem;color:#273654}
-.pb-simple .pb-panel-region label{font-size:.84rem;font-weight:700;display:block;margin:0 0 5px}
-.pb-simple .pb-panel-region select{width:100%;max-width:23rem;min-height:44px;background:white;border:1px solid #c8d1e8;border-radius:9px;padding:8px;font:inherit;color:#22304a}
-.pb-simple .pb-panel-region p{font-size:.84rem;color:#58657a;margin:7px 0 0;line-height:1.5}
-.pb-simple .pb-panel-regional-link:not([hidden]){display:inline-block;font-size:.84rem;font-weight:750;color:#414ba4;white-space:normal!important;margin:6px 6px 6px 0}
-</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"><link rel="stylesheet" href="/mi-panel/panel.css"><style id="pb-panel-ux-priority">
-.pb-simple .pb-panel-option{border:1px solid #dfe4ef;border-radius:14px;background:#fff;margin:14px 0;padding:0 16px}
-.pb-simple .pb-panel-option>summary{min-height:44px;align-content:center;color:#433768;font-weight:750;cursor:pointer}
-.pb-simple .pb-option-body{padding:10px 0 14px;border-top:1px solid #edf0f5}
-.pb-simple .pb-panel-resources .pb-pdf-capture{margin-top:4px}
-.pb-simple #stepCard .panel-controls{margin-block:12px}
-@media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
-
-
-.pb-simple #stepCard.panel-focus{padding:clamp(12px,1.8vw,20px)!important}
-.pb-simple #stepCard .panel-top{margin:0 0 4px!important}
-.pb-simple #stepCard #nextTitle{font-size:clamp(1.18rem,2.1vw,1.56rem)!important;margin:4px 0!important;line-height:1.2}
-.pb-simple #stepCard #nextDescription{font-size:.91rem!important;line-height:1.43;margin:5px 0 8px!important}
-.pb-simple .pb-step-actions,.pb-simple .pb-step-primary,.pb-simple .pb-step-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}
-.pb-simple #stepCard .pb-step-primary :is(#nextAction,#nextMarkReviewed), .pb-simple #stepCard .pb-step-navigation button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:100%;margin:0!important;min-height:44px;padding:5px 9px!important;border-radius:8px;font-size:.83rem!important;line-height:1.22;text-align:left;box-sizing:border-box}
-.pb-simple #stepCard .pb-step-navigation[hidden],.pb-simple #stepCard .pb-step-navigation button[hidden],.pb-simple #stepCard #nextMarkReviewed[hidden],.pb-simple #stepCard .pb-step-note[hidden],.pb-simple #stepCard .pb-step-options-inline details[hidden]{display:none!important}
-.pb-simple #stepCard .pb-step-navigation button{display:inline-block!important;color:#493771;background:#fff;border:1px solid #dcd5ec;font-weight:650;cursor:pointer}
-.pb-simple #stepCard .pb-step-navigation button:hover{background:#f5f1fb}
-.pb-simple #stepCard .pb-step-note{font-size:.77rem;margin:3px 0 6px;color:#505a71}
-.pb-simple #stepCard .pb-step-options-inline{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;border-top:1px solid #e8e3f1;padding-top:4px;margin-top:3px}
-.pb-simple #stepCard .pb-step-options-inline .panel-controls{display:flex!important;align-items:center;justify-content:flex-start;gap:5px;margin:0!important;padding:0!important;border:0!important}
-.pb-simple #stepCard .panel-controls label{font-size:.79rem}
-.pb-simple #stepCard .panel-controls #currentStatus{width:auto!important;min-height:44px;font-size:.85rem!important;padding:4px 8px!important;border-radius:8px}
-.pb-simple #stepCard .pb-step-options-inline details{border:0!important;background:transparent!important;margin:0!important;padding:0!important;width:auto!important;min-width:0}
-.pb-simple #stepCard .pb-step-options-inline details[open]{flex:1 0 100%;max-width:100%}
-.pb-simple #stepCard .pb-step-options-inline details>summary{display:inline-flex!important;align-items:center;gap:5px;min-height:44px;padding:4px 1px!important;margin:0!important;color:#493771;font-size:.83rem!important;font-weight:700;cursor:pointer}
-.pb-simple #stepCard .pb-step-options-inline details>summary::after{position:static!important;margin:0 0 0 2px;content:"+"!important}
-.pb-simple #stepCard .pb-step-options-inline details[open]>summary::after{content:"−"!important}
-.pb-simple #stepCard .pb-step-options-inline .pb-reminder-content{border-top:1px solid #ebedf4;padding:8px 0}
-.pb-simple #stepCard>.panel-links{margin:0!important;padding:0!important;gap:2px 8px}
-.pb-simple #stepCard>.panel-links a{min-height:36px;font-size:.8rem!important;padding:0!important;margin:0!important}
-@media(max-width:500px){
- .pb-simple #stepCard .pb-step-navigation{flex-basis:100%}
- .pb-simple #stepCard .pb-step-options-inline{gap:0 10px}
- .pb-simple #stepCard .pb-step-primary{min-width:0}
-}
+.pb-simple{max-width:1060px;margin:auto;padding:20px 16px 54px;color:#29223b}
+.pb-simple [hidden]{display:none!important}.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{border:1px solid #e6deef;background:white;border-radius:16px;padding:18px;margin:0 0 14px}
+.pb-simple .pb-headrow,.pb-simple .pb-region-line,.pb-simple .pb-panel-options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.pb-simple h1,.pb-simple h2{color:#2c2046;margin:0!important;line-height:1.22}.pb-simple h1{font-size:clamp(1.47rem,3vw,2rem)}.pb-simple h2{font-size:1.15rem}
+.pb-simple p{margin:6px 0!important;font-size:.88rem;color:#534962}
+.pb-simple .pb-region-line{justify-content:flex-start;border-top:1px solid #eee7f5;margin-top:10px;padding-top:10px}
+.pb-simple .pb-region-line label{font-weight:750}.pb-simple select{min-height:44px;background:white;color:#392857;border:1px solid #cfc0e2;border-radius:9px;padding:6px 9px;max-width:100%;font:inherit}
+.pb-simple .pb-progress{color:#56436e;font-weight:650;font-size:.86rem}
+.pb-simple .tasks{display:grid;gap:7px;margin-top:10px}.pb-simple .panel-item{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(122px,172px);gap:0 10px;align-items:center;border:1px solid #e7dff0;padding:7px 10px;border-radius:11px;scroll-margin-top:100px}
+.pb-simple .panel-item.is-current,.pb-simple .panel-item:target{background:#f8f4fc;border-color:#c4afe3}.pb-simple .panel-item label{font-weight:720;line-height:1.3}
+.pb-simple .panel-item input{width:19px;height:19px;accent-color:#62449a;cursor:pointer}.pb-simple .panel-item select{grid-column:3;grid-row:1/3;width:100%;font-size:.87rem}
+.pb-simple .pb-row-link{grid-column:2;min-height:40px;display:inline-flex!important;align-items:center;width:max-content;max-width:100%;color:#573787;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.pb-simple button.pb-text{justify-content:start;display:inline-flex;width:auto;min-height:44px;background:none;border:0;padding:0;color:#563979;font:inherit;font-weight:650;text-decoration:underline;box-shadow:none;cursor:pointer}
+.pb-simple #pbClearPlan{color:#85354d}.pb-simple .pb-panel-options{justify-content:flex-start;margin-top:10px}.pb-simple details{margin-top:12px}.pb-simple summary{cursor:pointer;min-height:35px}
+.pb-simple .pb-option-inner{margin:6px 0 10px;display:grid;justify-items:start;gap:8px}.pb-simple [role=alert]{color:#8f2d45}.pb-simple .pb-print-summary{display:none}
+@media(max-width:550px){.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{padding:12px}.pb-simple .panel-item{grid-template-columns:21px minmax(0,1fr) minmax(100px,125px);gap:0 6px;padding:6px}.pb-simple .panel-item label{font-size:.89rem}.pb-simple .panel-item select{font-size:.75rem;padding:4px}.pb-simple .pb-row-link{min-height:44px}}
+@media print{header,footer,#pb-mobile-nav,main.pb-simple>:not(.pb-print-summary){display:none!important}main.pb-simple>.pb-print-summary{display:block!important}.pb-print-item{break-inside:avoid;padding:8px 0;border-bottom:1px solid #ddd}}
 </style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
-<section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
-  <div class="pb-directory-intro">
-    <h1 id="pbPanelTitle">Tus trámites del bebé</h1>
-    <p id="pbFamilySummary">Guarda tu progreso en este navegador, sin registrarte.</p>
-    <div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText" hidden>7 por revisar</span></div>
-<div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
-    <div id="planDates" aria-live="polite"></div>
-  </div>
-  <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
-</section>
-<section class="pb-finish" id="pbFinish" hidden aria-labelledby="pbFinishTitle" aria-live="polite"><div aria-hidden="true" style="font-size:2rem">🎉</div><h2 id="pbFinishTitle" tabindex="-1">¡Has revisado los 7 pasos!</h2><p>Has organizado las gestiones principales tras el nacimiento. Comprueba las resoluciones pendientes en la sede oficial. Las marcas son personales.</p><div class="finish-actions"><button id="pbFinishPrint" type="button" class="pb-g-action">Imprimir o guardar en PDF →</button><a href="/herramientas/calendario-primeros-90-dias/">Próximos meses →</a><a href="/ayudas-nacimiento/">Revisar nuevas ayudas →</a></div><p style="font-size:.77rem;margin-top:12px">El resumen se guarda como PDF desde el diálogo de impresión del navegador. No se envían tus marcas a ningún servidor.</p></section>
-<p id="saveError" role="alert" hidden></p>
-<section class="panel-focus" id="stepCard" aria-labelledby="nextTitle">
-  <div class="panel-top">
-    <span id="nextLabel">Paso 1 de 7</span>
-    <button id="backToNext" type="button" class="panel-text" hidden>Volver a la recomendación</button>
-    <a href="#moreSteps" id="viewAll">Ver los 7 trámites ↓</a>
-  </div>
-  <div aria-live="polite" aria-atomic="true">
-    <h2 id="nextTitle" tabindex="-1">Inscripción del nacimiento</h2>
-    <p id="nextDescription">Comprueba la inscripción antes de continuar.</p>
-  </div>
-  <div class="pb-step-actions">
-  <div class="pb-step-primary">
-    <a id="nextAction" rel="noreferrer" href="/registro-civil-bebe/">Ver guía →</a>
-    <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
-  </div>
-  <div id="pbStepNavigation" class="pb-step-navigation" role="group" aria-label="Cambiar de trámite" hidden>
-    <button id="pbPrevStep" type="button" hidden>← Anterior</button>
-    <button id="pbNextStep" type="button" aria-describedby="pbStepSkipNote" hidden>Siguiente: <span id="pbNextStepName"></span> →</button>
-  </div>
-</div>
-  <p id="pbStepSkipNote" class="pb-step-note" hidden>Puedes avanzar sin marcar este trámite.</p>
-  <div class="pb-step-options-inline" role="group" aria-label="Opciones de este trámite">
-  <div class="panel-controls">
-    <label for="currentStatus">Estado</label>
-    <select id="currentStatus"></select>
-  </div>
-  <details id="stepDocs" name="pb-step-extra">
-    <summary>Documentos <span id="docsCount" role="status"></span></summary>
-    <div id="docsChoices"></div>
-    <p>Lista orientativa. Solo se guardan las marcas en este navegador. No subas documentos.</p>
-  </details>
-  <details id="stepHelp" name="pb-step-extra">
-    <summary>Ayuda</summary>
-    <div id="issueLinks"></div>
-  </details>
-<details class="pb-remind" id="pbReminderChoice" name="pb-step-extra">
-<summary>Recordatorio</summary>
-<div class="pb-reminder-content">
-<p style="font-size:.88rem;line-height:1.55;color:#657086;margin:0 0 10px">Guarda una fecha personal en este navegador. Comprueba el plazo oficial en la guía. Para recibir avisos, guarda también el evento en Google Calendar.</p>
-<strong id="reminderStep"></strong><label for="pbReminderDate" style="display:block;font-size:.85rem;font-weight:750;margin-bottom:6px">Fecha que prefieres</label>
-<input type="date" id="pbReminderDate" required style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
-<button type="button" id="saveDate">Guardar en mi panel</button>
-<a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar →</a>
-<p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
-</div></details>
-  </div>
-  <div class="panel-links">
-    <a id="withoutId"></a>
-    <a id="nextRegional" class="pb-panel-regional-link" hidden></a>
-  </div>
-</section>
-<div id="waitingList" class="panel-note" hidden></div>
-<aside id="suggestions" class="panel-note" hidden>
-  <h2>También puedes revisar</h2>
-  <p>Comprueba los requisitos y plazos de estas gestiones en paralelo.</p>
-  <div id="suggestedLinks"></div>
-</aside>
-
-<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
-<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca la casilla si ya lo has revisado o elige su estado. «Finalizado» y «No me corresponde» también cuentan como revisados. Solo tú actualizas estos estados.</p><div id="allTasks" class="tasks"></div>
-<p class="pb-panel-extras"><a href="/documentos-tramites-bebe/" id="planDocs">Documentos</a> · <a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
-
-<details class="pb-panel-region pb-panel-option"><summary id="pbPanelRegionTitle">Personalizar mis trámites</summary><div class="pb-option-body"><label for="pbPanelRegion">Comunidad o ciudad autónoma</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><p id="pbPanelRegionHint" aria-live="polite">Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.</p>
+<section class="pb-checklist-head" aria-labelledby="pbPanelTitle">
+<div class="pb-headrow"><h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1><button type="button" class="pb-text" id="pbClearPlan" hidden>Borrar mi plan</button></div>
+<p class="pb-progress" id="progressText" role="status">0 de 7 pasos revisados</p>
+<div class="pb-region-line"><label for="pbPanelRegion">¿En qué comunidad vives?</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select></div>
+<p id="pbPanelRegionHint">Es opcional. Si no eliges ninguna, verás las guías generales.</p>
 <p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
+<p id="saveError" role="alert" hidden></p>
+</section>
+<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading">
+<h2 id="allStepsHeading">Tus 7 trámites</h2><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
+<noscript><p>Para guardar el progreso necesitas JavaScript. Puedes consultar <a href="/tramites-bebe/">los siete trámites y sus guías</a> sin activarlo.</p></noscript>
+</section>
+<details><summary>Más opciones del plan</summary><div class="pb-option-inner">
 <label class="panel-preference"><input type="checkbox" id="preferWithoutId"> Prefiero hacer los trámites sin certificado digital</label>
-<div class="pb-plan-links">
-  <a id="pbOpenPlan" class="simple-link" href="/checklist/">Personalizar con el cuestionario →</a>
-  <button type="button" class="reset" id="pbClearPlan" hidden>Borrar mi plan</button>
-</div>
-<p id="pbPlanHint">El cuestionario es opcional. Tus respuestas se guardan en este navegador.</p>
-</div></details>
-<details class="pb-panel-option pb-panel-resources"><summary>PDF y recordatorios por email</summary><section class="pb-pdf-capture" aria-labelledby="pbPdfTitle"><div class="pb-pdf-copy"><span class="pb-pdf-kicker">TU RESUMEN, SIN REGISTRO</span><h2 id="pbPdfTitle">Guarda tu plan de trámites en PDF</h2><p>Descarga los siete pasos con tu progreso actual, las gestiones pendientes y enlaces a sus guías. No necesitas dejar tu correo.</p><button type="button" id="pbDownloadPlan">Imprimir o guardar como PDF <span aria-hidden="true">→</span></button><p class="pb-pdf-note">Se genera desde el navegador. El PDF recoge tus marcas personales y no acredita la aprobación de trámites.</p></div><div class="pb-email-soon" aria-labelledby="pbEmailSoonTitle"><span class="pb-email-label">PRÓXIMAMENTE</span><h3 id="pbEmailSoonTitle">Recordatorios por email</h3><p>Estamos preparando avisos voluntarios según la edad del bebé, con trámites, ayudas y fechas a revisar.</p><p class="pb-email-note">Todavía no recogemos direcciones de correo. Cuando esté disponible, podrás suscribirte por separado y darte de baja cuando quieras.</p></div></section>
-</details>
-<p class="footnote">Tus marcas se guardan únicamente en este navegador, sin registro. No confirman la resolución de ningún trámite. Comprueba siempre los requisitos y plazos oficiales.</p>
+<a id="pbOpenPlan" href="/checklist/">Personalizar con el cuestionario →</a>
+<p id="pbPlanHint">El cuestionario es opcional.</p>
+<a id="planDocs" href="/documentos-tramites-bebe/">Carpeta de documentos</a>
+<button id="pbDownloadPlan" class="pb-text" type="button">Imprimir o guardar como PDF</button>
+<button id="resetProgress" type="button" class="pb-text">Reiniciar solo los estados</button>
+</div></details><p>Los cambios se guardan en este navegador, sin registro.</p>
 <section class="pb-print-summary" id="pbPrintSummary">
 <div class="pb-print-brand">PAPELES DEL BEBÉ · RESUMEN PERSONAL</div>
 <h2 class="pb-print-title">Mis trámites del nacimiento</h2>
@@ -227,4 +61,4 @@
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel.js?v=20261214-3"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel.js?v=20261214-list1"></script><script src="/analytics.js" defer></script></body></html>
