@@ -11,30 +11,26 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/herramientas/catalogo.css?v=20261209">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "Herramientas para familias y bebés | Papeles del Bebé", "description": "Calcula el permiso por nacimiento, busca ayudas, prepara trámites y organiza los primeros 90 días. Guarda tus herramientas favoritas y retoma tu progreso.", "url": "https://www.papelesdelbebe.es/herramientas/", "inLanguage": "es-ES", "dateModified": "2026-12-09", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Buscador de ayudas", "url": "https://www.papelesdelbebe.es/herramientas/buscador-ayudas/"}, {"@type": "ListItem", "position": 2, "name": "Calculadora del permiso por nacimiento", "url": "https://www.papelesdelbebe.es/herramientas/calculadora-permiso-nacimiento/"}, {"@type": "ListItem", "position": 3, "name": "Observatorio de ayudas", "url": "https://www.papelesdelbebe.es/observatorio/"}, {"@type": "ListItem", "position": 4, "name": "Preparador de tarjeta sanitaria", "url": "https://www.papelesdelbebe.es/preparador-tarjeta-sanitaria/"}, {"@type": "ListItem", "position": 5, "name": "Preparador de empadronamiento", "url": "https://www.papelesdelbebe.es/pack-empadronamiento/"}, {"@type": "ListItem", "position": 6, "name": "Documentos para trámites", "url": "https://www.papelesdelbebe.es/documentos-tramites-bebe/"}, {"@type": "ListItem", "position": 7, "name": "Calendario de los primeros 90 días", "url": "https://www.papelesdelbebe.es/herramientas/calendario-primeros-90-dias/"}, {"@type": "ListItem", "position": 8, "name": "Lista imprimible de trámites", "url": "https://www.papelesdelbebe.es/checklist-imprimible/"}, {"@type": "ListItem", "position": 9, "name": "Lista de nacimiento", "url": "https://www.papelesdelbebe.es/lista-nacimiento/"}, {"@type": "ListItem", "position": 10, "name": "Lámina de nacimiento", "url": "https://www.papelesdelbebe.es/lamina-nacimiento-gratis/"}, {"@type": "ListItem", "position": 11, "name": "Invitaciones de cumpleaños", "url": "https://www.papelesdelbebe.es/herramientas/invitaciones-cumpleanos/"}, {"@type": "ListItem", "position": 12, "name": "Tarjetas de hitos del bebé", "url": "https://www.papelesdelbebe.es/herramientas/tarjetas-hitos-bebe/"}, {"@type": "ListItem", "position": 13, "name": "Mi primer año en fotos", "url": "https://www.papelesdelbebe.es/herramientas/mi-primer-ano-fotos/"}]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.papelesdelbebe.es/"}, {"@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://www.papelesdelbebe.es/herramientas/"}]}]}</script>
+  <style>
+    .catalogue-main .catalogue-hero-compact{grid-template-columns:1fr;padding:clamp(20px,3vw,34px)}
+    .catalogue-hero-compact .catalogue-intro p{margin:12px 0}
+    .catalogue-hero-compact .catalogue-intro a{background:transparent;color:inherit;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+    .catalogue-main #catalogo{margin-top:20px}
+    .catalogue-main #catalogue-stage{margin-bottom:20px;border:1px solid #e0dcef}
+    .catalogue-main #catalogue-lactancia{margin:8px 0 0;font-size:.9rem}
+    .catalogue-main #catalogue-lactancia a{color:#48347e;font-weight:750}
+  </style>
 </head>
 <body class="pb-tools-catalogue">
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
 <main class="catalogue-main">
   <nav class="tool-breadcrumb" aria-label="Migas de pan"><a href="/">Inicio</a> <span aria-hidden="true">›</span> <span aria-current="page">Herramientas</span></nav>
 
-  <section class="catalogue-hero" aria-labelledby="catalogue-title">
+  <section class="catalogue-hero catalogue-hero-compact" aria-labelledby="catalogue-title">
     <div class="catalogue-intro">
       <h1 id="catalogue-title">Herramientas para familias y bebés</h1>
       <p>Calcula tus permisos, prepara los trámites del bebé y guarda las herramientas que quieras tener a mano.</p>
-      <a class="catalogue-primary" href="#catalogo">Explorar herramientas <span aria-hidden="true">↓</span></a>
-    </div>
-    <div class="catalogue-route">
-      <h2>¿En qué momento estás?</h2>
-      <div id="route-controls" role="group" aria-label="Momento de la familia" hidden>
-        <button type="button" data-route="antes" aria-pressed="false">Antes del parto</button>
-        <button type="button" data-route="nacimiento" aria-pressed="true">Acaba de nacer</button>
-        <button type="button" data-route="despues" aria-pressed="false">Ya en marcha</button>
-      </div>
-      <ol id="route-links">
-        <li><a href="/herramientas/calendario-primeros-90-dias/">Organiza los primeros 90 días</a></li>
-        <li><a href="/preparador-tarjeta-sanitaria/">Prepara la tarjeta sanitaria</a></li>
-        <li><a href="/herramientas/buscador-ayudas/">Consulta posibles ayudas</a></li>
-      </ol>
+      <a class="catalogue-primary" href="#catalogo">Buscar en el catálogo <span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -59,7 +55,21 @@
         <button type="button" data-filter="saved" aria-pressed="false">Favoritas <span id="saved-count">0</span></button>
       </div>
       <p id="catalogue-status" class="catalogue-status" role="status"></p>
+      <p id="catalogue-lactancia" hidden>Puedes ver un ejemplo de cálculo y cómo pedirlo en la <a href="/permiso-lactancia/">guía del permiso de lactancia</a>.</p>
       <button id="catalogue-reset" type="button" hidden>Limpiar filtros</button>
+    </div>
+    <div class="catalogue-route" id="catalogue-stage">
+      <h2>¿En qué momento estás?</h2>
+      <div id="route-controls" role="group" aria-label="Momento de la familia" hidden>
+        <button type="button" data-route="antes" aria-pressed="false">Antes del parto</button>
+        <button type="button" data-route="nacimiento" aria-pressed="true">Acaba de nacer</button>
+        <button type="button" data-route="despues" aria-pressed="false">Ya en marcha</button>
+      </div>
+      <ol id="route-links">
+        <li><a href="/herramientas/calendario-primeros-90-dias/">Organiza los primeros 90 días</a></li>
+        <li><a href="/preparador-tarjeta-sanitaria/">Prepara la tarjeta sanitaria</a></li>
+        <li><a href="/herramientas/buscador-ayudas/">Consulta posibles ayudas</a></li>
+      </ol>
     </div>
     <div id="pbToolDirectory">
   <section class="catalogue-group" data-group="ayudas" aria-labelledby="grupo-ayudas">
@@ -167,7 +177,7 @@
   </section>
 </main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="footer-aviso">Información orientativa. Verifica siempre requisitos, plazos y resoluciones en el organismo oficial correspondiente.</p></div></footer>
-<script src="/herramientas/catalogo.js?v=20261210-1" defer></script>
+<script src="/herramientas/catalogo.js?v=20261214-1" defer></script>
 <script src="/analytics.js" defer></script>
 </body>
 </html>
