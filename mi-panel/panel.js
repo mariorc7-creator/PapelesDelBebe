@@ -64,7 +64,7 @@
     for(const [value,name] of Object.entries(guidance.labels)) select.add(new Option(name,value));
     select.addEventListener('change',()=>changeStatus(step,select.value));
     const guide=document.createElement('a');guide.className='pb-row-link';guide.textContent='Abrir guía →';guide.setAttribute('aria-label','Abrir guía de '+step.name);
-    const date=document.createElement('small');date.className='pb-row-link';date.style.textDecoration='none';
+    const date=document.createElement('small');date.className='pb-row-date';
     row.append(box,label,select,guide,date);byId('allTasks').append(row);
     return {row,box,label,select,guide,date,step};
   });

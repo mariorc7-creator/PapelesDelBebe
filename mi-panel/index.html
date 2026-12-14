@@ -19,7 +19,8 @@
 .pb-simple .panel-item input{width:19px;height:19px;accent-color:#62449a;cursor:pointer}.pb-simple .panel-item select{grid-column:3;grid-row:1/3;width:100%;font-size:.87rem}
 .pb-simple .pb-row-link{grid-column:2;min-height:40px;display:inline-flex!important;align-items:center;width:max-content;max-width:100%;color:#573787;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .pb-simple button.pb-text{justify-content:start;display:inline-flex;width:auto;min-height:44px;background:none;border:0;padding:0;color:#563979;font:inherit;font-weight:650;text-decoration:underline;box-shadow:none;cursor:pointer}
-.pb-simple #pbClearPlan{color:#85354d}.pb-simple .pb-panel-options{justify-content:flex-start;margin-top:10px}.pb-simple details{margin-top:12px}.pb-simple summary{cursor:pointer;min-height:35px}
+.pb-simple #pbClearPlan:not([hidden]){border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;color:#85354d!important;font-size:.82rem!important;min-height:44px!important;width:auto!important}
+.pb-simple .pb-row-date{grid-column:2/-1;color:#56436e;font-size:.78rem;padding-bottom:4px}.pb-simple .pb-region-line select{margin:0!important}.pb-simple .pb-panel-options{justify-content:flex-start;margin-top:10px}.pb-simple details{margin-top:12px}.pb-simple summary{cursor:pointer;min-height:35px}
 .pb-simple .pb-option-inner{margin:6px 0 10px;display:grid;justify-items:start;gap:8px}.pb-simple [role=alert]{color:#8f2d45}.pb-simple .pb-print-summary{display:none}
 @media(max-width:550px){.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{padding:12px}.pb-simple .panel-item{grid-template-columns:21px minmax(0,1fr) minmax(100px,125px);gap:0 6px;padding:6px}.pb-simple .panel-item label{font-size:.89rem}.pb-simple .panel-item select{font-size:.75rem;padding:4px}.pb-simple .pb-row-link{min-height:44px}}
 @media print{header,footer,#pb-mobile-nav,main.pb-simple>:not(.pb-print-summary){display:none!important}main.pb-simple>.pb-print-summary{display:block!important}.pb-print-item{break-inside:avoid;padding:8px 0;border-bottom:1px solid #ddd}}
@@ -27,8 +28,8 @@
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="pb-checklist-head" aria-labelledby="pbPanelTitle">
-<div class="pb-headrow"><h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1><button type="button" class="pb-text" id="pbClearPlan" hidden>Borrar mi plan</button></div>
-<p class="pb-progress" id="progressText" role="status">0 de 7 pasos revisados</p>
+<h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1>
+<div class="pb-headrow"><p class="pb-progress" id="progressText" role="status">0 de 7 pasos revisados</p><button type="button" class="pb-text" id="pbClearPlan" hidden>Borrar mi plan</button></div>
 <div class="pb-region-line"><label for="pbPanelRegion">¿En qué comunidad vives?</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select></div>
 <p id="pbPanelRegionHint">Es opcional. Si no eliges ninguna, verás las guías generales.</p>
 <p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
@@ -61,4 +62,4 @@
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel.js?v=20261214-list1"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel.js?v=20261214-list2"></script><script src="/analytics.js" defer></script></body></html>
