@@ -399,7 +399,7 @@
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             <rect x="8" y="2.5" width="8" height="4.5" rx="1.5"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 14l2.5 2.5L16 11"/>
           </svg>
-          <span><strong>Continuar mis trámites</strong><small>Abre Mi panel y revisa lo que te queda</small></span>
+          <span><strong>Organizar mis trámites</strong><small>Abre Mi Panel y empieza por el siguiente paso</small></span>
         </a>
       </nav>
       <p class="pb-home-cover-note">
@@ -524,7 +524,8 @@
     const done = keys.filter(key => progress?.[key] === true).length;
     const active = done || keys.some(key => progress?.estados?.[key] || progress?.fechas?.[key]) || progress?.ayudasParciales?.length;
     const nav = resume.parentElement;
-    resume.querySelector('strong').textContent = active ? 'Continuar mi plan' : 'Continuar mis trámites';
+    const label = resume.querySelector('strong');
+    label.textContent = active ? 'Continuar mi plan' : 'Organizar mis trámites';
     if (active) {
       nav.prepend(resume);
       resume.classList.add('has-plan');
@@ -541,6 +542,7 @@
       return;
     }
     const step = PBPlan.nextStep(PBPlan.answers());
+    label.textContent = step === 7 ? 'Ver mi plan' : 'Continuar mi plan';
     resume.href = step === 7 ? '/checklist/completada/' : '/checklist/';
     hint.textContent = step === 7 ? 'Ver mi plan personalizado' : 'Cuestionario · Paso ' + step + ' de 6';
   }
