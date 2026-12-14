@@ -96,12 +96,12 @@
   ],
   "islas-baleares": [
     {
-      "name": "Illes Balears · deducción por nacimiento en el IRPF",
-      "prepare": "Si recibiste un anticipo del Govern, compruébalo antes de declarar. Revisa los justificantes y el ejercicio en Renta WEB.",
-      "apply": "https://sede.agenciatributaria.gob.es/Sede/procedimientoini/G229.shtml",
-      "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Illes Balears.",
-      "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
-      "label": "Notificaciones de la AEAT",
+      "name": "ATIB · abono anticipado por nacimiento (modelo IB50)",
+      "prepare": "Solicita el anticipo en los 15 días hábiles siguientes al nacimiento. Si ha pasado el plazo, comprueba si puedes aplicar la deducción en el IRPF del ejercicio del nacimiento.",
+      "apply": "https://www.caib.es/seucaib/es/tramites/tramite/6204812",
+      "channel": "Conserva el justificante y revisa el área de notificaciones de la ATIB. Si no encuentras avisos, consulta a la ATIB con la referencia del registro.",
+      "follow": "https://www.atib.es/CarpetaFiscal/Default.aspx?lang=es",
+      "label": "Área personal y notificaciones de la ATIB",
       "tax": true
     }
   ],
@@ -192,9 +192,9 @@
       "name": "Gobierno de Navarra · conciliación monoparental",
       "prepare": "Plazo 2026 cerrado. Antes de solicitar, comprueba si hay nueva convocatoria y qué acreditación familiar exige.",
       "apply": "https://www.navarra.es/es/tramites/on/-/line/ayudas-a-familias-monoparentales-para-favorecer-la-conciliacion",
-      "channel": "Revisa los avisos de conciliación de la convocatoria que presentaste.",
+      "channel": "La convocatoria 2026 está en resolución. Revisa las notificaciones o el expediente de Derechos Sociales en Mi Carpeta.",
       "follow": "https://www.navarra.es/es/mi-carpeta",
-      "label": "Mi carpeta de Navarra",
+      "label": "Mi Carpeta de Navarra",
       "officialOnly": true
     }
   ],
@@ -213,9 +213,9 @@
       "name": "Región de Murcia · ayudas a familias",
       "prepare": "Plazo 2026 cerrado. Comprueba el tipo de familia admitido en el procedimiento 2792.",
       "apply": "https://sede.carm.es/web/pagina?IDCONTENIDO=2792&IDTIPO=240",
-      "channel": "Abre la Carpeta ciudadana de la sede y busca el procedimiento 2792 en tus expedientes y notificaciones.",
-      "follow": "https://sede.carm.es/",
-      "label": "Sede de la Región de Murcia"
+      "channel": "Consulta el expediente del procedimiento 2792. Si te concedieron la ayuda de 2026, comprueba en la ficha oficial cómo justificar los gastos entre enero y marzo de 2027.",
+      "follow": "https://sede.carm.es/consultarexpedientes",
+      "label": "Consultar expediente en la sede de la CARM"
     }
   ]
 }

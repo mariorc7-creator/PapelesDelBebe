@@ -164,6 +164,8 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<\/body>/i, '<script src="/pack-empadronamiento/review-v6.js?v=20261015-11" defer></script>\n<script src="/pack-empadronamiento/municipal-universal.js?v=20261016-2" defer></script>\n<script src="/pack-empadronamiento/capitales-only.js?v=20261016-1" defer></script>\n<script src="/pack-empadronamiento/capitales-ux.js?v=20261020-1" defer></script>\n</body>');
   }
   html = applyTerritorialArchitecture(html, rel, ROOT);
+  const guideTools = /^(?:registro-civil-bebe|incluir-bebe-beneficiario-seguridad-social|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);
+  if (guideTools) html = html.replace(/<\/body>/i, '<script src="/mi-panel/guia-tramite.js?v=20261214-1" defer></script>\n</body>');
   return standardizeNavigation(appendExplicitBreadcrumbSchema(html, rel), rel);
 }
 
