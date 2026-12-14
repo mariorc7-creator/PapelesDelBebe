@@ -87,20 +87,22 @@
 .pb-simple .pb-panel-region select{width:100%;max-width:23rem;min-height:44px;background:white;border:1px solid #c8d1e8;border-radius:9px;padding:8px;font:inherit;color:#22304a}
 .pb-simple .pb-panel-region p{font-size:.84rem;color:#58657a;margin:7px 0 0;line-height:1.5}
 .pb-simple .pb-panel-regional-link:not([hidden]){display:inline-block;font-size:.84rem;font-weight:750;color:#414ba4;white-space:normal!important;margin:6px 6px 6px 0}
-</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"><link rel="stylesheet" href="/mi-panel/panel.css"></head><body class="pb-main-section pb-family-directory pb-family-panel">
+</style><link rel="stylesheet" href="/directorios-familias.css?v=20261209-2"><link rel="stylesheet" href="/mi-panel/panel.css"><style id="pb-panel-ux-priority">
+.pb-simple .pb-panel-option{border:1px solid #dfe4ef;border-radius:14px;background:#fff;margin:14px 0;padding:0 16px}
+.pb-simple .pb-panel-option>summary{min-height:44px;align-content:center;color:#433768;font-weight:750;cursor:pointer}
+.pb-simple .pb-option-body{padding:10px 0 14px;border-top:1px solid #edf0f5}
+.pb-simple .pb-panel-resources .pb-pdf-capture{margin-top:4px}
+.pb-simple #stepCard .panel-controls{margin-block:12px}
+@media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
+</style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
   <div class="pb-directory-intro">
     <h1 id="pbPanelTitle">Tus trámites del bebé</h1>
     <p id="pbFamilySummary">Guarda tu progreso en este navegador, sin registrarte.</p>
-    <div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText">7 por revisar</span></div>
+    <div class="progress-line" aria-live="polite" aria-atomic="true"><strong id="progressText">0 de 7 pasos revisados</strong><span id="remainingText" hidden>7 por revisar</span></div>
 <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
-    <nav class="plan-links" aria-label="Mi plan">
-      <a href="#moreSteps">Trámites</a>
-      <a href="/documentos-tramites-bebe/" id="planDocs">Documentos</a>
-      <a href="/herramientas/buscador-ayudas/">Buscar ayudas</a>
-    </nav>
     <div id="planDates" aria-live="polite"></div>
   </div>
   <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
@@ -122,6 +124,11 @@
     <a id="withoutId"></a>
     <a id="nextRegional" class="pb-panel-regional-link" hidden></a>
   </div>
+  <div class="panel-controls">
+    <label for="currentStatus">Estado</label>
+    <select id="currentStatus"></select>
+    <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
+  </div>
   <details id="stepDocs">
     <summary>Documentos <span id="docsCount" role="status"></span></summary>
     <div id="docsChoices"></div>
@@ -131,11 +138,6 @@
     <summary>¿Tienes algún problema?</summary>
     <div id="issueLinks"></div>
   </details>
-  <div class="panel-controls">
-    <label for="currentStatus">Estado</label>
-    <select id="currentStatus"></select>
-    <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
-  </div>
 <details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
 <summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">Anotar un plazo o recordatorio</summary>
 <div style="border-top:1px solid #ebedf4;padding:14px 16px">
@@ -153,7 +155,12 @@
   <p>Comprueba los requisitos y plazos de estas gestiones en paralelo.</p>
   <div id="suggestedLinks"></div>
 </aside>
-<section class="pb-panel-region" aria-labelledby="pbPanelRegionTitle"><h2 id="pbPanelRegionTitle">Personaliza tus trámites</h2><label for="pbPanelRegion">Comunidad o ciudad autónoma</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><p id="pbPanelRegionHint" aria-live="polite">Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.</p>
+
+<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
+<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca la casilla si ya lo has revisado o elige su estado. «Finalizado» y «No me corresponde» también cuentan como revisados. Solo tú actualizas estos estados.</p><div id="allTasks" class="tasks"></div>
+<p class="pb-panel-extras"><a href="/documentos-tramites-bebe/" id="planDocs">Documentos</a> · <a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
+
+<details class="pb-panel-region pb-panel-option"><summary id="pbPanelRegionTitle">Personalizar mis trámites</summary><div class="pb-option-body"><label for="pbPanelRegion">Comunidad o ciudad autónoma</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select><p id="pbPanelRegionHint" aria-live="polite">Opcional. Verás enlaces locales de sanidad, deducciones y ayudas.</p>
 <p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
 <label class="panel-preference"><input type="checkbox" id="preferWithoutId"> Prefiero hacer los trámites sin certificado digital</label>
 <div class="pb-plan-links">
@@ -161,12 +168,9 @@
   <button type="button" class="reset" id="pbClearPlan" hidden>Borrar mi plan</button>
 </div>
 <p id="pbPlanHint">El cuestionario es opcional. Tus respuestas se guardan en este navegador.</p>
-</section>
-<section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading"><div class="detail-inner">
-<h2 class="section-title" id="allStepsHeading">Tus 7 trámites</h2><p class="subtle">Marca la casilla si ya lo has revisado o elige su estado. «Finalizado» y «No me corresponde» también cuentan como revisados. Solo tú actualizas estos estados.</p><div id="allTasks" class="tasks"></div>
-<p class="pb-panel-extras"><a href="/herramientas/calculadora-permiso-nacimiento/">Calcular mi permiso →</a> · <a href="/herramientas/buscador-ayudas/">Buscar ayudas →</a></p><button class="reset" id="resetProgress" type="button">Reiniciar mis pasos</button></div></section>
-
-<section class="pb-pdf-capture" aria-labelledby="pbPdfTitle"><div class="pb-pdf-copy"><span class="pb-pdf-kicker">TU RESUMEN, SIN REGISTRO</span><h2 id="pbPdfTitle">Guarda tu plan de trámites en PDF</h2><p>Descarga los siete pasos con tu progreso actual, las gestiones pendientes y enlaces a sus guías. No necesitas dejar tu correo.</p><button type="button" id="pbDownloadPlan">Imprimir o guardar como PDF <span aria-hidden="true">→</span></button><p class="pb-pdf-note">Se genera desde el navegador. El PDF recoge tus marcas personales y no acredita la aprobación de trámites.</p></div><div class="pb-email-soon" aria-labelledby="pbEmailSoonTitle"><span class="pb-email-label">PRÓXIMAMENTE</span><h3 id="pbEmailSoonTitle">Recordatorios por email</h3><p>Estamos preparando avisos voluntarios según la edad del bebé, con trámites, ayudas y fechas a revisar.</p><p class="pb-email-note">Todavía no recogemos direcciones de correo. Cuando esté disponible, podrás suscribirte por separado y darte de baja cuando quieras.</p></div></section>
+</div></details>
+<details class="pb-panel-option pb-panel-resources"><summary>PDF y recordatorios por email</summary><section class="pb-pdf-capture" aria-labelledby="pbPdfTitle"><div class="pb-pdf-copy"><span class="pb-pdf-kicker">TU RESUMEN, SIN REGISTRO</span><h2 id="pbPdfTitle">Guarda tu plan de trámites en PDF</h2><p>Descarga los siete pasos con tu progreso actual, las gestiones pendientes y enlaces a sus guías. No necesitas dejar tu correo.</p><button type="button" id="pbDownloadPlan">Imprimir o guardar como PDF <span aria-hidden="true">→</span></button><p class="pb-pdf-note">Se genera desde el navegador. El PDF recoge tus marcas personales y no acredita la aprobación de trámites.</p></div><div class="pb-email-soon" aria-labelledby="pbEmailSoonTitle"><span class="pb-email-label">PRÓXIMAMENTE</span><h3 id="pbEmailSoonTitle">Recordatorios por email</h3><p>Estamos preparando avisos voluntarios según la edad del bebé, con trámites, ayudas y fechas a revisar.</p><p class="pb-email-note">Todavía no recogemos direcciones de correo. Cuando esté disponible, podrás suscribirte por separado y darte de baja cuando quieras.</p></div></section>
+</details>
 <p class="footnote">Tus marcas se guardan únicamente en este navegador, sin registro. No confirman la resolución de ningún trámite. Comprueba siempre los requisitos y plazos oficiales.</p>
 <section class="pb-print-summary" id="pbPrintSummary">
 <div class="pb-print-brand">PAPELES DEL BEBÉ · RESUMEN PERSONAL</div>
