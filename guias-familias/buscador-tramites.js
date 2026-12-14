@@ -53,7 +53,12 @@
       results.hidden = true;
       return;
     }
-    const matches = pages.map(page => {
+    // Una incidencia de inscripción no se resuelve en una guía sanitaria.
+    const birthCertificate = field.dataset.findScope === 'tramites'
+      && /\bcertificado (?:literal )?(?:de )?nacimiento\b/.test(q)
+      && /\b(?:no me llega|no me ha llegado|no he recibido|no recibo)\b/.test(q);
+    const registration = pages.find(page => page.url === '/registro-civil-bebe/');
+    const matches = birthCertificate && registration ? [{ page: registration }] : pages.map(page => {
       const title = normalize([page.title, aliases[page.url]].join(' '));
       const region = normalize(page.region);
       const slug = normalize(page.url);
