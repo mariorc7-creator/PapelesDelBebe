@@ -169,6 +169,16 @@
       && ['tramite', 'espera'].includes(value);
     write(updated, !keepStep);
   }
+  const stepOptions = byId('pbStepOptions');
+  const stepNavigation = byId('pbStepNavigation');
+  const prevStep = byId('pbPrevStep');
+  const nextStep = byId('pbNextStep');
+  function browseStep(offset) {
+    const index = steps.indexOf(current);
+    if (index >= 0 && steps[index + offset]) openStep(steps[index + offset]);
+  }
+  prevStep?.addEventListener('click', () => browseStep(-1));
+  nextStep?.addEventListener('click', () => browseStep(1));
   function openStep(step) {
     viewing = step;
     render();
@@ -189,7 +199,10 @@
     button.setAttribute('aria-controls','stepCard');
     button.addEventListener('click', () => {
       openStep(step);
-      if (showDocs) byId('stepDocs').open = true;
+      if (showDocs) {
+        if (stepOptions) stepOptions.open = true;
+        byId('stepDocs').open = true;
+      }
     });
     return button;
   }
@@ -303,10 +316,21 @@
     const value = guidance.status(state, key);
     const following = value === 'tramite' || value === 'espera';
     const reviewing = step !== next;
-    byId('nextLabel').textContent = following ? 'Seguimiento' : reviewing ? 'Tu trámite' : 'Tu siguiente paso';
+    const pos = steps.indexOf(step);
+    if (stepNavigation) {
+      byId('nextLabel').textContent = 'Paso ' + (pos + 1) + ' de ' + steps.length + (reviewing ? '' : ' · recomendado');
+      byId('pbStepStatus').textContent = '· ' + guidance.labels[value];
+      prevStep.hidden = pos === 0;
+      nextStep.hidden = pos === steps.length - 1;
+      byId('pbNextStepName').textContent = steps[pos + 1]?.name || '';
+      byId('pbStepSkipNote').hidden = nextStep.hidden;
+      stepNavigation.hidden = prevStep.hidden && nextStep.hidden;
+    } else {
+      byId('nextLabel').textContent = following ? 'Seguimiento' : reviewing ? 'Tu trámite' : 'Tu siguiente paso';
+    }
     byId('backToNext').hidden = !reviewing;
     byId('backToNext').textContent = next ? 'Volver a la recomendación' : 'Volver al resumen';
-    byId('viewAll').hidden = reviewing;
+    byId('viewAll').hidden = !stepNavigation && reviewing;
     byId('nextTitle').textContent = step.name;
     byId('nextDescription').textContent = guidance.describe(step,profile,value,new Date());
     const guide = [key === 'tarjeta-sanitaria' && selectedRegion() ? 'Ver guía de mi territorio' : 'Ver guía paso a paso', primaryHref(step)];
@@ -356,6 +380,7 @@
     const finished = done === steps.length;
     const selected = viewing || next;
     if (selected !== current) {
+      if (stepOptions) stepOptions.open = false;
       byId('stepDocs').open = false;
       byId('stepHelp').open = false;
     }
@@ -408,6 +433,7 @@
       && location.hash === '#seguimiento-' + step.key);
     if (requested) {
       openStep(requested);
+      if (stepOptions) stepOptions.open = true;
       return;
     }
     if(location.hash!=='#moreSteps')return;
