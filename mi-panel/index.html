@@ -95,19 +95,34 @@
 .pb-simple #stepCard .panel-controls{margin-block:12px}
 @media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
 
-.pb-simple #stepCard.panel-focus{padding:clamp(14px,2.1vw,22px)!important}
-.pb-simple #stepCard #nextTitle{font-size:clamp(1.22rem,2.3vw,1.66rem)!important;margin:5px 0!important;line-height:1.2}
-.pb-simple #stepCard #nextDescription{font-size:.93rem!important;line-height:1.45;margin:6px 0 10px!important}
-.pb-simple .pb-step-primary,.pb-simple .pb-step-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;margin:6px 0}
-.pb-simple #stepCard .pb-step-primary :is(#nextAction,#nextMarkReviewed), .pb-simple #stepCard .pb-step-navigation button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:100%;min-height:44px;padding:7px 11px!important;border-radius:8px;font-size:.86rem!important;line-height:1.25;text-align:left;box-sizing:border-box}
-.pb-simple #stepCard .pb-step-navigation[hidden],.pb-simple #stepCard .pb-step-navigation button[hidden],.pb-simple #stepCard #nextMarkReviewed[hidden],.pb-simple #stepCard .pb-step-note[hidden]{display:none!important}
+
+.pb-simple #stepCard.panel-focus{padding:clamp(12px,1.8vw,20px)!important}
+.pb-simple #stepCard .panel-top{margin:0 0 4px!important}
+.pb-simple #stepCard #nextTitle{font-size:clamp(1.18rem,2.1vw,1.56rem)!important;margin:4px 0!important;line-height:1.2}
+.pb-simple #stepCard #nextDescription{font-size:.91rem!important;line-height:1.43;margin:5px 0 8px!important}
+.pb-simple .pb-step-actions,.pb-simple .pb-step-primary,.pb-simple .pb-step-navigation{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}
+.pb-simple #stepCard .pb-step-primary :is(#nextAction,#nextMarkReviewed), .pb-simple #stepCard .pb-step-navigation button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;max-width:100%;margin:0!important;min-height:44px;padding:5px 9px!important;border-radius:8px;font-size:.83rem!important;line-height:1.22;text-align:left;box-sizing:border-box}
+.pb-simple #stepCard .pb-step-navigation[hidden],.pb-simple #stepCard .pb-step-navigation button[hidden],.pb-simple #stepCard #nextMarkReviewed[hidden],.pb-simple #stepCard .pb-step-note[hidden],.pb-simple #stepCard .pb-step-options-inline details[hidden]{display:none!important}
 .pb-simple #stepCard .pb-step-navigation button{display:inline-block!important;color:#493771;background:#fff;border:1px solid #dcd5ec;font-weight:650;cursor:pointer}
 .pb-simple #stepCard .pb-step-navigation button:hover{background:#f5f1fb}
-.pb-simple #stepCard .pb-step-note{font-size:.79rem;margin:4px 0 8px;color:#505a71}
-.pb-simple #pbStepOptions{border-top:1px solid #e8e3f1;margin:8px 0 0;padding:0}
-.pb-simple #pbStepOptions>summary{min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 0;box-sizing:border-box}
-.pb-simple #pbStepStatus{font-size:.76rem;color:#505a71;font-weight:600}
-.pb-simple #pbStepOptionContent .panel-links:empty{display:none}
+.pb-simple #stepCard .pb-step-note{font-size:.77rem;margin:3px 0 6px;color:#505a71}
+.pb-simple #stepCard .pb-step-options-inline{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;border-top:1px solid #e8e3f1;padding-top:4px;margin-top:3px}
+.pb-simple #stepCard .pb-step-options-inline .panel-controls{display:flex!important;align-items:center;justify-content:flex-start;gap:5px;margin:0!important;padding:0!important;border:0!important}
+.pb-simple #stepCard .panel-controls label{font-size:.79rem}
+.pb-simple #stepCard .panel-controls #currentStatus{width:auto!important;min-height:44px;font-size:.85rem!important;padding:4px 8px!important;border-radius:8px}
+.pb-simple #stepCard .pb-step-options-inline details{border:0!important;background:transparent!important;margin:0!important;padding:0!important;width:auto!important;min-width:0}
+.pb-simple #stepCard .pb-step-options-inline details[open]{flex:1 0 100%;max-width:100%}
+.pb-simple #stepCard .pb-step-options-inline details>summary{display:inline-flex!important;align-items:center;gap:5px;min-height:44px;padding:4px 1px!important;margin:0!important;color:#493771;font-size:.83rem!important;font-weight:700;cursor:pointer}
+.pb-simple #stepCard .pb-step-options-inline details>summary::after{position:static!important;margin:0 0 0 2px;content:"+"!important}
+.pb-simple #stepCard .pb-step-options-inline details[open]>summary::after{content:"−"!important}
+.pb-simple #stepCard .pb-step-options-inline .pb-reminder-content{border-top:1px solid #ebedf4;padding:8px 0}
+.pb-simple #stepCard>.panel-links{margin:0!important;padding:0!important;gap:2px 8px}
+.pb-simple #stepCard>.panel-links a{min-height:36px;font-size:.8rem!important;padding:0!important;margin:0!important}
+@media(max-width:500px){
+ .pb-simple #stepCard .pb-step-navigation{flex-basis:100%}
+ .pb-simple #stepCard .pb-step-options-inline{gap:0 10px}
+ .pb-simple #stepCard .pb-step-primary{min-width:0}
+}
 </style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
@@ -133,6 +148,7 @@
     <h2 id="nextTitle" tabindex="-1">Inscripción del nacimiento</h2>
     <p id="nextDescription">Comprueba la inscripción antes de continuar.</p>
   </div>
+  <div class="pb-step-actions">
   <div class="pb-step-primary">
     <a id="nextAction" rel="noreferrer" href="/registro-civil-bebe/">Ver guía →</a>
     <button type="button" id="nextMarkReviewed">✓ Ya lo he revisado</button>
@@ -141,30 +157,25 @@
     <button id="pbPrevStep" type="button" hidden>← Anterior</button>
     <button id="pbNextStep" type="button" aria-describedby="pbStepSkipNote" hidden>Siguiente: <span id="pbNextStepName"></span> →</button>
   </div>
+</div>
   <p id="pbStepSkipNote" class="pb-step-note" hidden>Puedes avanzar sin marcar este trámite.</p>
-  <details id="pbStepOptions">
-    <summary>Más opciones <span id="pbStepStatus"></span></summary>
-    <div class="pb-step-option-content" id="pbStepOptionContent">
-  <div class="panel-links">
-    <a id="withoutId"></a>
-    <a id="nextRegional" class="pb-panel-regional-link" hidden></a>
-  </div>
+  <div class="pb-step-options-inline" role="group" aria-label="Opciones de este trámite">
   <div class="panel-controls">
     <label for="currentStatus">Estado</label>
     <select id="currentStatus"></select>
   </div>
-  <details id="stepDocs">
+  <details id="stepDocs" name="pb-step-extra">
     <summary>Documentos <span id="docsCount" role="status"></span></summary>
     <div id="docsChoices"></div>
     <p>Lista orientativa. Solo se guardan las marcas en este navegador. No subas documentos.</p>
   </details>
-  <details id="stepHelp">
-    <summary>¿Tienes algún problema?</summary>
+  <details id="stepHelp" name="pb-step-extra">
+    <summary>Ayuda</summary>
     <div id="issueLinks"></div>
   </details>
-<details class="pb-remind" id="pbReminderChoice" style="margin:16px 0;border:1px solid #dfe4f0;border-radius:14px;background:#fff">
-<summary style="padding:14px 16px;font-size:.91rem;color:#4e58bd;font-weight:800;cursor:pointer">Anotar un plazo o recordatorio</summary>
-<div style="border-top:1px solid #ebedf4;padding:14px 16px">
+<details class="pb-remind" id="pbReminderChoice" name="pb-step-extra">
+<summary>Recordatorio</summary>
+<div class="pb-reminder-content">
 <p style="font-size:.88rem;line-height:1.55;color:#657086;margin:0 0 10px">Guarda una fecha personal en este navegador. Comprueba el plazo oficial en la guía. Para recibir avisos, guarda también el evento en Google Calendar.</p>
 <strong id="reminderStep"></strong><label for="pbReminderDate" style="display:block;font-size:.85rem;font-weight:750;margin-bottom:6px">Fecha que prefieres</label>
 <input type="date" id="pbReminderDate" required style="padding:10px;border-radius:9px;border:1px solid #cbd3e2;max-width:100%;font:inherit">
@@ -172,8 +183,11 @@
 <a id="pbReminderSave" target="_blank" rel="noopener noreferrer" class="primary">Abrir en Google Calendar →</a>
 <p id="pbReminderStatus" role="status" style="font-size:.82rem;color:#4c5972;margin:0"></p>
 </div></details>
-    </div>
-  </details>
+  </div>
+  <div class="panel-links">
+    <a id="withoutId"></a>
+    <a id="nextRegional" class="pb-panel-regional-link" hidden></a>
+  </div>
 </section>
 <div id="waitingList" class="panel-note" hidden></div>
 <aside id="suggestions" class="panel-note" hidden>
@@ -213,4 +227,4 @@
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel.js?v=20261214-2"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel.js?v=20261214-3"></script><script src="/analytics.js" defer></script></body></html>
