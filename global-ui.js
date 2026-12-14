@@ -1104,3 +1104,89 @@
     }
   });
 })();
+
+// Preferencia compartida: limitarla a formularios operativos, no a directorios.
+(() => {
+  const selectorByPath = {
+    '/herramientas/buscador-ayudas': 'comunidad',
+    '/preparador-tarjeta-sanitaria': 'comunidad',
+    '/pack-empadronamiento': 'comunidadMunicipal'
+  };
+  const id = selectorByPath[location.pathname.replace(/\/$/, '')];
+  if (!id) return;
+  const init = () => {
+    const field = document.getElementById(id);
+    const plan = window.PBPlan;
+    if (!field || !plan || field.dataset.pbSharedRegion) return;
+    field.dataset.pbSharedRegion = '1';
+    const validName = option => option?.value
+      ? plan.regionName(option.textContent.trim()) || plan.regionName(option.value) : '';
+    const choice = () => validName(field.options[field.selectedIndex]);
+    const saved = () => plan.regionName(plan.getRegion());
+    const setFromPlan = () => {
+      const match = [...field.options].find(option => option.value && validName(option) === saved());
+      if (!match || field.value === match.value) return;
+      field.value = match.value;
+      // El padrón tiene un desplegable de municipios dependiente de la comunidad.
+      if (id === 'comunidadMunicipal') field.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    const usesLocalMunicipality = id === 'comunidadMunicipal' && !!choice()
+      && !!document.getElementById('municipio')?.value;
+    if (!usesLocalMunicipality) setFromPlan();
+    const group = document.createElement('div');
+    group.style.cssText = 'display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.4rem';
+    const makeButton = label => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'pb-g-action';
+      button.textContent = label;
+      group.append(button);
+      return button;
+    };
+    const resetToSaved = makeButton('Usar la comunidad guardada aquí');
+    const apply = makeButton('Usar esta comunidad en toda la web');
+    const notice = document.createElement('small');
+    notice.id = 'pb-shared-region-notice';
+    notice.textContent = 'Si lo guardas para toda la web, Mi Panel volverá a revisar las ayudas autonómicas.';
+    group.append(notice);
+    apply.setAttribute('aria-describedby', notice.id);
+    const status = document.createElement('span');
+    status.setAttribute('role','status');
+    group.append(status);
+    field.after(group);
+    const refresh = () => {
+      apply.style.display = !choice() || choice() === saved() ? 'none' : '';
+      resetToSaved.style.display = !saved() || choice() === saved() ? 'none' : '';
+      notice.hidden = !choice() || choice() === saved();
+    };
+    field.addEventListener('change', () => { status.textContent = ''; refresh(); });
+    resetToSaved.addEventListener('click', () => {
+      setFromPlan();
+      refresh();
+      field.focus();
+    });
+    apply.addEventListener('click', () => {
+      const picked = choice();
+      if (!picked) return;
+      const ok = plan.setRegion(picked);
+      status.textContent = ok
+        ? picked + ' se usará en Mi Panel y en las demás herramientas.'
+        : 'No se ha podido guardar la comunidad en este navegador.';
+      if (ok) { refresh(); field.focus(); }
+    });
+    window.addEventListener('storage', e => {
+      if (!e.key || e.key === plan.regionKey || e.key === plan.answersKey) refresh();
+    });
+    window.addEventListener('pageshow', e => { if (e.persisted) refresh(); });
+    refresh();
+  };
+  const start = () => {
+    if (window.PBPlan) { init(); return; }
+    const script = document.createElement('script');
+    script.src = '/plan-familiar.js';
+    script.addEventListener('load', init, { once: true });
+    document.head.append(script);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();
