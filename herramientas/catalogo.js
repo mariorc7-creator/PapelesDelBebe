@@ -9,6 +9,8 @@
   const status = document.querySelector('#catalogue-status');
   const reset = document.querySelector('#catalogue-reset');
   const filters = [...document.querySelectorAll('button[data-filter]')];
+  const stage = document.querySelector('#catalogue-stage');
+  const lactancia = document.querySelector('#catalogue-lactancia');
   const favoriteCount = document.querySelector('#saved-count');
   const normalize = value => value.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const fillers = new Set(('a al como cual cuales cuanto cuanta cuantos cuantas de del el la las los mi mis me para por que quien se un una unos unas y puedo necesito quiero saber pedir solicitar hacer sacar obtener corresponde toca dura dan').split(' '));
@@ -65,6 +67,8 @@
 
     favoriteCount.textContent = favorites.size;
     reset.hidden = !words.length && activeFilter === 'all';
+    if (stage) stage.hidden = words.length > 0 || activeFilter !== 'all';
+    if (lactancia) lactancia.hidden = count > 0 || !words.includes('lactancia');
     if (count) {
       status.textContent = count === 1 ? '1 herramienta' : count + ' herramientas';
     } else {
