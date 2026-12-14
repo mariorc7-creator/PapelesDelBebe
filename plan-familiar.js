@@ -132,7 +132,10 @@ window.PBPlan = (() => {
         localStorage.setItem(workspaceKey, JSON.stringify(workspace));
       }
       // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
-      if (includeDocuments) localStorage.removeItem('papelesbebe_document_checklist_v1');
+      if (includeDocuments) {
+        localStorage.removeItem('papelesbebe_document_checklist_v1');
+        localStorage.removeItem('papelesbebe_prepara_tramites_v1');
+      }
       for (const key of [answersKey, regionKey, 'tramitesFacilesCompletados', progressKey]) {
         localStorage.removeItem(key);
       }
