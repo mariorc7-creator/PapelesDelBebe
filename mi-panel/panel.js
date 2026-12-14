@@ -169,6 +169,15 @@
       && ['tramite', 'espera'].includes(value);
     write(updated, !keepStep);
   }
+  const stepNavigation = byId('pbStepNavigation');
+  const prevStep = byId('pbPrevStep');
+  const nextStep = byId('pbNextStep');
+  function browseStep(offset) {
+    const index = steps.indexOf(current);
+    if (index >= 0 && steps[index + offset]) openStep(steps[index + offset]);
+  }
+  prevStep?.addEventListener('click', () => browseStep(-1));
+  nextStep?.addEventListener('click', () => browseStep(1));
   function openStep(step) {
     viewing = step;
     render();
@@ -303,13 +312,23 @@
     const value = guidance.status(state, key);
     const following = value === 'tramite' || value === 'espera';
     const reviewing = step !== next;
-    byId('nextLabel').textContent = following ? 'Seguimiento' : reviewing ? 'Tu trámite' : 'Tu siguiente paso';
+    const pos = steps.indexOf(step);
+    if (stepNavigation) {
+      byId('nextLabel').textContent = 'Paso ' + (pos + 1) + ' de ' + steps.length + (reviewing ? '' : ' · recomendado');
+      prevStep.hidden = pos === 0;
+      nextStep.hidden = pos === steps.length - 1;
+      byId('pbNextStepName').textContent = steps[pos + 1]?.name || '';
+      byId('pbStepSkipNote').hidden = nextStep.hidden;
+      stepNavigation.hidden = prevStep.hidden && nextStep.hidden;
+    } else {
+      byId('nextLabel').textContent = following ? 'Seguimiento' : reviewing ? 'Tu trámite' : 'Tu siguiente paso';
+    }
     byId('backToNext').hidden = !reviewing;
     byId('backToNext').textContent = next ? 'Volver a la recomendación' : 'Volver al resumen';
-    byId('viewAll').hidden = reviewing;
+    byId('viewAll').hidden = !stepNavigation && reviewing;
     byId('nextTitle').textContent = step.name;
     byId('nextDescription').textContent = guidance.describe(step,profile,value,new Date());
-    const guide = [key === 'tarjeta-sanitaria' && selectedRegion() ? 'Ver guía de mi territorio' : 'Ver guía paso a paso', primaryHref(step)];
+    const guide = [key === 'tarjeta-sanitaria' && selectedRegion() ? 'Ver guía de mi territorio' : 'Ver guía', primaryHref(step)];
     const inss = ['Consultar el alta en el INSS','https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es'];
     const alternative = guidance.alternatives[key];
     const standard = key === 'seguridad-social' ? inss : guide;
