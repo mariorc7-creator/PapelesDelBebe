@@ -119,3 +119,12 @@ html body.pb-family-panel main.pb-simple .main-action>.primary#nextAction {
   .pb-family-panel .pb-panel-cover { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .pb-family-panel .pb-panel-photo { height: 84px; }
 }
+
+/* Alineación inferior en escritorio sin estirar la caja de búsqueda.
+   Al mostrar resultados, se mantiene el flujo natural. */
+@media (min-width: 741px) {
+  .pb-family-directory .pb-directory-cover:has(> :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) > :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) > .pb-directory-intro,
+  .pb-family-directory .pb-directory-cover > :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search):has(> :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) {
+    align-self: end;
+  }
+}
