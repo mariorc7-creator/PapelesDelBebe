@@ -2,7 +2,6 @@
   const KEY = PBPlan.progressKey;
   const byId = id => document.getElementById(id);
   const guidance = PBGuidance;
-  const selectPlan = document.getElementById('pbOpenPlan');
   const clearPlan = document.getElementById('pbClearPlan');
   const selectRegion=document.getElementById('pbPanelRegion');
   const healthByRegion={"andalucia":"/tarjeta-sanitaria-bebe-andalucia/?ruta=1","aragon":"/tarjeta-sanitaria-bebe-aragon/?ruta=1","asturias":"/tarjeta-sanitaria-bebe-asturias/?ruta=1","canarias":"/tarjeta-sanitaria-bebe-canarias/?ruta=1","cantabria":"/tarjeta-sanitaria-bebe-cantabria/?ruta=1","castilla-la-mancha":"/tarjeta-sanitaria-bebe-castilla-la-mancha/?ruta=1","castilla-y-leon":"/tarjeta-sanitaria-bebe-castilla-y-leon/?ruta=1","cataluna":"/tarjeta-sanitaria-bebe-cataluna/?ruta=1","ceuta":"/comunidades/ceuta/#tarjeta-sanitaria","comunidad-de-madrid":"/tarjeta-sanitaria-bebe-madrid/?ruta=1","comunidad-valenciana":"/tarjeta-sanitaria-bebe-comunitat-valenciana/?ruta=1","extremadura":"/tarjeta-sanitaria-bebe-extremadura/?ruta=1","galicia":"/tarjeta-sanitaria-bebe-galicia/?ruta=1","islas-baleares":"/tarjeta-sanitaria-bebe-baleares/?ruta=1","la-rioja":"/tarjeta-sanitaria-bebe-la-rioja/?ruta=1","melilla":"/comunidades/melilla/#tarjeta-sanitaria","navarra":"/tarjeta-sanitaria-bebe-navarra/?ruta=1","pais-vasco":"/tarjeta-sanitaria-bebe-pais-vasco/?ruta=1","region-de-murcia":"/tarjeta-sanitaria-bebe-murcia/?ruta=1"};
@@ -101,11 +100,7 @@
       date.hidden=!/^\d{4}-\d{2}-\d{2}$/.test(value||'')||['finalizado','no-aplica'].includes(status);
       date.textContent=date.hidden?'':'Recordatorio: '+formatDate(value);
     }
-    const started=PBPlan.hasAnswers(), planStep=PBPlan.nextStep(profile);
-    selectPlan.href=planStep===7?'/checklist/completada/':'/checklist/';
-    selectPlan.textContent=planStep===7?'Ver mi plan personalizado →':started?'Continuar el cuestionario →':'Personalizar con el cuestionario →';
-    byId('preferWithoutId').checked=state.canal==='sin-certificado';
-    clearPlan.hidden=!started&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection();
+    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection();
     renderPrint(total);
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }
@@ -123,17 +118,6 @@
     if(!saved)restoreRegion();
     render();
   });
-  byId('preferWithoutId').addEventListener('change',event=>{
-    const updated=read();
-    if(event.target.checked)updated.canal='sin-certificado';else delete updated.canal;
-    saveState(updated);
-  });
-  byId('resetProgress').addEventListener('click',()=>{
-    if(!window.confirm('¿Reiniciar los estados de los siete pasos? Conservarás tus marcas de documentos y tus respuestas.'))return;
-    const updated=read();delete updated.estados;delete updated.ayudasParciales;
-    steps.forEach(s=>{delete updated[s.key];});saveState(updated);
-  });
-  byId('pbDownloadPlan').addEventListener('click',()=>{render();window.print();});
   function focusLinkedRow(){
     const row=rows.find(x=>'#'+x.row.id===location.hash)?.row;
     if(row){row.focus({preventScroll:true});row.scrollIntoView({block:'center'});}
