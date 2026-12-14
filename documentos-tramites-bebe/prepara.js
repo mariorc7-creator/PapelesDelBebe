@@ -81,9 +81,31 @@
   const print = root.querySelector('#printPapers');
   // Clave interna ajena a los índices que cuenta Mi Panel. Comparte el borrado global.
   const group = 'prepara-v1';
-  let marks = new Set(PBDocuments.checked(group));
+  const selectionKey = 'papelesbebe_prepara_tramites_v1';
+  const boxes = [...choices.querySelectorAll('input')].filter(box => Object.hasOwn(names, box.value));
+  let marks;
   let visible = [];
-  let temporary = false;
+  let marksTemporary = false;
+  let selectionTemporary = false;
+
+  function selectedIds() {
+    return boxes.filter(box => box.checked).map(box => box.value);
+  }
+
+  function restoreSelection() {
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(selectionKey));
+    } catch (_) {}
+    for (const box of boxes) box.checked = Array.isArray(saved) && saved.includes(box.value);
+  }
+
+  function storageNotice() {
+    const warnings = [];
+    if (selectionTemporary) warnings.push('No se pudo guardar la selección de trámites.');
+    if (marksTemporary) warnings.push('No se pudo guardar. Las marcas solo duran mientras la página siga abierta.');
+    root.querySelector('#storageNotice').textContent = warnings.join(' ');
+  }
 
   function status() {
     let pending = 0, review = 0, later = 0;
@@ -109,7 +131,7 @@
   }
 
   function render() {
-    const selected = [...choices.querySelectorAll(':checked')].map(box => box.value);
+    const selected = selectedIds();
     visible = papers.filter(paper => selected.some(id => paper.uses[id])).map(paper => ({
       ...paper,
       conditional: typeof paper.conditional === 'function' ? paper.conditional(selected) : paper.conditional
@@ -136,29 +158,46 @@
   }
 
   list.addEventListener('change', ({target}) => {
-    if (!temporary) marks = new Set(PBDocuments.checked(group));
+    if (!marksTemporary) marks = new Set(PBDocuments.checked(group));
     if (target.checked) marks.add(target.value);
     else marks.delete(target.value);
-    temporary = !PBDocuments.save(group, [...marks]);
-    root.querySelector('#storageNotice').textContent = temporary
-      ? 'No se pudo guardar. Las marcas solo duran mientras la página siga abierta.' : '';
+    marksTemporary = !PBDocuments.save(group, [...marks]);
+    storageNotice();
     status();
   });
-  function sync() {
-    marks = new Set(PBDocuments.checked(group));
-    temporary = false;
-    root.querySelector('#storageNotice').textContent = '';
+  choices.addEventListener('change', () => {
+    try {
+      const ids = selectedIds();
+      if (ids.length) localStorage.setItem(selectionKey, JSON.stringify(ids));
+      else localStorage.removeItem(selectionKey);
+      selectionTemporary = false;
+    } catch (_) {
+      selectionTemporary = true;
+    }
+    storageNotice();
+    render();
+  });
+
+  function sync(key, keepTemporary = false) {
+    if ((!key || key === PBDocuments.key) && !(keepTemporary && marksTemporary)) {
+      marks = new Set(PBDocuments.checked(group));
+      marksTemporary = false;
+    }
+    if ((!key || key === selectionKey) && !(keepTemporary && selectionTemporary)) {
+      restoreSelection();
+      selectionTemporary = false;
+    }
+    storageNotice();
     render();
   }
   window.addEventListener('storage', event => {
-    if (!event.key || event.key === PBDocuments.key) sync();
+    if (!event.key || event.key === PBDocuments.key || event.key === selectionKey) sync(event.key);
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted && !temporary) sync();
+    if (event.persisted) sync(null, true);
   });
-  choices.addEventListener('change', render);
   print.addEventListener('click', () => window.print());
-  render();
+  sync();
   root.hidden = false;
   if (!location.hash && Object.hasOwn(PBDocuments.data, new URLSearchParams(location.search).get("tramite"))) {
     document.querySelector(".docs-grid").scrollIntoView();

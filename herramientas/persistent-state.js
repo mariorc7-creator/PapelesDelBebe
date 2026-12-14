@@ -111,6 +111,7 @@
       localStorage.removeItem(PROGRESS_KEY);
       localStorage.removeItem(DOCS_KEY);
       localStorage.removeItem('papelesbebe_document_checklist_v1');
+      localStorage.removeItem('papelesbebe_prepara_tramites_v1');
       localStorage.removeItem(LEGACY_PROGRESS_KEY);
       localStorage.removeItem('tramitesFacilesRespuestas');
       localStorage.removeItem('pb-home-region-v1');
