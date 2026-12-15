@@ -12,8 +12,23 @@
     window.location.assign(url);
   };
   button.addEventListener('click', go);
+  const error = document.getElementById('pb-region-error');
+  const restore = () => {
+    const region = window.PBPlan?.getRegion();
+    const option = region && Array.from(select.options).find(
+      item => item.value.startsWith('/comunidades/' + region + '/')
+    );
+    select.value = option?.value || '';
+    button.disabled = !select.value;
+  };
   select.addEventListener('change', () => {
     button.disabled = !select.value;
+    const region = select.value.split('/')[2] || '';
+    error.hidden = Boolean(window.PBPlan?.setRegion(region));
   });
-  button.disabled = true;
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === window.PBPlan?.regionKey || event.key === window.PBPlan?.answersKey) restore();
+  });
+  restore();
 })();
