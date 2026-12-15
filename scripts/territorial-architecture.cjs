@@ -56,10 +56,11 @@ function renderCompactTerritorySelector(context) {
     '<h2 id="pb-choose-region">' + current.title + '</h2>' +
     '<p>' + current.intro + '</p>' +
     '<div class="pb-territory-compact-controls">' +
-    '<label for="pb-territory-select" class="pb-territory-label">Tu comunidad</label>' +
+    '<label for="pb-territory-select" class="pb-territory-label">Tu comunidad en Mi panel</label>' +
     '<select id="pb-territory-select" name="comunidad" aria-label="Selecciona tu comunidad">' +
     '<option value="">Selecciona tu comunidad</option>' + options + '</select>' +
     '<button type="button" id="pb-territory-go">' + current.button + '</button></div>' +
+    '<p id="pb-region-error" role="status" hidden>No se pudo guardar la comunidad en este navegador.</p>' +
     '<a class="pb-territory-all" href="/comunidades/">Ver las 19 comunidades</a>' +
     '</section>';
 }
@@ -213,7 +214,7 @@ function applyTerritorialArchitecture(html, rel, root) {
   if (slug === 'guias-familias' || slug === 'ayudas-nacimiento' || slug === 'tramites-bebe') {
     html = stripOldTerritorialMenus(html, slug);
     html = addStyle(html);
-    html = html.replace(/<\/body>/i, '<script src="/regional-selector.js" defer></script></body>');
+    html = html.replace(/<\/body>/i, '<script src="/plan-familiar.js" defer></script><script src="/regional-selector.js" defer></script></body>');
     return injectAfterIntro(html, renderCompactTerritorySelector(slug));
   }
   if (slug === 'ca/comunitats/catalunya') {

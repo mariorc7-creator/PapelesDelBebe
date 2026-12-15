@@ -143,3 +143,18 @@
 @media print {
   .plan-links, #pbReminderChoice {display:none!important}
 }
+
+@media screen {
+  .pb-family-panel #pbClearPlan {
+    --pbb-fill:transparent;
+    --pbb-border:transparent;
+    --pbb-ink:#893c52;
+    --pbb-hover:#fff1f3;
+    display:inline-flex; align-items:center; gap:6px; align-self:flex-start;
+    width:auto; margin:10px 0 0; cursor:pointer;
+  }
+  .pb-family-panel #pbClearPlan:is(:hover,:focus-visible) {
+    --pbb-border:#edc8d1;
+    --pbb-ink:#78233d;
+  }
+}
