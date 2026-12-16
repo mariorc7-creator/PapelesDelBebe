@@ -13,7 +13,7 @@
   <meta property="og:title" content="Cómo dar de alta a un bebé en la Seguridad Social">
   <meta property="og:description" content="Da de alta a tu recién nacido como beneficiario del INSS. Comprueba si ya figura, consulta los documentos y haz el trámite online con o sin Cl@ve.">
   <meta property="og:url" content="https://www.papelesdelbebe.es/alta-bebe-seguridad-social/">
-  <meta property="article:modified_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-16">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/site.webmanifest">
@@ -29,7 +29,7 @@
       "name": "Cómo dar de alta a un bebé en la Seguridad Social",
       "description": "Da de alta a tu recién nacido como beneficiario del INSS. Comprueba si ya figura, consulta los documentos y haz el trámite online con o sin Cl@ve.",
       "inLanguage": "es-ES",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "breadcrumb": {
         "@id": "https://www.papelesdelbebe.es/alta-bebe-seguridad-social/#breadcrumbs"
       }
@@ -43,7 +43,7 @@
       "headline": "Cómo dar de alta a un bebé en la Seguridad Social",
       "description": "Da de alta a tu recién nacido como beneficiario del INSS. Comprueba si ya figura, consulta los documentos y haz el trámite online con o sin Cl@ve.",
       "inLanguage": "es-ES",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-16",
       "author": {
         "@type": "Organization",
         "name": "Papeles del Bebé",
@@ -90,10 +90,7 @@
     .pb-compact-guide-entry.hero { min-height: 0; padding: 16px 0 20px; }
     .pb-compact-guide-entry.hero h1 { max-width: 760px; margin: 9px auto 10px; font-size: clamp(1.7rem, 5vw, 3rem); line-height: 1.12; text-wrap: balance; }
     .pb-compact-intro { max-width: 680px; margin: 0 auto 16px; line-height: 1.55; }
-    .pb-alta-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.25rem; align-items: center; }
-    /* Neutraliza el margen automático del botón de cabecera: los dos se centran como grupo. */
-    body main .pb-compact-guide-entry.hero .pb-alta-links > a { display: inline-flex; flex: 0 1 auto; inline-size: auto !important; min-inline-size: 0; max-inline-size: 100%; margin: 0 !important; text-align: center; white-space: normal; }
-    .pb-alta-links .cta-secundaria, .pb-alta-panel .cta-secundaria, .pb-alta-guide .pb-next-step-link { display: inline-flex; }
+    .pb-alta-panel .cta-secundaria, .pb-alta-guide .pb-next-step-link { display: inline-flex; }
     main .pb-guide-nav.nav-comunidad-rapida { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; max-width: 100%; box-sizing: border-box; margin: 20px auto 0; padding: 14px 0 16px; border: 0; border-top: 1px solid #eeedf3; border-bottom: 1px solid #eeedf3; border-radius: 0; background: transparent; box-shadow: none; }
     main .pb-guide-nav.nav-comunidad-rapida > a { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; box-sizing: border-box; min-height: 36px; padding: 6px 11px; line-height: 1.35; font-size: .81rem; font-weight: 700; color: #4d55bd; background: #f5f4f8; border-radius: 999px; text-align: center; text-decoration: none; white-space: normal; overflow-wrap: anywhere; }
     main .pb-guide-nav.nav-comunidad-rapida > a:hover { background: #eae7f6; color: #393d9a; }
@@ -104,14 +101,17 @@
     .pb-alta-panel h2 { margin: 0 0 6px; font-size: 1.05rem; }
     .pb-alta-panel p { margin: 0 0 10px; }
     @media (max-width: 600px) {
+      body main .pb-compact-guide-entry.hero { padding-top: 0; }
+      body main .pb-compact-guide-entry.hero .badge { margin: 0 auto; }
+      body main .pb-compact-guide-entry.hero .pb-compact-intro { font-size: 1rem; line-height: 1.4; margin-bottom: 10px; }
       main .pb-guide-nav.nav-comunidad-rapida { margin-top: 16px; padding: 10px 0 12px; }
       main .pb-guide-nav.nav-comunidad-rapida > a { min-height: 44px; }
     }
-    .pb-alta-guide .pb-alta-quick { margin: 0 0 22px; padding: 14px 16px; border: 1px solid #e6e5f1; border-radius: 12px; background: #faf9fd; text-align: left; }
-    .pb-alta-guide .pb-alta-quick h2 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.35; }
-    .pb-alta-guide .pb-alta-quick p { margin: 0; padding: 7px 0; line-height: 1.5; }
-    .pb-alta-guide .pb-alta-quick p + p { border-top: 1px solid #eeedf3; }
-    .pb-alta-guide .pb-alta-quick a { text-decoration: underline; text-underline-offset: 3px; }
+    .pb-compact-guide-entry .pb-alta-quick { max-width: 700px; margin: 0 auto; padding: 14px 16px; border: 1px solid #e6e5f1; border-radius: 12px; background: #faf9fd; text-align: left; }
+    .pb-compact-guide-entry .pb-alta-quick h2 { margin: 0 0 8px; font-size: 1.125rem; line-height: 1.35; }
+    .pb-compact-guide-entry .pb-alta-quick p { margin: 0; padding: 8px 0; font-size: 1rem; line-height: 1.45; text-align: left; }
+    .pb-compact-guide-entry .pb-alta-quick p + p { border-top: 1px solid #eeedf3; }
+    .pb-compact-guide-entry .pb-alta-quick a { text-decoration: underline; text-underline-offset: 3px; }
     .pb-alta-guide li + li { margin-top: .5rem; }
   </style>
 </head>
@@ -133,11 +133,13 @@
   <section class="hero seo-page pb-compact-guide-entry" aria-labelledby="titulo">
     <div class="badge">Sanidad · Toda España</div>
     <h1 id="titulo">Cómo dar de alta a un recién nacido en la Seguridad Social</h1>
-    <p class="pb-compact-intro">Entra en <strong>Tu Seguridad Social</strong> y comprueba si el bebé figura como beneficiario de asistencia sanitaria. Si falta, solicita su inclusión en el INSS. Cuando se reconozca su derecho, descarga la acreditación y solicita la tarjeta sanitaria en tu comunidad autónoma.</p>
-    <div class="pb-alta-links">
-      <a class="cta-enlace" href="#pasos">Ver los pasos ↓</a>
-      <a class="cta-secundaria" href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Ir al INSS <span aria-hidden="true">↗</span></a>
-    </div>
+    <p class="pb-compact-intro"><a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Consulta tus beneficiarios en Tu Seguridad Social</a>. Si el bebé figura a cargo de uno de los progenitores, ya tiene el alta sanitaria.</p>
+    <section class="pb-alta-quick" aria-labelledby="respuesta-rapida">
+      <h2 id="respuesta-rapida">¿Qué ves en el INSS?</h2>
+      <p><strong>Ya figura.</strong> <a href="#consultar-beneficiarios">Descarga la acreditación</a> y pide la <a href="#tarjeta-sanitaria">tarjeta sanitaria autonómica</a>.</p>
+      <p><strong>No figura y aún no lo he pedido.</strong> <a href="#pasos">Alta online paso a paso</a> · <a href="https://pssc.seg-social.es/pssc-app-estructurados/asistencia">Sin Cl@ve ni certificado</a> · <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/cita+previa+para+pensiones+y+otras+prestaciones/13cita+previa+para+pensiones+y+otras+prestaciones">Cita en un CAISS</a></p>
+      <p><strong>Ya lo solicité y no figura.</strong> <a href="#si-no-aparece">Revisa el estado con el resguardo</a>.</p>
+    </section>
     <nav id="accesos-guia" class="nav-comunidad-rapida pb-guide-nav" aria-labelledby="indice-guia">
       <h2 id="indice-guia" class="pb-guide-index-title">Explora la guía</h2>
       <a href="#pasos">Alta online</a><a href="#sin-clave">Sin Cl@ve</a><a href="#documentos">Documentos</a><a href="#si-no-aparece">Si el bebé no aparece</a><a href="#tarjeta-sanitaria">Tarjeta sanitaria</a><a href="#preguntas">Preguntas frecuentes</a>
@@ -146,24 +148,34 @@
 
   <div class="contenido-informativo seo-article pb-alta-guide">
 
-    <section class="pb-alta-quick" aria-labelledby="respuesta-rapida">
-      <div class="contenido-etiqueta">Respuesta rápida</div>
-      <h2 id="respuesta-rapida">¿Qué hago según lo que veo en el INSS?</h2>
-      <p><strong>Mi bebé ya aparece.</strong> Descarga la acreditación y <a href="#tarjeta-sanitaria">solicita la tarjeta sanitaria</a> en tu comunidad.</p>
-      <p><strong>No aparece y aún no he solicitado el alta.</strong> Sigue los pasos para <a href="#pasos">añadirlo como beneficiario</a>.</p>
-      <p><strong>Ya solicité el alta y sigue sin aparecer.</strong> <a href="#si-no-aparece">Revisa el estado con el resguardo</a> antes de enviar otra solicitud.</p>
+    <section class="seo-text-block" aria-labelledby="documentos">
+      <h2 id="documentos">Qué necesitas para dar de alta a tu bebé</h2>
+      <h3>Ten a mano</h3>
+      <ul>
+        <li><strong>Titular del derecho.</strong> Su documento de identidad y, si vas a hacer el alta online, un medio de identificación admitido por el servicio.</li>
+        <li><strong>Bebé.</strong> Nombre, apellidos y fecha de nacimiento tal como constan en el Registro Civil.</li>
+      </ul>
+      <h3>Solo si te lo piden</h3>
+      <ul>
+        <li><strong>Parentesco.</strong> El <a href="/certificado-literal-nacimiento-bebe/">certificado de nacimiento</a> o el libro de familia, si lo tienes, cuando el INSS necesite comprobar el vínculo.</li>
+        <li><strong>Identificación del menor.</strong> El DNI del bebé no es un requisito general para el alta de un recién nacido. Sigue las indicaciones del servicio para tu caso.</li>
+      </ul>
+      <h3>¿Cuánto tarda el alta?</h3>
+      <p>La <a href="https://revista.seg-social.es/-/como-dar-de-alta-a-un-beneficiario-en-la-seguridad-social">guía del INSS</a> describe el reconocimiento automático al completar el trámite para un hijo de nacionalidad española menor de tres meses que cumpla las condiciones del servicio. En ese supuesto puedes obtener la acreditación al terminar.</p>
+      <p><strong>Los tres meses no son un plazo límite.</strong> A partir de esa edad también puedes pedir el alta. El INSS revisará la solicitud. Si tu caso requiere comprobaciones, guarda el justificante y atiende las peticiones de documentación.</p>
     </section>
 
     <section class="seo-text-block" aria-labelledby="pasos">
       <h2 id="pasos">Cómo dar de alta a tu hijo en la Seguridad Social por internet</h2>
       <ol>
-        <li><strong>Accede al servicio de asistencia sanitaria del INSS.</strong> Entra desde la <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Sede Electrónica</a> e identifícate como titular del derecho. Para añadir un beneficiario, el portal puede pedir una identificación de mayor nivel que para consultar.</li>
+        <li><strong>Accede al servicio de asistencia sanitaria del INSS.</strong> Entra desde la <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Sede Electrónica</a> e identifícate como titular del derecho. Para añadir un beneficiario, el portal pide una identificación de mayor nivel que para consultar.</li>
         <li><strong>Comprueba si ya figura.</strong> <a href="#consultar-beneficiarios">Consulta tus beneficiarios</a> antes de enviar una solicitud nueva.</li>
-        <li><strong>Si falta, elige «Añadir nuevo beneficiario».</strong> Rellena los datos del menor y aporta los documentos que solicite el servicio.</li>
+        <li><strong>Si falta, selecciona la opción para añadir un beneficiario.</strong> Rellena los datos del menor y aporta los documentos que solicite el servicio.</li>
         <li><strong>Guarda el resultado.</strong> Si se reconoce el derecho, descarga la acreditación. Si el INSS tiene que revisar tu solicitud, conserva el resguardo para hacer el seguimiento.</li>
       </ol>
       <h3 id="consultar-beneficiarios">Cómo saber si tu bebé ya está dado de alta: consulta tus beneficiarios</h3>
-      <p>Entra en <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Consulta del derecho y alta de beneficiarios</a> con la identificación del progenitor o titular que hizo el trámite. En el apartado de asistencia sanitaria puedes ver tus beneficiarios. Si el bebé figura, descarga la acreditación del derecho y continúa con la tarjeta sanitaria. Si no figura y ya presentaste la solicitud, consulta el expediente con el resguardo antes de repetirla.</p>
+      <p>Entra en <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Consulta del derecho y alta de beneficiarios</a> con la identificación del titular. En asistencia sanitaria, busca el nombre del bebé entre sus beneficiarios. Si el otro progenitor lo incluyó a su cargo, pídele que lo compruebe desde su cuenta.</p>
+      <p>Si aparece, solicita el documento acreditativo del derecho a asistencia sanitaria desde el servicio, comprueba que incluye al bebé y guarda el PDF. Consulta la <a href="https://revista.seg-social.es/-/guia-descargar-certificado-acreditativo-derecho-asistencia-sanitaria">guía del INSS para obtener la acreditación</a>.</p>
     </section>
 
     <section class="seo-text-block" aria-labelledby="sin-clave">
@@ -173,22 +185,13 @@
       <p>Si prefieres hacer el alta en persona, solicita <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/cita+previa+para+pensiones+y+otras+prestaciones/13cita+previa+para+pensiones+y+otras+prestaciones">cita previa en un Centro de Atención e Información de la Seguridad Social (CAISS)</a>. Indica que quieres incluir a tu hijo como beneficiario de asistencia sanitaria y prepara la <a href="#documentos">documentación del titular y del bebé</a>. Esta cita no es la del centro de salud para la tarjeta sanitaria.</p>
     </section>
 
-    <section class="seo-text-block" aria-labelledby="documentos">
-      <h2 id="documentos">Qué documentos necesitas y qué cambia a los tres meses</h2>
-      <p>Prepara los datos identificativos de la persona titular y del bebé. Si el INSS necesita comprobar el parentesco, puede pedir el <a href="/certificado-literal-nacimiento-bebe/">certificado de nacimiento</a> o el libro de familia, si lo tienes.</p>
-      <ul>
-        <li><strong>Menor de tres meses.</strong> La Sede del INSS indica que el reconocimiento es automático e inmediato al completar el procedimiento para un hijo menor de tres meses. El Registro Civil suele comunicar el parentesco al INSS y puedes descargar la acreditación al terminar.</li>
-        <li><strong>A partir de los tres meses.</strong> La solicitud se envía al INSS para que la revise. Guarda el justificante y aporta los documentos que se te pidan.</li>
-      </ul>
-      <p>La solicitud se inicia con los datos de la persona titular del derecho a la asistencia sanitaria. Para comprobar si el alta ya consta, consulta <a href="#consultar-beneficiarios">la lista de beneficiarios</a> antes de enviar otra solicitud.</p>
-    </section>
-
     <section class="seo-text-block" aria-labelledby="si-no-aparece">
       <h2 id="si-no-aparece">Qué hacer si el bebé no aparece como beneficiario</h2>
+      <p>Confirma primero el <a href="#consultar-beneficiarios">titular del alta</a> y la <a href="/registro-civil-bebe/">inscripción del nacimiento</a>. El justificante de envío del hospital acredita la comunicación, pero por sí solo no demuestra que el Registro Civil haya inscrito al bebé.</p>
       <ul>
-        <li><strong>Acabas de inscribir el nacimiento.</strong> Comprueba que la <a href="/registro-civil-bebe/">inscripción en el Registro Civil</a> consta y que los datos del bebé coinciden con los que introduces en el INSS.</li>
-        <li><strong>Ya enviaste la solicitud.</strong> Revisa el estado o consulta al INSS con el resguardo antes de presentar otra.</li>
-        <li><strong>Estás consultando con el otro progenitor.</strong> Confirma desde qué titular se tramitó el alta y revisa sus beneficiarios.</li>
+        <li><strong>Si recibiste un código de seguimiento sin certificado,</strong> entra en el <a href="https://prestaciones.seg-social.es/">Portal de Prestaciones del INSS</a> y consulta el estado de la solicitud con tu número de identificación y ese código.</li>
+        <li><strong>Si usaste Tu Seguridad Social,</strong> vuelve a entrar con el mismo titular y revisa las gestiones disponibles. Contrasta la fecha y la referencia con el resguardo y comprueba si te han pedido documentos.</li>
+        <li><strong>Si lo presentaste en persona o no puedes consultar el expediente,</strong> pide <a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/cita+previa+para+pensiones+y+otras+prestaciones/13cita+previa+para+pensiones+y+otras+prestaciones">cita con el INSS en un CAISS</a>. Lleva el resguardo y pregunta si consta la solicitud y si falta documentación antes de volver a enviarla.</li>
       </ul>
     </section>
 
@@ -200,25 +203,17 @@
 
     <section class="faq" aria-labelledby="preguntas">
       <h2 id="preguntas">Preguntas frecuentes sobre el alta del recién nacido</h2>
-      <details>
-        <summary>¿Cómo se hace la afiliación de un recién nacido?</summary>
-        <p>Para que el bebé tenga cobertura sanitaria como beneficiario, el trámite es solicitar su inclusión con el INSS si aún no figura. En esta guía, «afiliación» se refiere a esa gestión, no a la inscripción del nacimiento en el Registro Civil. Consulta los <a href="#pasos">pasos para añadirlo por internet</a>.</p>
-      </details>
-      <details>
-        <summary>¿Cómo pongo a mi hijo a cargo en la Seguridad Social?</summary>
-        <p>Si te refieres a que tenga cobertura sanitaria, comprueba primero si tu hijo ya figura y, si falta, <a href="#pasos">solicita su alta como beneficiario</a> en el INSS. Darlo de alta para asistencia sanitaria no equivale a solicitar una prestación económica.</p>
-      </details>
-      <details>
-        <summary>¿Cómo comunico al INSS el nacimiento de mi hijo?</summary>
-        <p>Depende de lo que quieras hacer. Para la cobertura sanitaria, comprueba si el bebé figura y, si falta, pide su alta como beneficiario. Si lo que buscas es cobrar durante el permiso, ese es otro trámite: la <a href="/permiso-nacimiento-cuidado-menor/">prestación por nacimiento y cuidado del menor</a>.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto tiempo hay para inscribir al recién nacido en el Registro Civil?</summary>
-        <p>Según el <a href="https://www.mjusticia.gob.es/es/ciudadania/tramites/solicitud-inscripcion-nacimiento">Ministerio de Justicia</a>, el centro sanitario dispone de 72 horas para comunicar el nacimiento. Si no lo comunica, el plazo ordinario para declararlo en el Registro Civil es de 10 días desde el nacimiento. Consulta nuestra <a href="/registro-civil-nacimiento/">guía del Registro Civil</a> si tu caso es distinto. Estos plazos no son los del alta sanitaria en el INSS.</p>
-      </details>
-  <details><summary>¿Tengo que dar de alta al bebé si el hospital inscribió el nacimiento?</summary><p>Sí, si todavía no figura como beneficiario. La inscripción del hospital corresponde al Registro Civil. En Tu Seguridad Social puedes comprobar el reconocimiento sanitario y pedir la inclusión si hace falta.</p></details>
-  <details><summary>¿Hay un plazo de tres meses para dar de alta al bebé?</summary><p>La Sede del INSS señala los tres meses como umbral del reconocimiento automático en su servicio. A partir de esa edad puedes solicitar la inclusión y el INSS revisará el expediente.</p></details>
-  <details><summary>¿Qué documento presento si el centro de salud me pide el P1?</summary><p>Descarga la acreditación del derecho a la asistencia sanitaria en la que figure el bebé. Si tu centro se refiere a ese documento como P1, confirma con él qué formato acepta.</p></details>
+      <h3>¿Qué trámite corresponde en cada caso?</h3>
+      <ul>
+        <li><strong>Notificar el nacimiento.</strong> El hospital lo comunica al Registro Civil cuando procede. Si la familia debe declararlo, el parte médico y la identificación de los progenitores son el punto de partida. Consulta los <a href="/registro-civil-nacimiento/">documentos según tu situación</a>.</li>
+        <li><strong>«Afiliación» del recién nacido.</strong> Si buscas cobertura sanitaria, comprueba el alta como beneficiario del INSS. El <a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/bienvenida">número de la Seguridad Social (NUSS)</a> identifica a la persona y también se usa para prestaciones y para la tarjeta sanitaria. Tener número no acredita por sí solo el alta como beneficiario.</li>
+        <li><strong>Dar de alta a un hijo para trabajar.</strong> El alta laboral corresponde a la Tesorería General de la Seguridad Social (TGSS). Consulta <a href="https://portal.seg-social.gob.es/wps/portal/importass/importass/bienvenida">Importass</a>. Si trabaja por cuenta ajena, la empresa tramita el alta.</li>
+        <li><strong>Cobrar durante el permiso.</strong> Solicita por separado la <a href="/permiso-nacimiento-cuidado-menor/">prestación por nacimiento y cuidado del menor</a>.</li>
+      </ul>
+      <h3>Después del nacimiento</h3>
+      <p>El hospital dispone de 72 horas para comunicar el nacimiento cuando corresponde. Si no se remite en las condiciones previstas o el parto fue fuera del centro sanitario, el plazo ordinario para declararlo es de 10 días desde el nacimiento (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-12628#a46">Ley del Registro Civil, arts. 46 y 47</a>). Son plazos de comunicación o declaración. El tiempo hasta recibir el certificado puede variar. Si no llega, <a href="/registro-civil-bebe/">comprueba la inscripción</a>.</p>
+      <p>Tras la inscripción, revisa la cobertura sanitaria, la tarjeta y el empadronamiento en la <a href="/tramites-bebe/">guía de trámites después del nacimiento</a>. Las <a href="/ayudas-nacimiento/">ayudas por nacimiento</a> dependen de la situación familiar y del lugar de residencia.</p>
+      <details><summary>¿Qué documento presento si el centro de salud me pide el P1?</summary><p>Descarga la acreditación del derecho a la asistencia sanitaria en la que figure el bebé. Si tu centro se refiere a ese documento como P1, confirma con él qué formato acepta.</p></details>
   <details><summary>¿Tengo que esperar a la tarjeta sanitaria para consultar al pediatra?</summary><p>Si ya tienes la acreditación del INSS y necesitas una cita, pregunta a tu centro de salud cómo identificar al bebé mientras tramitas la tarjeta. El procedimiento depende del servicio autonómico.</p></details>
     </section>
 
@@ -229,7 +224,7 @@
         <li><a href="https://sede.seg-social.gob.es/wps/portal/sede/sede/Ciudadanos/asistencia%20sanitaria/202043_tuss?changeLanguage=es">Sede de la Seguridad Social · Consulta del derecho y alta de beneficiarios</a></li>
         <li><a href="https://revista.seg-social.es/-/como-dar-de-alta-a-un-beneficiario-en-la-seguridad-social">Revista de la Seguridad Social · Canales de solicitud y documentos para añadir un beneficiario</a></li>
       </ul>
-      <p class="revision revision-sitio">Última revisión: <time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+      <p class="revision revision-sitio">Última revisión: <time datetime="2026-12-16">16 de diciembre de 2026</time></p>
       </div>
     </section>
     <aside class="pb-alta-panel" aria-labelledby="panel">
