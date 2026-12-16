@@ -49,3 +49,89 @@ main.pb-ficha {
   .pb-ficha .pb-indice {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px}
   .pb-ficha .pb-indice strong {grid-column:1/-1}
 }
+
+/* Índice del Registro Civil y cabecera y tabla del permiso de nacimiento. */
+
+body main[data-guia] #accesos-guia.pb-guide-nav.nav-comunidad-rapida{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;max-width:100%;margin:22px auto 18px;padding:14px 0 16px;border:0;border-block:1px solid #eeedf3;border-radius:0;background:transparent;box-shadow:none;box-sizing:border-box}
+body main[data-guia] #accesos-guia.pb-guide-nav > .pb-guide-index-title{display:flex;flex:0 0 100%;align-items:center;justify-content:center;gap:7px;margin:0 0 5px;padding:0;color:#47546d;font-size:.95rem;font-weight:650;line-height:1.45;letter-spacing:normal;text-align:center}
+body main[data-guia] #accesos-guia.pb-guide-nav > a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:32px;padding:6px 11px;box-sizing:border-box;line-height:1.35;font-size:.81rem;font-weight:700;color:#4d55bd;background:#f5f4f8;border-radius:999px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+body main[data-guia] #accesos-guia.pb-guide-nav > a:hover{background:#eae7f6;color:#393d9a}
+main[data-guia] #accesos-guia a:focus-visible{outline:2px solid #51479c;outline-offset:3px}
+
+main[data-guia] .pb-permit-guide-hero.hero{padding-block:18px 22px}
+main[data-guia] .pb-permit-guide-hero.hero h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.12;margin:12px auto;max-width:760px;text-wrap:balance}
+main[data-guia] .pb-permit-guide-hero.hero .subtitle{line-height:1.5;margin:0 auto 14px;max-width:560px}
+main[data-guia] .pb-permit-guide-scroll{overflow-x:auto;border:1px solid #dde4ef;border-radius:12px;margin:16px 0}
+main[data-guia] .pb-permit-guide-scroll:focus-visible{outline:2px solid #414ba4;outline-offset:3px}
+main[data-guia] .pb-permit-guide-scroll table{border-collapse:collapse;width:100%;margin:0}
+main[data-guia] .pb-permit-guide-scroll caption{text-align:left;padding:10px;font-weight:750;background:#f8f7fd}
+main[data-guia] .pb-permit-guide-scroll th,main[data-guia] .pb-permit-guide-scroll td{padding:10px;text-align:left;border-bottom:1px solid #e6e9f2;overflow-wrap:anywhere;vertical-align:top}
+main[data-guia] .pb-permit-guide-scroll thead{background:#eeedf8}
+@media(max-width:550px){main[data-guia] .pb-permit-guide-scroll th,main[data-guia] .pb-permit-guide-scroll td{font-size:.84rem;padding:8px}}
+/* Adaptaciones para las diez guías, sin sustituir el contenedor editorial. */
+body main[data-guia] .hero {padding-block:18px 22px}
+body main[data-guia] .hero h1 {margin:14px auto;max-width:760px;line-height:1.12;text-wrap:balance;font-size:clamp(1.7rem,5vw,3rem)}
+body main[data-guia] .hero .subtitle {margin:0 auto 16px;max-width:600px;line-height:1.5}
+body main[data-guia] .hero a.cta-enlace::before {display:none}
+body main[data-guia] .hero a.cta-enlace {min-height:44px;max-width:100%;text-align:center;white-space:normal;box-sizing:border-box}
+body main[data-guia] [id] {scroll-margin-top:100px}
+body main[data-guia] .contenido-etiqueta + h2 {margin-top:16px}
+body main[data-guia] .contenido-informativo {overflow-wrap:anywhere}
+body main[data-guia] .contenido-informativo > h2:first-child {margin-top:0}
+body main[data-guia] .contenido-informativo h3 {line-height:1.3}
+body main[data-guia] :focus-visible {outline:3px solid #51479c;outline-offset:3px}
+body main[data-guia] .pb-guide-return {display:block;text-align:center;padding:12px}
+body main[data-guia] .pb-guide-table {table-layout:fixed}
+body main[data-guia] .pb-guide-table tr > :first-child {width:32%}
+body main[data-guia] .pb-guide-table th:nth-child(3) {width:25%}
+body main[data-guia] .pb-guide-table tbody th {background:#faf9fd}
+body main[data-guia] .pb-guide-table tbody tr:last-child > * {border-bottom:0}
+body main[data-guia] :is(.checks,.link-grid,.routes,.help-grid,.guia-territorios) {display:grid;gap:12px;margin:16px 0}
+body main[data-guia] :is(.routes,.help-grid,.guia-territorios) {grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+body main[data-guia] :is(details:not(.pb-guide-fold),.guia-opcion,.checks label) {background:white;border:1px solid #e9dfd7;border-radius:15px;box-shadow:0 5px 16px rgba(32,43,72,.04)}
+body main[data-guia] .faq details:not(.pb-guide-fold) {margin-bottom:12px}
+body main[data-guia] details:not(.pb-guide-fold) summary {cursor:pointer;padding:15px 16px;color:#142844;font-weight:750;line-height:1.4}
+body main[data-guia] details[open]:not(.pb-guide-fold) summary {background:#f5f4fb;color:#424caf;border-radius:15px 15px 0 0}
+body main[data-guia] details:not(.pb-guide-fold) p {padding:0 16px 8px}
+body main[data-guia] :is(.guia-opcion,.checks label) {padding:16px}
+body main[data-guia] .guia-opcion h3 {margin-top:0}
+body main[data-guia] .checks label {display:flex;gap:12px;line-height:1.5;cursor:pointer}
+body main[data-guia] .checks input {width:20px;height:20px;flex:none;accent-color:#51479c}
+body main[data-guia] ol {counter-reset:paso;grid-template-columns:1fr}
+body main[data-guia] ol li {counter-increment:paso}
+body main[data-guia] ol li::before {content:counter(paso) "."}
+body main[data-guia] .pb-guide-nav {scroll-margin-top:100px}
+@media(max-width:680px){
+  body main[data-guia] #accesos-guia.pb-guide-nav.nav-comunidad-rapida {margin:14px auto 0;padding:10px 0}
+  body main[data-guia] #accesos-guia.pb-guide-nav > a {min-height:44px}
+  body main[data-guia] :is(.routes,.help-grid,.guia-territorios) {grid-template-columns:1fr}
+  body main[data-guia] .pb-permit-guide-scroll {overflow:visible;border:0}
+  body main[data-guia] .pb-guide-table,body main[data-guia] .pb-guide-table :is(caption,tbody,tr,th,td) {display:block;width:auto!important;max-width:100%;box-sizing:border-box}
+  body main[data-guia] .pb-guide-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  body main[data-guia] .pb-guide-table caption {background:none;padding:0 0 10px;color:#47546d}
+  body main[data-guia] .pb-guide-table tbody tr {border:1px solid #dde4ef;border-radius:12px;margin-bottom:12px}
+  body main[data-guia] .pb-guide-table tbody tr th {border-radius:12px 12px 0 0;background:#f3f2fb;color:#393d9a}
+  body main[data-guia] .pb-guide-table :is(th,td) {padding:12px;font-size:.96rem;line-height:1.5;border:0}
+  body main[data-guia] .pb-guide-table tr:has(td+td) td::before {display:block;content:attr(data-label);font-size:.82rem;font-weight:750;color:#47546d}
+}
+body > main[data-guia]::before {content:none!important;display:none!important}
+body main[data-guia] .hero {min-height:0;padding:16px 0 20px;margin-block:0;gap:8px}
+body main[data-guia] .hero .badge {margin-block:0 6px}
+body main[data-guia] .hero h1 {margin-block:8px 12px}
+body main[data-guia] .contenido-informativo .contenido-etiqueta {margin-bottom:0}
+body main[data-guia] .hero + section.contenido-informativo {margin-top:16px}
+body main[data-guia] .pb-guide-fold > :last-child:not(summary) {margin-bottom:18px}
+body main[data-guia] ol li strong + span {display:block}
+body main[data-guia] .guia-territorios details:not(.pb-guide-fold) summary {min-height:48px}
+body main[data-guia] .guia-territorios details[open] a {display:inline-block;padding-block:6px}
+body main[data-guia] details:target > summary {outline:2px solid #51479c}
+@media (max-width:650px){
+  body main[data-guia] .hero .subtitle {font-size:1.04rem;line-height:1.5}
+  body main[data-guia] .hero {padding-block:12px}
+  body main[data-guia] section.contenido-informativo:has(> .pb-guide-fold) > .contenido-etiqueta {display:none}
+}
+body main[data-guia] .pb-guide-fold > summary {display:grid;grid-template-columns:minmax(0,1fr) 22px}
+body main[data-guia] .pb-guide-fold > summary::after {text-align:center}
+body main[data-guia] .pb-guide-fold > summary h2 {min-width:0;max-width:100%}
+body main[data-guia] #modalidades table th:first-child {width:27%}
+body main[data-guia] #modalidades table th:nth-child(3) {width:48%}
