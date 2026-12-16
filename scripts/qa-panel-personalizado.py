@@ -96,7 +96,7 @@ def check_status(page):
     expect(page.locator("#pbReminderChoice")).to_be_hidden()
     page.reload()
     expect(page.locator("#status-prestacion")).to_have_value("finalizado")
-    page.goto(BASE + "incluir-bebe-beneficiario-seguridad-social/?ruta=1")
+    page.goto(BASE + "alta-bebe-seguridad-social/?ruta=1")
     page.locator('[data-pb-toggle-progress="seguridad-social"]:visible').first.click()
     page.goto(PANEL)
     expect(page.locator("#status-seguridad-social")).to_have_value("pendiente")

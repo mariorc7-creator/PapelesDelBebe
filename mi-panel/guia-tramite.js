@@ -8,7 +8,6 @@
     location.hash === '#tarjeta-sanitaria' ? 'tarjeta-sanitaria' : 'ayudas'
   ) : ({
     '/registro-civil-bebe':'registro',
-    '/incluir-bebe-beneficiario-seguridad-social':'seguridad-social',
     '/alta-bebe-seguridad-social':'seguridad-social',
     '/empadronar-bebe':'padron',
     '/permiso-nacimiento-cuidado-menor':'prestacion',
