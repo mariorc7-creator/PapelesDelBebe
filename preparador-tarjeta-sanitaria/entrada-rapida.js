@@ -9,7 +9,7 @@
    const label=document.querySelector('label[for="inss"]');
    if(label)label.textContent='4. ¿El bebé ya tiene reconocida la asistencia sanitaria (INSS)?';
    const notice=document.createElement('div');notice.className='ts-fast-notice';notice.id='ts-inss-alert';notice.hidden=true;
-   notice.innerHTML='<strong>Antes de pedir la tarjeta, comprueba el alta sanitaria del bebé</strong><span>Si todavía no consta reconocido el derecho a asistencia sanitaria, revisa la inclusión como beneficiario en la Seguridad Social. Si tienes MUFACE, ISFAS o MUGEJU, sigue primero las instrucciones de tu mutualidad.</span><div><a target="_blank" rel="noopener noreferrer" href="https://prestaciones.seg-social.es/">Abrir Seguridad Social ↗</a> · <a href="/incluir-bebe-beneficiario-seguridad-social/">Cómo comprobar el alta →</a></div>';
+   notice.innerHTML='<strong>Antes de pedir la tarjeta, comprueba el alta sanitaria del bebé</strong><span>Si todavía no consta reconocido el derecho a asistencia sanitaria, revisa la inclusión como beneficiario en la Seguridad Social. Si tienes MUFACE, ISFAS o MUGEJU, sigue primero las instrucciones de tu mutualidad.</span><div><a target="_blank" rel="noopener noreferrer" href="https://prestaciones.seg-social.es/">Abrir Seguridad Social ↗</a> · <a href="/alta-bebe-seguridad-social/">Cómo comprobar el alta →</a></div>';
    const holder=inss.closest('.ts-field');if(holder)holder.insertAdjacentElement('afterend',notice);
    function refresh(){
      const mutual=cover.value==='mutualidad',missing=inss.value==='no';

@@ -617,7 +617,7 @@
 
   function keyForPath(pathname) {
     if (/registro-civil|comprobar-nacimiento-inscrito/.test(pathname)) return 'registro';
-    if (/alta-bebe-seguridad-social|incluir-bebe-beneficiario-seguridad-social/.test(pathname)) return 'seguridad-social';
+    if (/alta-bebe-seguridad-social/.test(pathname)) return 'seguridad-social';
     if (/tarjeta-sanitaria-bebe/.test(pathname)) return 'tarjeta-sanitaria';
     if (/empadron/.test(pathname)) return 'padron';
     if (/prestacion-nacimiento|permiso-nacimiento-cuidado-menor|solicitar-permiso-nacimiento-online|como-saber-prestacion|cuando-paga-seguridad-social/.test(pathname)) return 'prestacion';
@@ -730,7 +730,7 @@
   function ensureJourneyShell() {
     const steps = [
       ['/registro-civil-bebe/?ruta=1','Registro Civil','🧾'],
-      ['/incluir-bebe-beneficiario-seguridad-social/?ruta=1','Seguridad Social','👶'],
+      ['/alta-bebe-seguridad-social/?ruta=1','Seguridad Social','👶'],
       ['/tarjeta-sanitaria-bebe/?ruta=1','Tarjeta sanitaria','🏥'],
       ['/empadronar-bebe/?ruta=1','Empadronamiento','🏠'],
       ['/permiso-nacimiento-cuidado-menor/?ruta=1','Prestación y permiso','🗓️'],
@@ -808,7 +808,7 @@
   // Plantilla visual única para el recorrido principal, independiente del tipo de página.
   const journeyPaths = new Set([
     '/registro-civil-bebe/',
-    '/incluir-bebe-beneficiario-seguridad-social/',
+    '/alta-bebe-seguridad-social/',
     '/tarjeta-sanitaria-bebe/',
     '/empadronar-bebe/',
     '/permiso-nacimiento-cuidado-menor-2026/',

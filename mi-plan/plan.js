@@ -3,7 +3,7 @@
   const KEY='papelesbebe_que_me_falta_v1';
   const steps=[
     {k:'registro',title:'Confirma el nacimiento en Registro Civil',why:'Comprueba que el bebé figura inscrito y localiza la documentación.',href:'/registro-civil-bebe/',related:'/documentos-tramites-bebe/',relatedLabel:'Documentos habituales'},
-    {k:'seguridad-social',title:'Comprueba el alta en Seguridad Social',why:'Verifica que el bebé esté dado de alta como beneficiario cuando proceda.',href:'/alta-bebe-seguridad-social/',related:'/incluir-bebe-beneficiario-seguridad-social/',relatedLabel:'Cómo comprobar el alta'},
+    {k:'seguridad-social',title:'Comprueba el alta en Seguridad Social',why:'Verifica que el bebé esté dado de alta como beneficiario cuando proceda.',href:'/alta-bebe-seguridad-social/',related:'/alta-bebe-seguridad-social/#consultar-beneficiarios',relatedLabel:'Cómo comprobar el alta'},
     {k:'tarjeta-sanitaria',title:'Prepara la tarjeta sanitaria',why:'Nuestro preparador te indicará qué comprobar según tu comunidad y situación.',href:'/preparador-tarjeta-sanitaria/',related:'/tarjeta-sanitaria-bebe/',relatedLabel:'Guía general'},
     {k:'padron',title:'Revisa el empadronamiento',why:'Comprueba si tu municipio requiere alguna gestión y qué documentación pide.',href:'/pack-empadronamiento/',related:'/empadronar-bebe/',relatedLabel:'Guía de empadronamiento'},
     {k:'prestacion',title:'Revisa el permiso y la prestación',why:'Consulta las semanas orientativas y comprueba requisitos de cotización y solicitud.',href:'/herramientas/calculadora-permiso-nacimiento/',related:'/permiso-nacimiento-cuidado-menor-2026/',relatedLabel:'Guía de permiso'},

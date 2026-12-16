@@ -20,6 +20,16 @@
       "statusCode": 301
     },
     {
+      "source": "/incluir-bebe-beneficiario-seguridad-social",
+      "destination": "/alta-bebe-seguridad-social/",
+      "statusCode": 301
+    },
+    {
+      "source": "/incluir-bebe-beneficiario-seguridad-social/",
+      "destination": "/alta-bebe-seguridad-social/",
+      "statusCode": 301
+    },
+    {
       "source": "/permiso-lactancia-2026",
       "destination": "/permiso-lactancia/",
       "permanent": true

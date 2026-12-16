@@ -6,7 +6,7 @@
   const KEY='papelesbebe_que_me_falta_v1';
   const steps=[
     ['registro','Inscripción del nacimiento','/registro-civil-bebe/'],
-    ['seguridad-social','Alta del bebé en Seguridad Social','/incluir-bebe-beneficiario-seguridad-social/'],
+    ['seguridad-social','Alta del bebé en Seguridad Social','/alta-bebe-seguridad-social/'],
     ['tarjeta-sanitaria','Tarjeta sanitaria','/preparador-tarjeta-sanitaria/'],
     ['padron','Empadronamiento','/pack-empadronamiento/'],
     ['prestacion','Permiso y prestación por nacimiento','/permiso-nacimiento-cuidado-menor-2026/'],
