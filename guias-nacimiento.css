@@ -1,0 +1,51 @@
+/* Guías de trámites. Mantener el tema y las tarjetas comunes del sitio. */
+main.pb-ficha {
+  max-width: 860px;
+  margin-inline: auto;
+  padding-inline: clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+.pb-ficha .pb-guide-hero, .pb-ficha .contenido-informativo {
+  display: block;
+  min-width: 0;
+  text-align: left;
+  padding: clamp(18px, 4vw, 36px);
+  margin: 0 auto 20px;
+}
+.pb-ficha .pb-guide-hero h1 {
+  font-size: clamp(1.7rem, 4.1vw, 3rem);
+  line-height: 1.12;
+  max-width: 24ch;
+  margin: 16px 0;
+  text-wrap: balance;
+}
+.pb-ficha .pb-guide-hero .subtitle {margin: 0 0 20px; font-size: 1.08rem; line-height: 1.55}
+.pb-ficha .contenido-informativo h2 {font-size:clamp(1.3rem, 3vw, 1.85rem); line-height:1.2}
+.pb-ficha :is(h2,h3,section)[id] {scroll-margin-top: 110px}
+.pb-ficha .pb-indice {display:grid; gap:9px; margin-top:24px; font-size:.95rem}
+.pb-ficha .pb-indice a {text-decoration:underline; text-underline-offset:3px}
+.pb-ficha .pb-matriz {max-width:100%; overflow:auto; margin:16px 0}
+.pb-ficha table {width:100%; border-collapse:collapse; text-align:left; font-size:1rem}
+.pb-ficha :is(th,td) {padding:12px; vertical-align:top; border-bottom:1px solid #e6dde4; line-height:1.5}
+.pb-ficha th {background:#f5eef6; color:#47345d}
+.pb-ficha :focus-visible {outline:3px solid #754d83; outline-offset:3px}
+.pb-ficha .revision-sitio {text-align:center; font-size:.9rem}
+@media (max-width:640px) {
+  .pb-ficha :is(td,th) {padding:8px; font-size:.91rem}
+  .pb-ficha table:has(th:nth-child(3)) {min-width:540px}
+  .pb-ficha .cta-enlace {white-space:normal; max-width:100%; box-sizing:border-box}
+}
+.pb-ficha .pb-matriz table:has(th:nth-child(3)) { table-layout:fixed }
+.pb-ficha .pb-matriz th:first-child { width:32% }
+.pb-ficha .pb-matriz th:nth-child(3) { width:26% }
+.pb-ficha .pb-guide-table-wrap {overflow:auto}
+.pb-ficha .checks label, .pb-ficha .link-grid {display:flex; gap:12px; margin-block:14px}
+.pb-ficha .checks input {width:20px; height:20px; flex:none}
+.pb-ficha .link-grid {flex-wrap:wrap}
+.pb-ficha .card {padding-block:12px}
+.pb-ficha .pb-guide-return {display:block; text-align:center; margin:16px}
+@media (min-width:760px) {
+  .pb-ficha .pb-indice {grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px}
+  .pb-ficha .pb-indice strong {grid-column:1/-1}
+}
