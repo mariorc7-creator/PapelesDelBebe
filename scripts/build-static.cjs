@@ -576,11 +576,14 @@ function normalizeBuiltBreadcrumbs() {
     counters.checked++;
     const h1=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);
     let prior=null;
+    let breadcrumbId;
     // Remove only breadcrumb nodes; keep WebPage, FAQ, Article and all other schemas.
     const prune = node => {
       if (Array.isArray(node)) return node.map(prune).filter(x=>x!==null);
       if (!node || typeof node!=='object') return node;
       if (node['@type']==='BreadcrumbList') {
+        // The WebPage schema can reference this node by @id.
+        if (!breadcrumbId && typeof node['@id'] === 'string') breadcrumbId = node['@id'];
         if (!prior && Array.isArray(node.itemListElement)) prior=node.itemListElement.map(x=>({name:clean(x.name||x.item?.name),url:typeof x.item==='string'?x.item:(x.item?.['@id']||x.item?.url||'')}));
         return null;
       }
@@ -616,6 +619,7 @@ function normalizeBuiltBreadcrumbs() {
     html=html.replace(/<main\b[^>]*>/i,m=>m+'\n'+nav);
     if(!html.includes('href="/breadcrumbs.css"')) html=html.replace(/<\/head>/i,'<link rel="stylesheet" href="/breadcrumbs.css">\n</head>');
     const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:items.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,item:x.url}))};
+    if (breadcrumbId) schema['@id'] = breadcrumbId;
     html=html.replace(/<\/head>/i,'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>\n</head>');
     fs.writeFileSync(full,html);
   });
@@ -637,6 +641,19 @@ function validateSiteArchitecture() {
     if (/<header\b/i.test(html)) {
       const nav = html.match(/<nav\b[^>]*class="nav-principal"[^>]*>[\s\S]*?<\/nav>/i)?.[0] || '';
       if (!nav || required.some(href => !nav.includes(href))) errors.push(slug + ': menú principal incompleto');
+    }
+    const schemaNodes = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([, body]) => {
+      try {
+        const data = JSON.parse(body);
+        return [data, ...(data?.['@graph'] || [])];
+      } catch { return []; /* JSON-LD parsing is covered by audit(). */ }
+    });
+    for (const node of schemaNodes) {
+      const ref = node?.breadcrumb;
+      if (!ref?.['@id'] || Object.keys(ref).length !== 1) continue;
+      if (!schemaNodes.some(candidate => candidate?.['@id'] === ref['@id'] && candidate['@type'] === 'BreadcrumbList' && candidate.itemListElement?.length >= 2)) {
+        errors.push(slug + ': referencia breadcrumb sin BreadcrumbList válido: ' + ref['@id']);
+      }
     }
     if (GUIDE_BREADCRUMBS[slug]) {
       if (!/class=["'][^"']*\bpb-guide-crumb\b/.test(html)) errors.push(slug + ': falta breadcrumb visible');
