@@ -24,8 +24,6 @@
     if(!window.PBPlan)await load('/plan-familiar.js');
     if(!window.PBDocuments)await load('/documentos-tramites-bebe/documentos.js');
     if(!window.PBGuidance)await load('/mi-panel/orientacion.js');
-    const storageKey=PBPlan.progressKey;
-    const getState=()=>{try{return JSON.parse(localStorage.getItem(storageKey))||{};}catch(_){return {};}};
     const docsKey=({'seguridad-social':'ss','tarjeta-sanitaria':'sanitaria'})[key]||key;
     const region=PBPlan.getRegion();
     const territoryUrl=hub?page+'/':region?'/comunidades/'+region+'/':'/comunidades/';
@@ -58,32 +56,7 @@
     }
     aid.append(helpLinks);
     const remind=detail('Guardar un recordatorio');
-    remind.append(el('p','Es una fecha personal, no un plazo oficial. Guardarla aquí no envía avisos.'));
-    const form=el('form'),date=el('input'),label=el('label','Fecha ');
-    date.type='date';date.required=true;label.append(date);
-    const dateString=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-    date.value=getState().fechas?.[key]||'';
-    const save=el('button','Guardar fecha');save.type='submit';
-    const remove=el('button','Quitar fecha');remove.type='button';remove.hidden=!date.value;
-    const calendar=anchor('#','Abrir en Google Calendar →');calendar.hidden=true;
-    function calendarFor(){
-      const start=new Date(date.value+'T10:00:00');
-      if(!date.value||date.value<dateString(new Date())||Number.isNaN(start.getTime())){calendar.hidden=true;return;}
-      const stamp=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,'');
-      const end=new Date(start.getTime()+30*60000);
-      calendar.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Revisar: '+PBDocuments.data[docsKey].title,dates:stamp(start)+'/'+stamp(end),details:'Fecha personal, no plazo oficial. Guía: '+location.origin+page+'/'});
-      calendar.target='_blank';calendar.rel='noopener noreferrer';calendar.hidden=false;
-    }
-    const showStatus=copy=>{status.textContent=copy;};
-    function writeDate(value){
-      const state=getState();state.fechas={...state.fechas};
-      if(value)state.fechas[key]=value;else delete state.fechas[key];
-      if(!Object.keys(state.fechas).length)delete state.fechas;
-      try{localStorage.setItem(storageKey,JSON.stringify(state));window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:state}));return true;}catch(_){showStatus('No se ha podido guardar el cambio.');return false;}
-    }
-    form.addEventListener('submit',e=>{e.preventDefault();if(date.value<dateString(new Date())){showStatus('Elige una fecha de hoy en adelante.');return;}if(writeDate(date.value)){remove.hidden=false;calendarFor();showStatus('Fecha guardada en Mi Panel.');}});
-    remove.addEventListener('click',()=>{if(writeDate('')){date.value='';remove.hidden=true;calendar.hidden=true;showStatus('Fecha eliminada.');}});
-    date.addEventListener('input',calendarFor);calendarFor();form.append(label,save,remove,calendar);remind.append(form);
+    remind.append(PBRecordatorios.editor({key, name:PBDocuments.data[docsKey].title}));
     const back=el('p');back.append(anchor('/mi-panel/#seguimiento-'+key,'Volver a Mis trámites →'));
     const controls=el('style');controls.textContent=[
       '#preparar-tramite{max-width:48rem;margin:14px auto 18px;padding:0 12px;border:0;background:transparent;box-shadow:none;scroll-margin-top:100px}',
@@ -95,7 +68,6 @@
       '#preparar-tramite .pb-prepare-body{margin-top:10px;padding:4px 14px 10px;background:white;border:1px solid #e6deed;border-radius:12px}',
       '#preparar-tramite details{padding:2px 0;border:0;border-bottom:1px solid #e8e1ef;background:transparent}',
       '#preparar-tramite details>summary{cursor:pointer;min-height:44px;font-weight:720;display:list-item;padding:9px 0}',
-      '#preparar-tramite form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
       '#preparar-tramite form button,#preparar-tramite form input{min-height:44px;padding:5px 8px}',
       '#preparar-tramite [hidden]{display:none!important}'
     ].join('');

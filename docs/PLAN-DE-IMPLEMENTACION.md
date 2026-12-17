@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
 **Última revisión** · 17 de diciembre de 2026  
-**Siguiente entrega** · [01. Mis próximos recordatorios](#01-mis-próximos-recordatorios)  
+**Siguiente entrega** · [02. Salgo del hospital y preparo mis documentos](#02-salgo-del-hospital-y-preparo-mis-documentos)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -27,7 +27,7 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 | Hecho | Orden recomendado | Qué gana la familia | Depende de |
 | --- | --- | --- | --- |
-| ☐ | 01 · Semanas 1–2 | Ve y exporta sus próximos recordatorios. | Probar primero el recorrido actual. |
+| ☑ | 01 · Semanas 1–2 | Ve y exporta sus próximos recordatorios. | Probar primero el recorrido actual. |
 | ☐ | 02 · Semanas 2–3 | Identifica el papel del hospital y reúne sus documentos una sola vez. | Acordar qué marcas se pueden reutilizar. |
 | ☐ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
 | ☐ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
@@ -37,31 +37,39 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 01. Mis próximos recordatorios
 
-**Empezar aquí.** Hoy una familia puede guardar una fecha en una guía, abrir Google Calendar y ver la fecha en la fila del trámite. La mejora consiste en reunir las fechas pendientes en Mi Panel, ordenarlas y permitir su exportación.
+**Implementado en [Mi Panel](https://www.papelesdelbebe.es/mi-panel/).** Una familia puede guardar una fecha por trámite desde Mi Panel o desde la guía. Al volver, encuentra primero el recordatorio más cercano. Las fechas son personales y se guardan en el navegador. Los avisos se configuran en el calendario que elija la familia.
 
 ### Paso 1 · Reproducir el recorrido antes de cambiarlo
 
-- [ ] Abrir [Mi Panel](https://www.papelesdelbebe.es/mi-panel/) en un navegador limpio. Entrar en «Alta del bebé en la Seguridad Social» y abrir «Prepara este trámite» → «Guardar un recordatorio».
-- [ ] Guardar una fecha futura, volver al panel y recargar. Anotar dónde aparece y comprobar que el contador de revisiones sigue igual.
-- [ ] Repetir con otra fecha en Registro Civil. Probar también un plan anterior y el navegador con el almacenamiento bloqueado.
-- [ ] Registrar el resultado inicial de las [pruebas del proyecto](#cómo-comprobar-cada-entrega). Separar los fallos previos de los introducidos por el cambio.
+- [x] Abrir la copia local de [Mi Panel](../mi-panel/index.html) en un navegador limpio. Entrar en «Alta del bebé en la Seguridad Social» y abrir «Prepara este trámite» → «Guardar un recordatorio».
+- [x] Guardar una fecha futura, volver al panel y recargar. Anotar dónde aparece y comprobar que el contador de revisiones sigue igual.
+- [x] Repetir con otra fecha en Registro Civil. Probar también un plan anterior y el navegador con el almacenamiento bloqueado.
+- [x] Registrar el resultado inicial de las [pruebas del proyecto](#cómo-comprobar-cada-entrega). Separar los fallos previos de los introducidos por el cambio.
 
 ### Paso 2 · Mostrar lo que viene después
 
-- [ ] Añadir «Próximos recordatorios» antes de los siete trámites. Sin fechas, conservar la pantalla actual. Con varias, destacar la más próxima y permitir ver las demás.
-- [ ] Mostrar fecha, trámite, «Abrir guía» y «Cambiar o quitar fecha». Al volver, enfocar la fila correspondiente. Una fecha pasada se presenta como «Revisar fecha» sin inferir que se haya perdido un derecho.
-- [ ] Ocultar del resumen los estados «Finalizado» y «No me corresponde». Abrir una guía, descargar un archivo o marcar un documento deja intacto el estado del trámite.
-- [ ] Mantener el guardado local y el borrado confirmado. Si no se puede guardar, avisar y ofrecer copiar o imprimir la información de la sesión.
+- [x] Añadir «Próximos recordatorios» antes de los siete trámites. Sin fechas, mostrar «Añadir recordatorio» junto a los siete trámites y ocultar el resumen. Con varias, destacar la más próxima y permitir ver las demás.
+- [x] Mostrar fecha, trámite, «Abrir guía» y «Cambiar o quitar fecha». Al volver, enfocar la fila correspondiente. Una fecha pasada se presenta como «Revisar fecha» sin inferir que se haya perdido un derecho.
+- [x] Ocultar del resumen los estados «Finalizado» y «No me corresponde». Abrir una guía, descargar un archivo o marcar un documento deja intacto el estado del trámite.
+- [x] Mantener el guardado local y el borrado confirmado. Si no se puede guardar, avisar y ofrecer copiar o imprimir la información de la sesión.
 
 ### Paso 3 · Llevarlo al calendario
 
-- [ ] Conservar Google Calendar y añadir la descarga de un archivo `.ics` por recordatorio. Generarlo en el dispositivo con una fecha local y un título discreto. Abrir servicios externos solo al pulsar la opción elegida.
-- [ ] Distinguir «Fecha elegida por ti», «Recomendación» y «Plazo oficial». Para un plazo oficial hacen falta fuente, ámbito, regla de cómputo, fecha de revisión y datos suficientes. En esta primera entrega solo se exportan fechas personales.
-- [ ] Explicar que guardar una fecha en el navegador no envía avisos. Un evento ya importado se modifica o elimina en la aplicación de calendario.
+- [x] Conservar Google Calendar y añadir la descarga de un archivo `.ics` por recordatorio. Generarlo en el dispositivo con una fecha local y un título discreto. Abrir servicios externos solo al pulsar la opción elegida.
+- [x] Distinguir «Fecha elegida por ti», «Recomendación» y «Plazo oficial». Para un plazo oficial hacen falta fuente, ámbito, regla de cómputo, fecha de revisión y datos suficientes. En esta primera entrega solo se exportan fechas personales.
+- [x] Explicar que guardar una fecha en el navegador no envía avisos. Un evento ya importado se modifica o elimina en la aplicación de calendario.
 
-**Dónde trabajar.** [Estructura](../mi-panel/index.html), [lista y resumen impreso](../mi-panel/panel-lista.js), [estilos](../mi-panel/panel.css), [recordatorios en guías](../mi-panel/guia-tramite.js) y [estado compartido](../plan-familiar.js). Reutilizar `PBPlan.progressKey` y `fechas[claveDelTrámite]`. Revisar la exportación del [calendario de 90 días](../herramientas/calendario-primeros-90-dias/index.html) antes de escribir otra.
+**Archivos de la entrega.** [Editor y calendario](../mi-panel/recordatorios.js), [estilos de los recordatorios](../mi-panel/recordatorios.css), [integración en la compilación](../scripts/build-static.cjs), [estructura](../mi-panel/index.html), [lista y resumen impreso](../mi-panel/panel-lista.js), [estilos](../mi-panel/panel.css), [recordatorios en guías](../mi-panel/guia-tramite.js) y [estado compartido](../plan-familiar.js). El panel y las guías comparten `PBPlan.progressKey` y `fechas[claveDelTrámite]`.
 
 **Prueba de aceptación.** Con el reloj de prueba en 10 de marzo, guardar el 20 para Registro Civil y el 12 para Seguridad Social. El día 12 aparece primero. Cambiarlo al 25 invierte el orden. Quitar el 20 deja solo el 25. El evento importado conserva el día elegido. Recargar y abrir otra pestaña mantiene el resultado y los estados anteriores.
+
+### Revisión del 17 de diciembre de 2026
+
+- **Punto de partida.** En la [versión de referencia](https://github.com/mariorc7-creator/PapelesDelBebe/commit/e3358cf79e315d098c74abd9c6e61a7d8eae74cf) las fechas de Seguridad Social y Registro Civil sobrevivían a la recarga en sus respectivas filas. La primera fila correspondía a Registro Civil aunque su fecha fuese posterior. El contador seguía a cero. La prueba con un padrón ya revisado conservó la marca. Al bloquear el guardado aparecía un aviso.
+- **Resultado.** La [prueba de recordatorios](../scripts/qa-recordatorios.py) comprueba el orden, la edición, la eliminación, la vuelta desde las guías, el resumen de impresión, las pestañas, los datos anteriores y la opción de copiar si falla el guardado. Se ejecutó en Chromium a 320, 390 y 1280 píxeles, en las zonas horarias de Madrid y Los Ángeles.
+- **Calendario.** Se comprobó la plantilla de Google sin enviar datos. Se abrió la descarga con un lector de iCalendar y se verificó el día elegido. Cada evento se llama «Revisar trámite familiar» y dura un día completo. Queda por probar la importación en una cuenta real y configurar una alerta desde esa aplicación.
+- **Otras pruebas.** La compilación y las pruebas de portada y comunidad pasan. Antes y después fallan las pruebas de plan familiar, trámites y panel personalizado en los selectores antiguos `#pbOpenPlan`, `#nextMarkReviewed` y `#nextTitle`, respectivamente.
+- **Reversión.** Recuperar la versión anterior de los archivos de esta entrega y recompilar. No hace falta migrar ni borrar los datos del navegador. Los eventos ya importados se gestionan desde el calendario.
 
 ## 02. Salgo del hospital y preparo mis documentos
 
@@ -131,12 +139,13 @@ En otra terminal, ejecutar las pruebas relacionadas y comparar con la misma ejec
 ```bash
 python3 scripts/qa-comunidad-directorios.py
 python3 scripts/qa-portada.py
+python3 scripts/qa-recordatorios.py
 python3 scripts/qa-plan-familiar.py
 python3 scripts/qa-tramites-ux.py
 python3 scripts/qa-panel-personalizado.py
 ```
 
-Algunas pruebas buscan controles de versiones anteriores como `#pbOpenPlan`, `#nextMarkReviewed` y `#stepCard`. Si fallan, comprobar primero el HTML compilado y conservar la intención de cada prueba al actualizarla. Para la entrega 01, añadir una prueba específica de orden, edición, borrado y exportación. La prueba territorial [`tests/aid-routes.cjs`](../tests/aid-routes.cjs) usa Playwright para Node y espera el sitio en el puerto 3000.
+Algunas pruebas buscan controles de versiones anteriores como `#pbOpenPlan`, `#nextMarkReviewed` y `#stepCard`. Si fallan, comprobar primero el HTML compilado y conservar la intención de cada prueba al actualizarla. La prueba territorial [`tests/aid-routes.cjs`](../tests/aid-routes.cjs) usa Playwright para Node y espera el sitio en el puerto 3000.
 
 ### Lista de revisión para cada cambio
 
@@ -160,3 +169,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | Fecha | Entrega | Estado | Evidencia y siguiente paso |
 | --- | --- | --- | --- |
 | 17/12/2026 | Guía de implementación | Documentada | Iniciar 01 reproduciendo el recorrido actual de recordatorios. |
+| 17/12/2026 | 01 · Mis próximos recordatorios | Aprobada para producción | [Implementación](../mi-panel/panel-lista.js) y [prueba](../scripts/qa-recordatorios.py). Siguiente entrega, la preparación de documentos al salir del hospital. |

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4">
 <link rel="stylesheet" href="/directorios-familias.css?v=20261209-2">
 <link rel="stylesheet" href="/mi-panel/panel.css">
+<link rel="stylesheet" href="/mi-panel/recordatorios.css?v=1">
 <style>
 .pb-simple{max-width:1060px;margin:auto;padding:20px 16px 54px;color:#29223b}
 .pb-simple [hidden]{display:none!important}.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{border:1px solid #e6deef;background:white;border-radius:16px;padding:18px;margin:0 0 14px}
@@ -17,14 +18,24 @@
 .pb-simple .pb-region-line{justify-content:flex-start;border-top:1px solid #eee7f5;margin-top:10px;padding-top:10px}
 .pb-simple .pb-region-line label{font-weight:750}.pb-simple select{min-height:44px;background:white;color:#392857;border:1px solid #cfc0e2;border-radius:9px;padding:6px 9px;max-width:100%;font:inherit}
 .pb-simple .pb-progress{color:#56436e;font-weight:650;font-size:.86rem}
-.pb-simple .tasks{display:grid;gap:7px;margin-top:10px}.pb-simple .panel-item{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(122px,172px);gap:0 10px;align-items:center;border:1px solid #e7dff0;padding:7px 10px;border-radius:11px;scroll-margin-top:100px}
+.pb-simple .tasks{display:grid;gap:7px;margin-top:10px}.pb-simple .panel-item{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(122px,198px);gap:0 10px;align-items:center;border:1px solid #e7dff0;padding:7px 10px;border-radius:11px;scroll-margin-top:100px}
 .pb-simple .panel-item.is-current,.pb-simple .panel-item:target{background:#f8f4fc;border-color:#c4afe3}.pb-simple .panel-item label{font-weight:720;line-height:1.3}
 .pb-simple .panel-item input{width:19px;height:19px;accent-color:#62449a;cursor:pointer}.pb-simple .panel-item select{grid-column:3;grid-row:1/3;width:100%;font-size:.87rem}
 .pb-simple .pb-row-link{grid-column:2;min-height:40px;display:inline-flex!important;align-items:center;width:max-content;max-width:100%;color:#573787;font-size:.85rem;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .pb-simple button.pb-text{justify-content:start;display:inline-flex;width:auto;min-height:44px;background:none;border:0;padding:0;color:#563979;font:inherit;font-weight:650;text-decoration:underline;box-shadow:none;cursor:pointer}
 .pb-simple .pb-row-date{grid-column:2/-1;color:#56436e;font-size:.78rem;padding-bottom:4px}.pb-simple .pb-region-line select{margin:0!important}.pb-simple .pb-panel-options{justify-content:flex-start;margin-top:10px}.pb-simple details{margin-top:12px}.pb-simple summary{cursor:pointer;min-height:35px}
 .pb-simple .pb-option-inner{margin:6px 0 10px;display:grid;justify-items:start;gap:8px}.pb-simple [role=alert]{color:#8f2d45}.pb-simple .pb-print-summary{display:none}
-@media(max-width:550px){.pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{padding:12px}.pb-simple .panel-item{grid-template-columns:21px minmax(0,1fr) minmax(100px,125px);gap:0 6px;padding:6px}.pb-simple .panel-item label{font-size:.89rem}.pb-simple .panel-item select{font-size:.75rem;padding:4px}.pb-simple .pb-row-link{min-height:44px}}
+@media(max-width:550px){
+  .pb-simple .pb-checklist-head,.pb-simple .pb-steps-visible{padding:12px}
+  .pb-simple .panel-item{grid-template-columns:21px minmax(0,1fr) min(48vw,174px);gap:0 6px;padding:6px}
+  .pb-simple .panel-item label{font-size:.89rem;grid-column:2/-1;grid-row:1}
+  .pb-simple .panel-item select{grid-row:2;justify-self:end}
+  .pb-simple .pb-row-link{min-height:44px;grid-row:2}
+}
+@media(max-width:366px){
+  .pb-simple .pb-row-link{grid-column:1/3}
+  .pb-family-panel #allTasks .panel-item select{font-size:.81rem}
+}
 @media print{header,footer,#pb-mobile-nav,main.pb-simple>:not(.pb-print-summary){display:none!important}main.pb-simple>.pb-print-summary{display:block!important}.pb-print-item{break-inside:avoid;padding:8px 0;border-bottom:1px solid #ddd}}
 
 .pb-family-panel .pb-panel-cover .progress-line{min-height:44px;margin:12px 0 0!important;font-size:.84rem;color:#554461}
@@ -55,13 +66,23 @@
   </div>
   <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
 </section>
+<section class="pbr-section" id="pbReminders" aria-labelledby="pbDatesTitle" hidden>
+  <div class="pbr-heading">
+    <h2 id="pbDatesTitle" tabindex="-1">Próximos recordatorios</h2>
+    <button type="button" class="pbr-add" id="pbAddDate" aria-label="Añadir recordatorio"><span aria-hidden="true">＋</span> Añadir</button>
+  </div>
+  <div id="pbDatesList"></div>
+  <p class="pbr-tip">Fechas elegidas por ti. Para recibir avisos, añádelas a tu calendario.</p>
+</section>
+<div role="status" id="pbDateStatus"></div>
 <section class="pb-steps-visible" id="moreSteps" aria-labelledby="allStepsHeading">
 <div class="pb-region-block"><div class="pb-region-line"><label for="pbPanelRegion">¿En qué comunidad vives?</label><select id="pbPanelRegion" disabled><option value="">Sin seleccionar</option><option value="andalucia">Andalucía</option><option value="aragon">Aragón</option><option value="asturias">Asturias</option><option value="canarias">Canarias</option><option value="cantabria">Cantabria</option><option value="castilla-la-mancha">Castilla-La Mancha</option><option value="castilla-y-leon">Castilla y León</option><option value="cataluna">Cataluña</option><option value="ceuta">Ceuta</option><option value="comunidad-de-madrid">Comunidad de Madrid</option><option value="comunidad-valenciana">Comunitat Valenciana</option><option value="extremadura">Extremadura</option><option value="galicia">Galicia</option><option value="islas-baleares">Illes Balears</option><option value="la-rioja">La Rioja</option><option value="melilla">Melilla</option><option value="navarra">Navarra</option><option value="pais-vasco">País Vasco</option><option value="region-de-murcia">Región de Murcia</option></select></div>
 <p id="pbPanelRegionHint">Si no eliges ninguna, verás las guías generales.</p>
 <p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
 <p id="saveError" role="alert" hidden></p>
 </div>
-<h2 id="allStepsHeading">Tus 7 trámites</h2><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
+<div class="pbr-heading"><h2 id="allStepsHeading">Tus 7 trámites</h2>
+<button type="button" class="pbr-add" id="pbFirstDate" hidden><span aria-hidden="true">＋</span> Añadir recordatorio</button></div><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
 <noscript><p>Para guardar el progreso necesitas JavaScript. Puedes consultar <a href="/tramites-bebe/">los siete trámites y sus guías</a> sin activarlo.</p></noscript>
 </section>
 <p>Los cambios se guardan en este navegador, sin registro.</p>
@@ -76,8 +97,15 @@
 <h2>Próximos recursos</h2><p>Calendario de los primeros 90 días: www.papelesdelbebe.es/herramientas/calendario-primeros-90-dias/</p>
 <p>Ayudas actualizadas: www.papelesdelbebe.es/ayudas-nacimiento/</p>
 <div class="pb-print-footer">Guía independiente · www.papelesdelbebe.es · Este documento no sustituye certificados ni justificantes oficiales.</div>
-</section></main><footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p></div></footer>
+</section></main>
+<dialog id="pbDateDialog" aria-labelledby="pbDateDialogTitle">
+  <div class="pbr-heading"><h2 id="pbDateDialogTitle"></h2>
+    <button type="button" aria-label="Cerrar" id="pbDateClose">×</button>
+  </div>
+  <div id="pbDateContent"></div>
+</dialog><footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p></div></footer>
 <script src="/plan-familiar.js"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js"></script>
-<script src="/mi-panel/panel-lista.js?v=20261214-1"></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/recordatorios.js?v=1"></script>
+<script src="/mi-panel/panel-lista.js?v=20261217-1"></script><script src="/analytics.js" defer></script></body></html>

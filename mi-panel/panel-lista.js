@@ -52,7 +52,142 @@
     if(step.key==='ayudas' && (value==='pendiente' || updated.ayudas)) delete updated.ayudasParciales;
     saveState(updated);
   }
-  const formatDate=value=>value.split('-').reverse().join('/');
+  const dates = PBRecordatorios;
+  const reminders = byId('pbReminders');
+  const dialog = byId('pbDateDialog');
+  const content = byId('pbDateContent');
+  const dateStatus = byId('pbDateStatus');
+  const firstDate = byId('pbFirstDate');
+  const addDate = byId('pbAddDate');
+  const dateList = byId('pbDatesList');
+  const activeDate = step => dates.closed(state, step.key) ? '' : dates.stored(state, step.key);
+  const el = (tag, text, className) => {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  };
+  byId('pbDateClose').addEventListener('click', () => dialog.close());
+  function openDialog(title, ...children) {
+    dateStatus.textContent = '';
+    byId('pbDateDialogTitle').textContent = title;
+    content.replaceChildren(...children);
+    dialog.showModal();
+  }
+  function editorFor(step) {
+    return dates.editor(step, message => {
+      dialog.close();
+      dateStatus.textContent = message;
+      const focus = reminders.hidden ? firstDate : byId('pbDatesTitle');
+      focus.focus();
+      focus.scrollIntoView({block:'nearest'});
+    });
+  }
+  function edit(step) {
+    openDialog('Cambiar o quitar fecha', el('p', step.name, 'pbr-name'), editorFor(step));
+    content.querySelector('input').focus();
+  }
+  function add() {
+    const available = steps.filter(step => !dates.closed(state,step.key) && !activeDate(step));
+    if (!available.length) return;
+    const label = el('label','Trámite');
+    const select = el('select');
+    for (const step of available) select.add(new Option(step.name,step.key));
+    label.append(select);
+    const holder = el('div');
+    const update = () => holder.replaceChildren(editorFor(available[select.selectedIndex]));
+    select.addEventListener('change', update);
+    update();
+    openDialog('Añadir recordatorio', label, holder);
+    select.focus();
+  }
+  firstDate.addEventListener('click', add);
+  addDate.addEventListener('click', add);
+
+  // Si vuelve con el navegador, enfocar la misma fila que el enlace de la guía.
+  function rememberRow(link, step) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      history.replaceState({...history.state, pbReturnRow:step.key}, '');
+    });
+  }
+
+  function reminderItem({step, value, past}, featured) {
+    const item = el('div', '', 'pbr-item');
+    item.dataset.step = step.key;
+    item.classList.toggle('pbr-featured', featured);
+    item.classList.toggle('pbr-past', past);
+    const tile = el('div', '', 'pbr-tile');
+    tile.setAttribute('aria-hidden','true');
+    tile.append(el('span', dates.format(value,{month:'short'}).replace('.','')), el('strong',String(+value.slice(-2))));
+    const info = el('div', '', 'pbr-info');
+    const today = dates.today();
+    const relative = past ? 'Revisar fecha' : value === today ? 'Hoy' :
+      value === dates.nextDay(today) ? 'Mañana' : dates.format(value,{weekday:'long'});
+    const time = el('time', dates.format(value));
+    time.dateTime = value;
+    const when = el('div', '', 'pbr-when');
+    when.append(el('span',relative),' · ',time);
+    const name = el('h3',step.name);
+    const links = el('div','','pbr-links');
+    const guide = el('a','Abrir guía →');
+    guide.href = guideHref(step);
+    rememberRow(guide,step);
+    guide.setAttribute('aria-label','Abrir guía de '+step.name);
+    const changeDate = dates.button('Cambiar o quitar fecha');
+    changeDate.setAttribute('aria-label','Cambiar o quitar fecha de '+step.name);
+    changeDate.addEventListener('click', () => edit(step));
+    links.append(guide,changeDate);
+    info.append(when,name,links);
+    item.append(tile,info);
+    if (!past) {
+      const calendar = dates.button('Añadir al calendario');
+      calendar.className = featured ? 'pbr-primary' : 'pbr-add';
+      calendar.setAttribute('aria-label','Añadir al calendario · '+step.name);
+      calendar.setAttribute('aria-haspopup','dialog');
+      calendar.addEventListener('click', () => {
+        openDialog('Añadir al calendario',el('p',step.name,'pbr-name'),
+          el('p',dates.format(value)),dates.calendars(step.key,value));
+      });
+      item.append(calendar);
+    }
+    return item;
+  }
+
+  let previousList;
+  function renderReminders() {
+    const today = dates.today();
+    const list = steps.map(step => ({step,value:activeDate(step)}))
+      .filter(entry => entry.value)
+      .map(entry => ({...entry, past:entry.value < today}))
+      .sort((a,b) => a.value.localeCompare(b.value));
+    const canAdd = steps.some(step => !dates.closed(state,step.key) && !activeDate(step));
+    reminders.hidden = !list.length;
+    firstDate.hidden = !!list.length || !canAdd;
+    addDate.hidden = !canAdd;
+    const signature = JSON.stringify([today,selectRegion.value,list]);
+    if (previousList === signature) return;
+    previousList = signature;
+    dateStatus.textContent = '';
+    const expanded = dateList.querySelector('details')?.open;
+    dateList.replaceChildren();
+    const upcoming = list.filter(entry => !entry.past);
+    if (upcoming.length) dateList.append(reminderItem(upcoming[0],true));
+    if (upcoming.length > 1) {
+      const rest = el('details');
+      rest.open = !!expanded;
+      const more = upcoming.length === 2 ? 'Ver otro recordatorio' : 'Ver '+(upcoming.length-1)+' recordatorios más';
+      const summary = el('summary',more);
+      rest.append(summary);
+      rest.addEventListener('toggle', () => {
+        summary.textContent = rest.open ? 'Ocultar otros recordatorios' : more;
+      });
+      for (const entry of upcoming.slice(1)) rest.append(reminderItem(entry,false));
+      dateList.append(rest);
+    }
+    for (const entry of list.filter(entry => entry.past)) dateList.append(reminderItem(entry,false));
+  }
+
   let state=read();
   const rows=steps.map(step=>{
     const row=document.createElement('div');row.className='panel-item';row.id='seguimiento-'+step.key;row.tabIndex=-1;
@@ -63,7 +198,10 @@
     for(const [value,name] of Object.entries(guidance.labels)) select.add(new Option(name,value));
     select.addEventListener('change',()=>changeStatus(step,select.value));
     const guide=document.createElement('a');guide.className='pb-row-link';guide.textContent='Abrir guía →';guide.setAttribute('aria-label','Abrir guía de '+step.name);
-    const date=document.createElement('small');date.className='pb-row-date';
+    rememberRow(guide,step);
+    const date=dates.button('');
+    date.className='pb-row-date';
+    date.addEventListener('click',()=>edit(step));
     row.append(box,label,select,guide,date);byId('allTasks').append(row);
     return {row,box,label,select,guide,date,step};
   });
@@ -75,6 +213,8 @@
       const note=document.createElement('p');note.textContent=step.desc;
       const link=document.createElement('p');link.append('Guía: ');
       const guide=document.createElement('a');guide.href=publicHref(guideHref(step));guide.textContent=guide.href;link.append(guide);
+      const value=activeDate(step);
+      if (value) note.append(' '+(value<dates.today()?'Revisar fecha':'Recordatorio personal')+' · '+dates.format(value)+'.');
       row.append(heading,note,link);
       return row;
     }));
@@ -96,10 +236,12 @@
       label.textContent=step.name+(box.indeterminate?' · Revisión parcial':'');
       select.value=status;guide.href=guideHref(step);
       row.classList.toggle('is-current',step===next);
-      const value=state.fechas?.[step.key];
-      date.hidden=!/^\d{4}-\d{2}-\d{2}$/.test(value||'')||['finalizado','no-aplica'].includes(status);
-      date.textContent=date.hidden?'':'Recordatorio: '+formatDate(value);
+      const value=activeDate(step);
+      date.hidden=!value;
+      date.textContent=value?'Recordatorio · '+dates.format(value):'';
+      date.setAttribute('aria-label','Editar recordatorio de '+step.name+' · '+date.textContent);
     }
+    renderReminders();
     clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection();
     renderPrint(total);
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
@@ -119,11 +261,31 @@
     render();
   });
   function focusLinkedRow(){
-    const row=rows.find(x=>'#'+x.row.id===location.hash)?.row;
-    if(row){row.focus({preventScroll:true});row.scrollIntoView({block:'center'});}
+    const {pbReturnRow, ...rest} = history.state || {};
+    const row = rows.find(x => pbReturnRow ? x.step.key === pbReturnRow : '#'+x.row.id===location.hash)?.row;
+    if (pbReturnRow) history.replaceState(rest, '');
+    if (row) {
+      row.focus({preventScroll:true});
+      row.scrollIntoView({block:'center'});
+    }
   }
   window.addEventListener('hashchange',focusLinkedRow);
-  window.addEventListener('storage',()=>{restoreRegion();render();});
+  window.addEventListener('storage',event=>{
+    if (dialog.open && (event.key===KEY || event.key===null)) {
+      dialog.close();
+      restoreRegion();render();
+      dateStatus.textContent='El plan ha cambiado en otra pestaña. Revisa las fechas antes de continuar.';
+      return;
+    }
+    restoreRegion();render();
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){restoreRegion();render();}});
+  function refreshAtMidnight(){
+    const tomorrow=new Date();
+    tomorrow.setHours(24,0,0,0);
+    setTimeout(()=>{if(dialog.open)dialog.close();render();refreshAtMidnight();},tomorrow.getTime()-Date.now()+100);
+  }
+  refreshAtMidnight();
   window.addEventListener('pageshow',()=>{restoreRegion();render();focusLinkedRow();});
   window.addEventListener('papelesbebe:progress',render);
   restoreRegion();render();

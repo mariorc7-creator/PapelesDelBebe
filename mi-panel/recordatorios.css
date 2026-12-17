@@ -1,0 +1,145 @@
+/* Fechas personales. Los botones del contenido heredan el sistema visual global. */
+.pbr-heading, .pbr-links, .pbr-editor, .pbr-exports {
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.pbr-heading {justify-content:space-between}
+.pbr-heading h2 {min-width:0; flex:1 1 155px; text-wrap:balance}
+.pbr-section, #pbDateDialog, .pbr-editor {
+  --pbr-ink:#322643; --pbr-muted:#615274; --pbr-purple:#634395;
+  --pbr-line:#e4daef; color:var(--pbr-ink);
+}
+#pbReminders {
+  padding:15px 20px 11px; margin:0 0 14px; border:1px solid var(--pbr-line);
+  background:white; border-radius:17px;
+}
+.pb-family-panel .pbr-heading button, .pbr-item button, .pbr-editor button, .pb-family-panel button.pb-row-date {
+  width:auto; margin:0; cursor:pointer; display:inline-flex; align-items:center;
+  justify-content:center; gap:5px; font:inherit;
+}
+.pbr-heading .pbr-add, .pbr-item .pbr-add {
+  --pbb-ink:#603b91; --pbb-border:#d8c8eb; --pbb-hover:#f6f1fc;
+}
+.pbr-add span {font-size:1.13rem; line-height:1}
+.pbr-primary {
+  --pbb-fill:#644399; --pbb-ink:white; --pbb-border:#644399; --pbb-hover:#4d307e;
+}
+.pbr-item {
+  display:grid; grid-template-columns:58px minmax(0,1fr) auto; align-items:center;
+  gap:4px 17px; padding:14px 15px 8px; border-radius:14px; margin-top:8px;
+  background:#fcfbfe; border:1px solid #efe8f6;
+}
+.pbr-item.pbr-featured {background:#f6f2fc; border-color:#e4d7f5}
+.pbr-item.pbr-past {background:#fff7ee; border-color:#f2dec7}
+.pbr-tile {
+  align-self:start; text-align:center; background:#fff; border-radius:12px;
+  overflow:hidden; border:1px solid #dfd1f1; box-shadow:0 3px 6px #37234f09;
+}
+.pbr-tile span {
+  display:block; font-size:.72rem; color:white; background:#7353a6;
+  font-weight:750; text-transform:uppercase; letter-spacing:.08em; padding:4px 0;
+}
+.pbr-past .pbr-tile {border-color:#eed0b5}
+.pbr-past .pbr-tile span {background:#96501f}
+.pbr-tile strong {display:block; font-size:1.55rem; line-height:1.15; padding:5px 0}
+.pbr-when {font-size:.875rem; line-height:1.5; color:var(--pbr-purple)}
+.pbr-when span {display:inline-block; font-weight:750}
+.pbr-when span::first-letter {text-transform:uppercase}
+.pbr-past .pbr-when {color:#924515}
+#pbReminders .pbr-info h3 {
+  font-size:1.09rem; font-weight:750; line-height:1.3; color:var(--pbr-ink);
+  margin:3px 0 0; letter-spacing:-.01em; text-wrap:pretty;
+}
+.pbr-links {gap:0 14px}
+#pbReminders .pbr-links a, #pbDatesList summary {
+  display:inline-flex; align-items:center; min-height:44px; cursor:pointer;
+  font-weight:700; font-size:.875rem; color:var(--pbr-purple); text-underline-offset:3px;
+}
+.pbr-links button, .pb-family-panel button.pb-row-date {
+  --pbb-fill:transparent; --pbb-border:transparent; --pbb-ink:#60448d; --pbb-hover:#ece4f8;
+}
+@layer pb-button-system {
+  #pbReminders #pbDatesList .pbr-item .pbr-links button, #moreSteps #allTasks .panel-item button.pb-row-date {
+    padding:3px 0!important; text-decoration:underline!important; text-underline-offset:3px;
+    font-size:.85rem!important; font-weight:650!important;
+  }
+}
+#allTasks .panel-item button.pb-row-date {justify-self:start; text-align:left}
+#pbDatesList details {margin:3px 0 0; padding:0; border:0; box-shadow:none; background:none}
+#pbDatesList summary {gap:10px; list-style:none; padding:0 2px}
+#pbDatesList summary::-webkit-details-marker {display:none}
+#pbDatesList summary::after {
+  content:""; position:static; width:7px; height:7px; border:solid currentColor;
+  border-width:0 2px 2px 0; transform:rotate(45deg); margin:0 0 4px;
+}
+#pbDatesList details[open] summary::after {transform:rotate(225deg); margin:4px 0 0}
+#pbReminders .pbr-tip {font-size:.83rem; color:var(--pbr-muted); line-height:1.5}
+#pbDateStatus:not(:empty) {margin:0 0 12px; color:#443366; font-weight:650; font-size:.9rem}
+#pbDatesTitle {scroll-margin:100px}
+
+/* El editor en las guías y en Mi Panel comparte validación, avisos y exportación. */
+#pbDateDialog {
+  width:min(440px,calc(100% - 24px)); max-height:90dvh; border:0; border-radius:20px;
+  margin:auto; padding:20px 24px 24px; box-sizing:border-box; background:#fff;
+  box-shadow:0 24px 90px #2c164638;
+}
+#pbDateDialog::backdrop {background:#281e425e; backdrop-filter:blur(3px)}
+#pbDateDialog .pbr-heading {flex-wrap:nowrap; margin:0 0 12px; border-bottom:1px solid var(--pbr-line); padding-bottom:10px}
+#pbDateDialog h2 {font-size:1.35rem; margin:0; line-height:1.2; color:#322643}
+#pbDateDialog button {
+  display:inline-flex; justify-content:center; align-items:center; cursor:pointer; width:auto;
+  min-height:44px; background:#fff; padding:9px 13px; font:inherit; font-weight:700;
+  font-size:.92rem; color:#593983; border:1px solid #dbcce9; border-radius:10px;
+}
+#pbDateDialog button:hover {background:#f7f4fb}
+#pbDateDialog #pbDateClose {width:44px; border:0; font-size:1.55rem; padding:0; background:#f7f3fa}
+#pbDateDialog [hidden], .pbr-editor [hidden] {display:none!important}
+#pbDateDialog p, #preparar-tramite .pbr-editor p {
+  margin:0 0 10px; color:var(--pbr-muted); font-size:.9rem; line-height:1.48;
+}
+#pbDateDialog .pbr-name {font-size:1.04rem; color:var(--pbr-ink); font-weight:700; margin-bottom:5px}
+#pbDateDialog button.pbr-primary {background:var(--pbr-purple); color:white; border-color:var(--pbr-purple)}
+#pbDateDialog button.pbr-primary:hover {background:#50327d}
+#pbDateDialog button.pbr-remove, .pbr-editor .pbr-remove {color:#85354d; --pbb-ink:#85354d}
+#pbDateDialog label, #preparar-tramite .pbr-editor label {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:6px; width:100%;
+  color:var(--pbr-ink); font-size:.9rem; font-weight:700;
+}
+#pbDateDialog select, .pbr-editor input[type=date], .pbr-editor textarea {
+  width:100%; min-width:0; max-width:100%; min-height:46px; border:1px solid #c7b5de;
+  border-radius:10px; padding:7px 10px; color:var(--pbr-ink); font:inherit;
+  font-size:1rem; font-weight:500; margin:0; background:white; box-sizing:border-box;
+}
+.pbr-editor textarea {height:95px; margin-bottom:6px}
+.pbr-editor {margin:14px 0; padding:0; align-items:center}
+.pbr-editor>div {width:100%; min-width:0}
+.pbr-editor>div:empty {display:none}
+.pbr-exports {margin:12px 0 0}
+#pbDateDialog .pbr-exports button {width:100%}
+#pbDateDialog button {box-shadow:none}
+#pbDateDialog .pbr-exports p {margin:5px 0 0}
+.pbr-feedback:not(:empty) {padding:10px; background:#f5f0fa; border-radius:10px; line-height:1.5; font-size:.91rem}
+@media (max-width:680px) {
+  #pbReminders {padding:12px}
+  .pbr-heading {gap:6px}
+  #pbReminders .pbr-heading h2 {font-size:1.08rem}
+  #pbDatesList .pbr-item {grid-template-columns:48px minmax(0,1fr); gap:7px 12px; padding:12px}
+  #pbReminders .pbr-info {display:contents}
+  #pbReminders .pbr-info h3 {font-size:1rem; margin:0; grid-column:2; align-self:start}
+  .pbr-tile {grid-row:1/3; align-self:center}
+  .pbr-tile strong {font-size:1.35rem}
+  .pbr-when {align-self:end; font-size:.8rem}
+  .pbr-item>button, .pbr-links {grid-column:1/-1}
+  .pbr-links {justify-content:space-between; gap:0 7px}
+  .pbr-item>button {width:100%}
+  #pbDateDialog {padding:16px}
+}
+@media(max-width:366px) {
+  #allTasks .panel-item button.pb-row-date {grid-column:1/-1}
+}
+@media(max-width:375px) {
+  .pbr-heading h2 {flex-basis:120px}
+  #pbReminders .pbr-links a, #pbReminders .pbr-links button {font-size:.8rem}
+}
+@media print {
+  #pbDateDialog, #pbReminders, #pbDateStatus {display:none!important}
+}

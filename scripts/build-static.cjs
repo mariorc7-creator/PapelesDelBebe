@@ -165,7 +165,10 @@ function applyPageFixes(html, relPath) {
   }
   html = applyTerritorialArchitecture(html, rel, ROOT);
   const guideTools = /^(?:registro-civil-bebe|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);
-  if (guideTools) html = html.replace(/<\/body>/i, '<script src="/mi-panel/guia-tramite.js?v=20261214-1" defer></script>\n</body>');
+  if (guideTools) {
+    html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/mi-panel/recordatorios.css?v=1"></head>');
+    html = html.replace(/<\/body>/i, '<script src="/mi-panel/recordatorios.js?v=1" defer></script>\n<script src="/mi-panel/guia-tramite.js?v=20261217-1" defer></script>\n</body>');
+  }
   return standardizeNavigation(appendExplicitBreadcrumbSchema(html, rel), rel);
 }
 
