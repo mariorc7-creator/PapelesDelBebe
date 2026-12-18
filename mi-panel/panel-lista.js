@@ -132,12 +132,16 @@
     const links = el('div','','pbr-links');
     const guide = el('a','Abrir guía →');
     guide.href = guideHref(step);
-    rememberRow(guide,step);
+    if (!step.calendarId) rememberRow(guide,step);
     guide.setAttribute('aria-label','Abrir guía de '+step.name);
     const changeDate = dates.button('Cambiar o quitar fecha');
     changeDate.setAttribute('aria-label','Cambiar o quitar fecha de '+step.name);
     changeDate.addEventListener('click', () => edit(step));
-    links.append(guide,changeDate);
+    if (step.calendarId) {
+      guide.textContent = 'Cambiar o quitar fecha →';
+      guide.setAttribute('aria-label','Cambiar o quitar fecha de '+step.name);
+      links.append(guide);
+    } else links.append(guide,changeDate);
     info.append(when,name,links);
     item.append(tile,info);
     if (!past) {
@@ -147,17 +151,19 @@
       calendar.setAttribute('aria-haspopup','dialog');
       calendar.addEventListener('click', () => {
         openDialog('Añadir al calendario',el('p',step.name,'pbr-name'),
-          el('p',dates.format(value)),dates.calendars(step.key,value));
+          el('p',dates.format(value)),dates.calendars(step.calendarId || step.key,value));
       });
       item.append(calendar);
     }
     return item;
   }
 
+  window.addEventListener('familiaLista', renderReminders);
   let previousList;
   function renderReminders() {
     const today = dates.today();
     const list = steps.map(step => ({step,value:activeDate(step)}))
+      .concat(window.pbFamilyDates?.() || [])
       .filter(entry => entry.value)
       .map(entry => ({...entry, past:entry.value < today}))
       .sort((a,b) => a.value.localeCompare(b.value));
@@ -220,6 +226,10 @@
     }));
   }
 
+  function hasFamilyDate(){
+    try { return Object.keys(JSON.parse(localStorage.getItem('pb_familia_numerosa_v1') || '{}')).length > 0; }
+    catch (_) { return false; }
+  }
   function hasTrackedAid(){
     try { return Object.keys(JSON.parse(localStorage.getItem(PBPlan.trackingKey) || '{}')).length > 0; }
     catch (_) { return false; }
@@ -247,7 +257,7 @@
       date.setAttribute('aria-label','Editar recordatorio de '+step.name+' · '+date.textContent);
     }
     renderReminders();
-    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection()&&!hasTrackedAid();
+    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection()&&!hasTrackedAid()&&!hasFamilyDate();
     renderPrint(total);
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }

@@ -1,0 +1,25 @@
+.fn-box{box-sizing:border-box;max-width:57rem;margin:1.6rem auto;padding:clamp(1rem,3vw,2rem);background:#f2faf8;color:#183f41;border:1px solid #cde5df;border-radius:20px;line-height:1.55;text-align:left;scroll-margin-top:6rem;overflow-wrap:anywhere}
+.fn-box [hidden],.fn-box[hidden],#fn-sheet{display:none!important}
+.fn-box h2,.fn-box h3{margin:.5rem 0 .85rem;color:#153e41;line-height:1.25}
+.fn-box h2{font-size:clamp(1.3rem,3vw,1.65rem)}
+.fn-box p,.fn-box li{font-size:1rem;color:#25494b;line-height:1.55}
+.fn-box ul{padding-left:1.35rem}
+.fn-box a{color:#075b56;text-decoration:underline;font-weight:650}
+.fn-box :is(button,input,select),.fn-box a.fn-go,.fn-grid a{box-sizing:border-box;max-width:100%;min-width:0;background:white;color:#10534f;border:1px solid #43827d;border-radius:12px;padding:.65rem .85rem;font:inherit;font-weight:600;white-space:normal;min-height:44px;cursor:pointer;text-decoration:none}
+.fn-box :is(button:hover,button[aria-pressed=true]),.fn-box a.fn-go,.fn-grid a:hover{background:#10534f;color:white}
+.fn-box :focus-visible{outline:3px solid #2945ae;outline-offset:3px}
+.fn-box label{display:block;font-weight:650;margin:.8rem 0}
+.fn-box :is(input,select){display:block;width:100%;margin-top:.35rem;min-height:46px}
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+.fn-grid a{display:flex;align-items:center;justify-content:space-between}
+.fn-nav{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
+.fn-box .fn-detail{background:#fff;border-radius:14px;padding:1rem;margin:.9rem 0}
+.fn-box .fn-go{display:inline-block}
+.fn-box .fn-small{font-size:.91rem}
+.fn-box :is(details,form){border-top:1px solid #badbd5;margin-top:1rem;padding-top:.8rem}
+.fn-box summary{cursor:pointer;font-weight:700}
+@media print{
+ .fn-box,body:has(>#fn-sheet)>:not(#fn-sheet){display:none!important}
+ body>#fn-sheet{display:block!important;color:black;background:white;line-height:1.4;overflow-wrap:anywhere;font-size:11pt}
+ #fn-sheet a{color:black;font-size:9pt}
+}

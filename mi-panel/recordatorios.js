@@ -54,7 +54,7 @@ window.PBRecordatorios = (() => {
     const lines = [
       'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Papeles del Bebe//Mi Panel//ES',
       'CALSCALE:GREGORIAN','BEGIN:VEVENT',
-      'UID:pb-'+eventIds[key]+'-'+compact(value)+'@papelesdelbebe.es',
+      'UID:pb-'+(Number.isInteger(key) ? key : eventIds[key])+'-'+compact(value)+'@papelesdelbebe.es',
       'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
       'DTSTART;VALUE=DATE:'+compact(value),'DTEND;VALUE=DATE:'+compact(nextDay(value)),
       'SUMMARY:'+title,'DESCRIPTION:'+notice,'URL:https://www.papelesdelbebe.es/mi-panel/',

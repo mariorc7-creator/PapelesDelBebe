@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
-**Última revisión** · 17 de diciembre de 2026  
-**Siguiente entrega** · [04. Familia numerosa](#04-familia-numerosa)
+**Última revisión** · 18 de diciembre de 2026<br>
+**Siguiente entrega** · [05. ¿Llegamos a la guardería?](#05-llegamos-a-la-guardería)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -30,7 +30,7 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 | ☑ | 01 · Semanas 1–2 | Ve y exporta sus próximos recordatorios. | Probar primero el recorrido actual. |
 | ☑ | 02 · Semanas 2–3 | Identifica el papel del hospital y reúne sus documentos una sola vez. | Acordar qué marcas se pueden reutilizar. |
 | ☑ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
-| ☐ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
+| ☑ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
 | ☐ | 05 · Semanas 6–8 | Compara días de cobertura hasta la guardería y prepara una propuesta para la empresa. | Revisar el trabajo existente en la calculadora. |
 | ☐ | 06 · Semanas 9–10 | Encuentra las herramientas por necesidad y obtiene documentos editables. | Las primeras rutas ya probadas. |
 | ☐ | 07 · Semanas 11–13 | Consulta ayudas de su municipio y retoma las que ha guardado. | 03 y un proceso de revisión de convocatorias. |
@@ -92,10 +92,10 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 04. Familia numerosa
 
-- [ ] Reunir los 19 territorios en el directorio, con un acceso claro desde Ayudas. Comprobar enlaces, duplicados y destinos de «Solicitud», «Renovación» y «Descarga» en móvil.
-- [ ] En [Gipuzkoa](../titulo-familia-numerosa-pais-vasco/index.html), guiar la renovación por caducidad. Confirmar la regla en la ficha foral 1510 antes de calcular fechas. Diferenciar la apertura del periodo y el vencimiento. Si cambia la familia, ofrecer la ruta de modificación que indique el organismo.
-- [ ] En [Canarias](../titulo-familia-numerosa-canarias/index.html), separar primera solicitud, renovación o modificación, carné individual y duplicado colectivo. Mostrar el enlace oficial y los documentos propios de cada vía.
-- [ ] Añadir la opción de guardar un recordatorio personal y una hoja para la cita. Extender a otros territorios solo después de comprobar cada procedimiento.
+- [x] Reunir los 19 territorios en el directorio, con un acceso claro desde Ayudas. Comprobar enlaces, duplicados y destinos de «Solicitud», «Renovación» y «Descarga» en móvil.
+- [x] En [Gipuzkoa](../titulo-familia-numerosa-pais-vasco/index.html), guiar la renovación por caducidad. Confirmar la regla en la ficha foral 1510 antes de calcular fechas. Diferenciar la apertura del periodo y el vencimiento. Si cambia la familia, ofrecer la ruta de modificación que indique el organismo.
+- [x] En [Canarias](../titulo-familia-numerosa-canarias/index.html), separar primera solicitud, renovación o modificación, carné individual y duplicado colectivo. Mostrar el enlace oficial y los documentos propios de cada vía.
+- [x] Añadir la opción de guardar un recordatorio personal y una hoja para la cita. Extender a otros territorios solo después de comprobar cada procedimiento.
 
 **Listo cuando** una persona que solo necesita su carné llega al trámite correcto sin iniciar una renovación. Probar también un título caducado, fin de mes y febrero de año bisiesto.
 
@@ -142,6 +142,7 @@ En otra terminal, ejecutar las pruebas relacionadas y comparar con la misma ejec
 python3 scripts/qa-comunidad-directorios.py
 python3 scripts/qa-portada.py
 python3 scripts/qa-recordatorios.py
+python3 scripts/qa-familia-numerosa.py
 python3 scripts/qa-plan-familiar.py
 python3 scripts/qa-tramites-ux.py
 python3 scripts/qa-panel-personalizado.py
@@ -174,3 +175,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | 17/12/2026 | 01 · Mis próximos recordatorios | Aprobada para producción | [Implementación](../mi-panel/panel-lista.js) y [prueba](../scripts/qa-recordatorios.py). Siguiente entrega, la preparación de documentos al salir del hospital. |
 | 18/12/2026 | 02 · Salida del hospital | Publicada | [Pruebas de carpeta](../scripts/qa-carpeta.py) |
 | 18/12/2026 | 03 · Seguimiento de ayudas | Ampliada a 19 territorios | [Pruebas territoriales](../scripts/qa-ayudas-territorios.py) y [pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar 7bf5db9 para volver al piloto de Madrid sin limpiar el almacenamiento. |
+| 18/12/2026 | 04 · Familia numerosa | 19 territorios | [Canales oficiales](../scripts/familia-numerosa.json) y [prueba de recorridos](../scripts/qa-familia-numerosa.py). Para volver a la versión anterior, restaurar c71fe6a sin limpiar los datos locales. |

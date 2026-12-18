@@ -134,6 +134,7 @@ window.PBPlan = (() => {
       }
       // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
       if (includeDocuments) {
+        localStorage.removeItem('pb_familia_numerosa_v1');
         localStorage.removeItem(trackingKey);
         localStorage.removeItem('papelesbebe_document_checklist_v1');
         localStorage.removeItem('papelesbebe_prepara_tramites_v1');

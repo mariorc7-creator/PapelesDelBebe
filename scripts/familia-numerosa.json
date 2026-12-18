@@ -1,0 +1,209 @@
+{
+  "andalucia": {
+    "apply": "https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos/detalle/7.html",
+    "renew": "https://www.juntadeandalucia.es/servicios/sede/tramites/procedimientos/detalle/7.html",
+    "card": "https://www.juntadeandalucia.es/servicios/carpeta-ciudadana.html",
+    "office": "Junta de Andalucía",
+    "tip": "Consulta los anexos y las acreditaciones específicas de tu unidad familiar.",
+    "action": "Abrir Carpeta Ciudadana",
+    "how": "Busca el carné individual o el certificado en Carpeta Ciudadana. Identifícate con Cl@ve o certificado electrónico."
+  },
+  "aragon": {
+    "apply": "https://www.aragon.es/-/familias-numerosas",
+    "renew": "https://www.aragon.es/-/familias-numerosas",
+    "card": "https://mia.aragon.es/mis-carnets-y-tarjetas",
+    "office": "Gobierno de Aragón",
+    "tip": "Usa la lista documental que corresponda a tu nacionalidad y situación familiar.",
+    "action": "Ver mis carnés en MiA",
+    "how": "En MiA abre «Mis carnets y tarjetas». Para una copia por extravío, consulta el impreso de duplicado.",
+    "duplicate": "https://www.aragon.es/-/familias-numerosas"
+  },
+  "asturias": {
+    "apply": "https://miprincipado.asturias.es/-/dboid-6269000005416730807573",
+    "renew": "https://miprincipado.asturias.es/-/dboid-6269000005416730807573",
+    "card": "https://miprincipado.asturias.es/-/dboid-6269000005416730807573",
+    "office": "Principado de Asturias · CERT0009T01",
+    "tip": "Revisa cómo acreditar la filiación y, en su caso, la pareja de hecho o la custodia.",
+    "action": "Consultar CERT0009T01",
+    "how": "Pregunta por la acreditación individual al servicio gestor del título. Ten a mano la resolución."
+  },
+  "baleares": {
+    "apply": "https://www.imasmallorca.net/familias-numerosas-y-familias-monoparentales/",
+    "renew": "https://www.imasmallorca.net/familias-numerosas-y-familias-monoparentales/",
+    "card": "https://www.imasmallorca.net/familias-numerosas-y-familias-monoparentales/",
+    "office": "Consell insular",
+    "tip": "Confirma el formulario y la cita con el consell de tu isla.",
+    "action": "Consultar al consell",
+    "how": "Pide al consell emisor la vía para obtener el carné individual o una copia del título.",
+    "areas": {
+      "Mallorca · IMAS": {
+        "url": "https://www.imasmallorca.net/familias-numerosas-y-familias-monoparentales/"
+      },
+      "Menorca": {
+        "url": "https://www.cime.es/",
+        "note": "En Menorca, confirma el canal con Atención Ciudadana del Consell en el 971 35 60 50."
+      },
+      "Ibiza": {
+        "url": "https://www.conselldeivissa.es/",
+        "note": "En el portal del Consell busca «Famílies nombroses i monoparentals». Si el apartado no se abre, llama al 971 19 59 00."
+      },
+      "Formentera": {
+        "url": "https://ovac.conselldeformentera.cat/ovac/catala/VisorITs/C2FFC14F6BA849C28517F9729353E7D8.asp?procedencia=Consulta",
+        "note": "En la oficina virtual busca «Títol de família nombrosa». Si la ficha sale vacía, llama a la OAC en el 971 32 10 87."
+      }
+    }
+  },
+  "canarias": {
+    "apply": "https://sede.gobiernodecanarias.org/sede/procedimientos_servicios_destacados/tramites/2058",
+    "renew": "https://sede.gobiernodecanarias.org/sede/procedimientos_servicios/tramites/2061",
+    "card": "https://sede.gobiernodecanarias.org/sede/procedimientos_servicios/tramites/4072",
+    "office": "Gobierno de Canarias",
+    "tip": "Comprueba en la sede qué documentos puede consultar la Administración.",
+    "action": "Solicitar el carné individual · 4072",
+    "how": "Para acreditar a una persona, abre el 4072. Ten a mano los datos del titular y su identificación electrónica. La ficha no enumera anexos específicos.",
+    "duplicate": "https://sede.gobiernodecanarias.org/sede/procedimientos_servicios/tramites/4071"
+  },
+  "cantabria": {
+    "apply": "https://sede.cantabria.es/sede/catalogo-de-tramites/tramite/reconocimiento-de-la-condicion-de-familia-numerosa-y-expedicion-y-renovacion-del-titulo-que-acredita-tal-condicion/777",
+    "renew": "https://sede.cantabria.es/sede/catalogo-de-tramites/tramite/reconocimiento-de-la-condicion-de-familia-numerosa-y-expedicion-y-renovacion-del-titulo-que-acredita-tal-condicion/777",
+    "card": "https://sede.cantabria.es/sede/catalogo-de-tramites/tramite/reconocimiento-de-la-condicion-de-familia-numerosa-y-expedicion-y-renovacion-del-titulo-que-acredita-tal-condicion/777",
+    "office": "ICASS · Gobierno de Cantabria",
+    "tip": "Consulta «Documentación requerida». Para categoría especial por ingresos, revisa el IRPF y la declaración de ingresos previstos.",
+    "action": "Consultar al ICASS",
+    "how": "Solicita al ICASS información sobre la acreditación del título vigente y la entrega del carné."
+  },
+  "castilla-la-mancha": {
+    "apply": "https://www.jccm.es/web/tramites/1000349",
+    "renew": "https://www.jccm.es/web/tramites/1000349",
+    "card": "https://fndigital.castillalamancha.es/fndigital/",
+    "office": "Junta de Castilla-La Mancha · 1000349",
+    "tip": "Comprueba los documentos de la unidad familiar en la sede de la Junta.",
+    "action": "Descargar el título digital",
+    "how": "Accede con los datos del título en vigor. Usa el portal de título digital para recuperar la acreditación."
+  },
+  "castilla-y-leon": {
+    "apply": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181077965/Tramite/1201782392242/Tramite",
+    "renew": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181077965/Tramite/1201782392242/Tramite",
+    "card": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181077965/Tramite/1201782392242/Tramite",
+    "office": "Junta de Castilla y León",
+    "tip": "Comprueba el impreso que corresponde a tu gestión y las acreditaciones que puede consultar la Junta.",
+    "action": "Consultar el carné y los duplicados",
+    "how": "Busca «Carné de Familia Numerosa» en la ficha. Para reponer una copia, utiliza «Petición Duplicado».",
+    "duplicate": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1251181077965/Tramite/1201782392242/Tramite"
+  },
+  "cataluna": {
+    "apply": "https://tramits.gencat.cat/es/tramits/tramits-temes/Titol-de-familia-nombrosa?moda=1",
+    "renew": "https://tramits.gencat.cat/es/tramits/tramits-temes/Titol-de-familia-nombrosa?moda=2",
+    "card": "https://web.gencat.cat/ca/inici/actualitat/directori-aplicacions-mobils/meva-cartera",
+    "office": "Generalitat de Catalunya",
+    "tip": "Revisa el formulario y los anexos para hijos según su edad.",
+    "action": "Abrir La meva Cartera",
+    "how": "Con el reconocimiento concedido, descarga los carnés en La meva Cartera. Si necesitas un certificado, utiliza el enlace específico.",
+    "certificate": "https://tramits.gencat.cat/es/tramits/tramits-temes/Titol-de-familia-nombrosa?moda=3"
+  },
+  "ceuta": {
+    "apply": "https://sede.ceuta.es/controlador/controlador?cmd=tramite&modulo=tramites&tramite=TDFN",
+    "renew": "https://sede.ceuta.es/controlador/controlador?cmd=tramite&modulo=tramites&tramite=TDFN",
+    "card": "https://sede.ceuta.es/controlador/controlador?cmd=tramite&modulo=tramites&tramite=TDFN",
+    "office": "Ciudad Autónoma de Ceuta",
+    "tip": "Localiza en la ficha el impreso de expedición o el de renovación, según corresponda.",
+    "action": "Ver requisitos del carné",
+    "how": "Busca «Carnet individual». Prepara la solicitud de inscripción-renovación que indica esa sección, la identificación y el título vigente."
+  },
+  "comunitat-valenciana": {
+    "apply": "https://sede.gva.es/es/detall-tramit?id_proc=377",
+    "renew": "https://sede.gva.es/es/detall-tramit?id_proc=377",
+    "card": "https://sede.gva.es/es/detall-tramit?id_proc=G104857",
+    "office": "Generalitat Valenciana · GVA 377",
+    "tip": "Revisa en la ficha 377 qué justificantes necesita tu familia.",
+    "action": "Pedir duplicado · GVA 104857",
+    "how": "Para reponer un carné o título en vigor usa el duplicado 104857. Si nunca has recibido el carné, consulta la ficha 377.",
+    "duplicate": "https://sede.gva.es/es/detall-tramit?id_proc=G104857"
+  },
+  "extremadura": {
+    "apply": "https://www.juntaex.es/es/w/1717",
+    "renew": "https://www.juntaex.es/es/w/1717",
+    "card": "https://www.juntaex.es/es/w/1717",
+    "office": "Junta de Extremadura",
+    "tip": "Comprueba la identificación de los miembros de la familia y la documentación sobre residencia.",
+    "action": "Consultar a la Junta",
+    "how": "Localiza el órgano gestor de la ficha y pregunta cómo obtener la acreditación del título vigente."
+  },
+  "galicia": {
+    "apply": "https://sede.xunta.gal/es/detalle-procedemento?codtram=BS423A",
+    "renew": "https://sede.xunta.gal/es/detalle-procedemento?codtram=BS423A",
+    "card": "https://sede.xunta.gal/es/detalle-procedemento?codtram=BS423A",
+    "office": "Xunta de Galicia · BS423A",
+    "tip": "Si la sede no responde, consulta al 012 de Galicia indicando BS423A.",
+    "action": "Consultar la ficha BS423A",
+    "how": "Busca la acreditación en la aplicación Xunta.eu. Si no aparece o la sede no responde, llama al 012 de Galicia y menciona BS423A."
+  },
+  "la-rioja": {
+    "apply": "https://web.larioja.org/oficina-electronica/tramite?n=00438",
+    "renew": "https://web.larioja.org/oficina-electronica/tramite?n=06674",
+    "card": "https://ias1.larioja.org/a3car/presentacion?certificado=A3SVDSCTFNWS01",
+    "office": "Gobierno de La Rioja",
+    "tip": "Revisa si debes llevar fotografías del grupo familiar y en qué formato.",
+    "action": "Obtener certificado",
+    "how": "La sede permite obtener un certificado tras identificarte. Si te exigen un carné individual, consulta antes con Infancia y Familia."
+  },
+  "madrid": {
+    "apply": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/titulo-familia-numerosa",
+    "renew": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/modificacion-titulo-familia-numerosa",
+    "card": "https://digital.comunidad.madrid/acceso",
+    "office": "Comunidad de Madrid",
+    "tip": "Revisa los justificantes que correspondan al cambio o al reconocimiento inicial.",
+    "action": "Abrir Cuenta Digital",
+    "how": "En el tarjetero de Cuenta Digital abre la tarjeta individual. Para acreditar la condición con un certificado, usa la opción específica.",
+    "certificate": "https://sede.comunidad.madrid/autorizaciones-licencias-permisos-carnes/certificado-familia-numerosa"
+  },
+  "melilla": {
+    "apply": "https://melilla.es/melillaportal/contenedor.jsp?codMenu=24&codMenuPN=602&codMenuSN=603&codResi=1&contenido=1541&language=es&nivel=1400&seccion=s_floc_d4_v1.jsp&tipo=1",
+    "renew": "https://melilla.es/melillaportal/contenedor.jsp?codMenu=24&codMenuPN=602&codMenuSN=603&codResi=1&contenido=1541&language=es&nivel=1400&seccion=s_floc_d4_v1.jsp&tipo=1",
+    "card": "https://melilla.es/melillaportal/contenedor.jsp?codMenu=24&codMenuPN=602&codMenuSN=603&codResi=1&contenido=1541&language=es&nivel=1400&seccion=s_floc_d4_v1.jsp&tipo=1",
+    "office": "Ciudad Autónoma de Melilla",
+    "tip": "Confirma con el órgano gestor dónde presentar el formulario de alta, renovación o actualización.",
+    "action": "Consultar al órgano gestor",
+    "how": "Consulta cómo recoger el carné o solicitar un duplicado del título en vigor. La página enlazada identifica al órgano responsable."
+  },
+  "murcia": {
+    "apply": "https://sede.carm.es/web/pagina?IDCONTENIDO=668&IDTIPO=240",
+    "renew": "https://sede.carm.es/web/pagina?IDCONTENIDO=668&IDTIPO=240",
+    "card": "https://mifamilianumerosa.carm.es/",
+    "office": "Región de Murcia",
+    "tip": "Comprueba cómo acreditar el nacimiento y los documentos que puede consultar la sede.",
+    "action": "Abrir Mi Familia Numerosa",
+    "how": "Elige carné o título en PDF, o la versión para Wallet. Si la sesión ha caducado, vuelve a entrar desde la ficha oficial."
+  },
+  "navarra": {
+    "apply": "https://www.navarra.es/es/tramites/on/-/line/Acreditacion-de-familia-numerosa?back=true&pageBackId=5722676",
+    "renew": "https://www.navarra.es/es/tramites/on/-/line/Acreditacion-de-familia-numerosa?back=true&pageBackId=5722676",
+    "card": "https://www.navarra.es/es/tramites/on/-/line/Acreditacion-de-familia-numerosa?back=true&pageBackId=5722676",
+    "office": "Gobierno de Navarra",
+    "tip": "Comprueba las acreditaciones necesarias en la sección de documentación.",
+    "action": "Consultar la entrega en Navarra",
+    "how": "Los carnés se envían al domicilio de la solicitud. Si no los has recibido, comprueba la dirección con el servicio gestor."
+  },
+  "pais-vasco": {
+    "apply": "https://egoitza.gipuzkoa.eus/es/listado-tramites/-/tramiteak/xehetasuna/1510",
+    "renew": "https://egoitza.gipuzkoa.eus/es/listado-tramites/-/tramiteak/xehetasuna/1510",
+    "card": "https://neu.euskadi.eus/inicio/",
+    "office": "Diputación foral",
+    "tip": "Consulta la documentación y los medios de presentación de tu diputación.",
+    "action": "Abrir neu",
+    "how": "Abre la cartera neu con tu identificación digital y busca el carné individual. Si falta, consulta con la diputación que emitió el título.",
+    "areas": {
+      "Gipuzkoa": {
+        "url": "https://egoitza.gipuzkoa.eus/es/listado-tramites/-/tramiteak/xehetasuna/1510"
+      },
+      "Bizkaia": {
+        "url": "https://appstac.ebizkaia.eus/es/ficha-procedimiento?procedimiento=122"
+      },
+      "Álava / Araba": {
+        "url": "https://egoitza.araba.eus/es/inicio/tramites/fitxa/titulo-familia-numerosa",
+        "renew": "https://hitzordua.araba.eus/eskaeraegin/IFBS/CitaPrevia/?idioma=es&servicio=FN2",
+        "apply": "https://hitzordua.araba.eus/eskaeraegin/IFBS/CitaPrevia/?idioma=es&servicio=FN1"
+      }
+    }
+  }
+}

@@ -180,6 +180,7 @@ function applyPageFixes(html, relPath) {
         '" data-guide="' + initial + '" type="application/json">' + JSON.stringify(aidRoutes) +
         '</script><script src="/mi-panel/ayudas.js?v=19" defer></script></body>');
   }
+  html = require('./familia-numerosa.cjs')(html, pageSlug);
   const guideTools = /^(?:registro-civil-bebe|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);
   if (guideTools) {
     html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/mi-panel/recordatorios.css?v=1"></head>');
