@@ -3157,9 +3157,9 @@ function restaurarPlan() {
 document.addEventListener("DOMContentLoaded", () => {
   const comunidad = PBPlan.regionName(new URLSearchParams(location.search).get("comunidad"));
   Object.assign(respuestas, PBPlan.answers());
-  if (comunidad) {
+  // Un enlace territorial puede orientar un plan nuevo, nunca cambiar uno ya guardado.
+  if (comunidad && !respuestas.comunidad && PBPlan.getRegion() === '' && !PBPlan.hasAnswers()) {
     respuestas.comunidad = comunidad;
-    guardarProgreso();
   }
   abrirCuestionario();
   window.addEventListener("storage", event => {
