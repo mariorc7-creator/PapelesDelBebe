@@ -164,6 +164,13 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<\/body>/i, '<script src="/pack-empadronamiento/review-v6.js?v=20261015-11" defer></script>\n<script src="/pack-empadronamiento/municipal-universal.js?v=20261016-2" defer></script>\n<script src="/pack-empadronamiento/capitales-only.js?v=20261016-1" defer></script>\n<script src="/pack-empadronamiento/capitales-ux.js?v=20261020-1" defer></script>\n</body>');
   }
   html = applyTerritorialArchitecture(html, rel, ROOT);
+  const madrid = ['mi-panel', 'ayuda-natalidad-madrid', 'cheque-bebe-madrid-2026', 'cheque-bebe-madrid', 'comunidades/comunidad-de-madrid'];
+  if (!html.includes('rutasMadrid') && madrid.some(slug => rel === slug + '/index.html')) {
+    const routes = require('./aid-routes.json')['comunidad-de-madrid'];
+    html = html.replace('</head>', '<link rel="stylesheet" href="/mi-panel/ayudas.css"></head>')
+      .replace('</body>', '<script id="rutasMadrid" type="application/json">' + JSON.stringify(routes) +
+        '</script><script src="/mi-panel/ayudas.js" defer></script></body>');
+  }
   const guideTools = /^(?:registro-civil-bebe|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);
   if (guideTools) {
     html = html.replace(/<\/head>/i, '<link rel="stylesheet" href="/mi-panel/recordatorios.css?v=1"></head>');

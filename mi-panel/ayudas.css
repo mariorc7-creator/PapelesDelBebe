@@ -1,0 +1,11 @@
+#mis-ayudas-madrid{box-sizing:border-box;max-width:52rem;margin:1.5rem auto;padding:clamp(1rem,3vw,2rem);background:#f2faf8;color:#183f41;border:1px solid #cde5df;border-radius:20px;line-height:1.55;scroll-margin-top:6rem;overflow-wrap:anywhere}
+#mis-ayudas-madrid h2{margin:0;font-size:1.35rem}
+#mis-ayudas-madrid label{display:block;font-weight:650;margin:1rem 0 .4rem}
+#mis-ayudas-madrid :is(button,input,select){box-sizing:border-box;font:inherit;font-size:1rem;max-width:100%;min-width:0;background:white;color:#10534f;border:1px solid #43827d;border-radius:12px;padding:.7rem;white-space:normal}
+#mis-ayudas-madrid :is(input,select){display:block;width:100%;margin-top:.35rem}
+#mis-ayudas-madrid button{cursor:pointer;margin:.35rem .25rem .35rem 0;text-align:left}
+#mis-ayudas-madrid :is(button:hover,button[type=submit]){background:#10534f;color:white}
+#mis-ayudas-madrid .am-help{background:white;padding:1rem;border-radius:12px}
+#mis-ayudas-madrid a{color:#075b56;text-decoration:underline}
+@media print{#mis-ayudas-madrid{display:none!important}}
+#mis-ayudas-madrid :focus-visible{outline:3px solid #2649aa;outline-offset:3px}

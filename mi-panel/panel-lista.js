@@ -220,6 +220,11 @@
     }));
   }
 
+  function hasTrackedAid(){
+    try { return Object.keys(JSON.parse(localStorage.getItem(PBPlan.trackingKey) || '{}')).length > 0; }
+    catch (_) { return false; }
+  }
+  window.addEventListener('ayudasActualizadas', () => render());
   function render(){
     state=read();
     const profile=PBPlan.answers();
@@ -232,7 +237,7 @@
     for(const {row,box,label,select,guide,date,step} of rows){
       const status=guidance.status(state,step.key);
       box.checked=state[step.key]===true;
-      box.indeterminate=step.key==='ayudas'&&!box.checked&&Array.isArray(state.ayudasParciales)&&!!state.ayudasParciales.length;
+      box.indeterminate=step.key==='ayudas'&&!box.checked&&(hasTrackedAid() || (Array.isArray(state.ayudasParciales)&&!!state.ayudasParciales.length));
       label.textContent=step.name+(box.indeterminate?' · Revisión parcial':'');
       select.value=status;guide.href=guideHref(step);
       row.classList.toggle('is-current',step===next);
@@ -242,15 +247,16 @@
       date.setAttribute('aria-label','Editar recordatorio de '+step.name+' · '+date.textContent);
     }
     renderReminders();
-    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection();
+    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection()&&!hasTrackedAid();
     renderPrint(total);
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }
   clearPlan.addEventListener('click',()=>{
-    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, los estados y las marcas de documentos guardados en este navegador?'))return;
+    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
     if(!PBPlan.clear({includeDocuments:true})){
       byId('saveError').textContent='No se ha podido borrar el plan en este navegador.';byId('saveError').hidden=false;return;
     }
+    window.dispatchEvent(new Event('ayudasBorradas'));
     byId('saveError').hidden=true;restoreRegion();render();byId('pbPanelTitle').focus();
   });
   selectRegion.disabled=false;

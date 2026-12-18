@@ -121,6 +121,7 @@ window.PBPlan = (() => {
     return 7;
   }
 
+  const trackingKey = 'papelesbebe_seguimiento_ayudas_v1';
   function clear({includeDocuments = false} = {}) {
     try {
       // Evitar que las guías recuperen marcas desde la copia de las herramientas.
@@ -133,6 +134,7 @@ window.PBPlan = (() => {
       }
       // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
       if (includeDocuments) {
+        localStorage.removeItem(trackingKey);
         localStorage.removeItem('papelesbebe_document_checklist_v1');
         localStorage.removeItem('papelesbebe_prepara_tramites_v1');
       }
@@ -143,7 +145,7 @@ window.PBPlan = (() => {
     } catch (_) { return false; }
   }
 
-  return { regionKey, answersKey, progressKey, regions, getRegion, setRegion, saveAnswers, aidIds, setAidProgress,
+  return { trackingKey, regionKey, answersKey, progressKey, regions, getRegion, setRegion, saveAnswers, aidIds, setAidProgress,
     hasAnswers: () => Object.keys(savedAnswers()).length > 0,
     regionName: value => names.get(regionId(value)) || '', answers, nextStep, clear };
 })();

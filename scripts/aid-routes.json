@@ -2,6 +2,9 @@
   "comunidad-de-madrid": [
     {
       "name": "Comunidad de Madrid · ayuda mensual",
+      "id": "cm-natalidad-a76",
+      "agency": "Comunidad de Madrid",
+      "edition": "A76 · Permanente",
       "prepare": "Comprueba edad, renta y empadronamiento.",
       "apply": "https://sede.comunidad.madrid/ayudas-becas-subvenciones/ayudas-economicas-natalidad",
       "channel": "Revisa las notificaciones en Cuenta Digital.",
@@ -11,6 +14,9 @@
     },
     {
       "name": "Ayuntamiento de Madrid · cheque bebé",
+      "id": "ayto-madrid-cheque-2026-27",
+      "agency": "Ayuntamiento de Madrid",
+      "edition": "2026–2027",
       "prepare": "Comprueba el padrón en Madrid capital y la fecha de nacimiento o adopción.",
       "apply": "https://sede.madrid.es/portal/site/tramites/menuitem.62876cb64654a55e2dbd7003a8a409a0/?vgnextchannel=2cb9a38813180210VgnVCM100000c90da8c0RCRD&vgnextfmt=default&vgnextoid=a9f09bcc9a861a10VgnVCM200000f921e388RCRD",
       "channel": "Busca los requerimientos del BOAM en la ficha municipal.",

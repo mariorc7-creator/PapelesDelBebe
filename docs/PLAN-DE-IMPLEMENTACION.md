@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
 **Última revisión** · 17 de diciembre de 2026  
-**Siguiente entrega** · [03. Ya he pedido una ayuda](#03-ya-he-pedido-una-ayuda)
+**Siguiente entrega** · [04. Familia numerosa](#04-familia-numerosa)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -28,8 +28,8 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 | Hecho | Orden recomendado | Qué gana la familia | Depende de |
 | --- | --- | --- | --- |
 | ☑ | 01 · Semanas 1–2 | Ve y exporta sus próximos recordatorios. | Probar primero el recorrido actual. |
-| ☐ | 02 · Semanas 2–3 | Identifica el papel del hospital y reúne sus documentos una sola vez. | Acordar qué marcas se pueden reutilizar. |
-| ☐ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
+| ☑ | 02 · Semanas 2–3 | Identifica el papel del hospital y reúne sus documentos una sola vez. | Acordar qué marcas se pueden reutilizar. |
+| ☑ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
 | ☐ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
 | ☐ | 05 · Semanas 6–8 | Compara días de cobertura hasta la guardería y prepara una propuesta para la empresa. | Revisar el trabajo existente en la calculadora. |
 | ☐ | 06 · Semanas 9–10 | Encuentra las herramientas por necesidad y obtiene documentos editables. | Las primeras rutas ya probadas. |
@@ -83,10 +83,10 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 03. Ya he pedido una ayuda
 
-- [ ] Revisar [la propuesta de comunidad compartida #220](https://github.com/mariorc7-creator/PapelesDelBebe/pull/220) frente a `main`. Precargar la comunidad conocida en el [buscador](../herramientas/buscador-ayudas/index.html). Explorar otra comunidad solo cambia el plan si la familia lo confirma.
-- [ ] Empezar por Madrid. Preguntar qué organismo figura en el resguardo. Diferenciar la ayuda mensual autonómica del pago único municipal y ofrecer «No lo sé». Contrastar los [canales territoriales documentados](seguimiento-ayudas-territoriales.md) y [los datos de las rutas](../scripts/aid-routes.json) con las sedes vigentes.
-- [ ] Guardar cada ayuda por identificador estable, organismo y convocatoria. Permitir señalar «Quiero solicitarla», «Presentada», «Me piden documentación» o «Resuelta». Conservar las revisiones parciales dentro del séptimo trámite.
-- [ ] En «Me piden documentación», ofrecer un guion de consulta, una lista de anexos y el canal oficial para responder. Distinguir seguimiento manual y consulta en la sede.
+- [x] Revisar [la propuesta de comunidad compartida #220](https://github.com/mariorc7-creator/PapelesDelBebe/pull/220) frente a `main`. Precargar la comunidad conocida en el [buscador](../herramientas/buscador-ayudas/index.html). Explorar otra comunidad solo cambia el plan si la familia lo confirma.
+- [x] Empezar por Madrid. Preguntar qué organismo figura en el resguardo. Diferenciar la ayuda mensual autonómica del pago único municipal y ofrecer «No lo sé». Contrastar los [canales territoriales documentados](seguimiento-ayudas-territoriales.md) y [los datos de las rutas](../scripts/aid-routes.json) con las sedes vigentes.
+- [x] Guardar cada ayuda por identificador estable, organismo y convocatoria. Permitir señalar «Quiero solicitarla», «Presentada», «Me piden documentación» o «Resuelta». Conservar las revisiones parciales dentro del séptimo trámite.
+- [x] En «Me piden documentación», ofrecer un guion de consulta, una lista de anexos y el canal oficial para responder. Distinguir seguimiento manual y consulta en la sede.
 
 **Listo cuando** guardar ambas ayudas, cambiar el estado de una y quitar su fecha deja intacta la otra. La familia puede llegar al seguimiento correcto aunque entre directamente desde Google.
 
@@ -172,3 +172,5 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | --- | --- | --- | --- |
 | 17/12/2026 | Guía de implementación | Documentada | Iniciar 01 reproduciendo el recorrido actual de recordatorios. |
 | 17/12/2026 | 01 · Mis próximos recordatorios | Aprobada para producción | [Implementación](../mi-panel/panel-lista.js) y [prueba](../scripts/qa-recordatorios.py). Siguiente entrega, la preparación de documentos al salir del hospital. |
+| 18/12/2026 | 02 · Salida del hospital | Publicada | [Pruebas de carpeta](../scripts/qa-carpeta.py) |
+| 18/12/2026 | 03 · Seguimiento de ayudas | Validada localmente | [Pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar cd2d615 sin limpiar el almacenamiento. |

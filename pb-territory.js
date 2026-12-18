@@ -15,11 +15,30 @@
     try{if(valid(value))localStorage.setItem(KEY,value);else localStorage.removeItem(KEY)}catch(_){}
   }
   if (simulator && window.PBPlan) {
+    const apply = document.createElement('button');
+    apply.type = 'button';
+    apply.className = 'pb-wizard-back';
+    const note = document.createElement('p');
+    note.setAttribute('role','status');
+    simulator.after(apply, note);
+    function refresh() {
+      const current = PBPlan.regionName(PBPlan.getRegion());
+      apply.hidden = !simulator.value || simulator.value === current;
+      apply.textContent = 'Guardar ' + simulator.value + ' en Mi Panel';
+      note.textContent = apply.hidden ? (current ? 'Comunidad de tu plan · ' + current : '') :
+        'Puedes explorar sin cambiar tu plan.' + (current ? ' Comunidad guardada · ' + current : '');
+    }
+    simulator.addEventListener('change', refresh);
+    apply.onclick = () => {
+      if (PBPlan.setRegion(simulator.value)) refresh();
+      else note.textContent = 'No se ha podido guardar la comunidad.';
+    };
     const restore = () => {
       const name = PBPlan.regionName(PBPlan.getRegion());
       simulator.value = valid(name) ? name : '';
+      refresh();
     };
-    if (!simulator.value) restore();
+    if (!simulator.value) restore(); else refresh();
     // La comunidad elegida aquí solo se usa en la simulación; no edita Mi panel.
     window.addEventListener('storage', e => {
       if (!e.key || e.key === PBPlan.regionKey || e.key === PBPlan.answersKey) restore();
