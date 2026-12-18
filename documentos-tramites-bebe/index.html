@@ -39,7 +39,8 @@
     }
   </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Qué documentos necesito para los trámites del bebé","url":"https://www.papelesdelbebe.es/documentos-tramites-bebe/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","isAccessibleForFree":true,"inLanguage":"es","description":"Comprobador orientativo de documentación habitual para los primeros trámites del bebé en España."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://www.papelesdelbebe.es/"},{"@type":"ListItem","position":2,"name":"Herramientas","item":"https://www.papelesdelbebe.es/herramientas/"},{"@type":"ListItem","position":3,"name":"Documentos por trámite","item":"https://www.papelesdelbebe.es/documentos-tramites-bebe/"}]}]}</script>
-<link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"></head>
+<link rel="stylesheet" href="/herramientas/estandar-v23.css?v=20261204-6"><link rel="stylesheet" href="/main-sections-v23.css?v=20261204-4"><link rel="stylesheet" href="/documentos-tramites-bebe/carpeta.css">
+</head>
 <body class="tools-page pb-tool-standard pb-main-section pb-tool-detail">
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
 <main class="tools-main">
@@ -136,6 +137,7 @@
       <p role="status"></p>
       <div class="docs-extra"><strong>Revisa también:</strong> ${d.extra}</div>
       <div class="docs-links"><a class="tool-cta pb-g-action" href="${d.guide}">${d.guideText} →</a><a href="/mi-panel/" class="tool-cta">Volver a mi panel</a></div>`;
+    document.dispatchEvent(new Event("listaTramite"));
     updateStatus();
   }
 
@@ -173,7 +175,8 @@
   render();
 })();
 </script>
-<script src="/documentos-tramites-bebe/prepara.js"></script>
+<section class="carpeta" id="carpetaIndividual" hidden></section>
+<script src="/documentos-tramites-bebe/prepara.js?v=2"></script>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

@@ -76,12 +76,60 @@
   ];
 
   const root = document.querySelector('#prepara');
+  const group = 'prepara-v1';
+  const selectionKey = 'papelesbebe_prepara_tramites_v1';
+  const panel = document.getElementById('carpetaPanel');
+  const folder = panel || document.getElementById('carpetaIndividual');
+  const select = document.getElementById('tramiteDocs');
+  if (!panel) document.getElementById('docsResult').after(folder);
+
+  function showFolder() {
+    let ids = [];
+    if (panel) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(selectionKey));
+        ids = Object.keys(names).filter(id => Array.isArray(saved) && saved.includes(id));
+      } catch (_) {}
+    } else {
+      const id = select.value === 'sanitaria' ? 'tsi' : select.value;
+      if (Object.hasOwn(names, id)) ids = [id];
+    }
+    folder.hidden = !panel && !ids.length;
+    const ready = PBDocuments.checked(group);
+    const rows = papers.filter(p => ids.some(id => p.uses[id]) && (!panel || !ready.includes(p.id)));
+    folder.innerHTML = '<h2>' + (panel ? 'Documentos pendientes' : 'Carpeta compartida') + '</h2>' +
+      (ids.length ? '<p>' + ids.map(id => id === 'tsi' ? 'Primera tarjeta de Cataluña' : names[id]).join(' · ') +
+      '</p><p>Revisa qué necesitas en tu caso. Esta carpeta se comparte entre gestiones. Las marcas de la lista general son independientes y ninguna marca presenta una solicitud.</p>' :
+      '<p>Elige tus gestiones para ver aquí qué te falta para Registro Civil, INSS o la primera tarjeta sanitaria de Cataluña.</p>') +
+      (ids.length && !rows.length ? '<p>Ya tienes preparados los documentos seleccionados.</p>' : '') +
+      rows.map(p => '<details><summary>' + (ready.includes(p.id) ? '✓ ' : '') + p.title +
+        '</summary>' + ids.filter(id => p.uses[id]).map(id => '<p><strong>' + names[id] + '</strong> · ' + p.uses[id] + '</p>').join('') +
+        (panel ? '<button type="button" data-copy="' + p.id + '">Copiar tarea</button><span role="status"></span>' :
+        '<label><input type="checkbox" value="' + p.id + '"' + (ready.includes(p.id) ? ' checked' : '') + '> Ya lo tengo</label>') +
+        '</details>').join('') +
+      '<p><a href="/documentos-tramites-bebe/#prepara">Elegir gestiones y revisar la carpeta →</a></p>';
+  }
+  showFolder();
+  window.addEventListener('pageshow', showFolder);
+  window.addEventListener('storage', showFolder);
+  if (panel) {
+    panel.addEventListener('click', async event => {
+      const button = event.target.closest('[data-copy]');
+      if (!button) return;
+      const paper = papers.find(p => p.id === button.dataset.copy);
+      const task = '¿Puedes ayudarme a comprobar si hace falta este documento y dónde se consigue? ' + paper.title + '. No envíes datos personales ni archivos.';
+      try {
+        await navigator.clipboard.writeText(task);
+        button.nextElementSibling.textContent = ' Tarea copiada';
+      } catch (_) { button.nextElementSibling.textContent = task; }
+    });
+    document.getElementById('pbClearPlan').addEventListener('click', () => setTimeout(showFolder, 0));
+    return;
+  }
+  document.addEventListener('listaTramite', showFolder);
   const choices = root.querySelector('.choices');
   const list = root.querySelector('#papers');
   const print = root.querySelector('#printPapers');
-  // Clave interna ajena a los índices que cuenta Mi Panel. Comparte el borrado global.
-  const group = 'prepara-v1';
-  const selectionKey = 'papelesbebe_prepara_tramites_v1';
   const boxes = [...choices.querySelectorAll('input')].filter(box => Object.hasOwn(names, box.value));
   let marks;
   let visible = [];
@@ -157,14 +205,20 @@
     status();
   }
 
-  list.addEventListener('change', ({target}) => {
+  function changePaper({target}) {
     if (!marksTemporary) marks = new Set(PBDocuments.checked(group));
     if (target.checked) marks.add(target.value);
     else marks.delete(target.value);
     marksTemporary = !PBDocuments.save(group, [...marks]);
     storageNotice();
     status();
-  });
+    if (folder.contains(target)) {
+      target.closest('details').querySelector('summary').textContent =
+        (target.checked ? '✓ ' : '') + papers.find(p => p.id === target.value).title;
+    } else showFolder();
+  }
+  list.addEventListener('change', changePaper);
+  folder.addEventListener('change', changePaper);
   choices.addEventListener('change', () => {
     try {
       const ids = selectedIds();

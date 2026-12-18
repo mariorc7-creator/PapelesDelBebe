@@ -1,0 +1,13 @@
+.carpeta{box-sizing:border-box;max-width:52rem;margin:1.5rem auto;padding:clamp(1rem,3vw,2rem);background:#f2faf8;color:#183f41;border:1px solid #cde5df;border-radius:20px;line-height:1.55}
+.carpeta h2{margin:0 0 .7rem;font-size:1.4rem}
+.carpeta details{padding:.75rem 0;border-top:1px solid #cde5df}
+.carpeta summary,.carpeta label{cursor:pointer;font-weight:650}
+.carpeta input{width:1.2rem;height:1.2rem;vertical-align:middle}
+.carpeta button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #11635c;border-radius:12px;padding:.65rem .85rem;color:#10534f;background:white}
+.carpeta button:hover,.carpeta button[aria-pressed=true],#imprimeSalida{background:#10534f;color:white}
+.papeles{display:flex;flex-wrap:wrap;gap:.55rem}
+#hojaSalida{display:none}
+@media print{
+ body:has(>#hojaSalida)>:not(#hojaSalida),.carpeta{display:none!important}
+ body>#hojaSalida{display:block!important;color:black;line-height:1.6}
+}

@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
 **Última revisión** · 17 de diciembre de 2026  
-**Siguiente entrega** · [02. Salgo del hospital y preparo mis documentos](#02-salgo-del-hospital-y-preparo-mis-documentos)
+**Siguiente entrega** · [03. Ya he pedido una ayuda](#03-ya-he-pedido-una-ayuda)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -73,9 +73,11 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 02. Salgo del hospital y preparo mis documentos
 
-- [ ] En [Registro Civil](../registro-civil-bebe/index.html), ofrecer «¿Qué papel te han dado?» con parte médico, justificante de envío, certificado literal y «No lo sé». Mostrar qué acredita, qué falta por comprobar y una pregunta para el hospital. Permitir imprimir una hoja de salida.
-- [ ] Pilotar la carpeta con Registro Civil, alta en el INSS y primera tarjeta sanitaria de Cataluña. Reutilizar [la lista por trámite](../documentos-tramites-bebe/documentos.js) y [la preparación conjunta](../documentos-tramites-bebe/prepara.js). Documentar qué conceptos son equivalentes antes de compartir marcas. Conservar los índices antiguos y las marcas separadas de `prepara-v1` hasta verificar la correspondencia.
-- [ ] Mostrar en Mi Panel qué documentos faltan y para qué sirven. Añadir «Copiar tarea» con texto neutro para pedir ayuda, sin adjuntos ni datos del menor.
+- [x] En [Registro Civil](../registro-civil-bebe/index.html), ofrecer «¿Qué papel te han dado?» con parte médico, justificante de envío, certificado literal y «No lo sé». Mostrar qué acredita, qué falta por comprobar y una pregunta para el hospital. Permitir imprimir una hoja de salida.
+- [x] Pilotar la carpeta con Registro Civil, alta en el INSS y primera tarjeta sanitaria de Cataluña. Reutilizar [la lista por trámite](../documentos-tramites-bebe/documentos.js) y [la preparación conjunta](../documentos-tramites-bebe/prepara.js). Documentar qué conceptos son equivalentes antes de compartir marcas. Conservar los índices antiguos y las marcas separadas de `prepara-v1` hasta verificar la correspondencia.
+- [x] Mostrar en Mi Panel qué documentos faltan y para qué sirven. Añadir «Copiar tarea» con texto neutro para pedir ayuda, sin adjuntos ni datos del menor.
+
+**Correspondencias de la carpeta** · La vista por trámite y la conjunta leen los mismos identificadores de `prepara-v1`. El DNI del mismo solicitante sirve para Registro e INSS. La acreditación del derecho conecta INSS y CatSalut. El parte médico, el justificante de envío y el certificado literal no son intercambiables. Tampoco se presupone que una prueba de filiación sea válida para el CAP. Ningún índice de la lista general identifica por sí solo un documento exacto. Se conservan todos sin migrar ni duplicar marcas. Mi Panel muestra las gestiones elegidas en la preparación conjunta.
 
 **Listo cuando** el justificante de envío deja la inscripción pendiente de comprobar, un mismo documento válido para dos gestiones se prepara una vez y desmarcarlo corrige ambas vistas sin dar por presentado ningún trámite.
 
