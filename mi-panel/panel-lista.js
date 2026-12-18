@@ -226,6 +226,10 @@
     }));
   }
 
+  window.addEventListener('guarderiaActualizada',()=>render());
+  function hasSchoolPlan(){
+    try { return !!localStorage.getItem('pb_guarderia_v1'); } catch (_) { return false; }
+  }
   function hasFamilyDate(){
     try { return Object.keys(JSON.parse(localStorage.getItem('pb_familia_numerosa_v1') || '{}')).length > 0; }
     catch (_) { return false; }
@@ -257,12 +261,12 @@
       date.setAttribute('aria-label','Editar recordatorio de '+step.name+' · '+date.textContent);
     }
     renderReminders();
-    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection()&&!hasTrackedAid()&&!hasFamilyDate();
+    clearPlan.hidden=!PBPlan.hasAnswers()&&!selectRegion.value&&!Object.keys(state).length&&!PBDocuments.hasMarks()&&!hasDocumentSelection()&&!hasTrackedAid()&&!hasFamilyDate()&&!hasSchoolPlan();
     renderPrint(total);
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }
   clearPlan.addEventListener('click',()=>{
-    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
+    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, el escenario de guardería, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
     if(!PBPlan.clear({includeDocuments:true})){
       byId('saveError').textContent='No se ha podido borrar el plan en este navegador.';byId('saveError').hidden=false;return;
     }

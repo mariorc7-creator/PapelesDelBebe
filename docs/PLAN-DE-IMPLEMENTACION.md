@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
 **Última revisión** · 18 de diciembre de 2026<br>
-**Siguiente entrega** · [05. ¿Llegamos a la guardería?](#05-llegamos-a-la-guardería)
+**Siguiente entrega** · [06. Portada, catálogo y biblioteca de documentos](#06-portada-catálogo-y-biblioteca-de-documentos)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -31,7 +31,7 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 | ☑ | 02 · Semanas 2–3 | Identifica el papel del hospital y reúne sus documentos una sola vez. | Acordar qué marcas se pueden reutilizar. |
 | ☑ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
 | ☑ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
-| ☐ | 05 · Semanas 6–8 | Compara días de cobertura hasta la guardería y prepara una propuesta para la empresa. | Revisar el trabajo existente en la calculadora. |
+| ☑ | 05 · Semanas 6–8 | Compara días de cobertura hasta la guardería y prepara una propuesta para la empresa. | Revisar el trabajo existente en la calculadora. |
 | ☐ | 06 · Semanas 9–10 | Encuentra las herramientas por necesidad y obtiene documentos editables. | Las primeras rutas ya probadas. |
 | ☐ | 07 · Semanas 11–13 | Consulta ayudas de su municipio y retoma las que ha guardado. | 03 y un proceso de revisión de convocatorias. |
 
@@ -101,9 +101,9 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 05. ¿Llegamos a la guardería?
 
-- [ ] Comparar las propuestas [#187](https://github.com/mariorc7-creator/PapelesDelBebe/pull/187) y [#147](https://github.com/mariorc7-creator/PapelesDelBebe/pull/147) con el [planificador actual](../herramientas/calculadora-permiso-nacimiento/planificador-familiar.js). Reutilizar lo compatible después de revisar las reglas y pruebas. Evitar una segunda calculadora.
-- [ ] Preguntar por el primer día de escuela a jornada completa y los días que requieren cuidados. Permitir uno o dos progenitores, periodos simultáneos o alternos y apoyos confirmados. Distinguir días naturales, jornadas de trabajo y días efectivos sin cubrir.
-- [ ] Comparar escenarios en un calendario, permitir descontar festivos o días ya cubiertos y generar un borrador para la empresa. Guardar solo el escenario elegido mediante «Añadir a Mi Panel».
+- [x] Comparar las propuestas [#187](https://github.com/mariorc7-creator/PapelesDelBebe/pull/187) y [#147](https://github.com/mariorc7-creator/PapelesDelBebe/pull/147) con el [planificador actual](../herramientas/calculadora-permiso-nacimiento/planificador-familiar.js). Reutilizar lo compatible después de revisar las reglas y pruebas. Evitar una segunda calculadora.
+- [x] Preguntar por el primer día de escuela a jornada completa y los días que requieren cuidados. Permitir uno o dos progenitores, periodos simultáneos o alternos y apoyos confirmados. Distinguir días naturales, jornadas de trabajo y días efectivos sin cubrir.
+- [x] Comparar escenarios en un calendario, permitir descontar festivos o días ya cubiertos y generar un borrador para la empresa. Guardar solo el escenario elegido mediante «Añadir a Mi Panel».
 
 **Listo cuando** del lunes 16 de agosto de 2027 al inicio de la escuela el lunes 6 de septiembre, de lunes a viernes sin festivos, se cuentan 15 días por cubrir. Con cinco días de apoyo quedan diez. El primer día de escuela queda fuera. Probar también cobertura completa, solapamiento y familia monoparental.
 
@@ -143,6 +143,8 @@ python3 scripts/qa-comunidad-directorios.py
 python3 scripts/qa-portada.py
 python3 scripts/qa-recordatorios.py
 python3 scripts/qa-familia-numerosa.py
+node --test tests/permiso*.cjs
+python3 scripts/qa-guarderia.py
 python3 scripts/qa-plan-familiar.py
 python3 scripts/qa-tramites-ux.py
 python3 scripts/qa-panel-personalizado.py
@@ -176,3 +178,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | 18/12/2026 | 02 · Salida del hospital | Publicada | [Pruebas de carpeta](../scripts/qa-carpeta.py) |
 | 18/12/2026 | 03 · Seguimiento de ayudas | Ampliada a 19 territorios | [Pruebas territoriales](../scripts/qa-ayudas-territorios.py) y [pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar 7bf5db9 para volver al piloto de Madrid sin limpiar el almacenamiento. |
 | 18/12/2026 | 04 · Familia numerosa | 19 territorios | [Canales oficiales](../scripts/familia-numerosa.json) y [prueba de recorridos](../scripts/qa-familia-numerosa.py). Para volver a la versión anterior, restaurar c71fe6a sin limpiar los datos locales. |
+| 18/12/2026 | 05 · ¿Llegamos a la guardería? | 19 territorios | [Reglas y fuentes](guarderia.md) y [prueba del planificador](../scripts/qa-guarderia.py). |

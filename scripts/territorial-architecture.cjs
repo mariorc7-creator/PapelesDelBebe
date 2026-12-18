@@ -182,6 +182,7 @@ function renderTerritoryHub(t, root, extraLinks = []) {
     link('registro-civil-bebe','Registro Civil: inscripción del nacimiento'),
     link('alta-bebe-seguridad-social','Alta del bebé en la Seguridad Social'),
     link('permiso-nacimiento-cuidado-menor','Permiso por nacimiento y cuidado del menor'),
+    '<li><a href="/herramientas/calculadora-permiso-nacimiento/#pb-familia-plan/'+t.slug+'">¿Llegamos a la guardería? · Calendario de '+esc(t.name)+'</a></li>',
     '</ul></div>'
   ].join('');
   return '<section data-hub-block="cards" class="pb-regional-guide" aria-labelledby="pb-regional-guide-title"><h2 id="pb-regional-guide-title">Ayudas, guías y trámites del bebé en ' + esc(t.name) + '</h2><p>Accede a los contenidos específicos del territorio y separa los procedimientos autonómicos de los estatales. Comprueba en cada ficha la vigencia, los requisitos y el organismo responsable.</p><div class="pb-regional-cards">' + body + '</div></section>';

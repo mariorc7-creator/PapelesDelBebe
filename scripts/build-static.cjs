@@ -171,6 +171,11 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<\/body>/i, '<script src="/pack-empadronamiento/review-v6.js?v=20261015-11" defer></script>\n<script src="/pack-empadronamiento/municipal-universal.js?v=20261016-2" defer></script>\n<script src="/pack-empadronamiento/capitales-only.js?v=20261016-1" defer></script>\n<script src="/pack-empadronamiento/capitales-ux.js?v=20261020-1" defer></script>\n</body>');
   }
   html = applyTerritorialArchitecture(html, rel, ROOT);
+  if (rel === 'herramientas/calculadora-permiso-nacimiento/index.html') {
+    const holidays = require('./fiestas-laborales.json');
+    if (Object.keys(holidays).length !== 19) throw Error('Faltan calendarios laborales');
+    html = html.replace('</body>', '<script type="application/json" id="pb-holidays">'+JSON.stringify(holidays)+'</script></body>');
+  }
   const pageSlug = rel.replace(/\/index\.html$/, '').replace(/-2026$/, '');
   const territory = aidRoutes.find(r => pageSlug === 'comunidades/' + r.slug || pageSlug === r.guideSlug);
   if (!html.includes('id="rutasAyudas"') && (territory || ['mi-panel','ayudas-nacimiento'].includes(pageSlug))) {
