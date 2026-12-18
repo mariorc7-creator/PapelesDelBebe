@@ -47,7 +47,7 @@
 .pb-family-panel .pb-steps-visible .panel-item.is-done:not(.is-current){background:#f5faf7;border-color:#d6e8df}
 @media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="/documentos-tramites-bebe/carpeta.css">
-<link rel="stylesheet" href="/herramientas/calculadora-permiso-nacimiento/guarderia.css"></head><body class="pb-main-section pb-family-directory pb-family-panel">
+<link rel="stylesheet" href="/herramientas/calculadora-permiso-nacimiento/guarderia.css"><link rel="stylesheet" href="/mi-panel/secciones.css"></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
@@ -58,15 +58,17 @@
       <strong id="progressText" role="status">0 de 7 pasos revisados</strong>
     </div>
     <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
-    <button type="button" id="pbClearPlan" hidden>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>
-      </svg>
-      Borrar mi plan
-    </button>
+
   </div>
   <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
 </section>
+<nav id="panel-nav" aria-label="Secciones de Mi Panel" hidden>
+<a href="#moreSteps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M2 5l1.5 1.5L6 3.5M2 12l1.5 1.5L6 10.5M2 19l1.5 1.5L6 17.5"/></svg>Trámites</a>
+<a href="#carpetaPanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM3 10h18"/></svg>Documentos</a>
+<a href="#mis-ayudas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a8 8 0 1 0 0 14M3 10h12M3 14h12"/></svg>Ayudas</a>
+<a href="#pb-guarderia-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-7 9 7v11H3ZM9 21v-7h6v7M12 9v1"/></svg>Guardería</a>
+<a href="#fn-panel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM2 21a7 7 0 0 1 14 0M16 5a4 4 0 0 1 0 7.5M18 15a6 6 0 0 1 4 6"/></svg>Familia numerosa</a>
+</nav>
 <section class="pbr-section" id="pbReminders" aria-labelledby="pbDatesTitle" hidden>
   <div class="pbr-heading">
     <h2 id="pbDatesTitle" tabindex="-1">Próximos recordatorios</h2>
@@ -86,8 +88,14 @@
 <button type="button" class="pbr-add" id="pbFirstDate" hidden><span aria-hidden="true">＋</span> Añadir recordatorio</button></div><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
 <noscript><p>Para guardar el progreso necesitas JavaScript. Puedes consultar <a href="/tramites-bebe/">los siete trámites y sus guías</a> sin activarlo.</p></noscript>
 </section>
-<p>Los cambios se guardan en este navegador, sin registro.</p>
+
 <section class="gc" id="pb-guarderia-panel"></section><section class="carpeta" id="carpetaPanel" hidden></section>
+<div class="panel-settings">    <button type="button" id="pbClearPlan" hidden>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>
+      </svg>
+      Borrar mi plan
+    </button></div>
 <section class="pb-print-summary" id="pbPrintSummary">
 <div class="pb-print-brand">PAPELES DEL BEBÉ · RESUMEN PERSONAL</div>
 <h2 class="pb-print-title">Mis trámites del nacimiento</h2>
@@ -111,4 +119,4 @@
 <script src="/mi-panel/orientacion.js"></script>
 <script src="/documentos-tramites-bebe/prepara.js?v=2"></script>
 <script src="/mi-panel/recordatorios.js?v=4"></script>
-<script src="/mi-panel/panel-lista.js?v=5"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=5" defer></script><script src="/analytics.js" defer></script></body></html>
+<script src="/mi-panel/panel-lista.js?v=5"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=6" defer></script><script src="/analytics.js" defer></script><script defer src="/mi-panel/secciones.js"></script></body></html>

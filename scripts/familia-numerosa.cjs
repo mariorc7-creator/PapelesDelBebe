@@ -26,5 +26,5 @@ module.exports = function family(html, slug) {
     html = html.replace('<section class="carpeta" id="carpetaPanel"', '<section id="fn-panel" class="fn-box" hidden></section><section class="carpeta" id="carpetaPanel"');
   }
   return html.replace('</head>','<link rel="stylesheet" href="/mi-panel/familia.css"></head>')
-    .replace('</body>', '<script type="application/json" id="fn-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script><script defer src="/mi-panel/familia.js"></script></body>');
+    .replace('</body>', '<script type="application/json" id="fn-data">'+JSON.stringify(data).replace(/</g,'\\u003c')+'</script><script defer src="/mi-panel/familia.js?v=2"></script></body>');
 };

@@ -11,7 +11,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e: errors.append(str(e)))
     root = p.locator('#mis-ayudas')
     def visit(path):
-        p.goto(base+'/'+path+'/',wait_until='domcontentloaded',timeout=30000)
+        p.goto(base+'/'+path+'/'+('#mis-ayudas' if path=='mi-panel' else ''),wait_until='domcontentloaded',timeout=30000)
         p.add_style_tag(content='html,body{scroll-behavior:auto!important}')
         if 'buscador' not in path:
             root.wait_for()
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
         root.locator('input').fill('2027-01-0'+str(i+1))
         root.locator('button[type=submit]').click()
     second=p.context.new_page()
-    second.goto(base+'/mi-panel/',wait_until='domcontentloaded')
+    second.goto(base+'/mi-panel/#mis-ayudas',wait_until='domcontentloaded')
     other=saved()[ids[1]]
     visit('mi-panel')
     assert p.locator('#panel-step-ayudas').evaluate('el=>el.indeterminate')

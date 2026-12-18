@@ -1,0 +1,100 @@
+.pb-family-panel .pb-simple {
+  --panel-ink:#2c2046;
+  --panel-accent:#603f92;
+  --panel-line:#e4dcef;
+  --panel-soft:#f7f3fc;
+  --panel-pad:clamp(16px,2vw,24px);
+}
+.pb-simple .panel-inactive{display:none!important}
+#panel-nav {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;
+  padding:6px;
+  margin:16px 0;
+  background:#fff;
+  border:1px solid var(--panel-line);
+  border-radius:16px;
+  scroll-margin-top:5.5rem;
+}
+#panel-nav a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.65rem .25rem;
+  border-radius:11px;
+  min-height:46px;
+  text-align:center;
+  text-decoration:none;
+  color:#524665;
+  line-height:1.2;
+  font-size:.94rem;
+  font-weight:700;
+}
+#panel-nav a:hover{background:var(--panel-soft)}
+#panel-nav a[aria-current]{background:var(--panel-accent);color:#fff}
+#panel-nav svg{flex:none}
+.pb-family-panel #panel-nav a:focus-visible,.pb-family-panel main.pb-simple :focus-visible{outline:3px solid #906bc3;outline-offset:2px}
+.pb-family-panel main.pb-simple > :is(#pbReminders,#moreSteps,#carpetaPanel,#fn-panel,#pb-guarderia-panel,#mis-ayudas){
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding:var(--panel-pad);
+  margin:0 0 16px;
+  border:1px solid var(--panel-line);
+  border-radius:16px;
+  background:white;
+  color:var(--panel-ink);
+  line-height:1.5;
+}
+.pb-family-panel main.pb-simple :is(#moreSteps,#carpetaPanel,#fn-panel,#pb-guarderia-panel,#mis-ayudas,#pbReminders) h2{
+  color:var(--panel-ink);font-size:1.2rem;line-height:1.3
+}
+.pb-family-panel main.pb-simple :is(#carpetaPanel,#fn-panel,#pb-guarderia-panel,#mis-ayudas) :is(a,summary){color:var(--panel-accent);font-weight:700}
+.pb-family-panel main.pb-simple :is(#carpetaPanel,#fn-panel,#pb-guarderia-panel,#mis-ayudas) :is(button,input,textarea,select){
+  box-sizing:border-box;min-width:0;max-width:100%;padding:10px 12px;border:1px solid #cfc0e2;border-radius:10px;min-height:44px;background:white;color:#442965;font-size:.95rem
+}
+.pb-family-panel main.pb-simple :is(#carpetaPanel,#fn-panel,#pb-guarderia-panel,#mis-ayudas) :is(button:hover,button[type=submit]){
+  background:var(--panel-accent);color:white;border-color:var(--panel-accent)
+}
+.pb-family-panel main.pb-simple :is(#carpetaPanel,#fn-panel,#pb-guarderia-panel) > :is(a:last-child,p:last-child>a:only-child){
+  display:inline-flex;align-items:center;margin-top:.7rem;min-height:44px;padding:8px 14px;border:1px solid #cfc0e2;border-radius:10px;text-decoration:none;background:var(--panel-soft);font-size:.94rem
+}
+.pb-family-panel main.pb-simple #mis-ayudas .am-edit:not(:empty){border-top:1px solid var(--panel-line);margin-top:1rem;padding-top:1rem}
+.pb-family-panel main.pb-simple #mis-ayudas h3{margin:0;color:var(--panel-ink);font-size:1.06rem}
+.pb-family-panel main.pb-simple #mis-ayudas .am-help{background:var(--panel-soft);margin-block:.75rem}
+.pb-family-panel main.pb-simple #mis-ayudas label{font-size:.93rem}
+.pb-family-panel main.pb-simple #mis-ayudas :is(select,input){width:100%;font-weight:450}
+.pb-family-panel main.pb-simple #carpetaPanel details{border-color:var(--panel-line)}
+.pb-family-panel main.pb-simple :is(#moreSteps,#mis-ayudas) select{
+  appearance:none!important;
+  background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23543a76' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center / 18px 18px no-repeat!important;
+  padding-right:34px!important;
+  text-overflow:ellipsis;
+}
+.pb-family-panel .panel-settings{display:flex;justify-content:flex-end}
+.pb-family-panel .panel-settings #pbClearPlan{background:none;color:#88374a;border:0;display:inline-flex;gap:6px;align-items:center;font-size:.85rem;min-height:44px}
+@media(min-width:781px){
+  .pb-family-panel #moreSteps .pb-region-line{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+  .pb-family-panel #moreSteps #pbPanelRegion{max-width:25rem}
+  .pb-family-panel #moreSteps #allTasks .panel-item{grid-template-columns:24px minmax(0,1fr) max-content 210px;gap:0 18px;align-items:center;padding:8px 14px}
+  .pb-family-panel #moreSteps #allTasks .panel-item>*{grid-row:1;margin:0}
+  .pb-family-panel #moreSteps #allTasks .panel-item label{grid-column:2}
+  .pb-family-panel #moreSteps #allTasks .panel-item .pb-row-link{grid-column:3}
+  .pb-family-panel #moreSteps #allTasks .panel-item select{grid-column:4}
+  .pb-family-panel #moreSteps #allTasks .panel-item .pb-row-date{grid-column:2/-1;grid-row:2}
+  .pb-family-panel #mis-ayudas > label,.pb-family-panel #mis-ayudas form > label{display:inline-block;vertical-align:top;width:calc(50% - 14px);margin-right:10px}
+  .pb-family-panel #mis-ayudas form:has(.am-help:not([hidden])) > label{display:block}
+}
+@media(max-width:940px){
+  #panel-nav a{flex-direction:column;gap:5px;font-size:.86rem}
+}
+@media(max-width:650px){
+  #panel-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px}
+  #panel-nav a{grid-column:span 2;font-size:clamp(.75rem,2.7vw,.87rem);padding:.5rem 0}
+  #panel-nav a:nth-child(n+4){grid-column:span 3}
+  #panel-nav svg{width:18px;height:18px}
+  .pb-family-panel main.pb-simple > #moreSteps{padding:12px}
+  .pb-family-panel #moreSteps #allTasks .panel-item select{width:100%;min-width:0}
+}

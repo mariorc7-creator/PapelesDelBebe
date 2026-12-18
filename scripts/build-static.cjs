@@ -183,7 +183,7 @@ function applyPageFixes(html, relPath) {
     html = html.replace('</head>', '<link rel="stylesheet" href="/mi-panel/ayudas.css?v=19"></head>')
       .replace('</body>', '<script id="rutasAyudas" data-region="' + (territory?.slug || '') +
         '" data-guide="' + initial + '" type="application/json">' + JSON.stringify(aidRoutes) +
-        '</script><script src="/mi-panel/ayudas.js?v=19" defer></script></body>');
+        '</script><script src="/mi-panel/ayudas.js?v=20" defer></script></body>');
   }
   html = require('./familia-numerosa.cjs')(html, pageSlug);
   const guideTools = /^(?:registro-civil-bebe|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);

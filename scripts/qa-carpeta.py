@@ -34,7 +34,7 @@ with sync_playwright() as pw:
     assert not page.is_checked(dni)
     page.reload()
     assert not page.is_checked(dni) and page.is_checked('#docsResult input[value="0"]')
-    page.goto(base+'/mi-panel/')
+    page.goto(base+'/mi-panel/#carpetaPanel')
     page.click('#carpetaPanel summary')
     page.click('[data-copy="dni-progenitor"]')
     assert 'DNI' in page.evaluate('navigator.clipboard.readText()')

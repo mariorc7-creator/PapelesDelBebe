@@ -52,6 +52,7 @@
     function refresh() {
       panel.innerHTML = '<h2>Familia numerosa</h2>';
       const rows = familyRows();
+      if (!rows.length) panel.insertAdjacentHTML('beforeend','<p>Consulta cómo solicitar o renovar el título, conseguir el carné y preparar la cita. Aquí aparecerán las fechas que guardes.</p>');
       for(const {t,task,title,value} of rows.sort((a,b)=>a.value.localeCompare(b.value))) {
         const p = document.createElement('p');
         p.innerHTML = '<strong>'+dateText(value)+'</strong> · <a href="'+t.path+'#fn-'+task+'">'+t.name+' · '+title+' →</a>';

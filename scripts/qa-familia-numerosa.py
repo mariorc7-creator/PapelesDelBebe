@@ -92,7 +92,7 @@ with sync_playwright() as pw:
     assert p.locator('#fn-panel p').count()==1
     p.on('dialog',lambda dialog:dialog.accept())
     p.click('#pbClearPlan')
-    assert not p.locator('#fn-panel p').count()
+    assert not p.locator('#fn-panel p a').count()
     p.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}})")
     visit('/titulo-familia-numerosa-canarias/#fn-carne')
     p.fill('#fn-remind','2030-03-02')

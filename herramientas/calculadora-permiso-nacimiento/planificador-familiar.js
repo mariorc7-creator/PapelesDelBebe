@@ -131,6 +131,7 @@
    function refresh(){
      const v=saved();
      panel.innerHTML='<h2>¿Llegamos a la guardería?</h2>';
+     if(!v) panel.insertAdjacentHTML('beforeend','<p>Compara los permisos, las vacaciones y los apoyos hasta el primer día completo de escuela. Guarda un escenario para ver aquí los días pendientes y los borradores para la empresa.</p>');
      if(v){
        for(const text of [v.title,v.summary,v.gaps]){
          const line=document.createElement('p');

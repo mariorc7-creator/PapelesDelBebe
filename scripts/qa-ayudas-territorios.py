@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e: errors.append(str(e)))
     root = p.locator('#mis-ayudas')
     def visit(path):
-        p.goto(base+'/'+path+'/',wait_until='domcontentloaded',timeout=30000)
+        p.goto(base+'/'+path+'/'+('#mis-ayudas' if path=='mi-panel' else ''),wait_until='domcontentloaded',timeout=30000)
         root.wait_for()
         assert root.count()==1, path
         assert root.evaluate('el=>el.scrollWidth<=el.clientWidth'),path

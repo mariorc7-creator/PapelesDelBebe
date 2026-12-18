@@ -25,11 +25,11 @@
     </label>
     <div class="am-edit"></div><p role="status"></p>
     ${panel ? '' : '<a href="/mi-panel/#mis-ayudas">Ver mis ayudas en Mi Panel →</a>'}`;
-  if (panel) panel.after(root);
+  if (panel) document.getElementById('moreSteps').after(root);
   else if (guide) target.after(root);
   else if (target.matches('.pb-aid')) target.after(root);
   else (target.closest('section') || target).after(root);
-  if (location.hash === '#mis-ayudas-madrid' || location.hash === '#mis-ayudas') root.scrollIntoView();
+  if (!panel && (location.hash === '#mis-ayudas-madrid' || location.hash === '#mis-ayudas')) root.scrollIntoView();
   const region = root.querySelector('.am-region');
   for (const [slug, name] of territories) region.add(new Option(name,slug));
   const choice = root.querySelector('.am-choice select');
@@ -78,6 +78,8 @@
     notice.textContent = value ? 'Guardado en Mi Panel.' : 'Ayuda retirada de tu seguimiento.';
     window.dispatchEvent(new Event('ayudasActualizadas'));
   }
+  const routeName = r => !r.edition || r.name.toLowerCase().includes(r.edition.toLowerCase())
+    ? r.name : r.name + ' · ' + r.edition;
   function render() {
     notice.textContent = '';
     const data = read() || {};
@@ -89,7 +91,7 @@
       if (!item) continue;
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = r.name + ' · ' + r.edition + ' — ' + item.status +
+      button.textContent = routeName(r) + ' — ' + item.status +
         (typeof item.date === 'string' && item.date ? ' · Revisar el ' + item.date.split('-').reverse().join('/') : '') + ' · Editar';
       button.onclick = () => { selectRegion(r.slug, r.baseId || r.id, r.exercise); editor.querySelector('select').focus(); };
       saved.append(button);
@@ -99,16 +101,16 @@
     const route = selected && forYear(selected,year.value);
     if (!route) {
       editor.innerHTML = choice.value === '?' ? `<p>Busca el destinatario o el número de procedimiento en el justificante. ${region.value === 'comunidad-de-madrid' ? 'A76 corresponde a la ayuda mensual de la Comunidad. Si pone Ayuntamiento de Madrid, comprueba el año del cheque bebé.' : 'Comprueba que el trámite, el organismo y la convocatoria coincidan.'} Si aún tienes dudas, consulta las fichas antes de guardar.</p>
-        ${routes.filter(r => r.slug === region.value).map(r => '<p><a href="'+r.apply+'">'+r.name+' · '+r.edition+'</a></p>').join('')}` : '';
+        ${routes.filter(r => r.slug === region.value).map(r => '<p><a href="'+r.apply+'">'+routeName(r)+'</a></p>').join('')}` : '';
       return;
     }
     const item = data[route.id];
     const municipal = route.id === 'ayto-madrid-cheque-2026-27';
     const regional = route.id === 'cm-natalidad-a76';
-    editor.innerHTML = `<h3>${route.name} · ${route.edition}</h3>
+    editor.innerHTML = `<h3>${routeName(route)}</h3>
       <p>${regional ? 'Si elegiste notificación electrónica, revisa Cuenta Digital.' : municipal ? 'Comprueba que el año coincida con tu convocatoria. Consulta las fases y los avisos del BOAM en la ficha municipal.' : route.channel}</p>
-      <p>${route.prepare} <a href="${route.apply}">${route.byYear ? 'Consultar el modelo 100' : 'Ficha oficial y requisitos'} ↗</a></p>
-      <p><a href="${route.follow}">${route.label} ↗</a></p>
+      <p>${route.prepare} <a href="${route.apply}">${route.byYear ? 'Consultar el modelo 100' : 'Ficha oficial y requisitos'} →</a></p>
+      <p><a href="${route.follow}">${route.label} →</a></p>
       <form>
       <label>Mi estado<select required><option value="">Elige el estado</option>${states.map(s => '<option>'+s+'</option>').join('')}</select></label>
       <div class="am-help" hidden>
@@ -118,7 +120,7 @@
       <li>Cada anexo solicitado, legible y firmado cuando corresponda.</li>
       <li>Autorización de representación, si procede.</li></ul>
       <p>${regional ? 'En Cuenta Digital busca tu solicitud y elige aportar documentación.' : municipal ? 'Busca el requerimiento de tu convocatoria y usa el canal de aportación que indique la publicación municipal.' : 'Consulta el aviso de ' + route.agency + ' y usa la vía de respuesta indicada en el requerimiento.'} Respeta el plazo del aviso y conserva el resguardo. Evita presentar otra solicitud.</p>
-      <a href="${route.follow}">${regional ? 'Abrir Cuenta Digital' : municipal ? 'Ver requerimientos y tramitación municipal' : route.label} ↗</a></div>
+      <a href="${route.follow}">${regional ? 'Abrir Cuenta Digital' : municipal ? 'Ver requerimientos y tramitación municipal' : route.label} →</a></div>
       <label>Fecha personal de revisión (opcional)<input type="date" min="1900-01-01" max="9999-12-31"></label>
       <button type="button" class="am-clear">Quitar fecha</button>
       <button type="submit">Guardar en Mi Panel</button>
