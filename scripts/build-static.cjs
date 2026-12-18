@@ -3,6 +3,13 @@ const path = require('path');
 const { NAV_ITEMS, GUIDE_BREADCRUMBS, BREADCRUMB_LABELS } = require('./site-architecture.cjs');
 const { applyTerritorialArchitecture, validateTerritorialArchitecture } = require('./territorial-architecture.cjs');
 
+const aidRoutes = require('./territories.cjs').TERRITORIES.flatMap(({slug,name,aids}) =>
+  require('./aid-routes.json')[slug].map(route => ({
+    ...route, slug, byYear:route.agency === 'AEAT', territory:name, guideSlug:aids[route.guide || 0].replace(/-2026$/, '')
+  })));
+if (aidRoutes.some(r => !r.id || !r.agency || !r.edition) || new Set(aidRoutes.map(r => r.id)).size !== aidRoutes.length)
+  throw new Error('Identificadores de seguimiento incompletos o repetidos');
+
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'dist');
 const GLOBAL_UI = '<script src="/global-ui.js?v=20261020-13" defer></script>';
@@ -164,12 +171,14 @@ function applyPageFixes(html, relPath) {
     html = html.replace(/<\/body>/i, '<script src="/pack-empadronamiento/review-v6.js?v=20261015-11" defer></script>\n<script src="/pack-empadronamiento/municipal-universal.js?v=20261016-2" defer></script>\n<script src="/pack-empadronamiento/capitales-only.js?v=20261016-1" defer></script>\n<script src="/pack-empadronamiento/capitales-ux.js?v=20261020-1" defer></script>\n</body>');
   }
   html = applyTerritorialArchitecture(html, rel, ROOT);
-  const madrid = ['mi-panel', 'ayuda-natalidad-madrid', 'cheque-bebe-madrid-2026', 'cheque-bebe-madrid', 'comunidades/comunidad-de-madrid'];
-  if (!html.includes('rutasMadrid') && madrid.some(slug => rel === slug + '/index.html')) {
-    const routes = require('./aid-routes.json')['comunidad-de-madrid'];
-    html = html.replace('</head>', '<link rel="stylesheet" href="/mi-panel/ayudas.css"></head>')
-      .replace('</body>', '<script id="rutasMadrid" type="application/json">' + JSON.stringify(routes) +
-        '</script><script src="/mi-panel/ayudas.js" defer></script></body>');
+  const pageSlug = rel.replace(/\/index\.html$/, '').replace(/-2026$/, '');
+  const territory = aidRoutes.find(r => pageSlug === 'comunidades/' + r.slug || pageSlug === r.guideSlug);
+  if (!html.includes('id="rutasAyudas"') && (territory || ['mi-panel','ayudas-nacimiento'].includes(pageSlug))) {
+    const initial = territory?.guideSlug === pageSlug ? territory.id : '';
+    html = html.replace('</head>', '<link rel="stylesheet" href="/mi-panel/ayudas.css?v=19"></head>')
+      .replace('</body>', '<script id="rutasAyudas" data-region="' + (territory?.slug || '') +
+        '" data-guide="' + initial + '" type="application/json">' + JSON.stringify(aidRoutes) +
+        '</script><script src="/mi-panel/ayudas.js?v=19" defer></script></body>');
   }
   const guideTools = /^(?:registro-civil-bebe|alta-bebe-seguridad-social|tarjeta-sanitaria-bebe(?:-[^/]+)?|empadronar-bebe|permiso-nacimiento-cuidado-menor|deduccion-maternidad|ayudas-nacimiento|comunidades\/[^/]+)\/index\.html$/.test(rel);
   if (guideTools) {

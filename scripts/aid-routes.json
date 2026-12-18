@@ -33,7 +33,10 @@
       "apply": "https://www.juntadeandalucia.es/organismos/serviciossocialesfamiliaseigualdad/areas/familias/ayudas-partos.html",
       "channel": "Busca avisos de la Junta. No hemos confirmado que este expediente aparezca en línea. Si falta, contacta con la delegación territorial que recibió la solicitud.",
       "follow": "https://www.juntadeandalucia.es/carpetaciudadana/",
-      "label": "Carpeta Ciudadana de la Junta"
+      "label": "Carpeta Ciudadana de la Junta",
+      "id": "andalucia-parto-multiple",
+      "agency": "Junta de Andalucía",
+      "edition": "Parto múltiple"
     }
   ],
   "aragon": [
@@ -43,7 +46,10 @@
       "apply": "https://www.aragon.es/tramitador/-/tramite/solicitud-ayudas-partos-adopciones-multiples-1",
       "channel": "En MiA, busca la convocatoria del año en que registraste el parto o la adopción.",
       "follow": "https://mia.aragon.es/",
-      "label": "Trámites y notificaciones en MiA"
+      "label": "Trámites y notificaciones en MiA",
+      "id": "aragon-multiple-2026",
+      "agency": "Gobierno de Aragón",
+      "edition": "2026"
     }
   ],
   "asturias": [
@@ -53,7 +59,10 @@
       "apply": "https://miprincipado.asturias.es/ast/-/dboid-6269000076025486507573",
       "channel": "Localiza la ayuda AYUD0408T01 en miPrincipado.",
       "follow": "https://miprincipado.asturias.es/ast/consultar-tramites",
-      "label": "Consultar mis trámites"
+      "label": "Consultar mis trámites",
+      "id": "asturias-ayud0408t01-2026",
+      "agency": "Principado de Asturias",
+      "edition": "AYUD0408T01 · 2026"
     }
   ],
   "canarias": [
@@ -64,7 +73,10 @@
       "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Canarias.",
       "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
       "label": "Notificaciones de la AEAT",
-      "tax": true
+      "tax": true,
+      "id": "canarias-irpf",
+      "agency": "AEAT",
+      "edition": "Modelo 100"
     }
   ],
   "cantabria": [
@@ -75,7 +87,10 @@
       "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Cantabria.",
       "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
       "label": "Notificaciones de la AEAT",
-      "tax": true
+      "tax": true,
+      "id": "cantabria-irpf",
+      "agency": "AEAT",
+      "edition": "Modelo 100"
     }
   ],
   "castilla-la-mancha": [
@@ -86,7 +101,10 @@
       "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Castilla-La Mancha.",
       "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
       "label": "Notificaciones de la AEAT",
-      "tax": true
+      "tax": true,
+      "id": "castilla-la-mancha-irpf",
+      "agency": "AEAT",
+      "edition": "Modelo 100"
     }
   ],
   "comunidad-valenciana": [
@@ -97,7 +115,10 @@
       "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de Comunitat Valenciana.",
       "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
       "label": "Notificaciones de la AEAT",
-      "tax": true
+      "tax": true,
+      "id": "comunidad-valenciana-irpf",
+      "agency": "AEAT",
+      "edition": "Modelo 100"
     }
   ],
   "islas-baleares": [
@@ -108,7 +129,10 @@
       "channel": "Conserva el justificante y revisa el área de notificaciones de la ATIB. Si no encuentras avisos, consulta a la ATIB con la referencia del registro.",
       "follow": "https://www.atib.es/CarpetaFiscal/Default.aspx?lang=es",
       "label": "Área personal y notificaciones de la ATIB",
-      "tax": true
+      "tax": true,
+      "id": "islas-baleares-anticipo-ib50",
+      "agency": "ATIB",
+      "edition": "Modelo IB50"
     }
   ],
   "la-rioja": [
@@ -119,7 +143,10 @@
       "channel": "En el modelo 100 abre «Consulta de declaraciones presentadas» y selecciona el ejercicio para revisar la deducción de La Rioja.",
       "follow": "https://sede.agenciatributaria.gob.es/Sede/notificaciones-cotejo-documentos/notificaciones.html",
       "label": "Notificaciones de la AEAT",
-      "tax": true
+      "tax": true,
+      "id": "la-rioja-irpf",
+      "agency": "AEAT",
+      "edition": "Modelo 100"
     }
   ],
   "castilla-y-leon": [
@@ -129,7 +156,10 @@
       "apply": "https://www.tramitacastillayleon.jcyl.es/web/jcyl/AdministracionElectronica/es/Plantilla100Detalle/1284933058677/Ayuda012/1285613048295/Propuesta",
       "channel": "Comprueba los avisos del Bono en CAUCE antes de consultar el saldo de la tarjeta.",
       "follow": "https://www.tramitacastillayleon.jcyl.es/web/es/carpeta-ciudadana-notificaciones-electronicas.html",
-      "label": "Carpeta Ciudadana y notificaciones"
+      "label": "Carpeta Ciudadana y notificaciones",
+      "id": "castilla-y-leon-bono-2026",
+      "agency": "Junta de Castilla y León",
+      "edition": "2026"
     }
   ],
   "cataluna": [
@@ -139,7 +169,10 @@
       "apply": "https://web.gencat.cat/es/seu-electronica/tramitacio/9070-prestacio-per-a-families-amb-infants-/mod/1",
       "channel": "Busca la prestación en el Área privada y abre la resolución si ya está disponible.",
       "follow": "https://ovt.gencat.cat/carpetaciutadana360/mfe-main-app/#/acces",
-      "label": "Área privada de la Generalitat"
+      "label": "Área privada de la Generalitat",
+      "id": "cataluna-prestacion-familias",
+      "agency": "Generalitat de Catalunya",
+      "edition": "Nacimiento o adopción"
     }
   ],
   "ca": [
@@ -159,17 +192,23 @@
       "apply": "https://sede.ceuta.es/controlador/controlador?cmd=tramite&modulo=tramites&tramite=SDAEE",
       "channel": "Busca la admisión en «Mis Expedientes». Confirma con Educación la lista de plazas adjudicadas.",
       "follow": "https://sede.ceuta.es/controlador/controlador?cmd=expedientes&modulo=carpeta",
-      "label": "Mi Carpeta de Ceuta"
+      "label": "Mi Carpeta de Ceuta",
+      "id": "ceuta-admision-2026-27",
+      "agency": "Ciudad de Ceuta",
+      "edition": "Curso 2026–2027"
     }
   ],
   "extremadura": [
     {
       "name": "Junta de Extremadura · natalidad",
       "prepare": "Convocatoria 2026 cerrada. Comprueba la residencia y las fechas de la próxima convocatoria.",
-      "apply": "https://www.juntaex.es/es/w/0702824",
+      "apply": "https://www.juntaex.es/w/0702824",
       "channel": "Revisa el correo postal o la notificación electrónica según elegiste al solicitarla. No hemos confirmado una consulta en línea del expediente.",
-      "follow": "https://www.juntaex.es/es/w/0702824",
-      "label": "Modalidades de notificación y órgano gestor"
+      "follow": "https://www.juntaex.es/w/0702824",
+      "label": "Modalidades de notificación y órgano gestor",
+      "id": "extremadura-natalidad-2026",
+      "agency": "Junta de Extremadura",
+      "edition": "2026"
     }
   ],
   "galicia": [
@@ -177,9 +216,12 @@
       "name": "Xunta · Tarxeta Benvida",
       "prepare": "Comprueba el límite de renta y la fecha del nacimiento o la adopción.",
       "apply": "https://sede.xunta.gal/detalle-procedemento?codtram=BS403B",
-      "channel": "Busca el procedimiento BS403B en la carpeta de la Xunta para revisar requerimientos.",
+      "channel": "Busca el procedimiento BS403B en la carpeta de la Xunta para revisar requerimientos. Si la sede no responde, consulta al 012 de Galicia con el código BS403B.",
       "follow": "https://sede.xunta.gal/a-mina-sede",
-      "label": "Acceder a A miña sede"
+      "label": "Acceder a A miña sede",
+      "id": "galicia-bs403b",
+      "agency": "Xunta de Galicia",
+      "edition": "BS403B"
     }
   ],
   "melilla": [
@@ -190,7 +232,10 @@
       "channel": "Localiza la ayuda de acceso a escuelas infantiles de Servicios Sociales, distinta de la solicitud de plaza.",
       "follow": "https://sede.melilla.es/sta/CarpetaPrivate/Login?APP_CODE=STA&PAGE_CODE=EXPEDIENTES_FULL",
       "label": "Mis Expedientes de Melilla",
-      "officialOnly": true
+      "officialOnly": true,
+      "id": "melilla-escuela-infantil",
+      "agency": "Ciudad de Melilla",
+      "edition": "Primer ciclo"
     }
   ],
   "navarra": [
@@ -201,7 +246,10 @@
       "channel": "La convocatoria 2026 está en resolución. Revisa las notificaciones o el expediente de Derechos Sociales en Mi Carpeta.",
       "follow": "https://www.navarra.es/es/mi-carpeta",
       "label": "Mi Carpeta de Navarra",
-      "officialOnly": true
+      "officialOnly": true,
+      "id": "navarra-conciliacion-2026",
+      "agency": "Gobierno de Navarra",
+      "edition": "2026"
     }
   ],
   "pais-vasco": [
@@ -211,7 +259,10 @@
       "apply": "https://www.euskadi.eus/ayuda_subvencion/2026/ayudas-mensuales-a-familias-con-hijas-o-hijos/web01-tramite/es/",
       "channel": "Busca la ayuda mensual en Mi carpeta y revisa si te piden documentación.",
       "follow": "https://www.euskadi.eus/mi-carpeta/web01-sede/es/",
-      "label": "Mi carpeta de Euskadi"
+      "label": "Mi carpeta de Euskadi",
+      "id": "pais-vasco-hijos-2026",
+      "agency": "Gobierno Vasco",
+      "edition": "2026"
     }
   ],
   "region-de-murcia": [
@@ -221,7 +272,10 @@
       "apply": "https://sede.carm.es/web/pagina?IDCONTENIDO=2792&IDTIPO=240",
       "channel": "Consulta el expediente del procedimiento 2792. Si te concedieron la ayuda de 2026, comprueba en la ficha oficial cómo justificar los gastos entre enero y marzo de 2027.",
       "follow": "https://sede.carm.es/consultarexpedientes",
-      "label": "Consultar expediente en la sede de la CARM"
+      "label": "Consultar expediente en la sede de la CARM",
+      "id": "region-de-murcia-2792-2026",
+      "agency": "Región de Murcia",
+      "edition": "2792 · 2026"
     }
   ]
 }

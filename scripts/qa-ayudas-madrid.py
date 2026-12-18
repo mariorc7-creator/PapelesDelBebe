@@ -9,7 +9,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(7000)
     errors = []
     p.on('pageerror',lambda e: errors.append(str(e)))
-    root = p.locator('#mis-ayudas-madrid')
+    root = p.locator('#mis-ayudas')
     def visit(path):
         p.goto(base+'/'+path+'/',wait_until='domcontentloaded',timeout=30000)
         p.add_style_tag(content='html,body{scroll-behavior:auto!important}')
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     ids=['cm-natalidad-a76','ayto-madrid-cheque-2026-27']
     for i,slug in enumerate(['ayuda-natalidad-madrid','cheque-bebe-madrid']):
         visit(slug)
-        assert root.locator('select').first.input_value()==ids[i]
+        assert root.locator('.am-choice select').input_value()==ids[i]
         root.locator('form select').select_option('Presentada')
         root.locator('input').fill('2027-01-0'+str(i+1))
         root.locator('button[type=submit]').click()
@@ -63,7 +63,7 @@ with sync_playwright() as pw:
     assert saved()[ids[0]]['status']=='Me piden documentación'
     assert p.evaluate('JSON.parse(localStorage.getItem(PBPlan.progressKey)).ayudasParciales')==['ayudas-autonomicas']
     visit('comunidades/comunidad-de-madrid')
-    root.locator('select').first.select_option('?')
+    root.locator('.am-choice select').select_option('?')
     assert root.locator('.am-edit a').count()==2
     visit('mi-panel')
     p.on('dialog',lambda d:d.accept())

@@ -84,7 +84,7 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 ## 03. Ya he pedido una ayuda
 
 - [x] Revisar [la propuesta de comunidad compartida #220](https://github.com/mariorc7-creator/PapelesDelBebe/pull/220) frente a `main`. Precargar la comunidad conocida en el [buscador](../herramientas/buscador-ayudas/index.html). Explorar otra comunidad solo cambia el plan si la familia lo confirma.
-- [x] Empezar por Madrid. Preguntar qué organismo figura en el resguardo. Diferenciar la ayuda mensual autonómica del pago único municipal y ofrecer «No lo sé». Contrastar los [canales territoriales documentados](seguimiento-ayudas-territoriales.md) y [los datos de las rutas](../scripts/aid-routes.json) con las sedes vigentes.
+- [x] Cubrir las 17 comunidades autónomas, Ceuta y Melilla. En Madrid, distinguir ambas ayudas. Preguntar qué organismo figura en el resguardo. Diferenciar la ayuda mensual autonómica del pago único municipal y ofrecer «No lo sé». Contrastar los [canales territoriales documentados](seguimiento-ayudas-territoriales.md) y [los datos de las rutas](../scripts/aid-routes.json) con las sedes vigentes.
 - [x] Guardar cada ayuda por identificador estable, organismo y convocatoria. Permitir señalar «Quiero solicitarla», «Presentada», «Me piden documentación» o «Resuelta». Conservar las revisiones parciales dentro del séptimo trámite.
 - [x] En «Me piden documentación», ofrecer un guion de consulta, una lista de anexos y el canal oficial para responder. Distinguir seguimiento manual y consulta en la sede.
 
@@ -173,4 +173,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | 17/12/2026 | Guía de implementación | Documentada | Iniciar 01 reproduciendo el recorrido actual de recordatorios. |
 | 17/12/2026 | 01 · Mis próximos recordatorios | Aprobada para producción | [Implementación](../mi-panel/panel-lista.js) y [prueba](../scripts/qa-recordatorios.py). Siguiente entrega, la preparación de documentos al salir del hospital. |
 | 18/12/2026 | 02 · Salida del hospital | Publicada | [Pruebas de carpeta](../scripts/qa-carpeta.py) |
-| 18/12/2026 | 03 · Seguimiento de ayudas | Validada localmente | [Pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar cd2d615 sin limpiar el almacenamiento. |
+| 18/12/2026 | 03 · Seguimiento de ayudas | Ampliada a 19 territorios | [Pruebas territoriales](../scripts/qa-ayudas-territorios.py) y [pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar 7bf5db9 para volver al piloto de Madrid sin limpiar el almacenamiento. |
