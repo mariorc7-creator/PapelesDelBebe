@@ -20,6 +20,9 @@
     .catalogue-main #catalogue-lactancia{margin:8px 0 0;font-size:.9rem}
     .catalogue-main #catalogue-lactancia a{color:#48347e;font-weight:750}
   </style>
+<link rel="stylesheet" href="/herramientas/biblioteca.css">
+  <script src="/plan-familiar.js?v=5" defer></script>
+  <script src="/herramientas/biblioteca.js" defer></script>
 </head>
 <body class="pb-tools-catalogue">
 <header><div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/">Mi panel</a><a href="/herramientas/" aria-current="page">Herramientas</a><a href="/guias-familias/">Guías</a><a href="/ayudas-nacimiento/">Ayudas</a><a href="/tramites-bebe/">Trámites</a></nav></div></header>
@@ -34,6 +37,20 @@
     </div>
   </section>
 
+  <section id="editor-documento" aria-labelledby="doc-title" hidden>
+    <div class="doc-top"><a href="#biblioteca">← Biblioteca de documentos</a><a href="/mi-panel/#carpetaPanel">Mi panel →</a></div>
+    <h2 tabindex="-1" id="doc-title"></h2>
+    <p>Borrador orientativo. No sustituye a un impreso oficial ni envía una solicitud.</p>
+    <div class="doc-region"><label>Comunidad o ciudad autónoma<select id="doc-zone"><option value="">Sin seleccionar</option></select></label>
+    <button type="button" id="doc-save">Usar en Mi Panel</button></div>
+    <p id="doc-notice" role="status"></p>
+    <div id="doc-links"></div>
+    <label for="doc-text">Edita el texto antes de compartirlo</label>
+    <p id="doc-hint">Sustituye los corchetes. Evita datos médicos y números de identidad. El texto se pierde al salir o recargar.</p>
+    <textarea id="doc-text" rows="12" autocomplete="off" spellcheck="false" aria-describedby="doc-hint"></textarea>
+    <div class="doc-actions"><button type="button" id="doc-copy">Copiar texto</button><button type="button" id="doc-print">Imprimir en A4</button></div>
+    <p id="doc-result" role="status"></p>
+  </section>
   <aside class="catalogue-resume" id="catalogue-resume" aria-label="Tu actividad" hidden>
     <div><h2>Continúa donde lo dejaste</h2><p id="resume-title"></p></div>
     <a id="resume-link" class="catalogue-primary">Retomar herramienta →</a>
@@ -51,6 +68,7 @@
         <button type="button" data-filter="all" aria-pressed="true">Todas</button>
         <button type="button" data-filter="ayudas" aria-pressed="false">Ayudas y permisos</button>
         <button type="button" data-filter="tramites" aria-pressed="false">Trámites</button>
+        <button type="button" data-filter="modelos" aria-pressed="false">Documentos editables</button>
         <button type="button" data-filter="recuerdos" aria-pressed="false">Regalos y recuerdos</button>
         <button type="button" data-filter="saved" aria-pressed="false">Favoritas <span id="saved-count">0</span></button>
       </div>
@@ -130,6 +148,35 @@
       </article>
     </div>
   </section>
+  <section class="catalogue-group" data-group="modelos" id="biblioteca" aria-labelledby="grupo-modelos">
+    <h3 id="grupo-modelos">Preparar un documento</h3>
+    <div class="catalogue-grid">
+      <article class="catalogue-card" data-tool="modelo-hospital" data-keywords="modelo plantilla carta borrador imprimir editable copiar A4">
+        <span class="catalogue-icon" aria-hidden="true">01</span>
+        <h4>Salida del hospital</h4>
+        <p>Anota qué papel te dieron y qué queda por comprobar en el Registro Civil.</p>
+        <a href="/herramientas/#modelo-hospital">Preparar documento <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="catalogue-card" data-tool="modelo-cita" data-keywords="modelo plantilla carta borrador imprimir editable copiar A4">
+        <span class="catalogue-icon" aria-hidden="true">02</span>
+        <h4>Lista para la cita</h4>
+        <p>Prepara los documentos, las preguntas y el justificante que necesitas llevarte.</p>
+        <a href="/herramientas/#modelo-cita">Preparar documento <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="catalogue-card" data-tool="modelo-empresa" data-keywords="modelo plantilla carta borrador imprimir editable copiar A4">
+        <span class="catalogue-icon" aria-hidden="true">03</span>
+        <h4>Mensaje a la empresa</h4>
+        <p>Comunica el nacimiento y pregunta a Recursos Humanos por el certificado de empresa.</p>
+        <a href="/herramientas/#modelo-empresa">Preparar documento <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="catalogue-card" data-tool="modelo-consulta" data-keywords="modelo plantilla carta borrador imprimir editable copiar A4">
+        <span class="catalogue-icon" aria-hidden="true">04</span>
+        <h4>Consulta de una solicitud</h4>
+        <p>Pide información sobre tu expediente y los próximos pasos por el canal oficial.</p>
+        <a href="/herramientas/#modelo-consulta">Preparar documento <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
   <section class="catalogue-group" data-group="recuerdos" aria-labelledby="grupo-recuerdos">
     <h3 id="grupo-recuerdos">Regalos y recuerdos</h3>
     <div class="catalogue-grid">
@@ -177,7 +224,7 @@
   </section>
 </main>
 <footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p><p class="footer-aviso">Información orientativa. Verifica siempre requisitos, plazos y resoluciones en el organismo oficial correspondiente.</p></div></footer>
-<script src="/herramientas/catalogo.js?v=20261214-1" defer></script>
+<script src="/herramientas/catalogo.js?v=20261218-6" defer></script>
 <script src="/analytics.js" defer></script>
 </body>
 </html>

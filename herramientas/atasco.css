@@ -1,0 +1,6 @@
+main details.pb-stuck{box-sizing:border-box;grid-column:1/-1;width:100%;margin:1rem auto;padding:0 1.15rem;border:1px solid #e1d8ef;border-radius:16px;background:#fff;color:#302446;line-height:1.55;text-align:left}
+main details.pb-stuck summary{cursor:pointer;padding:1rem 0;color:#563680;font-weight:750}
+main details.pb-stuck p{margin:0 0 .85rem;color:#443958}
+main details.pb-stuck a{color:#563680;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+main details.pb-stuck>a{display:inline-block;margin:0 1rem 1rem 0}
+main details.pb-stuck :focus-visible{outline:3px solid #6849a1;outline-offset:3px}

@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
 **Última revisión** · 18 de diciembre de 2026<br>
-**Siguiente entrega** · [06. Portada, catálogo y biblioteca de documentos](#06-portada-catálogo-y-biblioteca-de-documentos)
+**Siguiente entrega** · [07. Ayudas por municipio](#07-ayudas-por-municipio)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -109,10 +109,10 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 ## 06. Portada, catálogo y biblioteca de documentos
 
-- [ ] Probar la entrada directa a Ayudas en [portada](../index.html). Verificar que se puede continuar el plan con el aviso de cookies visible. Revisar la cabecera en el sitio compilado, incluidas las páginas en catalán.
-- [ ] En [Herramientas](../herramientas/index.html), agrupar por necesidades y conservar búsqueda, favoritos y acceso a la última herramienta. Ofrecer «Me he atascado» desde cada guía con una salida online y otra presencial cuando exista.
+- [x] Probar la entrada directa a Ayudas en [portada](../index.html). Verificar que se puede continuar el plan con el aviso de cookies visible. Revisar la cabecera en el sitio compilado, incluidas las páginas en catalán.
+- [x] En [Herramientas](../herramientas/index.html), agrupar por necesidades y conservar búsqueda, favoritos y acceso a la última herramienta. Ofrecer «Me he atascado» desde cada guía con una salida online y otra presencial cuando exista.
 - [ ] Publicar primero la hoja de salida del hospital, la lista para la cita, el mensaje a la empresa y la consulta de una solicitud. Después, revisar con un especialista los modelos de lactancia, adaptación o reducción de jornada, excedencia y aportación de documentación.
-- [ ] Permitir editar, copiar e imprimir en A4. Distinguir el borrador orientativo del impreso oficial y enlazar este último cuando corresponda.
+- [x] Permitir editar, copiar e imprimir en A4. Distinguir el borrador orientativo del impreso oficial y enlazar este último cuando corresponda.
 
 **Listo cuando** una familia encuentra la misma herramienta desde la guía y desde el catálogo, obtiene el documento sin registro y puede volver al panel sin repetir su territorio.
 
@@ -179,3 +179,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | 18/12/2026 | 03 · Seguimiento de ayudas | Ampliada a 19 territorios | [Pruebas territoriales](../scripts/qa-ayudas-territorios.py) y [pruebas de Madrid](../scripts/qa-ayudas-madrid.py). Se adaptó la confirmación de #220 al buscador existente. Para revertir, restaurar 7bf5db9 para volver al piloto de Madrid sin limpiar el almacenamiento. |
 | 18/12/2026 | 04 · Familia numerosa | 19 territorios | [Canales oficiales](../scripts/familia-numerosa.json) y [prueba de recorridos](../scripts/qa-familia-numerosa.py). Para volver a la versión anterior, restaurar c71fe6a sin limpiar los datos locales. |
 | 18/12/2026 | 05 · ¿Llegamos a la guardería? | 19 territorios | [Reglas y fuentes](guarderia.md) y [prueba del planificador](../scripts/qa-guarderia.py). |
+| 18/12/2026 | 06 · Portada, catálogo y biblioteca | 19 territorios | [Pruebas](../scripts/qa-biblioteca.py). Cuatro borradores editables sin persistir el texto. Pendiente la revisión especializada de los modelos adicionales. |

@@ -107,7 +107,7 @@
         (panel ? '<button type="button" data-copy="' + p.id + '">Copiar tarea</button><span role="status"></span>' :
         '<label><input type="checkbox" value="' + p.id + '"' + (ready.includes(p.id) ? ' checked' : '') + '> Ya lo tengo</label>') +
         '</details>').join('') +
-      '<p><a href="/documentos-tramites-bebe/#prepara">Elegir gestiones y revisar la carpeta →</a></p>';
+      '<p><a href="/herramientas/#biblioteca">Preparar un documento editable →</a></p><p><a href="/documentos-tramites-bebe/#prepara">Elegir gestiones y revisar la carpeta →</a></p>';
   }
   showFolder();
   window.addEventListener('pageshow', showFolder);

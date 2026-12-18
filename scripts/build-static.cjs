@@ -220,7 +220,8 @@ function copyAll() {
     if (/\.html$/i.test(rel)) {
       let html = fs.readFileSync(full, 'utf8');
       if (!html.includes('/global-ui.js')) html = html.replace(/<\/body>/i, `${GLOBAL_UI}\n</body>`);
-      html = applyPageFixes(html, rel);
+      html = applyPageFixes(html, rel).replace(/\/global-ui\.js(?:\?v=[\w-]+)?/g, '/global-ui.js?v=20261218-6');
+      html = require('./biblioteca.cjs')(html, rel);
       fs.writeFileSync(dest, html);
     } else if (rel === 'global-ui.js') {
       // Keep the client-side menu identical to the server-rendered navigation.

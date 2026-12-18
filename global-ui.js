@@ -186,11 +186,13 @@
       @media print{.pb-global-footer .pb-share{display:none!important}}
       #pb-mobile-nav{display:none}
       @media(max-width:900px){header.pb-global-header .header-contenido{align-items:flex-start!important;flex-direction:column!important;gap:8px!important;padding:10px 16px!important}header.pb-global-header .nav-principal{width:100%!important;justify-content:flex-start!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding-bottom:2px!important}header.pb-global-header .nav-principal a{font-size:.88rem!important;padding:8px 10px!important}.pb-footer-inner{grid-template-columns:1fr;gap:18px}}
-      /* Mobile: one navigation at the bottom; top header is branding only. */
+      header.pb-global-header .pb-panel-mobile{display:none!important}
       @media(max-width:700px){
         header.pb-global-header .header-contenido{min-height:56px!important;height:auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;padding:8px 16px!important}
         header.pb-global-header .nav-principal,header.pb-global-header .header-acciones{display:none!important}
         header.pb-global-header .logo-enlace{margin:0!important}
+        header.pb-global-header .header-contenido .pb-panel-mobile{display:inline-flex!important;margin-left:auto!important;align-items:center;min-height:44px;padding:0 12px;border-radius:12px;background:#f3eefb;color:#563680;font-size:15px;font-weight:750;text-decoration:none}
+        header.pb-global-header .pb-panel-mobile:focus-visible{outline:3px solid #563680}
         body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
         #pb-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
         #pb-mobile-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:62px!important;padding:7px 1px 5px!important;font-size:clamp(.59rem,2.35vw,.73rem)!important;line-height:1.12!important;white-space:normal!important}
@@ -532,7 +534,7 @@
       header.className = 'pb-global-header';
       header.dataset.pbHeaderVersion = HEADER_VERSION;
       header.dataset.pbHeaderPath = expectedPath;
-      header.innerHTML = `<div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal">${navHtml()}</nav></div>`;
+      header.innerHTML = `<div class="header-contenido"><a href="/" class="logo logo-enlace" aria-label="Ir al inicio">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal">${navHtml()}</nav><a class="pb-panel-mobile" href="/mi-panel/">Mi panel</a></div>`;
     }
     actualizarBadgePanel();
   }
@@ -610,7 +612,7 @@
     const nav = document.createElement('nav');
     nav.id = 'pb-mobile-nav';
     nav.setAttribute('aria-label','Navegación móvil');
-    const items = [['/mi-panel/','✓','Trámites'],['/ayudas-nacimiento/','€','Ayudas'],['/herramientas/','◈','Herramientas'],['/guias-familias/','▤','Guías'],['/preparativos-bebe/','🧸','Preparativos']];
+    const items = [['/tramites-bebe/','✓','Trámites'],['/ayudas-nacimiento/','€','Ayudas'],['/herramientas/','◈','Herramientas'],['/guias-familias/','▤','Guías'],['/preparativos-bebe/','🧸','Preparativos']];
     nav.innerHTML = items.map(([href,icon,label]) => `<a href="${href}"${activeSection(href) ? ' aria-current="page"' : ''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('');
     document.body.appendChild(nav);
   }

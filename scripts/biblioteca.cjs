@@ -1,0 +1,60 @@
+const {TERRITORIES,TERRITORY_BY_GUIDE} = require('./territories.cjs');
+const aids = require('./aid-routes.json');
+const families = require('./familia-numerosa.json');
+const regions = TERRITORIES.map(({slug,name,family}) => {
+  const routes = aids[slug].map(({name,apply,follow}) => ({name,apply,follow}));
+  return {slug,name,routes,family:families[family].apply};
+});
+const regional = {...TERRITORY_BY_GUIDE};
+for(const t of TERRITORIES) {
+  regional['comunidades/'+t.slug]=t.slug;
+  regional['titulo-familia-monoparental-'+t.family]=t.slug;
+  for(const aid of t.aids) regional[aid.replace(/-2026$/,'')]=t.slug;
+}
+const office='https://administracion.gob.es/pagFront/atencionCiudadana/oficinas/encuentraOficina.htm';
+const justice='https://sede.mjusticia.gob.es/es/tramites/cita-previa-registro-civil';
+const ss='https://prestaciones.seg-social.es/';
+const general='https://administracion.gob.es/';
+const tax='https://sede.agenciatributaria.gob.es/';
+const exclude=/^(?:gestoria|mi-panel|checklist|herramientas|contacto|aviso-legal|privacidad|cookies|metodologia|quienes-somos|observatorio|lista-nacimiento|lamina-|preparativos-bebe|pack-empadronamiento|preparador-|404|buscar)/;
+module.exports = (html,rel)=>{
+  if(rel==='herramientas/index.html')
+    return html.replace('</head>',()=>'<script type="application/json" id="doc-data">'+JSON.stringify(regions).replace(/</g,'\\u003c')+'</script></head>');
+  const slug=rel.replace(/\/index\.html$/,'');
+  const ca=slug.startsWith('ca/');
+  if(!rel.endsWith('/index.html') || exclude.test(slug) || !/<main\b/i.test(html) ||
+     /http-equiv=["']refresh/i.test(html) || (slug.includes('/') && !ca && !regional[slug]))return html;
+  const region=regions.find(r=>r.slug===(ca?'cataluna':regional[slug]));
+  const local=region?'/'+region.slug:'';
+  const hub=/^(comunidades|ca\/comunitats)\//.test(slug);
+  const health=/tarjeta-sanitaria|targeta-sanitaria/.test(slug);
+  const family=/familia-numerosa|familia-nombrosa/.test(slug);
+  const permit=/^permiso-|^solicitar-permiso|riesgo-|^cume-/.test(slug);
+  const hospital=/registro-civil|antes-del-parto|certificado-.*nacimiento/.test(slug);
+  const census=/empadron/.test(slug);
+  const identity=/^(dni-|pasaporte-)/.test(slug);
+  const fiscal=/deduccion|irpf|modelo-145/.test(slug);
+  const route=region && aids[region.slug].find(a=>TERRITORIES.find(t=>t.slug===region.slug).aids[a.guide||0]?.replace(/-2026$/,'')===slug.replace(/-2026$/,''));
+  const official=[...html.split(/<main\b/i).pop().split(/<\/main>/i)[0].matchAll(/href="(https:\/\/[^"]+)"/g)]
+    .map(m=>m[1]).find(url=>!/(papelesdelbebe|boe\.es|amazon|youtube|whatsapp|\.pdf\b|google\.)/i.test(url));
+  const directory=/^(guias-|tramites-bebe$|documentos-tramites|familias-monoparentales-por|comunidades$|errores-)/.test(slug);
+  const online=directory?general:slug==='tarjeta-sanitaria-bebe'?'/preparador-tarjeta-sanitaria/':family?region?.family:route?.apply || (hub?region.routes[0].apply:identity?'https://www.citapreviadnie.es/':hospital?'https://sede.mjusticia.gob.es/es/tramites/certificado-nacimiento':
+    census?'/pack-empadronamiento/':official || (fiscal?tax:ss));
+  const target=online||official||office;
+  const model=hospital?'hospital':permit?'empresa':health||family||census||identity||/monoparental|document|clave-/.test(slug)?'cita':'consulta';
+  const labels={hospital:'Preparar la salida del hospital',empresa:'Redactar un mensaje a la empresa',consulta:'Consultar una solicitud',cita:'Preparar la lista para la cita'};
+  const where=health?'el centro de salud':family?'la oficina de familias de '+(region?.name||'tu comunidad'):census?'el padrón de tu ayuntamiento':identity?'la oficina de expedición':hospital?'el Registro Civil':fiscal?'la oficina tributaria competente':permit?'un centro del INSS para la prestación':'el organismo que gestiona tu expediente';
+  const title=ca?'Tràmit en línia':hub?region.routes[0].name:directory?'Punto de Acceso General':hospital?'Certificado de nacimiento':census?'Buscar el trámite municipal':'Consultar el trámite en línea';
+  const block=`<details class="pb-stuck">
+    <summary>${ca?'M’he encallat':'Me he atascado'}</summary>
+    <p>${ca?'En línia, comprova els requisits i desa el justificant.':'En línea, comprueba los requisitos y guarda el justificante.'} <a href="${target}">${title} →</a></p>
+    ${region?.slug==='galicia' && (family||hub||route)?'<p>Si la sede de la Xunta no responde, pide orientación en el 012 de Galicia.</p>':''}
+    <p>${ca?'En persona, confirma amb l’organisme si cal cita i quins documents has de portar.':'En persona, consulta con '+where+' si ofrece atención presencial y exige cita. Lleva el justificante si ya hiciste la gestión.'} <a href="${hospital?justice:identity?target:office}">${ca?'Cercar oficines':hospital||identity?'Consultar cita previa':'Buscar oficinas'} →</a></p>
+    <a href="/herramientas/#modelo-${model}${local}">${ca?(model==='cita'?'Preparar la cita (castellà)':'Consultar una sol·licitud (castellà)'):labels[model]} →</a>
+    ${hub?`<a href="/herramientas/#biblioteca${local}">${ca?'Tots els documents (castellà)':'Todos los documentos editables'} →</a>`:''}
+  </details>`;
+  html=html.replace('</head>','<link rel="stylesheet" href="/herramientas/atasco.css"></head>');
+  const intro=/<\/h1>\s*<p class="subtitle[^"]*">[\s\S]*?<\/p>/i;
+  if (intro.test(html)) return html.replace(intro,match=>match+block);
+  return html.replace(/<\/main>/i,()=>block+'</main>');
+};

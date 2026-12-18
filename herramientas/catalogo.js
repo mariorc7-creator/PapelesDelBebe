@@ -101,6 +101,14 @@
     card.append(button);
   }
 
+  function library() {
+    if(!/^#biblioteca(?:\/[a-z-]+)?$/.test(location.hash)) return;
+    search.value='';
+    activeFilter='modelos';
+    render();
+    document.getElementById('biblioteca').scrollIntoView();
+  }
+  window.addEventListener('hashchange',library);
   for (const button of filters) {
     button.addEventListener('click', () => {
       activeFilter = button.dataset.filter;
@@ -115,6 +123,7 @@
     search.focus();
   });
   controls.hidden = false;
+  library();
   render();
 
   const routes = {
@@ -143,8 +152,8 @@
   function renderResume() {
     const workspace = read(workspaceKey);
     const path = workspace?.last?.path;
-    const card = cards.find(item => item.querySelector('a').getAttribute('href') === path);
-    const hasProgress = ['change', 'submit', 'result'].includes(workspace?.last?.reason)
+    const card = cards.find(item => item.dataset.tool.startsWith('modelo-') ? path === '/herramientas/#' + item.dataset.tool : item.querySelector('a').getAttribute('href') === path);
+    const hasProgress = ['change', 'submit', 'result', 'document'].includes(workspace?.last?.reason)
       || Boolean(Object.keys(workspace?.tools?.[path]?.fields || {}).length);
     const resume = document.querySelector('#catalogue-resume');
     resume.hidden = !card || !hasProgress;
@@ -153,6 +162,7 @@
     document.querySelector('#resume-link').href = card.querySelector('a').href;
   }
 
+  document.addEventListener('pb-documento',renderResume);
   renderResume();
   window.addEventListener('pageshow', () => {
     favorites = readFavorites();
