@@ -222,7 +222,7 @@ function copyAll() {
       if (!html.includes('/global-ui.js')) html = html.replace(/<\/body>/i, `${GLOBAL_UI}\n</body>`);
       html = applyPageFixes(html, rel).replace(/\/global-ui\.js(?:\?v=[\w-]+)?/g, '/global-ui.js?v=20261218-12');
       html = require('./biblioteca.cjs')(html, rel);
-      html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/familias.css?v=12"></head>');
+      html = html.replace(/<\/head>/i,'<link rel="stylesheet" href="/familias.css?v=13"></head>');
       fs.writeFileSync(dest, html);
     } else if (rel === 'global-ui.js') {
       // Keep the client-side menu identical to the server-rendered navigation.
