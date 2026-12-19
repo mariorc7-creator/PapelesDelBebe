@@ -156,12 +156,24 @@ window.PBPlan = (() => {
       const workspaceKey = 'papelesbebe_workspace_v1';
       let workspace;
       try { workspace = JSON.parse(localStorage.getItem(workspaceKey)); } catch (_) {}
-      if (workspace?.progress) {
+      if (workspace && typeof workspace === 'object') {
+        if (includeDocuments) {
+          for (const slug of ['buscador-ayudas','calendario-primeros-90-dias','calculadora-permiso-nacimiento']) {
+            const fields = workspace.tools?.['/herramientas/'+slug+'/']?.fields;
+            if (fields && typeof fields === 'object') {
+              for (const field of ['fecha','tipo','comunidad','laboral','familia']) delete fields[field];
+            }
+          }
+        }
         delete workspace.progress;
         localStorage.setItem(workspaceKey, JSON.stringify(workspace));
       }
       // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
       if (includeDocuments) {
+        try {
+          sessionStorage.removeItem('papelesbebe_shared_context_v1');
+          sessionStorage.removeItem('papelesbebe_simulador_ayudas_v1');
+        } catch (_) {}
         localStorage.removeItem('pb_guarderia_v1');
         localStorage.removeItem('pb_familia_numerosa_v1');
         localStorage.removeItem(trackingKey);

@@ -150,6 +150,7 @@ window.PBGuidance = (() => {
     if (value === 'revisado') return 'Ya lo revisaste. Si has presentado una solicitud, puedes marcarla como «Esperando respuesta».';
     switch (step.key) {
       case 'registro': {
+        if (profile.fechaPrevista) return 'Prepara los documentos para la inscripción. Cuando nazca el bebé, confirma la fecha en Datos de mi familia y pregunta al hospital si ha comunicado el nacimiento.';
         const age = ageInDays(profile.fechaNacimiento, today);
         if (age !== null && age < 3) return 'Pregunta hoy en el hospital si han comunicado el nacimiento. Si no lo tramitan, consulta cuanto antes el plazo del Registro Civil.';
         if (age !== null) return 'Comprueba si ya consta la inscripción. Si el hospital no la ha comunicado, contacta cuanto antes con el Registro Civil para revisar el plazo.';

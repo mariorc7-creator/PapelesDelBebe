@@ -273,7 +273,7 @@
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }
   clearPlan.addEventListener('click',()=>{
-    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, el escenario de guardería, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
+    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, el escenario de guardería, los resultados de herramientas, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
     if(!PBPlan.clear({includeDocuments:true})){
       byId('saveError').textContent='No se ha podido borrar el plan en este navegador.';byId('saveError').hidden=false;return;
     }
@@ -331,10 +331,26 @@
     fields.fecha.value = profile[fields.tipo.value];
     const results = PBPlan.results();
     for (const id of ['Aid','Permit','Calendar']) {
-      const summary = results[id];
+      const summary = results[id]?.text || results[id];
       document.getElementById('pb'+id+'Summary').textContent =
         typeof summary === 'string' ? 'Último resultado · '+summary : '';
     }
+    const links = document.getElementById('pbAidLinks');
+    links.replaceChildren();
+    const guides = results.Aid?.guias;
+    if (Array.isArray(guides)) {
+      for (const guide of guides) {
+        if (typeof guide?.titulo !== 'string' || typeof guide.href !== 'string') continue;
+        let url;
+        try { url = new URL(guide.href, location.origin); } catch { continue; }
+        if (url.origin !== location.origin && url.protocol !== 'https:') continue;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = guide.titulo;
+        links.append(link);
+      }
+    }
+    links.parentElement.hidden = !links.childElementCount;
     message.textContent = '';
   }
   form.addEventListener('submit', event => {
