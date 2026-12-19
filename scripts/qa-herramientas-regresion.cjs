@@ -135,6 +135,11 @@ const result = '/api/calcular-permiso?tipo=general&fecha=2026-12-01&objetivo=vol
       await page.click('#pbSaveAid button');
       await open('/mi-panel/');
       assert.equal(await page.inputValue('#pbPanelRegion'), 'aragon');
+      await open('/preparador-tarjeta-sanitaria/');
+      assert.equal(await page.inputValue('#comunidad'), 'aragon');
+      assert.deepEqual(await page.evaluate(() => Array.from(document.querySelector('#comunidad').options)
+        .slice(1).map(o=>PBPlan.regionName(o.text)).sort()), await page.evaluate(()=>PBPlan.regions.slice().sort()));
+      await open('/mi-panel/');
       assert.equal(await page.isChecked('#panel-step-seguridad-social'),true);
       assert.match(await page.innerText('#pbPermitSummary'), /32 semanas/);
       assert.match(await page.innerText('#pbCalendarSummary'), /01.12.2025/);

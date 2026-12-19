@@ -4,6 +4,12 @@
  function init(){
    const form=document.getElementById('formTs'), inss=document.getElementById('inss'), cover=document.getElementById('cobertura');
    if(!form||!inss||!cover)return;
+   const region = form.elements.comunidad;
+   const home = window.PBPlan?.answers().comunidad;
+   if (home && !region.value) {
+     const option = Array.from(region.options).find(o => PBPlan.regionName(o.text) === home);
+     if (option) region.value = option.value;
+   }
    const style=document.createElement('style');style.id='pb-ts-fast-css';
    style.textContent='.ts-main .ts-hero{padding:18px 22px;margin-bottom:10px}.ts-main .ts-hero h1{font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.15;margin:.4rem 0}.ts-main .ts-hero p{font-size:.92rem;line-height:1.5;margin:6px 0}.ts-main .ts-value-row{margin-top:8px}.ts-main #formTs{margin-top:10px}.ts-fast-notice{border:1px solid #e9cd87;background:#fff8e7;border-radius:12px;padding:13px;margin:11px 0;color:#5f4b19}.ts-fast-notice strong{display:block;margin-bottom:4px}.ts-fast-notice a{display:inline-block;margin-top:8px;font-weight:800;color:#4149b5}.ts-fast-preview{font-size:.87rem;color:#4f5d77;line-height:1.5;margin:8px 0 0}.ts-main .ts-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){.ts-main .ts-hero{padding:14px 15px}.ts-main .ts-value-row{display:none}.ts-main .ts-feature-grid{grid-template-columns:1fr}}';document.head.appendChild(style);
    const label=document.querySelector('label[for="inss"]');

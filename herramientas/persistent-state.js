@@ -78,7 +78,8 @@
   function restoreAllowedFields(toolState) {
     if (!toolState || !toolState.fields) return;
     Object.entries(toolState.fields).forEach(([key,value]) => {
-      if (key === "comunidad" && window.PBPlan) return;
+      if (key === "comunidad" && window.PBPlan &&
+          (!document.getElementById('formTs') || PBPlan.getRegion())) return;
       if (!ALLOWED.has(key)) return;
       const nodes = [...document.querySelectorAll(`[name="${CSS.escape(key)}"],#${CSS.escape(key)}`)];
       nodes.forEach(el => {
