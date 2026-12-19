@@ -36,7 +36,7 @@ window.PBGuidance = (() => {
   }
   function summary(profile, today) {
     const days = ageInDays(profile.fechaNacimiento, today);
-    let age = '';
+    let age = profile.fechaPrevista ? 'Parto previsto · '+profile.fechaPrevista.split('-').reverse().join('/') : '';
     if (days === 0) age = 'Nacimiento hoy';
     else if (days === 1) age = 'Nacimiento ayer';
     else if (days !== null && days < 0) age = 'Nacimiento previsto';

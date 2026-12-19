@@ -47,7 +47,16 @@
 .pb-family-panel .pb-steps-visible .panel-item.is-done:not(.is-current){background:#f5faf7;border-color:#d6e8df}
 @media(max-width:650px){.pb-family-panel .pb-panel-cover .pb-panel-photo{display:none!important}.pb-family-panel .pb-panel-cover{grid-template-columns:minmax(0,1fr)}}
 </style><link rel="stylesheet" href="/documentos-tramites-bebe/carpeta.css">
-<link rel="stylesheet" href="/herramientas/calculadora-permiso-nacimiento/guarderia.css"><link rel="stylesheet" href="/mi-panel/secciones.css"></head><body class="pb-main-section pb-family-directory pb-family-panel">
+<link rel="stylesheet" href="/herramientas/calculadora-permiso-nacimiento/guarderia.css"><link rel="stylesheet" href="/mi-panel/secciones.css"><style>
+#pbFamily summary,#pbTools a{display:block;color:#533485;font-weight:700;cursor:pointer;padding:12px 0}
+#pbFamily summary{display:list-item}
+#pbFamilyForm,#pbTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;align-items:end}
+#pbFamilyForm p{grid-column:1/-1}
+#pbFamilyForm label{display:grid;gap:4px;min-width:0}
+#pbFamilyForm :is(input,select,button){box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px;margin:0}
+#pbTools{align-items:start;gap:0 12px;border-block:1px solid #e6deed;margin-bottom:16px;font-size:.94rem}
+#pbTools small:not(:empty){display:block;line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
+</style></head><body class="pb-main-section pb-family-directory pb-family-panel">
 <header><div class="header-contenido"><a class="logo logo-enlace" href="/">Papeles del <span>Bebé</span></a><nav class="nav-principal" aria-label="Navegación principal"><a href="/mi-panel/" aria-current="page">Mis trámites</a><a href="/herramientas/">Herramientas</a><a href="/ayudas-nacimiento/">Ayudas</a></nav></div></header>
 <main class="pb-simple"><nav class="crumb" aria-label="Migas de pan"><a href="/">Inicio</a> › Mi panel</nav>
 <section class="pb-directory-cover pb-panel-cover" aria-labelledby="pbPanelTitle">
@@ -90,6 +99,23 @@
 <p id="pbRegionError" role="alert" hidden>No se ha podido guardar la comunidad en este navegador.</p>
 <p id="saveError" role="alert" hidden></p>
 </div>
+<details id="pbFamily">
+<summary>Datos de mi familia</summary>
+<form id="pbFamilyForm">
+<label>Situación familiar<select name="familia"><option value="">Sin indicar</option><option value="general">General</option><option value="monoparental">Monoparental</option><option value="numerosa">Numerosa</option></select></label>
+<label>Situación laboral<select name="situacionLaboral"><option value="">Sin indicar</option><option value="asalariado">Por cuenta ajena</option><option value="autonomo">Por cuenta propia</option><option value="desempleado">En desempleo</option><option value="no_trabajo">Actualmente no trabajo</option></select></label>
+<label>Tipo de fecha<select name="tipo"><option value="fechaNacimiento">Nacimiento</option><option value="fechaPrevista">Parto previsto</option></select></label>
+<label>Fecha opcional<input type="date" name="fecha"></label>
+<p>Solo se guarda en este navegador. Podrás revisar los datos antes de usar cada herramienta.</p>
+<button class="pbr-add" type="submit">Guardar datos</button>
+<span role="status"></span>
+</form>
+</details>
+<div id="pbTools">
+<div><a href="/herramientas/buscador-ayudas/">Simular ayudas →</a><small id="pbAidSummary"></small></div>
+<div><a href="/herramientas/calculadora-permiso-nacimiento/">Planificar permiso →</a><small id="pbPermitSummary"></small></div>
+<div><a href="/herramientas/calendario-primeros-90-dias/">Calendario de 90 días →</a><small id="pbCalendarSummary"></small></div>
+</div>
 <div class="pbr-heading"><h2 id="allStepsHeading">Tus 7 trámites</h2>
 <button type="button" class="pbr-add" id="pbFirstDate" hidden><span aria-hidden="true">＋</span> Añadir recordatorio</button></div><p>Marca los que ya has revisado o elige su estado. Puedes abrirlos en cualquier orden.</p><div id="allTasks" class="tasks"></div>
 <noscript><p>Para guardar el progreso necesitas JavaScript. Puedes consultar <a href="/tramites-bebe/">los siete trámites y sus guías</a> sin activarlo.</p></noscript>
@@ -120,9 +146,9 @@
   </div>
   <div id="pbDateContent"></div>
 </dialog><footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p></div></footer>
-<script src="/plan-familiar.js?v=5"></script>
+<script src="/plan-familiar.js?v=6"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
 <script src="/mi-panel/orientacion.js?v=8"></script>
 <script src="/documentos-tramites-bebe/prepara.js?v=3"></script>
 <script src="/mi-panel/recordatorios.js?v=4"></script>
-<script src="/mi-panel/panel-lista.js?v=9"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=6" defer></script><script src="/analytics.js" defer></script><script defer src="/mi-panel/secciones.js?v=9"></script></body></html>
+<script src="/mi-panel/panel-lista.js?v=10"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=6" defer></script><script src="/analytics.js" defer></script><script defer src="/mi-panel/secciones.js?v=9"></script></body></html>
