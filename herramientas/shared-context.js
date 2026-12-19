@@ -2,7 +2,7 @@
   const STORAGE_KEY = 'papelesbebe_shared_context_v1';
   const path = window.location.pathname;
   // La comunidad del cuestionario pertenece al plan, no a una simulación anterior.
-  if (!path.startsWith('/herramientas/')) return;
+  if (document.querySelector('script[src^="/herramientas/plan-compartido.js"]') || !path.startsWith('/herramientas/')) return;
 
   function readContext() {
     try {

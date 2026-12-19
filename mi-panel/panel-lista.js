@@ -236,13 +236,13 @@
   window.addEventListener('ayudasActualizadas', () => render());
   function render(){
     state=read();
-    const profile=PBPlan.answers();
+    const profile=PBPlan.family();
     const total=steps.filter(s=>state[s.key]===true).length;
     const {next,waiting}=guidance.recommend(steps,state,profile);
     const today = new Date();
     byId('pbFamilySummary').textContent=guidance.summary(profile,today);
     const pending = waiting.length;
-    byId('pbWaiting').textContent=pending?' · '+pending+' en curso':'';
+    byId('pbWaiting').textContent=' · '+(steps.length-total-pending)+' pendientes'+(pending?' · '+pending+' en curso':'');
     const follow = next && waiting.includes(next);
     byId('pbNextLabel').textContent=!next?'Resumen del plan':follow?'En seguimiento':'Siguiente paso';
     byId('pbNextTitle').textContent=next?.name || 'Has revisado los 7 trámites';
@@ -273,7 +273,7 @@
     byId('printNext').textContent=next?'Siguiente gestión · '+next.name:'';
   }
   clearPlan.addEventListener('click',()=>{
-    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, el escenario de guardería, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
+    if(!window.confirm('¿Borrar la comunidad, las respuestas, las fechas, el escenario de guardería, los resultados de herramientas, las ayudas guardadas, los estados y las marcas de documentos guardados en este navegador?'))return;
     if(!PBPlan.clear({includeDocuments:true})){
       byId('saveError').textContent='No se ha podido borrar el plan en este navegador.';byId('saveError').hidden=false;return;
     }
@@ -315,5 +315,62 @@
   refreshAtMidnight();
   window.addEventListener('pageshow',()=>{restoreRegion();render();focusLinkedRow();});
   window.addEventListener('papelesbebe:progress',render);
+  window.addEventListener('familiaActualizada', render);
   restoreRegion();render();
+})();
+
+(() => {
+  const form = document.getElementById('pbFamilyForm');
+  const fields = form.elements;
+  const message = form.querySelector('[role=status]');
+  function restore() {
+    const profile = PBPlan.family();
+    fields.familia.value = profile.familia;
+    fields.situacionLaboral.value = profile.situacionLaboral;
+    fields.tipo.value = profile.fechaPrevista ? 'fechaPrevista' : 'fechaNacimiento';
+    fields.fecha.value = profile[fields.tipo.value];
+    const results = PBPlan.results();
+    for (const id of ['Aid','Permit','Calendar']) {
+      const summary = results[id]?.text || results[id];
+      document.getElementById('pb'+id+'Summary').textContent =
+        typeof summary === 'string' ? 'Último resultado · '+summary : '';
+    }
+    const links = document.getElementById('pbAidLinks');
+    links.replaceChildren();
+    const guides = results.Aid?.guias;
+    if (Array.isArray(guides)) {
+      for (const guide of guides) {
+        if (typeof guide?.titulo !== 'string' || typeof guide.href !== 'string') continue;
+        let url;
+        try { url = new URL(guide.href, location.origin); } catch { continue; }
+        if (url.origin !== location.origin && url.protocol !== 'https:') continue;
+        const link = document.createElement('a');
+        link.href = url.href;
+        link.textContent = guide.titulo;
+        links.append(link);
+      }
+    }
+    links.parentElement.hidden = !links.childElementCount;
+    message.textContent = '';
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const date = fields.fecha.value;
+    if (fields.tipo.value === 'fechaNacimiento' && new Date(date+'T00:00:00') > new Date()) {
+      message.textContent = 'Para una fecha futura elige «Parto previsto».';
+      return;
+    }
+    const ok = PBPlan.updateFamily({
+      familia: fields.familia.value, situacionLaboral: fields.situacionLaboral.value,
+      fechaNacimiento: '', fechaPrevista: '', [fields.tipo.value]: date
+    });
+    if (ok) window.dispatchEvent(new Event('familiaActualizada'));
+    message.textContent = ok ? 'Datos guardados.' : 'No se han podido guardar los datos.';
+  });
+  window.addEventListener('ayudasBorradas', restore);
+  window.addEventListener('pageshow', restore);
+  window.addEventListener('storage', e => {
+    if (!e.key || e.key === PBPlan.answersKey) restore();
+  });
+  restore();
 })();

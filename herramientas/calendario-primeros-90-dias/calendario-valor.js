@@ -1,12 +1,11 @@
-(() => {
-  const root=document.getElementById('pbCalendarApp');
+window.PBRenderCalendar = function(root) {
   if(!root)return;
   const birth = new Date(root.dataset.birth + 'T12:00:00');
   if (Number.isNaN(birth.getTime())) return;
   const current = new Date();
   const dayNumber = date => Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000;
   const age = Math.max(0, dayNumber(current) - dayNumber(birth));
-  const progressKey='papelesbebe_que_me_falta_v1';
+  const progressKey=PBPlan.progressKey;
   const tasks=[
     {key:'registro',title:'Inscripción del nacimiento',short:'Confirma que el nacimiento está inscrito',href:'/registro-civil-bebe/',day:0,category:'Identidad'},
     {key:'seguridad-social',title:'Alta del bebé en Seguridad Social',short:'Comprueba que figura correctamente como beneficiario',href:'/alta-bebe-seguridad-social/',day:2,category:'Asistencia'},
@@ -23,7 +22,14 @@
     @media print{header,footer,#pb-mobile-nav,section:has(#pbCalendarScope),.pb-cal-actions,.pb-cal-tabs,.pb-cal-next{display:none!important}.pb-cal-card{break-inside:avoid}}
   `;document.head.append(css);
   function read(){try{const o=JSON.parse(localStorage.getItem(progressKey)||'{}');return o&&typeof o==='object'?o:{};}catch{return {};}}
-  function save(value){try{localStorage.setItem(progressKey,JSON.stringify(value));window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:value}));}catch{}}
+  function save(value) {
+    try {
+      localStorage.setItem(progressKey, JSON.stringify(value));
+      window.dispatchEvent(new CustomEvent('papelesbebe:progress',{detail:value}));
+    } catch {
+      window.alert('No se ha podido guardar el progreso en este navegador.');
+    }
+  }
   function format(d){return new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric'}).format(d);}
   function dateAt(offset) {
     const date = new Date(birth);
@@ -125,7 +131,7 @@
 
   let filter='pending';
   function render(){
-    const state=read();const pending=tasks.filter(t=>!state[t.key]);const next=pending[0];
+    const state=read();const pending=tasks.filter(t=>!state[t.key]);const {next}=PBGuidance.recommend(tasks,state,PBPlan.answers());
     root.querySelector('#pbCount').textContent=(tasks.length-pending.length)+'/7';
     root.querySelector('#pbNext').innerHTML=next?'<span class="pb-cal-kicker">TU SIGUIENTE ACCIÓN</span><strong>'+next.title+'</strong><p>'+next.short+'</p><a href="'+next.href+'">Ver cómo hacerlo →</a>':'<span class="pb-cal-kicker">RUTA REVISADA</span><strong>Los 7 bloques están marcados</strong><p>Comprueba resoluciones, posibles requerimientos y novedades de ayudas territoriales.</p><a href="/observatorio/">Revisar oportunidades →</a>';
     const visible=tasks.filter(t=>filter==='all'||(filter==='done'?!!state[t.key]:!state[t.key]));
@@ -151,10 +157,11 @@
     updateExport();
     root.querySelectorAll('button[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
   }
-  root.addEventListener('change',e=>{if(!e.target.matches('input[data-key]'))return;const state=read();state[e.target.dataset.key]=e.target.checked;save(state);render();});
+  root.addEventListener('change',e=>{if(!e.target.matches('input[data-key]'))return;save(PBGuidance.change(read(),e.target.dataset.key,e.target.checked?'revisado':'pendiente'));render();});
   root.querySelector('.pb-cal-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(b){filter=b.dataset.filter;render();}});
   root.querySelector('#pbCalendarPrint').addEventListener('click',()=>{filter='all';render();window.print();});
-  root.querySelector('#pbCalendarReset').addEventListener('click',()=>{if(!confirm('¿Desmarcar los siete bloques de la ruta?'))return;const state=read();tasks.forEach(t=>state[t.key]=false);save(state);filter='pending';render();});
+  root.querySelector('#pbCalendarReset').addEventListener('click',()=>{if(!confirm('¿Desmarcar los siete bloques de la ruta?'))return;save(tasks.reduce((state,t)=>PBGuidance.change(state,t.key,'pendiente'),read()));filter='pending';render();});
   window.addEventListener('storage',e=>{if(e.key===progressKey)render()});
   render();
-})();
+};
+window.PBRenderCalendar(document.getElementById('pbCalendarApp'));

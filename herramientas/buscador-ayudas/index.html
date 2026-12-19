@@ -231,7 +231,7 @@ body.pb-aid-results-view #resultados{margin-top:26px}
       <div class="pb-aid-result-actions"><button type="button" id="pbAidEdit" class="pb-aid-edit">← Modificar respuestas</button></div>
       <h2 id="resultadosTitulo">Estas son las ayudas que debes revisar</h2>
       <div id="resumen" class="sim-summary"></div>
-      <div id="listaResultados" class="sim-list"></div><aside class="pb-buy-crosslink" aria-label="Preparativos del bebé" style="margin:24px 0;padding:16px 18px;border:1px solid #e5e8f1;border-radius:13px;background:#fafbff"><strong style="display:block;margin-bottom:6px">Preparativos sin comprar de más</strong><p style="margin:0;line-height:1.8;font-size:.9rem"><a href="/preparativos-bebe/que-comprar-antes-de-nacer/">Lista mínima antes de nacer</a> · <a href="/preparativos-bebe/mejor-carrito-bebe/">Carritos por presupuesto</a> · <a href="/preparativos-bebe/mejor-silla-coche-bebe/">Sillas de coche i-Size</a></p></aside><details id="simMore" style="display:none;margin-top:16px;padding:13px 16px;background:#f1f2ff;border:2px solid #bec5fc;border-radius:14px"><summary style="cursor:pointer;font-weight:800;color:#3946a0">Ver otras ayudas que también conviene comprobar</summary><div id="simOther" class="sim-list" style="margin-top:12px"></div></details>
+      <div id="pbSaveAid"></div><div id="listaResultados" class="sim-list"></div><aside class="pb-buy-crosslink" aria-label="Preparativos del bebé" style="margin:24px 0;padding:16px 18px;border:1px solid #e5e8f1;border-radius:13px;background:#fafbff"><strong style="display:block;margin-bottom:6px">Preparativos sin comprar de más</strong><p style="margin:0;line-height:1.8;font-size:.9rem"><a href="/preparativos-bebe/que-comprar-antes-de-nacer/">Lista mínima antes de nacer</a> · <a href="/preparativos-bebe/mejor-carrito-bebe/">Carritos por presupuesto</a> · <a href="/preparativos-bebe/mejor-silla-coche-bebe/">Sillas de coche i-Size</a></p></aside><details id="simMore" style="display:none;margin-top:16px;padding:13px 16px;background:#f1f2ff;border:2px solid #bec5fc;border-radius:14px"><summary style="cursor:pointer;font-weight:800;color:#3946a0">Ver otras ayudas que también conviene comprobar</summary><div id="simOther" class="sim-list" style="margin-top:12px"></div></details>
       <div id="simAI" class="sim-ai">
         <h3>¿Quieres entender mejor el resultado?</h3>
         <p>Puedes pasar este resumen a PapelesIA para que te lo explique. La IA no modifica qué ayudas aparecen en el simulador.</p>
@@ -444,7 +444,7 @@ body.pb-aid-results-view #resultados{margin-top:26px}
       const items = calcular(datos);
     ultimaSimulacion = { version:1, generatedAt:new Date().toISOString(), ...datos, candidates:items.map(x => x.id) };
     try { sessionStorage.setItem('papelesbebe_simulador_ayudas_v1', JSON.stringify(ultimaSimulacion)); } catch(e) {}
-    window.dispatchEvent(new CustomEvent('papelesbebe:simulacion-ayudas',{detail:ultimaSimulacion}));
+    window.dispatchEvent(new CustomEvent('papelesbebe:simulacion-ayudas',{detail:{...ultimaSimulacion, guias:items.map(({titulo,href})=>({titulo,href}))}}));
     render(items, datos);
     });
   });
@@ -459,7 +459,7 @@ body.pb-aid-results-view #resultados{margin-top:26px}
 })();
 </script>
 <script src="/papelesia.js"></script>
-<script src="/plan-familiar.js"></script><script src="/pb-territory.js?v=3" defer></script><script src="/herramientas/buscador-ayudas/exportar-lista.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script>
+<script src="/plan-familiar.js?v=6" defer></script><script src="/herramientas/plan-compartido.js?v=1" defer></script><script src="/pb-territory.js?v=3" defer></script><script src="/herramientas/buscador-ayudas/exportar-lista.js?v=20261020-1" defer></script><script src="/analytics.js" defer></script>
 <script id="pb-ux22-wizard">
 (() => {
 const form=document.getElementById('simuladorForm');

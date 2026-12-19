@@ -82,8 +82,12 @@ window.PBPlan = (() => {
     } catch (_) { return false; }
   }
 
-  function saveAnswers(data) {
+  // Los formularios antiguos solo conocen una parte del perfil.
+  function saveAnswers(patch) {
     const previous = savedAnswers();
+    const data = {...previous, ...patch};
+    if (data.fechaNacimiento) delete data.fechaPrevista;
+    if (data.monoparental !== false) delete data.numerosa;
     try {
       localStorage.setItem(regionKey, regionId(data.comunidad));
       localStorage.setItem(answersKey, JSON.stringify(data));
@@ -92,10 +96,10 @@ window.PBPlan = (() => {
     } catch (_) { return false; }
   }
 
-  function validDate(value) {
+  function validDate(value, allowFuture = false) {
     if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const date = new Date(value + 'T00:00:00');
-    return date <= new Date() && date.getDate() === Number(value.slice(-2));
+    return (allowFuture || date <= new Date()) && date.getDate() === Number(value.slice(-2));
   }
 
   function answers() {
@@ -109,6 +113,30 @@ window.PBPlan = (() => {
       nacimientoMultiple: yesNo(data.nacimientoMultiple),
       discapacidadProgenitor: yesNo(data.discapacidadProgenitor)
     };
+  }
+
+  // Una previsión sigue siendo una previsión hasta que se confirme el nacimiento.
+  function family() {
+    const data = savedAnswers();
+    const profile = answers();
+    const familia = profile.monoparental === true ? 'monoparental' :
+      profile.monoparental === false ? (data.numerosa ? 'numerosa' : 'general') : '';
+    const fechaPrevista = !profile.fechaNacimiento && validDate(data.fechaPrevista, true) ? data.fechaPrevista : '';
+    return {...profile, familia, fechaPrevista};
+  }
+
+  function updateFamily(changes, tool, summary) {
+    const patch = {comunidad: answers().comunidad, ...changes};
+    if ('familia' in patch) {
+      patch.monoparental = patch.familia ? patch.familia === 'monoparental' : null;
+      patch.numerosa = patch.familia === 'numerosa';
+      delete patch.familia;
+    }
+    if (tool) {
+      const results = savedAnswers().resultados;
+      patch.resultados = {...results, [tool]: summary};
+    }
+    return saveAnswers(patch);
   }
 
   function nextStep(data) {
@@ -128,12 +156,24 @@ window.PBPlan = (() => {
       const workspaceKey = 'papelesbebe_workspace_v1';
       let workspace;
       try { workspace = JSON.parse(localStorage.getItem(workspaceKey)); } catch (_) {}
-      if (workspace?.progress) {
+      if (workspace && typeof workspace === 'object') {
+        if (includeDocuments) {
+          for (const slug of ['buscador-ayudas','calendario-primeros-90-dias','calculadora-permiso-nacimiento']) {
+            const fields = workspace.tools?.['/herramientas/'+slug+'/']?.fields;
+            if (fields && typeof fields === 'object') {
+              for (const field of ['fecha','tipo','comunidad','laboral','familia']) delete fields[field];
+            }
+          }
+        }
         delete workspace.progress;
         localStorage.setItem(workspaceKey, JSON.stringify(workspace));
       }
       // Solo el panel que avisa de la eliminación de las marcas de documentos puede borrarlas.
       if (includeDocuments) {
+        try {
+          sessionStorage.removeItem('papelesbebe_shared_context_v1');
+          sessionStorage.removeItem('papelesbebe_simulador_ayudas_v1');
+        } catch (_) {}
         localStorage.removeItem('pb_guarderia_v1');
         localStorage.removeItem('pb_familia_numerosa_v1');
         localStorage.removeItem(trackingKey);
@@ -147,7 +187,7 @@ window.PBPlan = (() => {
     } catch (_) { return false; }
   }
 
-  return { trackingKey, regionKey, answersKey, progressKey, regions, getRegion, setRegion, saveAnswers, aidIds, setAidProgress,
+  return { family, updateFamily, results: () => savedAnswers().resultados || {}, trackingKey, regionKey, answersKey, progressKey, regions, getRegion, setRegion, saveAnswers, aidIds, setAidProgress,
     hasAnswers: () => Object.keys(savedAnswers()).length > 0,
     regionName: value => names.get(regionId(value)) || '', answers, nextStep, clear };
 })();

@@ -108,8 +108,22 @@
         '<label><input type="checkbox" value="' + p.id + '"' + (ready.includes(p.id) ? ' checked' : '') + '> Ya lo tengo</label>') +
         '</details>').join('') +
       '<p><a href="/herramientas/#biblioteca">Preparar un documento editable →</a></p><p><a href="/documentos-tramites-bebe/#prepara">Elegir gestiones y revisar la carpeta →</a></p>';
+    if (panel) {
+      for (const [id, doc] of Object.entries(PBDocuments.data)) {
+        const marks = PBDocuments.checked(id);
+        if (!marks.length) continue;
+        const pending = PBDocuments.items(id).filter(([key]) => !marks.includes(key));
+        const line = document.createElement('p');
+        const link = document.createElement('a');
+        link.href = '/documentos-tramites-bebe/?tramite=' + id;
+        link.textContent = doc.title + ' · ' + (pending.length ? pending.length + ' por preparar' : 'Lista completa');
+        line.append(link);
+        folder.append(line);
+      }
+    }
   }
   showFolder();
+  window.addEventListener('familiaActualizada', showFolder);
   window.addEventListener('pageshow', showFolder);
   window.addEventListener('storage', showFolder);
   if (panel) {

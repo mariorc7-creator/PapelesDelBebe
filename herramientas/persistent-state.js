@@ -51,10 +51,17 @@
     try { return new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(iso)); } catch (_) { return ''; }
   }
 
+  function managedByPlan(el) {
+    if (el.closest('#pbFamilyForm')) return true;
+    return ['fecha','tipo','laboral','familia'].includes(el.id) &&
+      document.querySelector('script[src^="/herramientas/plan-compartido.js"]');
+  }
+
   function collectAllowedFields(root=document) {
     const data = {};
     root.querySelectorAll('input,select').forEach(el => {
       const key = el.name || el.id;
+      if (managedByPlan(el)) return;
       if (key === 'comunidad' && window.PBPlan) return;
       if (!ALLOWED.has(key)) return;
       if (el.type === 'radio') {
@@ -71,10 +78,12 @@
   function restoreAllowedFields(toolState) {
     if (!toolState || !toolState.fields) return;
     Object.entries(toolState.fields).forEach(([key,value]) => {
-      if (key === "comunidad" && window.PBPlan) return;
+      if (key === "comunidad" && window.PBPlan &&
+          (!document.getElementById('formTs') || PBPlan.getRegion())) return;
       if (!ALLOWED.has(key)) return;
       const nodes = [...document.querySelectorAll(`[name="${CSS.escape(key)}"],#${CSS.escape(key)}`)];
       nodes.forEach(el => {
+        if (managedByPlan(el)) return;
         if (el.type === 'checkbox') {
           el.checked = !!value;
         } else if (el.type === 'radio') {
@@ -145,6 +154,7 @@
   function captureQueryResult() {
     const path = location.pathname;
     if (!path.startsWith('/api/calcular-permiso')) return;
+    if (!location.search) return;
     const params = new URLSearchParams(location.search);
     const state = read();
     const toolPath = '/herramientas/calculadora-permiso-nacimiento/';
@@ -167,6 +177,7 @@
     if (!TOOL_LABELS[path] || path === '/mi-panel/' || path === '/herramientas/que-me-falta/') return;
     const form = document.querySelector('form');
     if (!form || document.querySelector('.pb-autosave-note')) return;
+    if (document.querySelector('script[src^="/herramientas/plan-compartido.js"]')) return;
     const note = document.createElement('div');
     note.className = 'pb-autosave-note';
     note.innerHTML = '<span aria-hidden="true">✓</span><div><strong>Puedes continuar mañana</strong><small>Guardamos en este navegador las opciones administrativas básicas. Los datos de circunstancias especiales no se conservan. Al generar un resultado, las respuestas del formulario se envían para calcularlo.</small></div>';

@@ -15,7 +15,7 @@ PAGE='''<!doctype html><html><head><title>Andalucía</title>
 <link rel="canonical" href="https://www.papelesdelbebe.es/comunidades/andalucia/">
 </head><body><header></header><main><h1>Andalucía</h1><section id="ayudas"><a href="/ayudas/">Ayudas</a></section></main><footer></footer></body></html>'''
 PATH="comunidades/andalucia/index.html"
-def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False, technical_tools=False):
+def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False, technical_tools=False, technical_panel=False):
     with TemporaryDirectory() as temp:
         root=Path(temp)
         file=root / PATH
@@ -28,7 +28,7 @@ def inspect(html=PAGE, previous=PAGE, files=None, technical_api=False, technical
                 return previous
             raise AssertionError(args)
         with patch.object(batch,"git",fake_git):
-            return batch.inspect_batch(BASE,root,technical_api,technical_tools)
+            return batch.inspect_batch(BASE,root,technical_api,technical_tools,technical_panel=technical_panel)
 class BatchCheckTests(unittest.TestCase):
     def test_valid_batch_still_does_not_authorize_publication(self):
         r=inspect(PAGE.replace("Andalucía</h1>","Ayudas Andalucía</h1>"))
@@ -86,6 +86,16 @@ class BatchCheckTests(unittest.TestCase):
         for path in ("vercel.json","robots.txt","sitemap.xml","global-ui.js","style.css"):
             with self.subTest(path=path):
                 self.assertFalse(inspect(files=[path],technical_api=True)["technical_checks_passed"])
+
+    def test_panel_scope(self):
+        assets = list(batch.PANEL_ASSETS)
+        result = inspect(files=assets, technical_panel=True)
+        self.assertTrue(result['technical_checks_passed'])
+        self.assertFalse(result['production_deploy_authorized'])
+        self.assertFalse(inspect(files=assets, technical_api=True)['technical_checks_passed'])
+        for path in (PATH, 'global-ui.js', 'vercel.json', 'datos/ayudas-oficiales-verificadas.js'):
+            with self.subTest(path=path):
+                self.assertFalse(inspect(files=assets+[path], technical_panel=True)['technical_checks_passed'])
 
     def test_tools_scope(self):
         assets = list(batch.TOOLS_ASSETS)
