@@ -16,6 +16,10 @@ const app = http.createServer(async (req, res) => {
   const handler = apis.get(url.pathname);
   if (handler) {
     req.query = Object.fromEntries(url.searchParams);
+    if (req.method === 'POST') {
+      req.body = '';
+      for await (const chunk of req) req.body += chunk;
+    }
     res.status = code => { res.statusCode = code; return res; };
     res.send = html => res.end(html);
     return handler(req, res);
@@ -43,6 +47,7 @@ const result = '/api/calcular-permiso?tipo=general&fecha=2026-12-01&objetivo=vol
     for (const viewport of [{ width:1366,height:768 },{ width:390,height:844 }]) {
       const expected = viewport.width > 1024 ? '0.85' : '1';
       const page = await browser.newPage({ viewport });
+      await page.addInitScript(()=>localStorage.setItem('papelesbebe_analytics_consent','rejected'));
       await page.route('**/*', route => route.request().url().startsWith(origin + '/') ? route.continue() : route.abort());
       const open = async u => assert.equal((await page.goto(origin+u)).status(), 200, u);
       for (const u of [permit, aid, calendar, health, result]) {
@@ -63,7 +68,7 @@ const result = '/api/calcular-permiso?tipo=general&fecha=2026-12-01&objetivo=vol
         await page.locator('#pb-vac').fill(String(vac));
         await page.locator('#pb-lac').fill(String(lac));
         await page.locator('#pb-calc-family').click();
-        assert.match(await page.locator('#pb-family-result').innerText(), new RegExp('acumulada: '+date+' de enero de 2027'), [vac,lac]);
+        assert.match(await page.locator('#pb-family-result').innerText(), new RegExp('Vuelta estimada de P1 · '+date+' ene 2027'), [vac,lac]);
       }
       await open('/herramientas/');
       const search = page.locator('#pbToolSearch');
@@ -75,7 +80,7 @@ const result = '/api/calcular-permiso?tipo=general&fecha=2026-12-01&objetivo=vol
       await page.getByRole('button',{name:'Regalos y recuerdos',exact:true}).click();
       assert.equal(await page.locator('.catalogue-card:visible').count(),5);
       await page.getByRole('button',{name:'Todas',exact:true}).click();
-      assert.equal(await page.locator('.catalogue-card:visible').count(),13);
+      assert.equal(await page.locator('.catalogue-card:visible').count(),await page.locator('.catalogue-card').count());
       await page.locator('[data-tool="sanitaria"] button').click();
       await page.reload();
       await page.getByRole('button',{name:/^Favoritas/}).click();
@@ -85,6 +90,68 @@ const result = '/api/calcular-permiso?tipo=general&fecha=2026-12-01&objetivo=vol
       assert.equal(await page.locator('#pbSiteSearchInput').isVisible(),true);
       await page.locator('#pbSiteSearchInput').fill('deducción nacimiento La Rioja');
       await page.locator('#pbSiteSearchResults a[href="/deduccion-nacimiento-la-rioja/"]').waitFor({state:'visible'});
+      await open('/mi-panel/');
+      await page.evaluate(() => {
+        localStorage.setItem(PBPlan.answersKey, JSON.stringify({comunidad:'Galicia', legado:42}));
+        localStorage.setItem(PBPlan.progressKey, JSON.stringify({registro:true, estados:{registro:'finalizado'}}));
+        localStorage.setItem('papelesbebe_document_checklist_v1', JSON.stringify({ss:['0']}));
+      });
+      await page.reload();
+      await page.locator('#pbFamily summary').click();
+      const family = page.locator('#pbFamilyForm');
+      await family.locator('[name=familia]').selectOption('monoparental');
+      await family.locator('[name=situacionLaboral]').selectOption('autonomo');
+      await family.locator('[name=tipo]').selectOption('fechaPrevista');
+      await family.locator('[name=fecha]').fill('2026-01-01');
+      await family.locator('button').click();
+      assert.equal(await page.evaluate(() => PBPlan.answers().fechaNacimiento), '');
+      await open(permit);
+      assert.equal(await page.inputValue('#fecha'), '2026-01-01');
+      await open('/herramientas/calendario-primeros-90-dias/');
+      assert.equal(await page.inputValue('#fecha'), '');
+      await page.fill('#fecha','2025-12-01');
+      await page.click('form[action="/api/calendario-90-dias"] button[type=submit]');
+      await page.getByRole('button',{name:'Guardar en Mi Panel',exact:true}).click();
+      assert.equal(new URL(page.url()).search, '');
+      await page.click('#pbTasks input[data-key="seguridad-social"]');
+      await open(permit);
+      assert.equal(await page.inputValue('#fecha'), '2025-12-01');
+      assert.equal(await page.inputValue('#tipo'), 'mono');
+      assert.equal(await page.inputValue('#gc-birth'), '2025-12-01');
+      await page.click('#pbPermitNext');
+      await page.click('#pbPermitNext');
+      await page.click('#pbPermitSubmit');
+      await page.click('#pbSavePermit button');
+      await open(aid);
+      assert.equal(await page.inputValue('#comunidad'), 'Galicia');
+      assert.equal(await page.inputValue('#familia'), 'monoparental');
+      assert.equal(await page.inputValue('#laboral'), 'autonomo');
+      await page.selectOption('#comunidad','Aragón');
+      for (let i=0;i<3;i++) await page.click('.pb-wizard-next');
+      await page.check('#ninguna');
+      await page.click('#simuladorForm button[type=submit]');
+      await page.waitForSelector('#pbSaveAid button');
+      assert.equal(await page.evaluate(() => PBPlan.answers().comunidad), 'Galicia');
+      await page.click('#pbSaveAid button');
+      await open('/mi-panel/');
+      assert.equal(await page.inputValue('#pbPanelRegion'), 'aragon');
+      assert.equal(await page.isChecked('#panel-step-seguridad-social'),true);
+      assert.match(await page.innerText('#pbPermitSummary'), /32 semanas/);
+      assert.match(await page.innerText('#pbCalendarSummary'), /01.12.2025/);
+      assert.match(await page.innerText('#pbAidSummary'), /Aragón/);
+      assert.ok(await page.locator('#pbAidLinks a').count() > 0);
+      assert.match(await page.textContent('#carpetaPanel'), /por preparar/);
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem(PBPlan.answersKey)).legado),42);
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem(PBPlan.progressKey)).estados.registro),'finalizado');
+      assert.deepEqual(await page.evaluate(() => PBDocuments.checked('ss')),['0']);
+      await page.locator('#pbFamily summary').click();
+      await page.setViewportSize({width:320,height:720});
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      page.once('dialog', d=>d.accept());
+      await page.click('#pbClearPlan');
+      assert.deepEqual(await page.evaluate(() => PBPlan.results()), {});
+      await open(permit);
+      assert.equal(await page.inputValue('#fecha'), '');
       await page.close();
       console.log('Herramientas OK:',viewport.width);
     }
