@@ -8,6 +8,7 @@ on:
       - 'vercel.json'
       - 'datos/ayudas-oficiales-verificadas.js'
       - 'observatorio/observatorio.js'
+      - 'herramientas/plan-compartido.js'
       - 'scripts/build-static.cjs'
       - 'scripts/batch_release_check.py'
       - 'scripts/test_batch_release_check.py'
@@ -56,6 +57,16 @@ jobs:
             python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --territorial-hubs
           elif printf '%s\n' "$changed" | grep -Fxq 'territorial-illustrations.css'; then
             python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --territorial-images
+          elif printf '%s\n' "$changed" | grep -Fxq 'herramientas/plan-compartido.js'; then
+            python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-panel
+            python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v
+            node --test tests/*.test.cjs
+            for file in observatorio/observatorio.js datos/ayudas-oficiales-verificadas.js herramientas/catalogo.js; do
+              node --check "$file"
+            done
+            while IFS= read -r file; do
+              if [[ "$file" == *.js ]]; then node --check "./$file"; fi
+            done <<< "$changed"
           elif printf '%s\n' "$changed" | grep -Exq 'datos/ayudas-oficiales-verificadas\.js|observatorio/observatorio\.js|observatorio/index\.html|herramientas/buscador-ayudas/index\.html'; then
             python scripts/batch_release_check.py --base "$BASE_SHA" --output /tmp/batch-release-report.json --technical-api
             python -m unittest discover -s scripts -p 'test_superagente_api_catalog.py' -v

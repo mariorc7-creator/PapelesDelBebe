@@ -103,6 +103,21 @@ TOOLS_PAGES = frozenset({
     'herramientas/calendario-primeros-90-dias/index.html',
     'documentos-tramites-bebe/index.html',
 })
+PANEL_ASSETS = frozenset({
+    'api/calcular-permiso.js', 'api/calendario-90-dias.js',
+    'documentos-tramites-bebe/prepara.js',
+    'herramientas/calendario-primeros-90-dias/calendario-valor.js',
+    'herramientas/persistent-state.js', 'herramientas/plan-compartido.js',
+    'herramientas/shared-context.js', 'mi-panel/orientacion.js',
+    'mi-panel/panel-lista.js', 'plan-familiar.js',
+    'preparador-tarjeta-sanitaria/entrada-rapida.js',
+})
+PANEL_PAGES = frozenset({
+    'mi-panel/index.html', 'herramientas/buscador-ayudas/index.html',
+    'herramientas/calculadora-permiso-nacimiento/index.html',
+    'herramientas/calendario-primeros-90-dias/index.html',
+    'preparador-tarjeta-sanitaria/index.html', 'privacidad/index.html',
+})
 DIRECTORY_STYLESHEET = 'directorios-familias.css'
 DIRECTORY_PHOTOS = frozenset({
     'tramites-bebe/portada.webp',
@@ -120,20 +135,25 @@ TERRITORIAL_IMAGE_STYLESHEET = "territorial-illustrations.css"
 TERRITORIAL_IMAGE_PAGES = frozenset(route + "index.html" for route in GALLERIES)
 
 
-def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, territorial_images=False, territorial_hubs=False):
+def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, territorial_images=False, territorial_hubs=False, technical_panel=False):
     if not re.fullmatch("[0-9a-f]{40}", base):
         raise ValueError("Use an immutable 40-character SHA for release baseline")
     changed = [line for line in git("diff", "--name-only", base, "HEAD", "--",root=root).splitlines() if line]
     problems = []
     pages = []
     directory_style_release = (
-        not any((technical_api, technical_tools, territorial_images, territorial_hubs))
+        not any((technical_api, technical_tools, territorial_images, territorial_hubs, technical_panel))
         and DIRECTORY_STYLESHEET in changed
         and DIRECTORY_PAGES.intersection(changed)
         and set(changed) <= DIRECTORY_PAGES | DIRECTORY_PHOTOS | {DIRECTORY_STYLESHEET, 'scripts/batch_release_check.py'}
     )
     if not changed:
         problems.append("Empty release: no changed files")
+    if technical_panel:
+        if 'herramientas/plan-compartido.js' not in changed:
+            problems.append('Missing panel integration module')
+        problems.extend(f'Panel integration cannot modify editorial page {p}' for p in changed
+                        if (p.endswith('/index.html') or p == 'index.html') and p not in PANEL_PAGES)
     if technical_api:
         unexpected = [p for p in changed if (p.endswith('/index.html') or p == 'index.html') and p not in API_INTEGRATION_PAGES]
         problems.extend(f'API integration cannot modify editorial page {p}' for p in unexpected)
@@ -147,6 +167,7 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, t
             if path in ("vercel.json", "sitemap.xml", "robots.txt") or path.endswith(".css") or path.endswith(".js"):
                 if not ((technical_api and path in API_INTEGRATION_ASSETS)
                         or (technical_tools and path in TOOLS_ASSETS)
+                        or (technical_panel and path in PANEL_ASSETS)
                         or (directory_style_release and path == DIRECTORY_STYLESHEET)
                         or (territorial_images and path == TERRITORIAL_IMAGE_STYLESHEET)
                         or (territorial_hubs and path == "regional-hubs.css")):
@@ -211,7 +232,7 @@ def inspect_batch(base, root=ROOT, technical_api=False, technical_tools=False, t
         "schema_version": 1,
         "mode": "read_only",
         "release_type": (
-            "territorial_hubs" if territorial_hubs else "territorial_images" if territorial_images else "tools_integration" if technical_tools
+            "panel_integration" if technical_panel else "territorial_hubs" if territorial_hubs else "territorial_images" if territorial_images else "tools_integration" if technical_tools
             else "api_integration" if technical_api else "editorial"
         ),
         "base_sha": base,
@@ -231,14 +252,15 @@ def main():
     p.add_argument("--base",required=True)
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--technical-panel", action="store_true", help="Panel integration with tools and aid catalog QA")
     p.add_argument("--technical-api", action="store_true", help="Narrow API integration scope; requires dedicated integration QA")
     p.add_argument("--technical-tools", action="store_true", help="Narrow tools scope; mandatory dedicated regression QA")
     p.add_argument("--territorial-images", action="store_true", help="Allow the gallery stylesheet and check territorial hub scope")
     p.add_argument("--territorial-hubs", action="store_true", help="Allow the territorial stylesheet with a hub-only HTML release")
     a=p.parse_args()
-    if sum((a.technical_api, a.technical_tools, a.territorial_images, a.territorial_hubs)) > 1:
+    if sum((a.technical_api, a.technical_tools, a.territorial_images, a.territorial_hubs, a.technical_panel)) > 1:
         p.error("Choose one technical scope")
-    report=inspect_batch(a.base,a.root,a.technical_api,a.technical_tools,a.territorial_images,a.territorial_hubs)
+    report=inspect_batch(a.base,a.root,a.technical_api,a.technical_tools,a.territorial_images,a.territorial_hubs,a.technical_panel)
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(f"Batch checked: {len(report['changed_pages'])} pages; {len(report['problems'])} problems. No deployment.")
