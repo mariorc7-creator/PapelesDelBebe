@@ -45,16 +45,23 @@ module.exports = (html,rel)=>{
   const labels={hospital:'Preparar la salida del hospital',empresa:'Redactar un mensaje a la empresa',consulta:'Consultar una solicitud',cita:'Preparar la lista para la cita'};
   const where=health?'el centro de salud':family?'la oficina de familias de '+(region?.name||'tu comunidad'):census?'el padrón de tu ayuntamiento':identity?'la oficina de expedición':hospital?'el Registro Civil':fiscal?'la oficina tributaria competente':permit?'un centro del INSS para la prestación':'el organismo que gestiona tu expediente';
   const title=ca?'Tràmit en línia':hub?region.routes[0].name:directory?'Punto de Acceso General':hospital?'Certificado de nacimiento':census?'Buscar el trámite municipal':'Consultar el trámite en línea';
-  const block=`<details class="pb-stuck">
+  const back=family?'#fn-panel':hub||route?'#mis-ayudas':health?'#seguimiento-tarjeta-sanitaria':census?'#seguimiento-padron':'';
+  const block=`<div class="pb-guide-actions">
+    <div class="pb-guide-links">
+      <a class="pb-primary-action" href="${target}">${ca?'Consulta en línia':hub?'Ver ayuda destacada':hospital?'Consultar certificado':directory?'Consultar servicios':census?'Buscar ayuntamiento':health?'Consultar sanidad':'Consultar requisitos'}</a>
+      <a href="/herramientas/#modelo-${model}${local}"><span class="pb-long-label">${ca?'Documents (castellà)':labels[model]}</span><span class="pb-short-label">${ca?'Documents':'Documentos'}</span></a>
+      <a href="/mi-panel/${back}">${ca?'El meu tauler':'Mi panel'}</a>
+    </div>
+    <details class="pb-stuck">
     <summary>${ca?'M’he encallat':'Me he atascado'}</summary>
     <p>${ca?'En línia, comprova els requisits i desa el justificant.':'En línea, comprueba los requisitos y guarda el justificante.'} <a href="${target}">${title} →</a></p>
     ${region?.slug==='galicia' && (family||hub||route)?'<p>Si la sede de la Xunta no responde, pide orientación en el 012 de Galicia.</p>':''}
     <p>${ca?'En persona, confirma amb l’organisme si cal cita i quins documents has de portar.':'En persona, consulta con '+where+' si ofrece atención presencial y exige cita. Lleva el justificante si ya hiciste la gestión.'} <a href="${hospital?justice:identity?target:office}">${ca?'Cercar oficines':hospital||identity?'Consultar cita previa':'Buscar oficinas'} →</a></p>
     <a href="/herramientas/#modelo-${model}${local}">${ca?(model==='cita'?'Preparar la cita (castellà)':'Consultar una sol·licitud (castellà)'):labels[model]} →</a>
     ${hub?`<a href="/herramientas/#biblioteca${local}">${ca?'Tots els documents (castellà)':'Todos los documentos editables'} →</a>`:''}
-  </details>`;
+  </details></div>`;
   html=html.replace('</head>','<link rel="stylesheet" href="/herramientas/atasco.css"></head>');
-  const intro=/<\/h1>\s*<p class="subtitle[^"]*">[\s\S]*?<\/p>/i;
+  const intro=/<\/h1>\s*<p(?:\s[^>]*)?>[\s\S]*?<\/p>/i;
   if (intro.test(html)) return html.replace(intro,match=>match+block);
-  return html.replace(/<\/main>/i,()=>block+'</main>');
+  return html.replace(/<\/h1>/i,match=>match+block);
 };

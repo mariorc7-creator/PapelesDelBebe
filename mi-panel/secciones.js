@@ -26,7 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
     show(a.hash);
     if (nav.getBoundingClientRect().top < 70) nav.scrollIntoView({block:'start'});
   });
-  const sync=()=>show(location.hash);
+  const sync=()=>{
+    show(location.hash);
+    if (location.hash==='#pbReminders') reminders.scrollIntoView();
+    if (location.hash==='#mis-ayudas') nav.scrollIntoView();
+  };
   window.addEventListener('popstate',sync);
   window.addEventListener('hashchange',sync);
   window.addEventListener('pageshow',sync);

@@ -86,7 +86,7 @@
     if (href === '/observatorio/') return p.startsWith('/observatorio/');
     if (href === '/preparativos-bebe/') return p.startsWith('/preparativos-bebe/');
     if (href === '/ayudas-nacimiento/') return p.startsWith('/ayuda') || p.startsWith('/familias-') || p.startsWith('/bono-') || p.startsWith('/tarxeta-') || p.startsWith('/deduccion-nacimiento-');
-    if (href === '/tramites-bebe/') return /(registro|seguridad-social|tarjeta-sanitaria|empadron|certificado|dni-bebe|pasaporte-bebe)/.test(p);
+    if (href === '/tramites-bebe/') return p==='/tramites-bebe/' || /(registro|seguridad-social|tarjeta-sanitaria|empadron|certificado|dni-bebe|pasaporte-bebe)/.test(p);
     if (href === '/guias-familias/') return p.startsWith('/guias-') || p.startsWith('/permiso-') || p.startsWith('/deduccion-maternidad');
     return p.startsWith(href);
   }
@@ -612,8 +612,14 @@
     const nav = document.createElement('nav');
     nav.id = 'pb-mobile-nav';
     nav.setAttribute('aria-label','Navegación móvil');
-    const items = [['/tramites-bebe/','✓','Trámites'],['/ayudas-nacimiento/','€','Ayudas'],['/herramientas/','◈','Herramientas'],['/guias-familias/','▤','Guías'],['/preparativos-bebe/','🧸','Preparativos']];
-    nav.innerHTML = items.map(([href,icon,label]) => `<a href="${href}"${activeSection(href) ? ' aria-current="page"' : ''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('');
+    const items = [
+      ['/tramites-bebe/','M4 6l2 2 3-4m3 2h8M4 13l2 2 3-4m3 2h8M4 20h16','Trámites'],
+      ['/ayudas-nacimiento/','M18 5a8 8 0 1 0 0 14M4 10h11M4 14h10','Ayudas'],
+      ['/herramientas/','M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z','Herramientas'],
+      ['/guias-familias/','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','Guías'],
+      ['/preparativos-bebe/','M4 8h16l1 13H3L4 8zm4 1V6a4 4 0 0 1 8 0v3','Preparativos']
+    ];
+    nav.innerHTML = items.map(([href,path,label]) => `<a href="${href}"${activeSection(href) ? ' aria-current="page"' : ''}><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>${label}</a>`).join('');
     document.body.appendChild(nav);
   }
 

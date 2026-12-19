@@ -55,12 +55,18 @@
     <h1 id="pbPanelTitle" tabindex="-1">Tus trámites del bebé</h1>
     <p id="pbFamilySummary">Guarda tu progreso en este navegador, sin registrarte.</p>
     <div class="pb-headrow progress-line" role="group" aria-label="Progreso del plan">
-      <strong id="progressText" role="status">0 de 7 pasos revisados</strong>
+      <strong id="progressText" role="status">0 de 7 pasos revisados</strong><span id="pbWaiting"></span>
     </div>
     <div class="track" role="progressbar" aria-label="Progreso de los trámites" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" id="progressTrack"><span id="progressFill"></span></div>
+    <a id="pbUpcoming" href="#pbReminders" hidden></a>
 
   </div>
-  <img class="pb-panel-photo" src="/mi-panel/portada.webp" width="768" height="512" alt="" decoding="async">
+  <div class="pb-next-card">
+    <strong id="pbNextLabel">Siguiente paso</strong>
+    <h2 id="pbNextTitle"></h2>
+    <p id="pbNextHint"></p>
+    <a class="pb-primary-action" id="pbNextAction" href="#moreSteps">Ver trámites →</a>
+  </div>
 </section>
 <nav id="panel-nav" aria-label="Secciones de Mi Panel" hidden>
 <a href="#moreSteps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M2 5l1.5 1.5L6 3.5M2 12l1.5 1.5L6 10.5M2 19l1.5 1.5L6 17.5"/></svg>Trámites</a>
@@ -116,7 +122,7 @@
 </dialog><footer><div class="footer-contenido"><div class="logo">Papeles del <span>Bebé</span></div><p>Menos papeleo. Más tiempo para tu bebé.</p></div></footer>
 <script src="/plan-familiar.js?v=5"></script>
 <script src="/documentos-tramites-bebe/documentos.js"></script>
-<script src="/mi-panel/orientacion.js"></script>
+<script src="/mi-panel/orientacion.js?v=8"></script>
 <script src="/documentos-tramites-bebe/prepara.js?v=3"></script>
 <script src="/mi-panel/recordatorios.js?v=4"></script>
-<script src="/mi-panel/panel-lista.js?v=5"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=6" defer></script><script src="/analytics.js" defer></script><script defer src="/mi-panel/secciones.js"></script></body></html>
+<script src="/mi-panel/panel-lista.js?v=9"></script><script src="/herramientas/calculadora-permiso-nacimiento/planificador-familiar.js?v=6" defer></script><script src="/analytics.js" defer></script><script defer src="/mi-panel/secciones.js?v=9"></script></body></html>

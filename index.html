@@ -498,6 +498,7 @@
   </footer>
 
 <script src="/plan-familiar.js"></script>
+<script src="/mi-panel/orientacion.js?v=8"></script>
   <script src="qa-fixes.js?v=20261011-3"></script>
   <script src="config.js"></script>
   <script src="papelesia.js"></script>
@@ -518,17 +519,25 @@
   function refreshPlan() {
     let progress;
     try { progress = JSON.parse(localStorage.getItem(PBPlan.progressKey)); } catch (_) {}
-    const keys = ['registro','seguridad-social','tarjeta-sanitaria','padron','prestacion','deduccion','ayudas'];
+    const keys = PBGuidance.steps.map(step=>step.key);
     const done = keys.filter(key => progress?.[key] === true).length;
     const active = done || keys.some(key => progress?.estados?.[key] || progress?.fechas?.[key]) || progress?.ayudasParciales?.length;
     const nav = resume.parentElement;
+    const region=select.value;
+    const question=document.getElementById('pbHomeQuestion');
+    const aids=document.getElementById('home-aids');
+    aids.href=region?'/comunidades/'+region+'/':'/ayudas-nacimiento/';
+    aids.textContent=region?'Ver ayudas de '+select.selectedOptions[0].textContent+' →':'Quiero ver mis ayudas →';
+    question.textContent=active?'Tu plan · '+done+' de 7 trámites revisados':'¿En qué momento estás?';
+    resume.classList.toggle('pb-resume-active',Boolean(active));
     const label = resume.querySelector('strong');
     label.textContent = active ? 'Continuar mi plan' : 'Organizar mis trámites';
     if (active) {
       nav.prepend(resume);
       resume.classList.add('has-plan');
       resume.href = '/mi-panel/';
-      hint.textContent = done + ' de 7 trámites revisados';
+      const {next,waiting}=PBGuidance.recommend(PBGuidance.steps,progress,PBPlan.answers());
+      hint.textContent = next ? (waiting.includes(next)?'En seguimiento · ':'Siguiente · ')+next.name : 'Todo revisado · Consultar el seguimiento';
       return;
     }
     nav.append(resume);

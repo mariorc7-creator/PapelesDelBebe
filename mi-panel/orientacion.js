@@ -1,5 +1,14 @@
 // Las recomendaciones son orientativas. Solo una acción de la familia cambia un estado.
 window.PBGuidance = (() => {
+  const steps = [
+    {key:'registro',name:'Inscripción del nacimiento',desc:'Comprueba que el nacimiento está inscrito en el Registro Civil.',href:'/registro-civil-bebe/?ruta=1'},
+    {key:'seguridad-social',docs:'ss',name:'Alta del bebé en la Seguridad Social',desc:'Revisa el reconocimiento de asistencia sanitaria del bebé.',href:'/alta-bebe-seguridad-social/?ruta=1'},
+    {key:'tarjeta-sanitaria',docs:'sanitaria',name:'Tarjeta sanitaria y pediatra',desc:'Solicita la tarjeta y comprueba la asignación del centro de salud.',href:'/tarjeta-sanitaria-bebe/?ruta=1'},
+    {key:'padron',name:'Empadronamiento',desc:'Comprueba si el padrón se ha gestionado o requiere solicitud.',href:'/empadronar-bebe/?ruta=1'},
+    {key:'prestacion',name:'Permiso y prestación por nacimiento',desc:'Consulta el permiso y la solicitud de prestación cuando corresponda.',href:'/permiso-nacimiento-cuidado-menor/?ruta=1'},
+    {key:'deduccion',name:'Deducciones familiares',desc:'Comprueba si puedes acceder a la deducción por maternidad.',href:'/deduccion-maternidad/?ruta=1'},
+    {key:'ayudas',name:'Ayudas por nacimiento',desc:'Revisa las ayudas y prestaciones que podrían encajar.',href:'/ayudas-nacimiento/?ruta=1'}
+  ];
   const labels = {
     pendiente: 'Pendiente', tramite: 'En trámite', espera: 'Esperando respuesta',
     revisado: 'Revisado', finalizado: 'Finalizado', 'no-aplica': 'No me corresponde'
@@ -30,6 +39,7 @@ window.PBGuidance = (() => {
     let age = '';
     if (days === 0) age = 'Nacimiento hoy';
     else if (days === 1) age = 'Nacimiento ayer';
+    else if (days !== null && days < 0) age = 'Nacimiento previsto';
     else if (days !== null && days <= 90) age = 'Hace ' + days + ' días que nació tu bebé';
     else if (days > 90) age = 'Nacimiento en ' + new Date(profile.fechaNacimiento+'T12:00:00')
       .toLocaleDateString('es-ES', {month:'long',year:'numeric'});
@@ -156,5 +166,5 @@ window.PBGuidance = (() => {
     }
     return step.desc;
   }
-  return {labels, status, change, summary, followUp, alternatives, problems, recommend, suggestions, describe};
+  return {steps, labels, status, change, summary, followUp, alternatives, problems, recommend, suggestions, describe};
 })();

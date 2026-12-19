@@ -1,7 +1,7 @@
 # Papeles del Bebé · Guía de implementación
 
-**Última revisión** · 18 de diciembre de 2026<br>
-**Siguiente entrega** · [07. Ayudas por municipio](#07-ayudas-por-municipio)
+**Última revisión** · 19 de diciembre de 2026<br>
+**Fase 1** · [Entregas 08 a 12](#fase-1)
 **Objetivo** · Una familia debe poder averiguar qué le toca, preparar lo necesario y retomar la gestión en el mismo navegador sin volver a contar su caso.
 
 > **Primera demostración que queremos conseguir**  
@@ -32,8 +32,7 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 | ☑ | 03 · Semanas 3–4 | Sigue cada ayuda por separado y sabe cómo responder si falta algo. | 01 para los avisos personales. |
 | ☑ | 04 · Semanas 4–5 | Resuelve una renovación o localiza el carné correcto. | 01 y fuentes territoriales vigentes. |
 | ☑ | 05 · Semanas 6–8 | Compara días de cobertura hasta la guardería y prepara una propuesta para la empresa. | Revisar el trabajo existente en la calculadora. |
-| ☐ | 06 · Semanas 9–10 | Encuentra las herramientas por necesidad y obtiene documentos editables. | Las primeras rutas ya probadas. |
-| ☐ | 07 · Semanas 11–13 | Consulta ayudas de su municipio y retoma las que ha guardado. | 03 y un proceso de revisión de convocatorias. |
+| ☑ | 06 · Semanas 9–10 | Encuentra las herramientas por necesidad y obtiene documentos editables. | Las primeras rutas ya probadas. |
 
 ## 01. Mis próximos recordatorios
 
@@ -116,14 +115,17 @@ Las semanas son orientativas. Cada entrega se puede dividir en varios cambios pe
 
 **Listo cuando** una familia encuentra la misma herramienta desde la guía y desde el catálogo, obtiene el documento sin registro y puede volver al panel sin repetir su territorio.
 
-## 07. Ayudas por municipio
+## Fase 1
 
-- [ ] Elegir tres municipios piloto con fuentes oficiales mantenibles. Si un código postal admite varias localidades, pedir confirmación. Ofrecer la sede municipal cuando la cobertura esté pendiente.
-- [ ] Registrar organismo, convocatoria, requisitos, compatibilidades, cuantía, fechas de apertura y cierre, plazo individual, fuente, responsable y próxima revisión. Distinguir pagos, deducciones y beneficios en especie.
-- [ ] Mostrar qué falta por comprobar. Si una convocatoria caduca o falta evidencia de vigencia, retirar el mensaje «Solicitar ahora» y conservar la vía de consulta.
-- [ ] Probar una convocatoria abierta, una cerrada y un municipio sin verificar. Ampliar gradualmente hasta 20 localidades si se mantiene la revisión.
+La entrega 07 se excluye por decisión del proyecto. Se mantienen las guías publicadas.
 
-**Listo cuando** el resultado distingue «sin información verificada» de «convocatoria cerrada», evita sumar importes incompatibles y permite guardar la ayuda sin prometer su concesión.
+| Entrega | Alcance |
+| --- | --- |
+| 08 | Componentes compartidos, tipografía, colores, espaciado y foco visible. |
+| 09 | Resumen en Mi Panel con progreso, recordatorios y acción recomendada. |
+| 10 | Portada adaptada al progreso y a la comunidad seleccionada. |
+| 11 | Accesos comunes en guías, documentos y alternativas de gestión. |
+| 12 | Navegación móvil y revisión de recorridos con teclado y en pantallas pequeñas. |
 
 ## Cómo comprobar cada entrega
 
@@ -180,3 +182,4 @@ Medir, con consentimiento cuando proceda, cuántas personas empiezan y terminan 
 | 18/12/2026 | 04 · Familia numerosa | 19 territorios | [Canales oficiales](../scripts/familia-numerosa.json) y [prueba de recorridos](../scripts/qa-familia-numerosa.py). Para volver a la versión anterior, restaurar c71fe6a sin limpiar los datos locales. |
 | 18/12/2026 | 05 · ¿Llegamos a la guardería? | 19 territorios | [Reglas y fuentes](guarderia.md) y [prueba del planificador](../scripts/qa-guarderia.py). |
 | 18/12/2026 | 06 · Portada, catálogo y biblioteca | 19 territorios | [Pruebas](../scripts/qa-biblioteca.py). Cuatro borradores editables sin persistir el texto. Pendiente la revisión especializada de los modelos adicionales. |
+| 19/12/2026 | 08–12 · Fase 1 | Implementada en rama de revisión | [Pruebas de portada, panel y guías](../scripts/qa-fase1.py). Las preferencias y estados mantienen sus claves. Para revertir, restaurar la versión 4e8e09a sin borrar el almacenamiento. |

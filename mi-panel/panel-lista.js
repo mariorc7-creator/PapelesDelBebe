@@ -5,15 +5,7 @@
   const clearPlan = document.getElementById('pbClearPlan');
   const selectRegion=document.getElementById('pbPanelRegion');
   const healthByRegion={"andalucia":"/tarjeta-sanitaria-bebe-andalucia/?ruta=1","aragon":"/tarjeta-sanitaria-bebe-aragon/?ruta=1","asturias":"/tarjeta-sanitaria-bebe-asturias/?ruta=1","canarias":"/tarjeta-sanitaria-bebe-canarias/?ruta=1","cantabria":"/tarjeta-sanitaria-bebe-cantabria/?ruta=1","castilla-la-mancha":"/tarjeta-sanitaria-bebe-castilla-la-mancha/?ruta=1","castilla-y-leon":"/tarjeta-sanitaria-bebe-castilla-y-leon/?ruta=1","cataluna":"/tarjeta-sanitaria-bebe-cataluna/?ruta=1","ceuta":"/comunidades/ceuta/#tarjeta-sanitaria","comunidad-de-madrid":"/tarjeta-sanitaria-bebe-madrid/?ruta=1","comunidad-valenciana":"/tarjeta-sanitaria-bebe-comunitat-valenciana/?ruta=1","extremadura":"/tarjeta-sanitaria-bebe-extremadura/?ruta=1","galicia":"/tarjeta-sanitaria-bebe-galicia/?ruta=1","islas-baleares":"/tarjeta-sanitaria-bebe-baleares/?ruta=1","la-rioja":"/tarjeta-sanitaria-bebe-la-rioja/?ruta=1","melilla":"/comunidades/melilla/#tarjeta-sanitaria","navarra":"/tarjeta-sanitaria-bebe-navarra/?ruta=1","pais-vasco":"/tarjeta-sanitaria-bebe-pais-vasco/?ruta=1","region-de-murcia":"/tarjeta-sanitaria-bebe-murcia/?ruta=1"};
-  const steps = [
-    {key:'registro',name:'Inscripción del nacimiento',desc:'Comprueba que el nacimiento está inscrito en el Registro Civil.',href:'/registro-civil-bebe/?ruta=1'},
-    {key:'seguridad-social',docs:'ss',name:'Alta del bebé en la Seguridad Social',desc:'Revisa el reconocimiento de asistencia sanitaria del bebé.',href:'/alta-bebe-seguridad-social/?ruta=1'},
-    {key:'tarjeta-sanitaria',docs:'sanitaria',name:'Tarjeta sanitaria y pediatra',desc:'Solicita la tarjeta y comprueba la asignación del centro de salud.',href:'/tarjeta-sanitaria-bebe/?ruta=1'},
-    {key:'padron',name:'Empadronamiento',desc:'Comprueba si el padrón se ha gestionado o requiere solicitud.',href:'/empadronar-bebe/?ruta=1'},
-    {key:'prestacion',name:'Permiso y prestación por nacimiento',desc:'Consulta el permiso y la solicitud de prestación cuando corresponda.',href:'/permiso-nacimiento-cuidado-menor/?ruta=1'},
-    {key:'deduccion',name:'Deducciones familiares',desc:'Comprueba si puedes acceder a la deducción por maternidad.',href:'/deduccion-maternidad/?ruta=1'},
-    {key:'ayudas',name:'Ayudas por nacimiento',desc:'Revisa las ayudas y prestaciones que podrían encajar.',href:'/ayudas-nacimiento/?ruta=1'}
-  ];
+  const steps = guidance.steps;
   function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{};}catch(_){return {};}}
 
   const publicHref = path => {
@@ -178,6 +170,9 @@
     const expanded = dateList.querySelector('details')?.open;
     dateList.replaceChildren();
     const upcoming = list.filter(entry => !entry.past);
+    const upcomingLink=byId('pbUpcoming');
+    upcomingLink.hidden=!upcoming.length;
+    upcomingLink.textContent=upcoming.length?'Próximo recordatorio · '+dates.format(upcoming[0].value,{month:'short'})+' →':'';
     if (upcoming.length) dateList.append(reminderItem(upcoming[0],true));
     if (upcoming.length > 1) {
       const rest = el('details');
@@ -243,7 +238,19 @@
     state=read();
     const profile=PBPlan.answers();
     const total=steps.filter(s=>state[s.key]===true).length;
-    const {next}=guidance.recommend(steps,state,profile);
+    const {next,waiting}=guidance.recommend(steps,state,profile);
+    const today = new Date();
+    byId('pbFamilySummary').textContent=guidance.summary(profile,today);
+    const pending = waiting.length;
+    byId('pbWaiting').textContent=pending?' · '+pending+' en curso':'';
+    const follow = next && waiting.includes(next);
+    byId('pbNextLabel').textContent=!next?'Resumen del plan':follow?'En seguimiento':'Siguiente paso';
+    byId('pbNextTitle').textContent=next?.name || 'Has revisado los 7 trámites';
+    byId('pbNextHint').textContent=next?guidance.describe(next,profile,guidance.status(state,next.key),today):
+      'Comprueba tus justificantes y revisa si tienes alguna solicitud pendiente de respuesta.';
+    const action=byId('pbNextAction');
+    action.href=next?guideHref(next):'#mis-ayudas';
+    action.textContent=!next?'Revisar mis ayudas →':follow?'Consultar la guía →':'Ver cómo hacerlo →';
     byId('progressText').textContent=total+' de 7 pasos revisados';
     byId('progressTrack').setAttribute('aria-valuenow',String(total));
     byId('progressFill').style.width=(total/steps.length*100)+'%';
