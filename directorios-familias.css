@@ -214,3 +214,42 @@ body.pb-family-directory main .pb-directory-actions a {
   body.pb-family-directory main .pb-directory-intro details.pb-stuck summary { min-height: 44px; }
   .pb-family-directory .pb-directory-photo { height: 72px; }
 }
+
+/* Accesos de apoyo en línea; la ayuda desplegada conserva su propio espacio. */
+body.pb-family-directory main .pb-directory-intro > .pb-guide-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 0 0 9px;
+  padding: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+body.pb-family-directory main .pb-directory-intro > .pb-guide-actions .pb-guide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+}
+body.pb-family-directory main .pb-directory-intro > .pb-guide-actions details.pb-stuck {
+  flex: 0 1 auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+body.pb-family-directory main .pb-directory-intro > .pb-guide-actions details.pb-stuck[open] {
+  flex: 1 1 100%;
+}
+body.pb-family-directory main .pb-directory-intro > .pb-guide-actions details.pb-stuck summary {
+  display: list-item;
+  padding: 0;
+  line-height: 36px;
+  list-style-position: inside;
+}
+@media (max-width: 740px) {
+  body.pb-family-directory main .pb-directory-intro > .pb-guide-actions details.pb-stuck summary { line-height: 44px; }
+}
