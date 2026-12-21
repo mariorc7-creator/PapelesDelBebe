@@ -32,11 +32,11 @@ Cuatro tarjetas por fila en escritorio (más de 900 px), dos en tablet, una en m
 ## Imágenes candidatas de los 14 modelos
 Se integran en PR borrador referencias exactas obtenidas de fichas de fabricante y distribuidores públicos, con atribución y sin descargar/republicar archivos localmente. La disponibilidad pública no acredita licencia comercial: autorización y comprobación de carga de todos los CDN siguen pendientes. Algunas URL de Chicco y Hauck se obtuvieron de enlaces de sus fichas pero el navegador de investigación no pudo recuperar sus bytes. El QA local aísla tráfico externo y solo verifica estructura; no demuestra carga remota. No publicar sin resolver estas comprobaciones.
 - CYBEX Sirona Gi i-Size: CYBEX — https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dw796882ba/images/products/10104677/cyb_24_eu_y045_sironagi_mgbl_1921ee2aa7d1de70.jpeg?q=85&sh=815&sm=fit&strip=false&sw=815
-- Maxi-Cosi Mica 360 Pro: El Corte Inglés — https://dam.elcorteingles.es/producto/www-001005322466854-12.jpg
+- Maxi-Cosi Mica 360 Pro — [Maxi-Cosi](https://www.maxi-cosi.es/sillas-de-coche/mica-360-pro)
 - Joie Signature finiti: Pikolin — https://cdn.myshopamine.com/images/1123/iimg/original/image_36776.jpg?fors3=yes
 - Joie versatrax: Safe 'n Sound — https://www.safensound.com.my/cdn/shop/files/S1803EAPEB000_Versatrax_Pebble_RtAng_Cs_cc_HR.jpg?v=1772417681&width=1024
 - Medela Harmony: Medicaleshop — https://cdn.medicaleshop.com/3b5e944b-eb4b-4694-9e79-473b3b6d6c92_2d38bb14-95e9-4e3b-a191-10a7f2c33db5_image-3.jpg
-- Philips Avent SCF395/01: Philips — https://images.philips.com/is/image/philipsconsumer/50539a422e8b4c3baf25aee1015c0ccf?$png$=&fit=constrain&hei=410&wid=410
+- Philips Avent SCF395/01 — [idealo](https://www.idealo.de/preisvergleich/OffersOfProduct/209648858_-scf395-01-philips.html)
 - Chicco Crescendo Up: Chicco — https://cdn.artsana.com/assets/chicco/images/00087046100000_000_01_08704610026052000_1280x1280.jpg?ts=1789132220197
 - Chicco Meraviglia: Chicco — https://cdn.artsana.com/assets/chicco/images/00087149320000_000_01_08714903225062300_1280x1280.jpg?ts=1756802410484
 - Chicco Next2Me Essential: Chicco — https://cdn.artsana.com/assets/chicco/images/08087042670000_000_01_08704286722061300_1280x1280.jpg?ts=1677082511605
@@ -57,3 +57,12 @@ Las seis comparativas pasan geometría de tarjetas pero el control de altura de 
 
 ## Sustitución Sleep N Easyfold
 QA 47078208488: estructura aprobada, 23/24 fotos decodificadas; Autour de Bébé devuelve imagen no decodificable. Sustituida por referencia visual de la ficha oficial Hauck (EAN 4007923600924): https://media.hauck.de/alterra-base/mimes/get/c31568f5f2c3240c9?type=webp&width=1946. Imagen oficial localizada visualmente, no implica licencia comercial. Usuario autoriza publicar paquete completo; pendiente nuevo QA y permisos de terceros.
+
+## Revisión de cuatro fotos externas de Preparativos
+
+Las imágenes de Philips devolvían HTTP 403. Las de El Corte Inglés presentaban fallos intermitentes en Chromium. Para Mica 360 Pro y SCF395/01 se actualizaron las fuentes de la lista anterior. Las otras dos referencias son las siguientes.
+
+- CYBEX Balios S Lux — [CYBEX](https://www.cybex-online.com/es/es/p/st-go-balios-s-lux-4.html)
+- Philips Avent SCF532/11 — [idealo](https://www.idealo.de/preisvergleich/OffersOfProduct/206829439_-hands-free-elektrische-doppelmilchpumpe-scf532-11-philips-avent.html)
+
+Las cuatro tarjetas identifican la fuente y solicitan la imagen sin enviar el referente. La prueba `scripts/qa-preparativos-photos.cjs` verificó la decodificación de 24 de 24 fotos. La disponibilidad puede cambiar y sigue pendiente confirmar los derechos de uso comercial antes de publicar.
