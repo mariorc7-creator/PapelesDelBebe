@@ -32,7 +32,7 @@ Cuatro tarjetas por fila en escritorio (más de 900 px), dos en tablet, una en m
 ## Imágenes candidatas de los 14 modelos
 Se integran en PR borrador referencias exactas obtenidas de fichas de fabricante y distribuidores públicos, con atribución y sin descargar/republicar archivos localmente. La disponibilidad pública no acredita licencia comercial: autorización y comprobación de carga de todos los CDN siguen pendientes. Algunas URL de Chicco y Hauck se obtuvieron de enlaces de sus fichas pero el navegador de investigación no pudo recuperar sus bytes. El QA local aísla tráfico externo y solo verifica estructura; no demuestra carga remota. No publicar sin resolver estas comprobaciones.
 - CYBEX Sirona Gi i-Size: CYBEX — https://www.cybex-online.com/dw/image/v2/BFHM_PRD/on/demandware.static/-/Sites-cybex-master-catalog/default/dw796882ba/images/products/10104677/cyb_24_eu_y045_sironagi_mgbl_1921ee2aa7d1de70.jpeg?q=85&sh=815&sm=fit&strip=false&sw=815
-- Maxi-Cosi Mica 360 Pro — [Maxi-Cosi](https://www.maxi-cosi.es/sillas-de-coche/mica-360-pro)
+- Maxi-Cosi Mica 360 Pro — [idealo](https://www.idealo.de/preisvergleich/OffersOfProduct/204850076_-mica-360-pro-authentic-black-maxi-cosi.html)
 - Joie Signature finiti: Pikolin — https://cdn.myshopamine.com/images/1123/iimg/original/image_36776.jpg?fors3=yes
 - Joie versatrax: Safe 'n Sound — https://www.safensound.com.my/cdn/shop/files/S1803EAPEB000_Versatrax_Pebble_RtAng_Cs_cc_HR.jpg?v=1772417681&width=1024
 - Medela Harmony: Medicaleshop — https://cdn.medicaleshop.com/3b5e944b-eb4b-4694-9e79-473b3b6d6c92_2d38bb14-95e9-4e3b-a191-10a7f2c33db5_image-3.jpg
@@ -60,7 +60,7 @@ QA 47078208488: estructura aprobada, 23/24 fotos decodificadas; Autour de Bébé
 
 ## Revisión de cuatro fotos externas de Preparativos
 
-Las imágenes de Philips devolvían HTTP 403. Las de El Corte Inglés presentaban fallos intermitentes en Chromium. Para Mica 360 Pro y SCF395/01 se actualizaron las fuentes de la lista anterior. Las otras dos referencias son las siguientes.
+Las imágenes de Philips devolvían HTTP 403. Las de El Corte Inglés presentaban fallos intermitentes en Chromium. La imagen del fabricante de la Mica 360 Pro falló en GitHub Actions. Para Mica 360 Pro y SCF395/01 se actualizaron las fuentes de la lista anterior. Las otras dos referencias son las siguientes.
 
 - CYBEX Balios S Lux — [CYBEX](https://www.cybex-online.com/es/es/p/st-go-balios-s-lux-4.html)
 - Philips Avent SCF532/11 — [idealo](https://www.idealo.de/preisvergleich/OffersOfProduct/206829439_-hands-free-elektrische-doppelmilchpumpe-scf532-11-philips-avent.html)
