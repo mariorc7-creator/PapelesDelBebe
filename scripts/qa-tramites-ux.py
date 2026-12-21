@@ -27,11 +27,15 @@ def check_search(page):
 
 def check_panel(page):
     page.goto(BASE + "mi-panel/")
-    page.click("#nextMarkReviewed")
+    page.check("#panel-step-registro")
     page.reload()
     assert page.inner_text("#progressText").startswith("1 de 7")
+    assert page.is_checked("#panel-step-registro")
+    assert "Seguridad Social" in page.inner_text("#pbNextTitle")
     page.evaluate("() => {Storage.prototype.setItem = () => {throw Error()}}")
-    page.click("#nextMarkReviewed")
+    page.click("#panel-step-seguridad-social")
+    assert not page.is_checked("#panel-step-seguridad-social")
+    assert page.input_value("#status-seguridad-social") == "pendiente"
     assert page.is_visible("#saveError")
     assert page.inner_text("#progressText").startswith("1 de 7")
 
