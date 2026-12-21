@@ -128,3 +128,89 @@ html body.pb-family-panel main.pb-simple .main-action>.primary#nextAction {
     align-self: end;
   }
 }
+
+/* Cabecera compacta compartida por Ayudas, Guías y Trámites. */
+.pb-family-directory .pb-directory-cover {
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.4vw, 26px);
+  padding: clamp(16px, 2.5vw, 28px);
+  border-radius: 18px;
+  background: #fcf8f6;
+}
+.pb-family-directory .pb-directory-intro {
+  min-width: 0;
+  align-self: start;
+}
+.pb-family-directory .pb-directory-intro h1 {
+  font-size: clamp(2rem, 3.2vw, 2.95rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+  text-wrap: initial;
+}
+.pb-family-directory .pb-directory-intro > p {
+  max-width: 53ch;
+  margin: 8px 0 10px;
+  line-height: 1.45;
+}
+body.pb-family-directory main .pb-directory-intro .pb-guide-actions {
+  width: auto;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+body.pb-family-directory main .pb-directory-intro .pb-guide-links {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 13px;
+}
+body.pb-family-directory main .pb-directory-intro .pb-guide-links a,
+body.pb-family-directory main .pb-directory-intro .pb-guide-links a.pb-primary-action {
+  min-height: 36px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #563680;
+  font-size: .88rem;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+body.pb-family-directory main .pb-directory-intro details.pb-stuck {
+  margin: 0;
+  border-top: 0;
+  background: transparent;
+}
+body.pb-family-directory main .pb-directory-intro details.pb-stuck summary {
+  min-height: 34px;
+  padding: 5px 0;
+  font-size: .88rem;
+}
+body.pb-family-directory main .pb-directory-actions a {
+  min-height: 42px;
+  padding: 7px 12px;
+  font-size: .93rem;
+}
+.pb-family-directory .pb-directory-photo {
+  height: clamp(80px, 9.5vw, 126px);
+  margin-top: 10px;
+}
+.pb-family-directory .pb-directory-cover > :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search) {
+  align-self: start;
+  border-radius: 13px;
+}
+.pb-family-directory .pb-directory-cover h2 { font-size: clamp(1.13rem, 1.8vw, 1.38rem); }
+.pb-family-directory .pb-directory-related { margin: -8px 0 18px; font-size: .9rem; }
+@media (min-width: 741px) {
+  .pb-family-directory .pb-directory-cover > :is(.pb-tramite-lookup, .pb-find-tramite, .pb-ayudas-search):has(> :is(#pbFindResults, #pbAyudasSearchResults)[hidden]) { align-self: end; }
+}
+@media (max-width: 740px) {
+  .pb-family-directory .pb-directory-cover { grid-template-columns: minmax(0, 1fr); }
+  .pb-family-directory .pb-directory-intro h1 { font-size: clamp(1.8rem, 7vw, 2.15rem); }
+  body.pb-family-directory main .pb-directory-intro .pb-guide-links a,
+  body.pb-family-directory main .pb-directory-intro details.pb-stuck summary { min-height: 44px; }
+  .pb-family-directory .pb-directory-photo { height: 72px; }
+}
