@@ -6,6 +6,7 @@
   --panel-pad:clamp(16px,2vw,24px);
 }
 .pb-simple .panel-inactive{display:none!important}
+#pbNextAction{width:fit-content;max-width:100%}
 #panel-nav {
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));

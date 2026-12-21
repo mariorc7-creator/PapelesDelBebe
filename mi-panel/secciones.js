@@ -24,6 +24,13 @@ document.addEventListener('DOMContentLoaded', () => {
     event.preventDefault();
     if (location.hash!==a.hash) history.pushState(null,'',a.hash);
     show(a.hash);
+    if (a.hash === '#moreSteps') {
+      const heading = document.getElementById('allStepsHeading');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      sections[0].scrollIntoView({block:'start'});
+      return;
+    }
     if (nav.getBoundingClientRect().top < 70) nav.scrollIntoView({block:'start'});
   });
   const sync=()=>{

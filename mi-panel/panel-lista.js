@@ -250,7 +250,7 @@
       'Comprueba tus justificantes y revisa si tienes alguna solicitud pendiente de respuesta.';
     const action=byId('pbNextAction');
     action.href=next?guideHref(next):'#mis-ayudas';
-    action.textContent=!next?'Revisar mis ayudas →':follow?'Consultar la guía →':'Ver cómo hacerlo →';
+    action.textContent=!next?'Revisar mis ayudas →':'Abrir guía';
     byId('progressText').textContent=total+' de 7 pasos revisados';
     byId('progressTrack').setAttribute('aria-valuenow',String(total));
     byId('progressFill').style.width=(total/steps.length*100)+'%';
