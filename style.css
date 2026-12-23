@@ -3,7 +3,7 @@
 /* QA 2026-10-13 · plantilla automática para guías HTML mínimas */
 body:has(> main:not([class])){background:radial-gradient(circle at 8% 8%,rgba(244,166,160,.14),transparent 24%),radial-gradient(circle at 92% 8%,rgba(111,124,247,.11),transparent 22%),#fffaf7;color:#22304a}
 body>main:not([class]){width:min(980px,calc(100% - 32px));min-height:calc(100vh - 40px);margin:24px auto 64px;padding:42px clamp(22px,4vw,52px) 52px;background:rgba(255,255,255,.94);border:1px solid #e9e2dc;border-radius:28px;box-shadow:0 18px 50px rgba(63,48,39,.09)}
-body>main:not([class])::before{content:'PAPELES DEL BEBÉ · GUÍA 2026';display:inline-flex;align-items:center;margin:0 0 22px;padding:7px 11px;border-radius:999px;background:#eef0ff;border:1px solid #dee2ff;color:#5560cc;font-size:12px;font-weight:900;letter-spacing:.08em}
+body>main:not([class])::before{content:'PAPELES DEL BEBÉ · GUÍA';display:inline-flex;align-items:center;margin:0 0 22px;padding:7px 11px;border-radius:999px;background:#eef0ff;border:1px solid #dee2ff;color:#5560cc;font-size:12px;font-weight:900;letter-spacing:.08em}
 body>main:not([class])>h1{max-width:850px;margin:0 0 18px;font-size:clamp(2.15rem,5vw,3.75rem);line-height:1.04;letter-spacing:-1.8px;text-wrap:balance}
 body>main:not([class])>p:first-of-type{max-width:790px;margin:0 0 34px;color:#69758a;font-size:1.1rem;line-height:1.7}
 body>main:not([class]) h2{margin:34px 0 12px;font-size:clamp(1.35rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.5px}
@@ -61,7 +61,7 @@ img,video,svg{max-width:100%}
 }
 
 /* Etiquetas de la plantilla según la sección real, sin alterar el diseño */
-body>main[data-page-kind="ayudas"]::before{content:'PAPELES DEL BEBÉ · AYUDAS 2026'}
+body>main[data-page-kind="ayudas"]::before{content:'PAPELES DEL BEBÉ · AYUDAS'}
 body>main[data-page-kind="tramite"]::before{content:none;display:none}
 
 /* Auditoría de navegación: etiqueta contextual por URL canónica.
@@ -76,7 +76,7 @@ html:has(head link[rel="canonical"][href*="/riesgo-embarazo-prestacion/"]) body>
 html:has(head link[rel="canonical"][href*="/riesgo-lactancia-natural/"]) body>main:not([class]):not([data-page-kind])::before,
 html:has(head link[rel="canonical"][href*="/cume-cuidado-"]) body>main:not([class]):not([data-page-kind])::before,
 html:has(head link[rel="canonical"][href*="/tarxeta-benvida/"]) body>main:not([class]):not([data-page-kind])::before{
-  content:'PAPELES DEL BEBÉ · AYUDAS 2026';
+  content:'PAPELES DEL BEBÉ · AYUDAS';
 }
 html:has(head link[rel="canonical"][href*="/tarjeta-sanitaria-"]) body>main:not([class]):not([data-page-kind])::before,
 html:has(head link[rel="canonical"][href*="/registro-civil-"]) body>main:not([class]):not([data-page-kind])::before,

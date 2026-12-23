@@ -897,8 +897,8 @@ function generarTramites() {
       titulo: "Prestación para familias con hijos de Cataluña",
       descripcion:
         respuestas.monoparental
-          ? "Podrías optar a una prestación de 750 € si tienes reconocido el título de familia monoparental y cumples el límite de ingresos."
-          : "Podrías optar a una prestación de 650 € si cumples el límite de ingresos. Determinadas familias numerosas o monoparentales pueden recibir 750 €.",
+          ? "Referencia de 2026, pendiente de confirmar para 2027. Podrías optar a una prestación de 750 € si tienes reconocido el título de familia monoparental y cumples el límite de ingresos."
+          : "Referencia de 2026, pendiente de confirmar para 2027. Podrías optar a una prestación de 650 € si cumples el límite de ingresos. Determinadas familias numerosas o monoparentales pueden recibir 750 €.",
       detalle: infoAyuda.mensaje,
       enlace: enlacesOficiales.ayudaCataluna,
       textoEnlace: "Comprobar requisitos y solicitar →"
@@ -1205,8 +1205,7 @@ function crearContenidoGuia(tramite) {
       <div>
         <strong>Prestación del 100 % de la base reguladora</strong>
         <p>
-          Para nacimientos actuales, el permiso general es
-          de 19 semanas por progenitor.
+          ${resumenPermisoNacimiento(respuestas.fechaNacimiento, respuestas.monoparental)}
         </p>
       </div>
     </div>
@@ -1341,7 +1340,7 @@ case "ayuda-cataluna":
     <h4>💰 Prestación de la Generalitat</h4>
 
     <p>
-      Esta ayuda es de <strong>650 € por bebé</strong>.
+      En 2026 esta ayuda es de <strong>650 € por bebé</strong>.
       Puede alcanzar <strong>750 €</strong> si tienes reconocido
       el título de familia numerosa o monoparental.
     </p>
@@ -1386,8 +1385,8 @@ function crearAvisoDineroCataluna() {
         <strong>
           ${
             respuestas.monoparental
-              ? "Podrías optar a 750 €"
-              : "Podrías optar a 650 €"
+              ? "Referencia de 2026 · 750 €"
+              : "Referencia de 2026 · 650 €"
           }
         </strong>
 
@@ -1673,13 +1672,20 @@ function evaluarPrestacionNacimiento() {
 // RESULTADO POSITIVO
 // ==========================================
 
+function resumenPermisoNacimiento(fecha, monoparental) {
+  const guia = '<a href="/permiso-nacimiento-cuidado-menor/">Consulta el régimen por fecha y las ampliaciones</a>.';
+  if (!crearFechaLocal(fecha) || fecha < "2025-07-31") return guia;
+
+  const reforma = fecha >= "2026-11-26";
+  const semanas = monoparental ? (reforma ? 34 : 32) : (reforma ? 20 : 19);
+  const alcance = monoparental ? "en monoparentalidad" : "por progenitor";
+  const plazo = reforma
+    ? ` ${monoparental ? "Las dos semanas adicionales y su prestación se pueden solicitar" : "La semana adicional y su prestación se pueden solicitar"} desde el 1 de marzo de 2027, sin nuevo reconocimiento del derecho. <a href="https://www.boe.es/eli/es/rdl/2026/11/24/42">RDL 42/2026</a>.`
+    : "";
+  return `Para la fecha indicada, la duración ordinaria es de <strong>${semanas} semanas</strong> ${alcance}.${plazo} ${guia}`;
+}
+
 function mostrarNacimientoPositivo(resultado) {
-
-  const semanas =
-    respuestas.monoparental
-      ? 32
-      : 19;
-
   resultado.innerHTML = `
     <div class="resultado-si">
 
@@ -1693,11 +1699,7 @@ function mostrarNacimientoPositivo(resultado) {
       </strong>
 
       <p>
-        Para un nacimiento actual, el permiso es de
-        <strong>${semanas} semanas</strong>
-        ${respuestas.monoparental
-          ? "en situación de monoparentalidad."
-          : "por progenitor."}
+        ${resumenPermisoNacimiento(respuestas.fechaNacimiento, respuestas.monoparental)}
       </p>
 
       <p>
@@ -1795,7 +1797,7 @@ function abrirEvaluadorCataluna() {
       </h4>
 
       <p>
-        Solo necesitamos algunos datos más.
+        Usamos los límites de 2026. No extrapoles el resultado a 2027, pendiente de confirmación.
         No se envían a ningún servidor.
       </p>
 
