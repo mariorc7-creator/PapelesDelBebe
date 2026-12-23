@@ -123,6 +123,12 @@ def cursor(sha):
         for run in runs:
             if run['id'] == current or run['conclusion'] == 'skipped':
                 continue
+            if run['conclusion'] == 'failure' and run['run_attempt'] == 1:
+                # A failed preflight cannot have issued a POST. Never assume this for a failed send.
+                jobs = github('actions/runs/' + str(run['id']) + '/jobs')['jobs']
+                if len(jobs) == 1 and any(s['name'] == 'Submit' and s['conclusion'] == 'skipped'
+                                          for s in jobs[0].get('steps', [])):
+                    continue
             if run['id'] > current or run['conclusion'] != 'success':
                 raise ValueError('Inspect previous run before proceeding: ' + run['html_url'])
             return run['head_sha']
@@ -156,6 +162,17 @@ def plan(old, new):
 
 
 def main():
+    if sys.argv[1:] == ['--submit']:
+        if os.environ['GITHUB_RUN_ATTEMPT'] != '1':
+            raise ValueError('No reruns')
+        production(os.environ['GITHUB_SHA'])
+        urls = json.loads(Path(os.environ['RUNNER_TEMP'], 'indexnow.json').read_text())
+        if not set(urls) <= manifest('dist').keys():
+            raise ValueError('Noncanonical URL')
+        if request(ROOT + '/' + KEY + '.txt') != KEY.encode():
+            raise ValueError('Invalid public key')
+        submit(sorted(set(urls)))
+        return
     if sys.argv[1:] != ['--production']:
         plan(manifest(sys.argv[1]), manifest(sys.argv[2]))
         return
@@ -185,7 +202,10 @@ def main():
     if request(ROOT + '/' + KEY + '.txt') != KEY.encode():
         raise ValueError('Invalid public key')
     print('Key and public content verified', flush=True)
-    submit(urls)
+    if urls:
+        Path(os.environ['RUNNER_TEMP'], 'indexnow.json').write_text(json.dumps(urls))
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+            print('ready=yes', file=out)
 
 
 if __name__ == '__main__':

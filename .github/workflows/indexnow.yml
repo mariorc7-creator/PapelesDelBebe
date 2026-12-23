@@ -25,6 +25,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - run: python scripts/indexnow.py --production
+      - run: python scripts/test_indexnow.py
+      - id: verify
+        run: python scripts/indexnow.py --production
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Submit
+        if: steps.verify.outputs.ready == 'yes'
+        run: python scripts/indexnow.py --submit
         env:
           GH_TOKEN: ${{ github.token }}
