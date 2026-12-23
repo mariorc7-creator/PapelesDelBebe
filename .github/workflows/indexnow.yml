@@ -1,0 +1,37 @@
+name: IndexNow
+run-name: IndexNow ${{ github.sha }}
+on:
+  deployment_status:
+  workflow_dispatch:
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+jobs:
+  notify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.deployment.environment == 'Production' &&
+       github.event.deployment.creator.login == 'vercel[bot]' &&
+       github.event.deployment_status.creator.login == 'vercel[bot]' &&
+       github.event.deployment_status.state == 'success')
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python scripts/test_indexnow.py
+      - id: verify
+        run: python scripts/indexnow.py --production
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Submit
+        if: steps.verify.outputs.ready == 'yes'
+        run: python scripts/indexnow.py --submit
+        env:
+          GH_TOKEN: ${{ github.token }}
