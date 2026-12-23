@@ -51,7 +51,13 @@ module.exports = (html,rel)=>{
   if (calculator) {
     html=html.replace('</head>', '<link rel="stylesheet" href="/herramientas/lactancia.css">\n<script defer src="/herramientas/lactancia.js"></script></head>');
   }
-  const block=lactancia ? `<div class="pb-guide-actions">
+  const block=slug==='certificado-nacimiento-online' ? `<div class="pb-guide-actions">
+    <div class="pb-guide-links">
+      <a class="pb-primary-action" href="#solicitud">Preparar la solicitud</a>
+      <a href="#seguimiento">Ya lo he pedido</a>
+      <a href="/mi-panel/">Mi panel</a>
+    </div>
+  </div>` : lactancia ? `<div class="pb-guide-actions">
     <div class="pb-guide-links">
       <a class="pb-primary-action" href="#solicitud">Preparar solicitud para RR. HH.</a>
       <a href="#calculo">${calculator?'Calcular jornadas':'Ver ejemplo de cálculo'}</a>
