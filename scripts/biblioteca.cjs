@@ -51,7 +51,14 @@ module.exports = (html,rel)=>{
   if (calculator) {
     html=html.replace('</head>', '<link rel="stylesheet" href="/herramientas/lactancia.css">\n<script defer src="/herramientas/lactancia.js"></script></head>');
   }
-  const block=slug==='certificado-nacimiento-online' ? `<div class="pb-guide-actions">
+  const payment=slug==='cuando-paga-seguridad-social-prestacion-nacimiento';
+  const block=payment || slug==='solicitar-permiso-nacimiento-online' ? `<div class="pb-guide-actions">
+    <div class="pb-guide-links">
+      <a class="pb-primary-action" href="${payment?'https://prestaciones.seg-social.es/servicio/consulta.html':'https://prestaciones.seg-social.es/servicio/prestacion-nacimiento-adopcion-cuidado-menor'}">${payment?'Consultar mi solicitud':'Iniciar solicitud en el INSS'}</a>
+      <a href="${payment?'#sin-ingreso':'#steps-title'}">${payment?'Aprobada y sin ingreso':'Ver los seis pasos'}</a>
+      <a href="${payment?'/como-saber-prestacion-nacimiento-aprobada/':'#after-title'}">${payment?'¿Está aprobada?':'Ya la he presentado'}</a>
+    </div>
+  </div>` : slug==='certificado-nacimiento-online'  ? `<div class="pb-guide-actions">
     <div class="pb-guide-links">
       <a class="pb-primary-action" href="#solicitud">Preparar la solicitud</a>
       <a href="#seguimiento">Ya lo he pedido</a>
