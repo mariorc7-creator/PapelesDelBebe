@@ -46,15 +46,7 @@ module.exports = (html,rel)=>{
   const where=health?'el centro de salud':family?'la oficina de familias de '+(region?.name||'tu comunidad'):census?'el padrón de tu ayuntamiento':identity?'la oficina de expedición':hospital?'el Registro Civil':fiscal?'la oficina tributaria competente':permit?'un centro del INSS para la prestación':'el organismo que gestiona tu expediente';
   const title=ca?'Tràmit en línia':hub?region.routes[0].name:directory?'Punto de Acceso General':hospital?'Certificado de nacimiento':census?'Buscar el trámite municipal':'Consultar el trámite en línea';
   const back=family?'#fn-panel':hub||route?'#mis-ayudas':health?'#seguimiento-tarjeta-sanitaria':census?'#seguimiento-padron':'';
-  const block=/^permiso-lactancia(?:-2026)?$/.test(slug) ? `<div class="pb-guide-actions">
-    <div class="pb-guide-links">
-      <a class="pb-primary-action" href="#solicitud">Preparar solicitud para RR. HH.</a>
-      <a href="#calculo">Calcular jornadas</a>
-    </div>
-    <details class="pb-stuck"><summary>Me he atascado</summary>
-      <p>Comunica el permiso ordinario a tu empresa. Pide a Recursos Humanos el desglose de días y horas y contrástalo con tu convenio. Si hay discrepancias, consulta a tu representación laboral.</p>
-      <a href="#solicitud">Editar la solicitud →</a>
-    </details></div>` : `<div class="pb-guide-actions">
+  const block=`<div class="pb-guide-actions">
     <div class="pb-guide-links">
       <a class="pb-primary-action" href="${target}">${ca?'Consulta en línia':hub?'Ver ayuda destacada':hospital?'Consultar certificado':directory?'Consultar servicios':census?'Buscar ayuntamiento':health?'Consultar sanidad':'Consultar requisitos'}</a>
       <a href="/herramientas/#modelo-${model}${local}"><span class="pb-long-label">${ca?'Documents (castellà)':labels[model]}</span><span class="pb-short-label">${ca?'Documents':'Documentos'}</span></a>

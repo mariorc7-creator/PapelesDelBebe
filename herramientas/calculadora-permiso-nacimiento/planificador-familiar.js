@@ -185,7 +185,7 @@
  <label>Vacaciones de P1 · jornadas<input type="number" min="0" max="90" value="0" id="pb-vac"></label>
  <label>Lactancia acumulada de P1 · jornadas<input type="number" min="0" max="90" value="0" id="pb-lac"></label>
  </div>
- <p><a href="/permiso-lactancia/#calculo">Estima la lactancia acumulada</a>. Introduce solo jornadas confirmadas. Se añaden al final del bloque de P1, primero las vacaciones y después la lactancia.</p>
+ <p>Introduce solo jornadas confirmadas. Se añaden al final del bloque de P1, primero las vacaciones y después la lactancia.</p>
  <label id="gc-delay">Inicio del bloque de P2 por turnos (opcional)<input type="date" id="gc-start"><small>Por defecto, al terminar P1 o antes si lo exige el límite del primer año. Puedes adelantarlo o retrasarlo.</small></label>
  ${checks('work','Jornadas de trabajo habituales')}
  ${checks('care','Días que necesitan cuidados')}
