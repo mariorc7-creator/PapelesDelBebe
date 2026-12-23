@@ -1,0 +1,25 @@
+#calculo, #revision-centro { scroll-margin-top: 6rem; }
+#custodia {
+  margin: 1rem 0;
+  padding: clamp(14px, 3vw, 26px);
+  background: #f5f4ff;
+  color: #302658;
+  border-radius: 18px;
+  text-align: left;
+}
+#custodia label { display: block; margin-bottom: 1rem; line-height: 1.5; }
+#custodia input[type=checkbox] { width: 20px; height: 20px; vertical-align: middle; accent-color: #5140ab; }
+#custodia input[type=number] {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: .35rem;
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid #736995;
+  border-radius: 10px;
+  padding: 12px;
+}
+#custodia button { background: #4b3899; color: white; font: inherit; font-weight: bold; border: 0; border-radius: 12px; padding: 14px; cursor: pointer; }
+#custodia :focus-visible { outline: 3px solid #135dae; outline-offset: 3px; }
+#custodia [role=status]:not(:empty) { margin-top: 1rem; font-weight: bold; }
